@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -423,6 +423,19 @@ try {
   await check('练习题数档位选中 5', await page.isVisible('#set-pcount .seg-btn.on[data-v="5"]'))
   await check('档位保存提示出现', await page.isVisible('#toast:has-text("已保存")'))
 
+  // 8.1 第 3 步输入方式（soft-keyboard 01 票）：三档 seg 机制 + 换档持久化。
+  // 停在「点选构造」不还原——8.9 导入旧备份（无 fillMode 键）后设置页应回落软键盘，
+  // 换档值非出厂默认才能证明回落真的发生了（而不是本来就停在软键盘）
+  await check('输入方式默认选中软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
+  await check('输入方式注文案出自引擎', await page.isVisible('#set-fillmode-note:has-text("测验保持打字")'))
+  await page.click('#set-fillmode .seg-btn:has-text("点选构造")')
+  await check('点选构造可选中', await page.isVisible('#set-fillmode .seg-btn.on:has-text("点选构造")'))
+  await page.click('#chip') // 重进档案验证持久化（重进作废挂着的练习会话——8.4 本就要重开新组）
+  await page.waitForTimeout(200)
+  await page.click('.profile-card')
+  await page.click('[data-view="view-settings"]')
+  await check('重进档案后输入方式仍保持', await page.isVisible('#set-fillmode .seg-btn.on:has-text("点选构造")'))
+
   // 8.4 拼装通过路径（04 票）：范围清空后只勾「不可数名词」——该考点唯一题 unc1（sugar → sugar，
   //     答案即所给词原形）→ 第 3 步只点原形块提交即正确答案，确定性驱动「点选拼出正确答案提交通过」。
   //     7.9 段的练习会话还挂着（未推进），重进档案作废后再开新组，新范围才生效
@@ -584,6 +597,8 @@ try {
   check('导入成功提示出现', await page.isVisible('#toast:has-text("已导入恢复")'))
   await page.click('[data-view="view-settings"]')
   check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 27 个考点")'))
+  // 旧备份无 fillMode 键（soft-keyboard 01 票）：读档回落软键盘——8.1 的换档值随导入被覆盖
+  check('旧备份无输入方式键回落软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
 
   // 8.95 题库导入（06 票）：导入即校验的两条路径 + 打开应用优先加载 + 恢复内置。
   // （排在 8.9 之后：同一报告页题库卡；本节以「恢复内置」收尾，净效果回到内置题库）

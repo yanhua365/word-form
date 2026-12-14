@@ -5,7 +5,7 @@
 import type { ScopeGroup } from '../data/types'
 import { profileKey, readDoc, writeDoc } from './persistence'
 import type { StorageAdapter } from './types'
-import type { SettingsVm } from './types'
+import type { FillMode, SettingsPatch, SettingsVm } from './types'
 
 /** 练习题数档位（spec 故事 58：5/10/15/20，默认 10） */
 export const PRACTICE_COUNT_OPTIONS: readonly number[] = [5, 10, 15, 20]
@@ -24,6 +24,19 @@ export const RECENT_MIN = 1
 export const RECENT_MAX = 5
 export const RECENT_DEFAULT = 3
 
+/** 第 3 步输入方式档位（soft-keyboard 01 票，spec 决策 Q1/Q4）：软键盘 / 点选构造 / 打字 */
+export const FILL_MODES: readonly FillMode[] = ['soft', 'build', 'type']
+
+/** 出厂默认软键盘（spec 决策 Q4：老档案读档无此键同样回落软键盘） */
+export const FILL_MODE_DEFAULT: FillMode = 'soft'
+
+/** 档位中文标签单源（GLOSSARY：软键盘 / 点选构造 / 打字）；壳与设置页只消费不复制 */
+export const FILL_MODE_LABELS: Record<FillMode, string> = {
+  soft: '软键盘',
+  build: '点选构造',
+  type: '打字',
+}
+
 /** 档案设置（一切出题参数的唯一来源） */
 export interface Settings {
   /** 勾选的叶子考点名（默认 = 范围树全部叶子） */
@@ -34,6 +47,8 @@ export interface Settings {
   qcount: number
   /** 近期练习次数（1~5） */
   recent: number
+  /** 第 3 步输入方式默认档（练习第 3 步消费在 soft-keyboard 02 票；测验不受影响） */
+  fillMode: FillMode
 }
 
 const SETTINGS_LEAF = 'settings'
@@ -49,12 +64,23 @@ export function defaultSettings(scopeTree: readonly ScopeGroup[]): Settings {
     pcount: PRACTICE_COUNT_DEFAULT,
     qcount: QUIZ_COUNT_DEFAULT,
     recent: RECENT_DEFAULT,
+    fillMode: FILL_MODE_DEFAULT,
   }
 }
 
 /** 档位校验：不在档位内的值是脏数据，一律回落默认（读入与命令共用） */
 function validCount(value: unknown, options: readonly number[], fallback: number): number {
   return typeof value === 'number' && options.includes(value) ? value : fallback
+}
+
+/** 输入方式档位谓词（命令侧校验：越档即拒绝） */
+function isValidFillMode(value: unknown): value is FillMode {
+  return typeof value === 'string' && (FILL_MODES as readonly string[]).includes(value)
+}
+
+/** 读入侧的输入方式档位收敛：缺键 / 越档一律回落默认（设置文档与旧备份共用） */
+export function validFillMode(value: unknown): FillMode {
+  return isValidFillMode(value) ? value : FILL_MODE_DEFAULT
 }
 
 /** 近期练习次数的档位边界（读入回落与命令校验共用同一谓词） */
@@ -77,6 +103,7 @@ export function loadSettings(storage: StorageAdapter, profileId: string, scopeTr
     pcount: validCount(doc.pcount, PRACTICE_COUNT_OPTIONS, base.pcount),
     qcount: validCount(doc.qcount, QUIZ_COUNT_OPTIONS, base.qcount),
     recent: validRecent(doc.recent),
+    fillMode: validFillMode(doc.fillMode),
   }
 }
 
@@ -114,17 +141,12 @@ export function settingsVm(settings: Settings, scopeTree: readonly ScopeGroup[])
     pcount: settings.pcount,
     qcount: settings.qcount,
     recent: settings.recent,
+    fillModes: FILL_MODES.map((mode) => ({ mode, label: FILL_MODE_LABELS[mode], on: settings.fillMode === mode })),
+    fillModeNote: '练习第 3 步按所选方式作答；只进练习，测验保持打字',
   }
 }
 
-/** updateSettings 命令输入（只认档位内的值；非法整单拒绝、状态不变） */
-export interface SettingsPatch {
-  pcount?: number
-  qcount?: number
-  recent?: number
-}
-
-/** 逐字段校验补丁：合法则返回应用后的设置，非法返回拒绝文案 */
+/** 逐字段校验补丁（SettingsPatch 定义在接缝 types.ts）：合法则返回应用后的设置，非法返回拒绝文案 */
 export function applyPatch(settings: Settings, patch: SettingsPatch): Settings | string {
   const next: Settings = { ...settings }
   if (patch.pcount !== undefined) {
@@ -140,6 +162,10 @@ export function applyPatch(settings: Settings, patch: SettingsPatch): Settings |
       return `近期练习次数要在 ${RECENT_MIN} ~ ${RECENT_MAX} 档位内`
     }
     next.recent = patch.recent
+  }
+  if (patch.fillMode !== undefined) {
+    if (!isValidFillMode(patch.fillMode)) return `输入方式档位是 ${FILL_MODES.map((m) => FILL_MODE_LABELS[m]).join(' / ')}`
+    next.fillMode = patch.fillMode
   }
   return next
 }

@@ -521,6 +521,19 @@ export interface ScopeGroupVm {
   leaves: ScopeLeafVm[]
 }
 
+/**
+ * 第 3 步输入方式（soft-keyboard 01 票，GLOSSARY：输入方式）：软键盘 / 点选构造 / 打字三档互斥。
+ * 档案设置存默认档；作答中的切换器与设置页读写同一字段（02 票接线）。测验不受影响。
+ */
+export type FillMode = 'soft' | 'build' | 'type'
+
+/** 输入方式档位选项（设置页 seg）：label 中文标签单源出自引擎，on = 当前档案默认档 */
+export interface FillModeOptionVm {
+  mode: FillMode
+  label: string
+  on: boolean
+}
+
 /** 设置页视图模型（07 票）：两层树 + 档位现值；文案全部出自引擎 */
 export interface SettingsVm {
   groups: ScopeGroupVm[]
@@ -534,6 +547,18 @@ export interface SettingsVm {
   qcount: number
   /** 近期练习次数（1~5） */
   recent: number
+  /** 第 3 步输入方式三档（含现值态；01 票） */
+  fillModes: FillModeOptionVm[]
+  /** 输入方式注文案（只进练习，测验保持打字） */
+  fillModeNote: string
+}
+
+/** updateSettings 命令输入（只认档位内的值；非法整单拒绝、状态不变） */
+export interface SettingsPatch {
+  pcount?: number
+  qcount?: number
+  recent?: number
+  fillMode?: FillMode
 }
 
 /* ---- 首页（13 票） ---- */
@@ -642,9 +667,9 @@ export interface Engine {
   renameProfile(profileId: string, input: ProfileInput): AppVm
   /** 删除档案：清掉其命名空间全部键；最后一个档案不可删 */
   deleteProfile(profileId: string): AppVm
-  /* ---- 设置（07 票：范围树 + 题数档位 + 近期练习次数，按档案持久化） ---- */
-  /** 改题数档位 / 近期练习次数；档位外的值整单拒绝、状态不变 */
-  updateSettings(patch: { pcount?: number; qcount?: number; recent?: number }): AppVm
+  /* ---- 设置（07 票：范围树 + 题数档位 + 近期练习次数，按档案持久化；soft-keyboard 01 票加输入方式档） ---- */
+  /** 改题数档位 / 近期练习次数 / 第 3 步输入方式；档位外的值整单拒绝、状态不变 */
+  updateSettings(patch: SettingsPatch): AppVm
   /** 勾/勾掉一个叶子考点（未知叶子拒绝） */
   setScopeLeaf(leaf: string, on: boolean): AppVm
   /** 组头反转：组内全选 → 全不选，否则 → 全选（未知组拒绝） */

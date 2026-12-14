@@ -107,7 +107,8 @@ export type {
   RedoItem,
   WrongRecord,
 } from './practice'
-export type { Settings, SettingsPatch } from './settings'
+export type { Settings } from './settings'
+export type { FillMode, FillModeOptionVm, SettingsPatch } from './types'
 export type {
   HomeEntryVm,
   HomeTileVm,
@@ -141,6 +142,9 @@ export {
   RECENT_MIN,
   RECENT_MAX,
   RECENT_DEFAULT,
+  FILL_MODES,
+  FILL_MODE_DEFAULT,
+  FILL_MODE_LABELS,
   emptyScopeNotice,
 } from './settings'
 

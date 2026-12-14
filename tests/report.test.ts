@@ -499,4 +499,23 @@ describe('导出 / 导入的守卫', () => {
       { n: '最高级', on: false },
     ]) // 导入的范围立即生效
   })
+
+  it('旧备份（settings 无 fillMode 键）可导入：解析收敛为软键盘落档，不拒绝（soft-keyboard 01 票）', () => {
+    const { clock } = steppingClock(DAY0)
+    const { engine, storage } = entered(bankOf(A1), clock)
+    const legacy = JSON.stringify({
+      schemaVersion: 1,
+      data: {
+        settings: { scope: ['比较级'], pcount: 10, qcount: 15, recent: 3 }, // 无 fillMode 键
+        records: { causes: { 词性判错: 0, 考点判错: 0, 形式错: 0, 拼写错: 0 }, wrongbook: [], redo: [] },
+        round: { done: [], bias: [] },
+        recent: { ever: [], groups: [] },
+      },
+    })
+    const vm = engine.importBackup(legacy)
+    expect(vm.ok).toBe(true)
+    expect(vm.settings!.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['soft'])
+    // 收敛发生在解析落档（parseBackup），不是读档时的 loadSettings 兜底——落档文档里已带默认档
+    expect(storage.get('wt.p1.settings')).toContain('"fillMode":"soft"')
+  })
 })

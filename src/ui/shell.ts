@@ -9,6 +9,7 @@ import type {
   BuildTileVm,
   Engine,
   ExportFileVm,
+  FillMode,
   HomeTileVm,
   OnboardingVm,
   PracticeQuestionVm,
@@ -194,6 +195,8 @@ function renderSettings(vm: AppVm): void {
     $('set-qcount').innerHTML = ''
     $('set-pcount-note').textContent = ''
     $('set-qcount-note').textContent = ''
+    $('set-fillmode').innerHTML = ''
+    $('set-fillmode-note').textContent = ''
     recent.value = ''
     recent.disabled = true
     $('set-recent-v').textContent = ''
@@ -207,6 +210,11 @@ function renderSettings(vm: AppVm): void {
   $('set-qcount').innerHTML = segHtml(QUIZ_COUNT_OPTIONS, s.qcount)
   $('set-pcount-note').textContent = `默认 ${PRACTICE_COUNT_DEFAULT} 题 · 一组十分钟内收尾`
   $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题 · 测验成绩可对照中考量感`
+  // 第 3 步输入方式（soft-keyboard 01 票）：三档现值与注文案全出自 vm，壳只渲染
+  $('set-fillmode').innerHTML = s.fillModes
+    .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-mode="${f.mode}">${esc(f.label)}</button>`)
+    .join('')
+  $('set-fillmode-note').textContent = s.fillModeNote
   recent.value = String(s.recent)
   $('set-recent-v').textContent = `${s.recent} 次`
   $('scope-summary').innerHTML = esc(s.scopeSummary)
@@ -963,6 +971,11 @@ export function initShell(engine: Engine): void {
       applyVm(engine.updateSettings(patch))
     })
   }
+  $('set-fillmode').addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('.seg-btn')
+    if (!btn) return
+    applyVm(engine.updateSettings({ fillMode: btn.dataset.mode as FillMode })) // 档位校验在引擎
+  })
   $('set-recent').addEventListener('input', (e) => {
     applyVm(engine.updateSettings({ recent: Number((e.target as HTMLInputElement).value) }))
   })
