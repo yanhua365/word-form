@@ -370,9 +370,9 @@ describe('方法页例题（methodExampleHtml，15 票）', () => {
     expect(html).toMatch(/<li data-n="定形式">/)
   })
 
-  it('判定依据说完整推理链，并点名练习拦截卡就是这张图的形态', () => {
+  it('判定依据说完整推理链（讲解语境）；跨页导览尾注退场（clean-ui-improve 04 票）', () => {
     expect(html).toContain('判定依据')
     expect(html).toContain('系动词')
-    expect(html).toContain('拦截卡')
+    expect(html).not.toContain('拦截卡')
   })
 })

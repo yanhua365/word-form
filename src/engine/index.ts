@@ -298,10 +298,8 @@ export function createEngine(deps: EngineDeps): Engine {
         records && round && settings && currentRecord
           ? homeVm({ records, bank, settings, roundDone: round.done, now, name: currentRecord.name })
           : null,
-      // q6：答题期间速查表只有全表、绝无「本题相关」——浮层提示行说明这一点
-      cheatNote: answering
-        ? '答题期间打开的是全表，不做「本题相关」高亮——相关条目在做完该题后的解析里解锁'
-        : '按词性分组 · 与方法页同一份 · 做完的题在其解析里高亮相关条目',
+      // q6：答题期间速查表只有全表、绝无「本题相关」——浮层提示行说明这一点（clean-ui-improve 04 票压一句）
+      cheatNote: answering ? '作答期间只显示全表' : '按词性分组',
       cheatLocked: quizActive,
       cheatLabel: quizActive ? '速查表（测验中锁定）' : '速查表',
       settings: settings ? settingsVm(settings, bank.scope) : null,

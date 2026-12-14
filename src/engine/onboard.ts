@@ -21,7 +21,7 @@ export function saveOnboarded(storage: StorageAdapter): void {
 /** 引导弹窗文案（引擎成文；只在创建第一个档案的成功响应里随 vm 发给壳） */
 export const ONBOARDING_PROMPT: OnboardingVm = {
   title: '第一次用？先花两分钟看一遍「方法」',
-  body: '方法页把这套训练讲成一条步骤链：判词性 → 定考点 → 填形式，配一道成分图解完整例题和整张线索速查表。第一组练习前看一遍，做起题来就不懵。这个提示只出现一次，之后随时从顶栏进「方法」回炉。',
+  body: '方法页把这套训练讲成一条步骤链：判词性 → 定考点 → 填形式，配一道成分图解完整例题和整张线索速查表。第一组练习前看一遍，做起题来就不懵。',
   viewLabel: '看方法页',
   skipLabel: '跳过，直接开始',
 }

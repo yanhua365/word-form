@@ -952,11 +952,11 @@ describe('解析组装（06 票：考点讲解时才点名 + 图解/线索分档
   })
 })
 
-describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
-  it('非作答态：提示为通用说明（按词性分组、与方法页同源）', () => {
+describe('速查表浮层提示（05 票：答题期间只有全表；clean-ui-improve 04 票压一句）', () => {
+  it('非作答态：提示为通用说明（按词性分组）', () => {
     const { engine } = entered()
     const vm = engine.selectProfile('p1')
-    expect(vm.cheatNote).toContain('方法页')
+    expect(vm.cheatNote).toBe('按词性分组')
     expect(vm.cheatNote).not.toContain('答题期间')
   })
 
@@ -964,8 +964,7 @@ describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
     const { engine } = entered(SOLO_BANK)
     engine.startPractice()
     const vm = engine.pickPos(wrongPosOf(T1)) // 停在第 1 步，仍在作答
-    expect(vm.cheatNote).toContain('全表')
-    expect(vm.cheatNote).toContain('答题期间')
+    expect(vm.cheatNote).toBe('作答期间只显示全表')
   })
 
   it('题目 resolved 后回落为通用提示；下一题开题又回到作答期提示', () => {
@@ -973,10 +972,10 @@ describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
     const rec = toStage3(engine)
     engine.submitFill(rec.answer)
     const resolved = engine.toggleStepDetail(1)
-    expect(resolved.cheatNote).not.toContain('答题期间')
+    expect(resolved.cheatNote).not.toContain('作答期间')
     engine.nextQuestion() // 单题库 → 组末小结，无进行中题目
     const summary = engine.startPractice() // 再开一组，回到作答期
-    expect(summary.cheatNote).toContain('答题期间')
+    expect(summary.cheatNote).toContain('作答期间')
   })
 })
 

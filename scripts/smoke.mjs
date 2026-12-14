@@ -743,7 +743,7 @@ try {
   )
   await check('例题空格展示正确形式（讲解形态）', await page.isVisible('#method-example .pc-blank b:has-text("beautiful")'))
   await check('例题三步走查齐（判词性/定考点/定形式）', (await page.locator('#method-example .demo-steps li').count()) === 3)
-  await check('例题注明拦截卡就是这张图的形态', await page.isVisible('#method-example .note:has-text("拦截卡")'))
+  await check('例题跨页导览尾注退场（clean-ui-improve 04 票）', (await page.locator('#method-example .note').count()) === 0)
   await page.click('#btn-cheat-method')
   await check('方法页按钮打开同一速查浮层', await page.isVisible('#cheat-modal .cheat-g'))
   await check(
