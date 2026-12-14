@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixedClock, memoryStorage, seededRng } from './helpers/doubles'
-import { createEngine } from '../src/engine'
+import { createEngine, SOFT_KEY_ROWS } from '../src/engine'
 import type { Engine } from '../src/engine'
 import { SEED_BANK, TILE_SETS } from '../src/data'
 import type { Bank, Pos, QuestionRecord } from '../src/data'
@@ -185,6 +185,8 @@ describe('开始练习（startPractice）', () => {
     expect(Object.keys(q!).sort()).toEqual([
       'answer',
       'explain',
+      'fillMode',
+      'fillModes',
       'given',
       'intercepts',
       'markLabel',
@@ -1148,6 +1150,161 @@ describe('第 3 步 · 点选构造拼装区（04 票）', () => {
     const vm = engine.submitFill(built)
     expect(vm.practice!.question!.resolved).toBe(true)
     expect(vm.practice!.question!.explain!.outcome).toBe('clean')
+  })
+})
+
+describe('第 3 步 · 软键盘与三式互斥切换器（soft-keyboard 02 票）', () => {
+  it('进题第 3 步停在档案默认（出厂软键盘）：vm 出三档档位、中文标签与现值态', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const q = engine.toggleMark().practice!.question!
+    expect(q.fillMode).toBe('soft')
+    expect(q.fillModes.map((f) => [f.mode, f.label, f.on])).toEqual([
+      ['soft', '软键盘', true],
+      ['build', '点选构造', false],
+      ['type', '打字', false],
+    ])
+
+    // 档案默认是别的档时进题停在那一档（设置页与切换器同一字段）
+    const { engine: e2 } = entered(SOLO_BANK)
+    e2.updateSettings({ fillMode: 'build' })
+    toStage3(e2)
+    expect(e2.toggleMark().practice!.question!.fillMode).toBe('build')
+  })
+
+  it('切换器写回档案设置（与设置页同一字段）：当帧即换、落盘持久、重进档案保持；越档拒绝', () => {
+    const { engine, storage } = entered(SOLO_BANK)
+    toStage3(engine) // 作答中切换
+    const vm = engine.setFillMode('type')
+    expect(vm.ok).toBe(true)
+    expect(vm.practice!.question!.fillMode).toBe('type') // 当帧换面板
+    expect(vm.settings!.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['type'])
+    expect(storage.get('wt.p1.settings')).toContain('"fillMode":"type"')
+
+    // 重进档案（刷新模拟）：停在最后用的方式
+    const engine2 = newEngine(storage, SOLO_BANK)
+    engine2.openApp()
+    engine2.selectProfile('p1')
+    expect(engine2.selectProfile('p1').settings!.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['type'])
+
+    // 越档整单拒绝（与设置页同一条 applyPatch）：状态不变
+    const dirtyMode = 'keyboard' as unknown as Parameters<Engine['setFillMode']>[0]
+    const refused = engine.setFillMode(dirtyMode)
+    expect(refused.ok).toBe(false)
+    expect(refused.notice).toContain('输入方式')
+    expect(refused.practice!.question!.fillMode).toBe('type')
+  })
+
+  it('键面全量固定（防泄底）：26 个小写字母不重不漏 + 撇号 + 空格，与题无关的静态常量', () => {
+    const flat = SOFT_KEY_ROWS.flat()
+    const letters = flat.filter((c) => /[a-z]/.test(c))
+    expect(letters).toHaveLength(26)
+    expect(new Set(letters).size).toBe(26)
+    expect(flat.filter((c) => !/[a-z]/.test(c))).toEqual(["'", ' '])
+    // 三行 QWERTY 排布（壳照抄渲染，不重排不裁剪）
+    expect(SOFT_KEY_ROWS.map((row) => row.join(''))).toEqual(['qwertyuiop', 'asdfghjkl', "zxcvbnm' "])
+  })
+
+  it('软键盘逐键点出 children\'s（撇号入草稿）：判对过关、一次过关', () => {
+    const { engine } = entered(SOLO_CROSS_BANK)
+    const rec = currentRecord(engine.startPractice(), SOLO_CROSS_BANK)
+    engine.pickPos(rec.pos)
+    engine.togglePoint(rec.point)
+    engine.submitPoints()
+    for (const ch of [..."children's"]) expect(engine.softKey(ch).ok).toBe(true)
+    const q = engine.toggleMark().practice!.question!
+    expect(q.steps[2].lastFill).toBe("children's")
+    const vm = engine.submitFill(q.steps[2].lastFill!)
+    expect(vm.practice!.question!.resolved).toBe(true)
+    expect(vm.practice!.question!.explain!.outcome).toBe('clean')
+  })
+
+  it('软键盘逐键点出 are playing（空格入草稿）：多词答案判对过关', () => {
+    const { engine } = entered(SOLO_VERB_BANK)
+    engine.startPractice()
+    engine.pickPos(T4.pos)
+    engine.togglePoint(T4.point)
+    engine.submitPoints()
+    for (const ch of [...'are playing']) engine.softKey(ch)
+    const q = engine.toggleMark().practice!.question!
+    expect(q.steps[2].lastFill).toBe('are playing')
+    const vm = engine.submitFill(q.steps[2].lastFill!)
+    expect(vm.practice!.question!.resolved).toBe(true)
+    expect(vm.practice!.question!.explain!.outcome).toBe('clean')
+  })
+
+  it('软键盘编辑使拼装块序列失效（built 清空）；点块经 setBuild 重新接管草稿', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more) // 拼装接管：built='more'、lastFill='more'
+    engine.softKey('z') // 软键盘一编辑：块序列失效
+    const q = engine.toggleMark().practice!.question!
+    expect(q.steps[2].lastFill).toBe('morez') // 草稿接在原串末尾
+    expect(q.steps[2].build!.built).toBe('')
+    expect(q.steps[2].build!.canBackspace).toBe(false)
+
+    const vm = engine.tapBuildTile(0) // 点块重新接管：setBuild 覆写草稿
+    const s3 = vm.practice!.question!.steps[2]
+    expect(s3.build!.built).toBe('carefully')
+    expect(s3.lastFill).toBe('carefully')
+  })
+
+  it('草稿进会话态、跨方式共享：软键盘打一半，切点选构造 / 打字再切回都不丢', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    engine.softKey('c')
+    engine.softKey('a')
+    expect(engine.setFillMode('build').practice!.question!.steps[2].lastFill).toBe('ca')
+    expect(engine.setFillMode('type').practice!.question!.steps[2].lastFill).toBe('ca')
+    expect(engine.setFillMode('soft').practice!.question!.steps[2].lastFill).toBe('ca')
+  })
+
+  it('判错与打字同口径：映射「形式错 / 拼写错」逐次归因；错串保留可 ⌫ 删改重交', () => {
+    const { engine, storage } = entered(SOLO_BANK)
+    toStage3(engine)
+    for (const ch of [...'much carefully']) engine.softKey(ch)
+    let q = engine.submitFill(engine.toggleMark().practice!.question!.steps[2].lastFill!).practice!.question!
+    expect(q.steps[2].fillWrong).toMatchObject({ attempt: 'much carefully', type: '形式错' })
+    expect(q.steps[2].lastFill).toBe('much carefully') // 错串保留
+
+    // ⌫ 删净重录（可删改）：'more carefulli' → 拼写错
+    for (let i = 0; i < 'much carefully'.length; i++) engine.softBackspace()
+    expect(engine.toggleMark().practice!.question!.steps[2].lastFill).toBeNull() // 空草稿 vm 渲染为 null（输入框随之清空）
+    for (const ch of [...'more carefulli']) engine.softKey(ch)
+    q = engine.submitFill(engine.toggleMark().practice!.question!.steps[2].lastFill!).practice!.question!
+    expect(q.steps[2].fillWrong).toMatchObject({ attempt: 'more carefulli', type: '拼写错' })
+
+    // 删掉末字符补 y 重交：判对（flawed——中途有错）
+    engine.softBackspace()
+    engine.softKey('y')
+    const vm = engine.submitFill(engine.toggleMark().practice!.question!.steps[2].lastFill!)
+    q = vm.practice!.question!
+    expect(q.resolved).toBe(true)
+    expect(q.explain!.outcome).toBe('flawed')
+    // 判错归因保留供展开重看（与打字路径同一 vm 语义）；解析小结算总账
+    expect(q.steps[2].fillWrong).toMatchObject({ attempt: 'more carefulli', type: '拼写错' })
+
+    const data = JSON.parse(storage.get('wt.p1.records')!) as {
+      data: { causes: Record<string, number> }
+    }
+    expect(data.data.causes).toEqual({ 词性判错: 0, 考点判错: 0, 形式错: 1, 拼写错: 1 })
+  })
+
+  it('守卫：不在第 3 步 / 键面外字符 / 空草稿退格 / 已解题，一律拒绝且状态不变', () => {
+    const { engine } = entered(SOLO_BANK)
+    engine.startPractice() // 第 1 步
+    expect(engine.softKey('z').ok).toBe(false)
+    expect(engine.softBackspace().ok).toBe(false)
+    const rec = toStage3(engine)
+    expect(engine.softKey('Z').ok).toBe(false) // 大写不在键面（判分忽略大小写，录入只收小写）
+    expect(engine.softKey('3').ok).toBe(false)
+    expect(engine.softKey('zz').ok).toBe(false) // 非单字符
+    expect(engine.softBackspace().ok).toBe(false) // 空草稿无可删
+    expect(engine.softKey('z').ok).toBe(true) // 守卫通过后照常录入
+    expect(engine.toggleMark().practice!.question!.steps[2].lastFill).toBe('z')
+    expect(engine.submitFill(rec.answer).practice!.question!.resolved).toBe(true)
+    expect(engine.softKey('z').ok).toBe(false) // resolved 后不再受理
   })
 })
 

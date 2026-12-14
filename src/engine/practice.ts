@@ -7,6 +7,7 @@ import type { Pos, QuestionRecord, WrongType } from '../data/types'
 import type { BuildTile } from '../data/tiles'
 import { POS, TILE_SETS } from '../data'
 import { canonicalForm } from './normalize'
+import { FILL_MODES, FILL_MODE_LABELS } from './settings'
 import { applyTile } from './tilebuild'
 import { profileKey, readDoc, writeDoc } from './persistence'
 import type {
@@ -24,6 +25,21 @@ import type {
 
 /** 步骤名（固定三步：判词性 → 选考点 → 填形式） */
 export const STEP_NAMES: Readonly<Record<1 | 2 | 3, string>> = { 1: '判词性', 2: '选考点', 3: '填形式' }
+
+/**
+ * 软键盘键面（soft-keyboard 02 票，GLOSSARY：软键盘）：QWERTY 小写全量 26 键 + 撇号 + 空格，三行。
+ * 字母全集固定、绝不按本题答案裁剪、无任何指向答案的视觉突出（防泄底纪律）；
+ * 引擎按此全集校验按键命令，壳按此常量渲染键面（跨层常量单源，壳不复制数值）。
+ * 「⌫」是动作不是字符：壳另渲染动作键，引擎走 softBackspace 命令。
+ */
+export const SOFT_KEY_ROWS: readonly (readonly string[])[] = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm', "'", ' '],
+]
+
+/** 软键盘可录入字符全集（softKey 命令侧校验单源；与键面同一常量派生） */
+export const SOFT_KEYS: ReadonlySet<string> = new Set(SOFT_KEY_ROWS.flat())
 
 /* ---- 单题作答轨迹（会话态，不持久化） ---- */
 
@@ -324,6 +340,22 @@ export function setBuild(prog: QuestionProgress, seq: readonly number[], q: Ques
   prog.lastFill = foldBuild(prog.buildSeq, buildTilesOf(q))
 }
 
+/**
+ * 软键盘草稿编辑（soft-keyboard 02 票）：末尾追加 / 末尾删除会话草稿 lastFill。
+ * 软键盘一编辑，拼装块序列即失效（草稿不再对应块序列——spec 确定性规则）；
+ * 之后点块经 setBuild 重新接管（setBuild 仍是拼装块序列的唯一写路径，此处只清空）。
+ * 三方式读写同一草稿串：切换方式不丢草稿。
+ */
+export function appendSoftKey(prog: QuestionProgress, ch: string): void {
+  prog.buildSeq = []
+  prog.lastFill += ch
+}
+
+export function softBackspace(prog: QuestionProgress): void {
+  prog.buildSeq = []
+  prog.lastFill = prog.lastFill.slice(0, -1)
+}
+
 function pickStates(
   options: readonly string[],
   marks: { picked?: readonly string[]; missed?: readonly string[]; on?: readonly string[]; lock: PickLock },
@@ -445,7 +477,7 @@ function explainVm(q: QuestionRecord, prog: QuestionProgress): ExplainVm {
   }
 }
 
-export function questionVm(session: PracticeSession): PracticeQuestionVm | null {
+export function questionVm(session: PracticeSession, fillMode: PracticeQuestionVm['fillMode']): PracticeQuestionVm | null {
   if (session.prog === null) return null
   const q = session.queue[session.idx]!
   const prog = session.prog
@@ -459,6 +491,9 @@ export function questionVm(session: PracticeSession): PracticeQuestionVm | null 
     resolved: prog.resolved,
     /** 解析后空格里展示的正确形式；作答期为 null（防泄底由类型形状保证） */
     answer: prog.resolved ? q.answer : null,
+    /** 第 3 步输入方式：档案设置现值（进题停在默认、切换器写回，02 票） */
+    fillMode,
+    fillModes: FILL_MODES.map((mode) => ({ mode, label: FILL_MODE_LABELS[mode], on: mode === fillMode })),
     marked: prog.marked,
     markLabel: prog.marked ? '收起成分' : '标成分',
     parts: q.parts,
@@ -470,7 +505,10 @@ export function questionVm(session: PracticeSession): PracticeQuestionVm | null 
   }
 }
 
-export function sessionVm(session: PracticeSession | null): PracticeSessionVm | null {
+export function sessionVm(
+  session: PracticeSession | null,
+  fillMode: PracticeQuestionVm['fillMode'],
+): PracticeSessionVm | null {
   if (!session) return null
   // 临时范围横幅与进度行说明：全程（题面与组末小结）都随会话携带，文案出自引擎
   const tempScope = session.tempPoint
@@ -487,7 +525,7 @@ export function sessionVm(session: PracticeSession | null): PracticeSessionVm | 
       ? `重做 · 待重做队列 ${session.queue.length} 题 · 不受设置范围影响`
       : `本轮进度 ${done} / ${session.roundTotal} · 范围内随机、不重复（一轮制）`
   const sessionNote = `${modeNote} · 一组 ${session.queue.length} 题 · 题卡不带考点标签`
-  const question = questionVm(session)
+  const question = questionVm(session, fillMode)
   if (question) {
     return { question, summary: null, progressLabel: `第 ${question.no} / ${question.total} 题`, tempScope, sessionNote }
   }

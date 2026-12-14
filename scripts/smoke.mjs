@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -234,6 +234,19 @@ async function completeStep1(target, seen) {
 }
 
 /**
+ * 第 3 步判错驱动（soft-keyboard 02 票三式互斥）：当前档是软键盘就逐键点错串，
+ * 有输入框的方式（点选构造 / 打字）直接 fill。zzz 必错。
+ */
+async function wrongFillStep3(target) {
+  if (await target.isVisible('#p-body .softkb')) {
+    for (let i = 0; i < 3; i++) await target.click('#p-body .sk[data-sk="z"]')
+  } else {
+    await target.fill('#p-fill', 'zzz')
+  }
+  await target.click('#p-submit')
+}
+
+/**
  * 完整答完当前练习题（不预知题目：点到对为止 → 判错 → 直接看解析），返回是否见过拦截卡。
  */
 async function completePracticeQuestion(target, seen) {
@@ -241,8 +254,7 @@ async function completePracticeQuestion(target, seen) {
   // 第 2 步：多选 + 确定两段式（拦截 → 改选重交通过）
   await completeStep2(target)
   // 第 3 步：判错（zzz 必错）→ 直接看解析（本题 resolved）
-  await target.fill('#p-fill', 'zzz')
-  await target.click('#p-submit')
+  await wrongFillStep3(target)
   await target.click('#p-reveal')
   return saw
 }
@@ -352,29 +364,97 @@ try {
   await check('第 2 步多选形态：确定按钮出现', await page.isVisible('#p-confirm'))
   const step2 = await completeStep2(page)
   await check('多选拦截路径：全选确定后被拦（文字线索 + 错项标记）', step2.hadHint && step2.missedN >= 2)
-  await check('取消错项改选重交通过（填空输入出现）', await page.isVisible('#p-fill'))
+  await check('取消错项改选重交通过（第 3 步面板出现）', await page.isVisible('#p-fill'))
 
-  // 第 3 步拼装区（04 票）：块按所给词词性全量出、与打字框并存；驱动「拼错提交可见归因」与退格/清空机制
+  // 第 3 步（soft-keyboard 02 票三式互斥）：进题停在档案默认「软键盘」，一次只渲染一种方式
   await check(
-    '第 3 步拼装区出现（按词性全量块 + ⌫/清空）',
-    (await page.isVisible('#p-body .build-zone')) && (await page.locator('#p-body .bt[data-tile]').count()) > 3,
+    '第 3 步顶部三档切换器出现且默认停在软键盘（进题停在档案默认）',
+    (await page.locator('#p-fillmode .seg-btn').count()) === 3 &&
+      (await page.isVisible('#p-fillmode .seg-btn.on:has-text("软键盘")')),
   )
-  await check('拼装块无答案高亮形态（防泄底）', (await page.locator('#p-body .bt.picked, #p-body .bt.hl').count()) === 0)
-  await page.locator('#p-body .bt[data-tile]:not([disabled])').first().click() // 原形块（居首，恒可点）
+  await check(
+    '软键盘键面出现且一次只渲染一种方式（无拼装区）',
+    (await page.isVisible('#p-body .softkb')) && (await page.locator('#p-body .build-zone').count()) === 0,
+  )
+  // 键面全量固定（防泄底）：26 个小写字母不重不漏 + 撇号 + 空格（28 键）+ ⌫ 动作键，不随本题答案裁剪
+  const skChars = await page
+    .locator('#p-body .sk[data-sk]')
+    .evaluateAll((els) => els.map((e) => e.dataset.sk))
+  await check(
+    '键面全量固定：26 字母 + 撇号 + 空格（28 键）+ ⌫，无按题裁剪',
+    skChars.length === 28 &&
+      new Set(skChars.filter((c) => /[a-z]/.test(c))).size === 26 &&
+      skChars.includes("'") &&
+      skChars.includes(' ') &&
+      (await page.locator('#p-body .sk-back').count()) === 1,
+  )
+  await check(
+    '键面无答案指向高亮形态（防泄底）',
+    (await page.locator('#p-body .sk.on, #p-body .sk.hl, #p-body .sk.picked, #p-body .sk[disabled]').count()) === 0,
+  )
+  await check(
+    '软键盘方式显示框只读、不抢焦点（焦点纪律）',
+    (await page.locator('#p-fill[readonly]').count()) === 1 &&
+      (await page.evaluate(() => document.activeElement?.id)) !== 'p-fill',
+  )
+  // 逐键点错串 zzz：判错与打字同口径；错串保留、⌫ 可删改
+  for (let i = 0; i < 3; i++) await page.click('#p-body .sk[data-sk="z"]')
+  await check('逐键追加进只读显示框', (await page.inputValue('#p-fill')) === 'zzz')
+  await page.click('#p-submit')
+  await check('软键盘拼错进 wrong 归因（判错横幅，与打字同口径）', await page.isVisible('#p-body .banner.bad'))
+  await check('判错后错串保留', (await page.inputValue('#p-fill')) === 'zzz')
+  await check('软键盘方式无「再试一次」（键盘即重试路径）、看解析出口在', !(await page.isVisible('#p-retry')))
+  await page.click('#p-body .sk-back') // ⌫ 删末字符（错串可删改）
+  await check('⌫ 删末字符（错串可删改）', (await page.inputValue('#p-fill')) === 'zz')
+
+  // 切换器 → 打字：草稿跨方式共享不丢；切换即写回档案设置（与设置页同一字段，一个状态源）。
+  // 验证写回走设置页 tab（纯视图切换，不进选择页——重进档案会作废会话）
+  await page.click('#p-fillmode [data-fillmode="type"]')
+  await check(
+    '切到打字：只渲染输入框（无键盘无拼装区）、草稿不丢',
+    (await page.locator('#p-body .softkb, #p-body .build-zone').count()) === 0 &&
+      (await page.inputValue('#p-fill')) === 'zz',
+  )
+  await page.click('[data-view="view-settings"]')
+  await check('切换器写回档案设置（设置页同一字段选中打字）', await page.isVisible('#set-fillmode .seg-btn.on:has-text("打字")'))
+  await page.click('[data-view="view-practice"]')
+  await check('回练习页会话仍在（同题同草稿同方式）', (await page.inputValue('#p-fill')) === 'zz')
+
+  // 切换器 → 点选构造：拼装区机制照旧（04 票断言平移到本档）；点块重新接管草稿
+  await page.click('#p-fillmode [data-fillmode="build"]')
+  await check(
+    '切到点选构造：拼装区出现、软键盘退场、草稿不丢',
+    (await page.isVisible('#p-body .build-zone')) &&
+      (await page.locator('#p-body .softkb').count()) === 0 &&
+      (await page.inputValue('#p-fill')) === 'zz',
+  )
+  await check(
+    '拼装块按词性全量出（>3 块）且无答案高亮形态（防泄底）',
+    (await page.locator('#p-body .bt[data-tile]').count()) > 3 &&
+      (await page.locator('#p-body .bt.picked, #p-body .bt.hl').count()) === 0,
+  )
+  await page.locator('#p-body .bt[data-tile]:not([disabled])').first().click() // 原形块（居首，恒可点）：点块重新接管
+  const tookOver = await page.inputValue('#p-fill')
+  await check('点块重新接管草稿（软键盘草稿让位块折算串）', tookOver !== 'zz' && tookOver.trim().length > 0)
   await page.locator('#p-body .bt-func:not([disabled]), #p-body .bt-word:not([disabled])').nth(1).click() // 再点一个功能词/整词块
   const builtVal = await page.inputValue('#p-fill')
   await check('点块折算进输入框，多词块自动带空格', builtVal.includes(' ') && builtVal.trim().length > 0)
   await page.click('#p-submit')
-  await check('拼错的串提交可见归因（判错横幅）', await page.isVisible('#p-body .banner.bad'))
+  await check('点选拼错的串提交可见归因（判错横幅，同口径）', await page.isVisible('#p-body .banner.bad'))
   await page.click('#p-back') // ⌫ 退格删末块
   await check('⌫ 退格删末块（输入框随之收敛为单块）', !(await page.inputValue('#p-fill')).includes(' '))
   await page.click('#p-clear') // 清空重拼
   await check('清空后输入框为空（草稿一并清）', (await page.inputValue('#p-fill')) === '')
 
-  // 第 3 步：先判错（zzz 必错），再走「直接看解析」
+  // 切回打字档：先判错（zzz 必错），有输入框的方式保留「再试一次」，再走「直接看解析」
+  await page.click('#p-fillmode [data-fillmode="type"]')
   await page.fill('#p-fill', 'zzz')
   await page.click('#p-submit')
   await check('判错横幅出现', await page.isVisible('#p-body .banner.bad'))
+  await check(
+    '其余方式焦点纪律不变（判错刚发生焦点回落输入框，04 票语义）',
+    (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
+  )
   await check('再试一次 / 看解析出口出现', (await page.isVisible('#p-retry')) && (await page.isVisible('#p-reveal')))
   await page.click('#p-reveal')
   await check('解析出现并点名考点（讲解时才留）', await page.isVisible('#p-body .tag.kp'))
@@ -423,10 +503,11 @@ try {
   await check('练习题数档位选中 5', await page.isVisible('#set-pcount .seg-btn.on[data-v="5"]'))
   await check('档位保存提示出现', await page.isVisible('#toast:has-text("已保存")'))
 
-  // 8.1 第 3 步输入方式（soft-keyboard 01 票）：三档 seg 机制 + 换档持久化。
-  // 停在「点选构造」不还原——8.9 导入旧备份（无 fillMode 键）后设置页应回落软键盘，
+  // 8.1 第 3 步输入方式（soft-keyboard 01/02 票）：三档 seg 机制 + 换档持久化。
+  // 练习页切换器 7 段最后停在「打字」——此处设置页应选中打字（切换器写回档案设置的持久化证据）。
+  // 随后换到「点选构造」不还原——8.9 导入旧备份（无 fillMode 键）后设置页应回落软键盘，
   // 换档值非出厂默认才能证明回落真的发生了（而不是本来就停在软键盘）
-  await check('输入方式默认选中软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
+  await check('设置页与练习切换器同一字段（7 段切到打字已写回）', await page.isVisible('#set-fillmode .seg-btn.on:has-text("打字")'))
   await check('输入方式注文案出自引擎', await page.isVisible('#set-fillmode-note:has-text("测验保持打字")'))
   await page.click('#set-fillmode .seg-btn:has-text("点选构造")')
   await check('点选构造可选中', await page.isVisible('#set-fillmode .seg-btn.on:has-text("点选构造")'))
@@ -455,6 +536,15 @@ try {
   await page.click('#p-start')
   await completeStep1(page, { icptChecked: true }) // 第 1 步点到推进（拦截核验已在第 7 段做过）
   await completeStep2(page) // 第 2 步多选两段式
+  // 重进练习停在最后用的方式（02 票：切换器写回的档案默认随新组生效）
+  await check(
+    '重进练习停在最后用的方式（点选构造档）',
+    await page.isVisible('#p-fillmode .seg-btn.on:has-text("点选构造")'),
+  )
+  await check(
+    '其余方式焦点纪律不变（刚进第 3 步焦点落在输入框，04 票语义）',
+    (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
+  )
   await page.locator('#p-body .bt[data-tile]:not([disabled])').first().click() // 原形块（居首）= 本题正确答案
   await page.click('#p-submit')
   await check('点选拼出正确答案提交通过（解析出现）', await page.isVisible('#p-body .explain .tag.kp'))
@@ -470,7 +560,10 @@ try {
   await page.click('#q-start')
   await check('卷面题卡出现（连续作答）', await page.isVisible('#q-body .quiz-card'))
   await check('作答期无考点标签', !(await page.isVisible('#q-body .tag.kp')))
-  await check('测验卷面无拼装区（纯打字不变）', (await page.locator('#q-body .build-zone, #q-body .bt[data-tile]').count()) === 0)
+  await check(
+    '测验卷面无切换器无软键盘无拼装区（纯打字不变，soft-keyboard 02 票边界）',
+    (await page.locator('#q-body .build-zone, #q-body .bt[data-tile], #q-body .softkb, #q-body .sk, #q-body [data-fillmode]').count()) === 0,
+  )
   await check('测验中速查表按钮置灰', await page.locator('#btn-cheat-top').isDisabled())
   await check('锁定标签可见', await page.isVisible('#q-lock:has-text("锁定")'))
   await check('建议用时提示出现', await page.isVisible('#q-suggest:has-text("建议用时")'))
@@ -699,11 +792,17 @@ try {
     await off.waitForTimeout(200)
     await check('断网：进入档案到首页', await off.isVisible('#view-home'))
 
-    // 完整答完一道练习题（点到对为止 → 判错 → 看解析；机制同第 7 段）
+    // 完整答完一道练习题（点到对为止 → 判错 → 看解析；机制同第 7 段）。
+    // 离线档案是全新档案：进题第 3 步应停在出厂默认软键盘（02 票「进题停在档案默认」的冒烟半边）
     await off.click('[data-view="view-practice"]')
     await off.click('#p-start')
     await check('断网：题卡出现（三步引导）', await off.isVisible('#p-body .q-card'))
-    await completePracticeQuestion(off, { icptChecked: false })
+    await completeStep1(off, { icptChecked: false })
+    await completeStep2(off)
+    await check('断网：全新档案进题第 3 步停在出厂默认软键盘', await off.isVisible('#p-fillmode .seg-btn.on:has-text("软键盘")'))
+    for (let i = 0; i < 3; i++) await off.click('#p-body .sk[data-sk="z"]') // 软键盘逐键点错串（zzz）
+    await off.click('#p-submit')
+    await off.click('#p-reveal')
     await check('断网：完整答完一道练习题（出解析）', await off.isVisible('#p-body .tag.kp'))
 
     // 交一张小卷：全答 → 交卷出分 → 复盘行

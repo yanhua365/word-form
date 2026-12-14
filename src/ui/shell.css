@@ -383,6 +383,24 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 .bt:disabled { opacity: 0.4; cursor: not-allowed; }
 .build-ops { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
 
+/* 第 3 步三式互斥切换器（soft-keyboard 02 票）：档位 seg 复用 .seg/.seg-btn */
+.mode-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
+
+/* 软键盘（soft-keyboard 02 票）：全量小写键面三行 + ⌫；键面无任何「答案高亮」形态（防泄底） */
+.softkb { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 7px; justify-content: center; }
+.sk-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+.sk {
+  min-width: 36px; height: 40px; padding: 0 6px;
+  border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px;
+  background: var(--card); font-size: 16px; color: var(--ink); cursor: pointer;
+}
+.sk:hover { background: var(--brand-soft); border-color: #bcd4f2; }
+.sk:active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sk-space { flex: 0 0 150px; font-size: 12.5px; color: var(--ink2); }
+.sk-back { flex: 0 0 68px; font-size: 15px; }
+/* 软键盘方式的只读显示框：输入靠按键，框本身不可编辑 */
+.fill[readonly] { background: var(--brand-soft); border-bottom-style: dashed; cursor: default; }
+
 .banner { margin-top: 14px; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .banner .w { font-weight: 400; color: var(--ink2); }
 .banner.ok { background: var(--good-soft); border: 1px solid #b9d9c4; color: var(--good); }

@@ -165,6 +165,10 @@ export interface PracticeQuestionVm {
   intercepts: number
   /** 步骤栏尾注（如「拦截 2 次 · 全链路对才算过关」） */
   railNote: string
+  /** 第 3 步当前输入方式（进题停在档案默认；切换器现值，soft-keyboard 02 票） */
+  fillMode: FillMode
+  /** 输入方式三档（切换器渲染数据源：档位 / 中文标签 / 现值态；档位与标签出自引擎，壳只渲染） */
+  fillModes: FillModeOptionVm[]
   steps: [StepVm, StepVm, StepVm]
   /** resolved 后的解析；作答期为 null */
   explain: ExplainVm | null
@@ -699,6 +703,13 @@ export interface Engine {
   backspaceBuild(): AppVm
   /** 「清空」重拼（清到零块时输入草稿一并清空） */
   clearBuild(): AppVm
+  /* ---- 第 3 步软键盘（soft-keyboard 02 票：全量键面逐键点入，草稿进会话态、三方式共享） ---- */
+  /** 点一个软键盘键：字符追加到草稿末尾（键面外的字符拒绝）；拼装块序列随之失效 */
+  softKey(ch: string): AppVm
+  /** 软键盘「⌫」：删草稿末字符（空草稿拒绝）；拼装块序列随之失效 */
+  softBackspace(): AppVm
+  /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
+  setFillMode(mode: FillMode): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */
   revealAnswer(): AppVm
   /** 展开/收起已完成步骤的重看内容 */
