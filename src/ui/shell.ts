@@ -9,6 +9,7 @@ import type {
   BuildTileVm,
   Engine,
   ExportFileVm,
+  FillMode,
   HomeTileVm,
   OnboardingVm,
   PracticeQuestionVm,
@@ -34,6 +35,7 @@ import {
   QUIZ_COUNT_OPTIONS,
   RECENT_MAX,
   RECENT_MIN,
+  SOFT_KEY_ROWS,
   formatDuration,
 } from '../engine'
 import {
@@ -194,6 +196,8 @@ function renderSettings(vm: AppVm): void {
     $('set-qcount').innerHTML = ''
     $('set-pcount-note').textContent = ''
     $('set-qcount-note').textContent = ''
+    $('set-fillmode').innerHTML = ''
+    $('set-fillmode-note').textContent = ''
     recent.value = ''
     recent.disabled = true
     $('set-recent-v').textContent = ''
@@ -207,6 +211,11 @@ function renderSettings(vm: AppVm): void {
   $('set-qcount').innerHTML = segHtml(QUIZ_COUNT_OPTIONS, s.qcount)
   $('set-pcount-note').textContent = `默认 ${PRACTICE_COUNT_DEFAULT} 题 · 一组十分钟内收尾`
   $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题 · 测验成绩可对照中考量感`
+  // 第 3 步输入方式（soft-keyboard 01 票）：三档现值与注文案全出自 vm，壳只渲染
+  $('set-fillmode').innerHTML = s.fillModes
+    .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-mode="${f.mode}">${esc(f.label)}</button>`)
+    .join('')
+  $('set-fillmode-note').textContent = s.fillModeNote
   recent.value = String(s.recent)
   $('set-recent-v').textContent = `${s.recent} 次`
   $('scope-summary').innerHTML = esc(s.scopeSummary)
@@ -292,7 +301,32 @@ function buildTileHtml(t: BuildTileVm, i: number): string {
   return `<button type="button" class="bt bt-${t.kind}" data-tile="${i}"${t.disabled ? ' disabled' : ''}>${esc(t.text)}</button>`
 }
 
-function stepHtml(s: StepVm, ctx: SentenceCtx): string {
+/**
+ * 三式互斥切换器（soft-keyboard 02 票）：档位 / 中文标签 / 现值态全部出自引擎 vm
+ * （q.fillModes，与设置页同一字段），壳只渲染；点击经 setFillMode 写回档案默认。
+ */
+function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
+  return `<div class="mode-row"><span class="seg" id="p-fillmode">${q.fillModes
+    .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-fillmode="${f.mode}">${esc(f.label)}</button>`)
+    .join('')}</span><span class="note">一次只渲染一种方式，切换即记住为默认</span></div>`
+}
+
+/**
+ * 软键盘键面（soft-keyboard 02 票）：QWERTY 小写全量 26 键 + 撇号 + 空格三行，⌫ 动作键只在末行一枚。
+ * 键面常量单源于引擎 SOFT_KEY_ROWS（防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排。
+ */
+function softKeyboardHtml(): string {
+  const keyHtml = (ch: string) =>
+    `<button type="button" class="sk${ch === ' ' ? ' sk-space' : ''}" data-sk="${esc(ch)}">${ch === ' ' ? '空格' : esc(ch)}</button>`
+  const backHtml = '<button type="button" class="sk sk-back" data-sk-back aria-label="退格">⌫</button>'
+  const rows = SOFT_KEY_ROWS.map((row, ri) => {
+    const back = ri === SOFT_KEY_ROWS.length - 1 ? backHtml : ''
+    return `<div class="sk-row">${row.map(keyHtml).join('')}${back}</div>`
+  })
+  return `<div class="softkb" aria-label="软键盘">${rows.join('')}</div>`
+}
+
+function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
   if (s.state === 'ghost') return '<div class="step-slot" aria-hidden="true"></div>'
   const detailInner =
     s.step === 1
@@ -321,19 +355,30 @@ function stepHtml(s: StepVm, ctx: SentenceCtx): string {
         ${s.hint ? hintHtml(s.hint) : ''}
       </div>`
     }
+    // 第 3 步三式互斥（02 票）：一次只渲染一种方式，档位出自 vm（进题停在档案默认）。
+    // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）
+    const mode = q.fillMode
+    const fillRow = `<div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
+        <button type="button" class="btn primary" id="p-submit">提交答案</button>
+        <span class="note">判分与考试一致：忽略首尾空格与大小写，其余差异判错</span></div>`
+    const modeBody =
+      mode === 'soft'
+        ? softKeyboardHtml()
+        : mode === 'build'
+          ? `<div class="build-zone">
+              <div class="bt-row">${s.build!.tiles.map((t, i) => buildTileHtml(t, i)).join('')}</div>
+              <div class="build-ops">
+                <button type="button" class="btn mini" id="p-back"${s.build!.canBackspace ? '' : ' disabled'}>⌫ 退格</button>
+                <button type="button" class="btn mini" id="p-clear"${s.build!.canBackspace ? '' : ' disabled'}>清空</button>
+                <span class="note">点块拼答案（所给词原形也在块里），输入框也可直接编辑</span>
+              </div>
+            </div>`
+          : '' // 打字：只有输入框（物理打字归「打字」方式）
     return `<div class="step-panel unfold">
       <div class="step-label">${label} <span class="hint-where">—— 注意拼写规则：变 y 为 i、双写、不规则变化</span></div>
-      <div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
-        <button type="button" class="btn primary" id="p-submit">提交答案</button>
-        <span class="note">判分与考试一致：忽略首尾空格与大小写，其余差异判错</span></div>
-      <div class="build-zone">
-        <div class="bt-row">${s.build!.tiles.map((t, i) => buildTileHtml(t, i)).join('')}</div>
-        <div class="build-ops">
-          <button type="button" class="btn mini" id="p-back"${s.build!.canBackspace ? '' : ' disabled'}>⌫ 退格</button>
-          <button type="button" class="btn mini" id="p-clear"${s.build!.canBackspace ? '' : ' disabled'}>清空</button>
-          <span class="note">点块拼答案（所给词原形也在块里）或直接打字，两条路判分一致</span>
-        </div>
-      </div>
+      ${fillModeSwitcherHtml(q)}
+      ${fillRow}
+      ${modeBody}
       ${s.fillWrong ? wrongboxHtml(s.fillWrong) : ''}
     </div>`
   }
@@ -390,7 +435,7 @@ function questionHtml(q: PracticeQuestionVm): string {
     </div>
     ${sentence}
     <ol class="steprail">${rail}<li class="sr-note">${esc(q.railNote)}</li></ol>
-    ${q.steps.map((s) => stepHtml(s, ctx)).join('')}
+    ${q.steps.map((s) => stepHtml(s, ctx, q)).join('')}
     ${q.resolved && q.explain ? explainHtml(q) : ''}
   </article>`
 }
@@ -432,7 +477,8 @@ function renderPractice(vm: AppVm): void {
   // 拦截卡只在计数增长（错选刚发生）时滚动进视野——开着拦截卡切换标成分不跳视口
   const interceptJumped = q.intercepts > lastIntercepts && !q.resolved
   lastIntercepts = q.intercepts
-  // 刚进入第 3 步（步跳变）或判错刚发生：焦点落在填空输入（重试打字）；点拼装块不抢焦点（04 票）
+  // 刚进入第 3 步（步跳变）或判错刚发生：焦点落在填空输入（重试打字）；点拼装块/软键不抢焦点（04 票）。
+  // 三式统一（用户修订，2026-12-14）：软键盘档输入框同样可编辑，焦点纪律不再区分方式
   const s3 = q.steps[2]
   const wrongKey = s3.fillWrong ? `${s3.fillWrong.attempt}|${s3.fillWrong.type}` : null
   const fillJumped = !q.resolved && q.stage === 3 && wrongKey !== null && wrongKey !== lastFillWrongKey
@@ -449,7 +495,7 @@ function renderPractice(vm: AppVm): void {
   }
 }
 
-/** 最近一次应用的视图模型（applyVm 单点维护）：纯视图态切换（范围树展开、错题本双维度档）
+/** 最近一次应用的视图模型（applyVm 与软键局部更新共同维护）：纯视图态切换（范围树展开、错题本双维度档）
  *  需要「按最新 vm 局部重画、不发命令」时读它——命令处理器不必各自记账 vm，杜绝读到陈旧状态 */
 let latestVm: AppVm | null = null
 
@@ -963,6 +1009,11 @@ export function initShell(engine: Engine): void {
       applyVm(engine.updateSettings(patch))
     })
   }
+  $('set-fillmode').addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('.seg-btn')
+    if (!btn) return
+    applyVm(engine.updateSettings({ fillMode: btn.dataset.mode as FillMode })) // 档位校验在引擎
+  })
   $('set-recent').addEventListener('input', (e) => {
     applyVm(engine.updateSettings({ recent: Number((e.target as HTMLInputElement).value) }))
   })
@@ -1008,6 +1059,33 @@ export function initShell(engine: Engine): void {
       applyVm(engine.clearBuild()) // 清空重拼
       return
     }
+    const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
+    const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
+    if (sk || skBack) {
+      // 软键盘逐键：以输入框现文为基础追加/删除（物理打字与按键并用；字符与步骤守卫都在引擎）。
+      // 命中走局部更新（quiz 作答期不重建题面同一机制取向）：不整段重画练习面板——无闪烁，
+      // 输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
+      const fill = document.getElementById('p-fill') as HTMLInputElement | null
+      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value) : engine.softBackspace(fill?.value)
+      if (!vm.ok) {
+        applyVm(vm)
+        return
+      }
+      latestVm = vm // 权威 vm 随局部更新推进：后续纯视图态切换按它重画，不读陈旧值
+      if (fill) fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
+      const key = (sk ?? skBack)!
+      key.classList.remove('sk-hit')
+      void key.offsetWidth // 连点同一键：强制重排重触发动画
+      key.classList.add('sk-hit')
+      key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
+      fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
+      return
+    }
+    const fmb = target.closest<HTMLElement>('[data-fillmode]')
+    if (fmb) {
+      applyVm(engine.setFillMode(fmb.dataset.fillmode as FillMode)) // 三式互斥切换：写回档案默认（档位校验在引擎）
+      return
+    }
     const bt = target.closest<HTMLButtonElement>('.bt[data-tile]')
     if (bt && !bt.disabled) {
       applyVm(engine.tapBuildTile(Number(bt.dataset.tile))) // 点块线性追加
@@ -1036,6 +1114,11 @@ export function initShell(engine: Engine): void {
     if ((e.target as HTMLElement).id !== 'p-fill' || e.key !== 'Enter') return
     const fill = e.target as HTMLInputElement
     applyVm(engine.submitFill(fill.value))
+  })
+  // 软键不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
+  // 点键时光标原地留在输入框（命中处理里另有 focus 兜底，覆盖焦点本来不在框内的情况）
+  pBody.addEventListener('mousedown', (e) => {
+    if ((e.target as Element).closest('.sk')) e.preventDefault()
   })
 
   // 测验视图：输入即时登记（引擎驱动答题卡与门禁；题面不重建——焦点留在输入框）

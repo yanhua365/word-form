@@ -132,6 +132,64 @@ describe('范围命令（叶子 / 组头 / 全选 / 清空）', () => {
   })
 })
 
+/** 绕过类型守卫注入脏补丁（运行时校验在引擎——类型层挡不住 JS 调用方与存储脏数据） */
+const dirty = (patch: Record<string, unknown>) => patch as unknown as Parameters<Engine['updateSettings']>[0]
+
+describe('第 3 步输入方式（soft-keyboard 01 票）', () => {
+  it('默认软键盘：三档齐全带中文标签、恰一档选中、注文案点名只进练习', () => {
+    const { engine } = entered()
+    const s = engine.setScopeLeaf('比较级', true).settings!
+    expect(s.fillModes.map((f) => f.mode)).toEqual(['soft', 'build', 'type'])
+    expect(s.fillModes.map((f) => f.label)).toEqual(['软键盘', '点选构造', '打字'])
+    expect(s.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['soft'])
+    expect(s.fillModeNote).toContain('只进练习')
+    expect(s.fillModeNote).toContain('测验保持打字')
+  })
+
+  it('旧档案设置文档无 fillMode 键：读档回落软键盘', () => {
+    const storage = memoryStorage()
+    const { engine } = entered(storage)
+    storage.set(
+      'wt.p1.settings',
+      JSON.stringify({
+        schemaVersion: 1,
+        data: { scope: ['比较级'], pcount: 5, qcount: 10, recent: 3 },
+      }),
+    )
+    const s = engine.setScopeLeaf('最高级', true).settings!
+    expect(s.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['soft'])
+    expect(s).toMatchObject({ pcount: 5, qcount: 10 }) // 键内字段照读，回落只落在 fillMode
+  })
+
+  it('越档脏值读档回落软键盘；合法值换档后重开仍保持', () => {
+    const storage = memoryStorage()
+    const { engine } = entered(storage)
+    // 手写脏档：fillMode 越档，其余字段键内照读
+    storage.set(
+      'wt.p1.settings',
+      JSON.stringify({ schemaVersion: 1, data: { fillMode: 'keyboard', pcount: 5, qcount: 15, recent: 2 } }),
+    )
+    const s = engine.updateSettings({ recent: 3 }).settings!
+    expect(s.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual(['soft'])
+    expect(s).toMatchObject({ pcount: 5, qcount: 15, recent: 3 }) // 回落只落在 fillMode
+    // 合法值往返：换档 → 重开（刷新模拟）→ 保持
+    expect(engine.updateSettings({ fillMode: 'build' }).ok).toBe(true)
+    expect(reopened(storage).selectProfile('p1').settings!.fillModes.filter((f) => f.on).map((f) => f.mode)).toEqual([
+      'build',
+    ])
+  })
+
+  it('非法档位整单拒绝：状态不变、文案出自引擎', () => {
+    const { engine, storage } = entered()
+    const before = storage.get('wt.p1.settings')
+    const vm = engine.updateSettings(dirty({ fillMode: 'keyboard', pcount: 5 }))
+    expect(vm.ok).toBe(false)
+    expect(vm.notice).toContain('输入方式')
+    expect(vm.settings).toMatchObject({ pcount: 10 }) // 整单拒绝：合法的 pcount 一并未生效
+    expect(storage.get('wt.p1.settings')).toBe(before)
+  })
+})
+
 describe('题数档位与近期练习次数（updateSettings）', () => {
   it('练习档位 5/10/15/20、测验 10/15/20、近期 1~5：合法值生效并持久化', () => {
     const { engine, storage } = entered()

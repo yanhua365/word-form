@@ -30,12 +30,14 @@ import {
   allLeaves,
   defaultSettings,
   emptyScopeNotice,
+  FILL_MODE_DEFAULT,
   loadSettings,
   saveSettings,
   settingsVm,
   type Settings,
 } from './settings'
 import {
+  appendSoftKey,
   bumpDaily,
   buildTilesOf,
   commitResolution,
@@ -49,6 +51,8 @@ import {
   saveRecords,
   sessionVm,
   setBuild,
+  softBackspace,
+  SOFT_KEYS,
   type PracticeSession,
   type ProfileRecords,
   type QuestionProgress,
@@ -107,7 +111,8 @@ export type {
   RedoItem,
   WrongRecord,
 } from './practice'
-export type { Settings, SettingsPatch } from './settings'
+export type { Settings } from './settings'
+export type { FillMode, FillModeOptionVm, SettingsPatch } from './types'
 export type {
   HomeEntryVm,
   HomeTileVm,
@@ -141,8 +146,12 @@ export {
   RECENT_MIN,
   RECENT_MAX,
   RECENT_DEFAULT,
+  FILL_MODES,
+  FILL_MODE_DEFAULT,
+  FILL_MODE_LABELS,
   emptyScopeNotice,
 } from './settings'
+export { SOFT_KEY_ROWS } from './practice'
 
 /** 头像色档位数（spec：档案字段——头像色 5 色）；壳渲染选色器同用此值 */
 export const AVATAR_COLORS = 5
@@ -279,7 +288,7 @@ export function createEngine(deps: EngineDeps): Engine {
           : null,
       current: currentRecord ? cardOf(currentRecord) : null,
       suggestedAv: state.profiles.length % AVATAR_COLORS,
-      practice: sessionVm(session),
+      practice: sessionVm(session, settings?.fillMode ?? FILL_MODE_DEFAULT),
       quiz: quizVm(quiz),
       wrongbook:
         records && round
@@ -614,6 +623,27 @@ export function createEngine(deps: EngineDeps): Engine {
       if (gate.prog.buildSeq.length === 0) return reject('还没有可拼的块')
       setBuild(gate.prog, [], session!.queue[session!.idx]!)
       return buildVm({ ok: true })
+    },
+    softKey(ch, base) {
+      const gate = stepGate(3, '现在不在第 3 步')
+      if ('vm' in gate) return gate.vm
+      // 键面校验：只收键面上的单字符（键面全量固定、与题无关——防泄底纪律）
+      if (typeof ch !== 'string' || ch.length !== 1 || !SOFT_KEYS.has(ch)) return reject('软键盘没有这个键')
+      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法录入')
+      appendSoftKey(gate.prog, ch, base)
+      return buildVm({ ok: true })
+    },
+    softBackspace(base) {
+      const gate = stepGate(3, '现在不在第 3 步')
+      if ('vm' in gate) return gate.vm
+      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法删除')
+      if ((base ?? gate.prog.lastFill) === '') return reject('还没有可删的字符')
+      softBackspace(gate.prog, base)
+      return buildVm({ ok: true })
+    },
+    setFillMode(mode) {
+      // 练习切换器与设置页同一写路径（applyPatch 档位校验）：一个状态源，无提示地写回档案默认
+      return withSettings((s) => applyPatch(s, { fillMode: mode }))
     },
     revealAnswer() {
       const gate = stepGate(3, '现在不能看解析')

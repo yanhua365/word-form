@@ -15,6 +15,7 @@ import { loadRecent, saveRecent, type RecentState } from './recent'
 import {
   loadSettings,
   saveSettings,
+  validFillMode,
   PRACTICE_COUNT_OPTIONS,
   QUIZ_COUNT_OPTIONS,
   RECENT_MAX,
@@ -171,6 +172,8 @@ export function parseBackup(text: string): BackupData | string {
       pcount: d.settings.pcount as number,
       qcount: d.settings.qcount as number,
       recent: recentN,
+      // 输入方式随 soft-keyboard 01 票新增：旧备份无此键，读入收敛回落默认（不拒绝旧备份）
+      fillMode: validFillMode(d.settings.fillMode),
     },
     records: {
       causes: Object.fromEntries(WRONG_CAUSES.map((k) => [k, causes[k] as number])) as Record<WrongCause, number>,

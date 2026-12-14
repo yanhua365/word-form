@@ -165,6 +165,10 @@ export interface PracticeQuestionVm {
   intercepts: number
   /** 步骤栏尾注（如「拦截 2 次 · 全链路对才算过关」） */
   railNote: string
+  /** 第 3 步当前输入方式（进题停在档案默认；切换器现值，soft-keyboard 02 票） */
+  fillMode: FillMode
+  /** 输入方式三档（切换器渲染数据源：档位 / 中文标签 / 现值态；档位与标签出自引擎，壳只渲染） */
+  fillModes: FillModeOptionVm[]
   steps: [StepVm, StepVm, StepVm]
   /** resolved 后的解析；作答期为 null */
   explain: ExplainVm | null
@@ -521,6 +525,19 @@ export interface ScopeGroupVm {
   leaves: ScopeLeafVm[]
 }
 
+/**
+ * 第 3 步输入方式（soft-keyboard 01 票，GLOSSARY：输入方式）：软键盘 / 点选构造 / 打字三档互斥。
+ * 档案设置存默认档；作答中的切换器与设置页读写同一字段（02 票接线）。测验不受影响。
+ */
+export type FillMode = 'soft' | 'build' | 'type'
+
+/** 输入方式档位选项（设置页 seg）：label 中文标签单源出自引擎，on = 当前档案默认档 */
+export interface FillModeOptionVm {
+  mode: FillMode
+  label: string
+  on: boolean
+}
+
 /** 设置页视图模型（07 票）：两层树 + 档位现值；文案全部出自引擎 */
 export interface SettingsVm {
   groups: ScopeGroupVm[]
@@ -534,6 +551,18 @@ export interface SettingsVm {
   qcount: number
   /** 近期练习次数（1~5） */
   recent: number
+  /** 第 3 步输入方式三档（含现值态；01 票） */
+  fillModes: FillModeOptionVm[]
+  /** 输入方式注文案（只进练习，测验保持打字） */
+  fillModeNote: string
+}
+
+/** updateSettings 命令输入（只认档位内的值；非法整单拒绝、状态不变） */
+export interface SettingsPatch {
+  pcount?: number
+  qcount?: number
+  recent?: number
+  fillMode?: FillMode
 }
 
 /* ---- 首页（13 票） ---- */
@@ -642,9 +671,9 @@ export interface Engine {
   renameProfile(profileId: string, input: ProfileInput): AppVm
   /** 删除档案：清掉其命名空间全部键；最后一个档案不可删 */
   deleteProfile(profileId: string): AppVm
-  /* ---- 设置（07 票：范围树 + 题数档位 + 近期练习次数，按档案持久化） ---- */
-  /** 改题数档位 / 近期练习次数；档位外的值整单拒绝、状态不变 */
-  updateSettings(patch: { pcount?: number; qcount?: number; recent?: number }): AppVm
+  /* ---- 设置（07 票：范围树 + 题数档位 + 近期练习次数，按档案持久化；soft-keyboard 01 票加输入方式档） ---- */
+  /** 改题数档位 / 近期练习次数 / 第 3 步输入方式；档位外的值整单拒绝、状态不变 */
+  updateSettings(patch: SettingsPatch): AppVm
   /** 勾/勾掉一个叶子考点（未知叶子拒绝） */
   setScopeLeaf(leaf: string, on: boolean): AppVm
   /** 组头反转：组内全选 → 全不选，否则 → 全选（未知组拒绝） */
@@ -674,6 +703,15 @@ export interface Engine {
   backspaceBuild(): AppVm
   /** 「清空」重拼（清到零块时输入草稿一并清空） */
   clearBuild(): AppVm
+  /* ---- 第 3 步软键盘（soft-keyboard 02 票：全量键面逐键点入，草稿进会话态、三方式共享） ---- */
+  /** 点一个软键盘键：字符追加到草稿末尾（键面外的字符拒绝）；base = 输入框现文
+   *  （与 submitFill 同一信任模型：壳把物理打字后的现文一并交引擎，物理打字与按键并用不互吞）；
+   *  拼装块序列随之失效 */
+  softKey(ch: string, base?: string): AppVm
+  /** 软键盘「⌫」：删草稿末字符（base 语义同 softKey；删后为空拒绝）；拼装块序列随之失效 */
+  softBackspace(base?: string): AppVm
+  /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
+  setFillMode(mode: FillMode): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */
   revealAnswer(): AppVm
   /** 展开/收起已完成步骤的重看内容 */
