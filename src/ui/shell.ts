@@ -352,9 +352,14 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
       </div>`
     }
     // 第 3 步三式互斥（02 票）：一次只渲染一种方式，档位出自 vm（进题停在档案默认）。
-    // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）
+    // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）。
+    // 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：fillrow 三元素 [插入原形（次级 mini）] [输入框] [提交答案（主）]；
+    // 静态文案「插入原形」不随题变词，点选构造档隐藏（原形块已在，双入口徒增噪音）；
+    // resolved 后整面板退场，按钮随之失效（done 重看只有只读输入框）
     const mode = q.fillMode
-    const fillRow = `<div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
+    const insertGivenBtn =
+      mode === 'build' ? '' : '<button type="button" class="btn mini" id="p-insert-given">插入原形</button>'
+    const fillRow = `<div class="fillrow">${insertGivenBtn}<input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
         <button type="button" class="btn primary" id="p-submit">提交答案</button></div>`
     const modeBody =
       mode === 'soft'
@@ -1049,6 +1054,27 @@ export function initShell(engine: Engine): void {
       applyVm(engine.clearBuild()) // 清空重拼
       return
     }
+    if (target.closest('#p-insert-given')) {
+      // 原形速插（fill-edit-ux 03 票）：以输入框现文为基础、在光标处插入原形（内容出自引擎，
+      // 与软键同一「壳交现文 + selectionStart」信任模型）。命中走局部更新（软键同机制）：不整段
+      // 重画，输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
+      const fill = document.getElementById('p-fill') as HTMLInputElement | null
+      const at = fill ? (fill.selectionStart ?? fill.value.length) : undefined
+      const vm = engine.insertGiven(fill?.value, at)
+      if (!vm.ok) {
+        applyVm(vm)
+        return
+      }
+      latestVm = vm // 权威 vm 随局部更新推进（软键同款）
+      if (fill && at !== undefined) {
+        const next = vm.practice!.question!.steps[2].lastFill ?? ''
+        const caret = at + (next.length - fill.value.length) // 多字插入前进 = 插入串长（02 票评审：勿沿用 +1）；插入只增不减，差值即串长
+        fill.value = next
+        fill.setSelectionRange(caret, caret) // 光标停在插入内容之后
+      }
+      fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
+      return
+    }
     const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
     const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
     if (sk || skBack) {
@@ -1112,10 +1138,10 @@ export function initShell(engine: Engine): void {
     const fill = e.target as HTMLInputElement
     applyVm(engine.submitFill(fill.value))
   })
-  // 软键不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
+  // 软键 / 速插按钮不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
   // 点键时光标原地留在输入框（命中处理里另有 focus 兜底，覆盖焦点本来不在框内的情况）
   pBody.addEventListener('mousedown', (e) => {
-    if ((e.target as Element).closest('.sk')) e.preventDefault()
+    if ((e.target as Element).closest('.sk, #p-insert-given')) e.preventDefault()
   })
 
   // 测验视图：输入即时登记（引擎驱动答题卡与门禁；题面不重建——焦点留在输入框）

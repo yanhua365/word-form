@@ -43,6 +43,7 @@ import {
   foldBuild,
   freshProgress,
   gradeFill,
+  insertGiven,
   isCleanPass,
   judgingSetOf,
   loadRecords,
@@ -331,6 +332,25 @@ export function createEngine(deps: EngineDeps): Engine {
     if (cursor === undefined) return false
     const len = typeof base === 'string' ? base.length : draftLen
     return !Number.isInteger(cursor) || cursor < 0 || cursor > len
+  }
+
+  /**
+   * 草稿编辑三命令（softKey / softBackspace / insertGiven）共用守卫骨架（fill-edit-ux 03 票评审收敛）：
+   * 第 3 步门 → 现文类型 → 光标界；action 只进拒绝文案（'录入' / '删除' / '插入'）。
+   * 各命令特有守卫（键面校验、空稿可删、光标在首）留在自己命令里，先后语义不变。
+   */
+  function draftEditGate(
+    action: string,
+    base: string | undefined,
+    cursor: number | undefined,
+  ): { prog: QuestionProgress } | { vm: AppVm } {
+    const gate = stepGate(3, '现在不在第 3 步')
+    if ('vm' in gate) return gate
+    if (base !== undefined && typeof base !== 'string') return { vm: reject(`输入框现文无效，无法${action}`) }
+    if (cursorOutOfBounds(cursor, base, gate.prog.lastFill.length)) {
+      return { vm: reject(`光标位置无效，无法${action}`) }
+    }
+    return { prog: gate.prog }
   }
 
   /** 开当前题：新作答轨迹，考点显示序经注入 rng 洗牌定死（重渲染稳定） */
@@ -631,24 +651,25 @@ export function createEngine(deps: EngineDeps): Engine {
       return buildVm({ ok: true })
     },
     softKey(ch, base, cursor) {
-      const gate = stepGate(3, '现在不在第 3 步')
+      const gate = draftEditGate('录入', base, cursor)
       if ('vm' in gate) return gate.vm
       // 键面校验：只收键面上的单字符（键面全量固定、与题无关——防泄底纪律）
       if (typeof ch !== 'string' || ch.length !== 1 || !SOFT_KEYS.has(ch)) return reject('软键盘没有这个键')
-      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法录入')
-      // 光标校验（fill-edit-ux 02 票）：越界 / 非整数按既有守卫拒绝路径处理，状态不变
-      if (cursorOutOfBounds(cursor, base, gate.prog.lastFill.length)) return reject('光标位置无效，无法录入')
       softInsert(gate.prog, ch, base, cursor)
       return buildVm({ ok: true })
     },
     softBackspace(base, cursor) {
-      const gate = stepGate(3, '现在不在第 3 步')
+      const gate = draftEditGate('删除', base, cursor)
       if ('vm' in gate) return gate.vm
-      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法删除')
       if ((base ?? gate.prog.lastFill) === '') return reject('还没有可删的字符')
-      if (cursorOutOfBounds(cursor, base, gate.prog.lastFill.length)) return reject('光标位置无效，无法删除')
       if (cursor === 0) return reject('光标前没有可删的字符')
       softBackspace(gate.prog, base, cursor)
+      return buildVm({ ok: true })
+    },
+    insertGiven(base, cursor) {
+      const gate = draftEditGate('插入', base, cursor)
+      if ('vm' in gate) return gate.vm
+      insertGiven(gate.prog, session!.queue[session!.idx]!.given, base, cursor)
       return buildVm({ ok: true })
     },
     setFillMode(mode) {

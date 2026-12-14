@@ -1372,6 +1372,78 @@ describe('第 3 步 · 软键盘与三式互斥切换器（soft-keyboard 02 票�
   })
 })
 
+describe('第 3 步 · 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）', () => {
+  it('在光标处插入题面所给词（原形）：中段插入、首部插入、尾界等价追加、空草稿一键即原形', () => {
+    const { engine } = entered(SOLO_BANK)
+    const rec = toStage3(engine)
+    // 中段：'more' 光标 2 → mo + given + re
+    expect(engine.insertGiven('more', 2).practice!.question!.steps[2].lastFill).toBe(`mo${rec.given}re`)
+    // 首部：现文 'more' 光标 0 → given 在最前
+    expect(engine.insertGiven('more', 0).practice!.question!.steps[2].lastFill).toBe(`${rec.given}more`)
+    // 尾界：光标 = 串长，等价末尾追加
+    expect(engine.insertGiven('more', 4).practice!.question!.steps[2].lastFill).toBe(`more${rec.given}`)
+    // 空草稿（base 给空串）：一键即原形——主用例
+    expect(engine.insertGiven('').practice!.question!.steps[2].lastFill).toBe(rec.given)
+  })
+
+  it('可重复按：再按再插一份（草稿接着长，不覆盖已有内容）', () => {
+    const { engine } = entered(SOLO_BANK)
+    const rec = toStage3(engine)
+    engine.insertGiven() // 第一按：空草稿 → 原形
+    const vm = engine.insertGiven() // 第二按：在末尾（上一按后光标语义）再插一份
+    expect(vm.practice!.question!.steps[2].lastFill).toBe(`${rec.given}${rec.given}`)
+  })
+
+  it('速插使拼装块序列失效（built 清空）；点块经 setBuild 重新接管草稿', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more) // 拼装接管：built='more'、lastFill='more'
+    const vm = engine.insertGiven('more', 4) // 速插一编辑：块序列失效（与软键盘编辑同规则）
+    const s3 = vm.practice!.question!.steps[2]
+    expect(s3.lastFill).toBe(`more${T1.given}`)
+    expect(s3.build!.built).toBe('')
+    expect(s3.build!.canBackspace).toBe(false)
+    const after = engine.tapBuildTile(0) // 点块重新接管：setBuild 覆写草稿
+    expect(after.practice!.question!.steps[2].build!.built).toBe(T1.given)
+    expect(after.practice!.question!.steps[2].lastFill).toBe(T1.given)
+  })
+
+  it('守卫：不在第 3 步 / 光标越界与非法值 / 已解题，一律拒绝且状态不变（resolved 后随输入框一并失效）', () => {
+    const { engine } = entered(SOLO_BANK)
+    engine.startPractice() // 第 1 步
+    expect(engine.insertGiven('more', 2).ok).toBe(false)
+    const rec = toStage3(engine)
+    // 越界 / 非整数 / NaN：一律拒绝（'more' 合法区间 [0,4]）
+    for (const bad of [-1, 5, 1.5, Number.NaN]) {
+      expect(engine.insertGiven('more', bad).ok).toBe(false)
+    }
+    expect(engine.toggleMark().practice!.question!.steps[2].lastFill).toBeNull() // 拒绝路径状态不变
+    expect(engine.insertGiven().ok).toBe(true) // 守卫通过后照常插入
+    expect(engine.submitFill(rec.answer).practice!.question!.resolved).toBe(true)
+    expect(engine.insertGiven().ok).toBe(false) // resolved 后不再受理
+  })
+
+  it('同形词一键即正确（sugar → sugar）：速插一按提交即一次过关——「判断无需变化」是用户的作答', () => {
+    const storage = memoryStorage()
+    const engine = createEngine({ storage, clock: fixedClock(T0), rng: seededRng(7), bank: SEED_BANK })
+    engine.openApp()
+    engine.createProfile({ name: '小林', av: 0 })
+    engine.selectProfile('p1')
+    const unc1 = SEED_BANK.questions.find((q) => q.id === 'unc1')!
+    engine.startPractice(unc1.point) // 临时范围锁定唯一题
+    engine.pickPos(unc1.pos)
+    engine.togglePoint(unc1.point)
+    engine.submitPoints()
+    const vm = engine.insertGiven() // 一键：所给词原形即正确形式
+    const s3 = vm.practice!.question!.steps[2]
+    expect(s3.lastFill).toBe(unc1.given)
+    const done = engine.submitFill(s3.lastFill!)
+    expect(done.practice!.question!.resolved).toBe(true)
+    expect(done.practice!.question!.explain!.outcome).toBe('clean')
+  })
+})
+
 describe('poss1 真题纵切（种子题库唯一副考点标注题：child → children\'s）', () => {
   it('临时范围锁定 poss1：只主过、主+副过、含未标注项拦且按项记账（真实标注驱动判分集合）', () => {
     const storage = memoryStorage()

@@ -364,6 +364,16 @@ export function softBackspace(prog: QuestionProgress, base?: string, cursor?: nu
   prog.lastFill = prog.lastFill.slice(0, at - 1) + prog.lastFill.slice(at)
 }
 
+/**
+ * 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：把题面所给词（原形）写入草稿光标处。
+ * 内容 = canonicalForm(given)——与拼装区「原形块」同一取值（引擎成文；词本就在题面，无题面外信息）；
+ * 可重复按（再按再插一份，草稿接着长）。base / cursor 语义与 softInsert 同一
+ * （壳交现文与光标，不给 cursor 落末尾）；拼装块序列即失效，点块经 setBuild 重新接管。
+ */
+export function insertGiven(prog: QuestionProgress, given: string, base?: string, cursor?: number): void {
+  softInsert(prog, canonicalForm(given), base, cursor)
+}
+
 function pickStates(
   options: readonly string[],
   marks: { picked?: readonly string[]; missed?: readonly string[]; on?: readonly string[]; lock: PickLock },

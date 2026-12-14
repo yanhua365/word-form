@@ -694,6 +694,9 @@ export interface Engine {
   softKey(ch: string, base?: string, cursor?: number): AppVm
   /** 软键盘「⌫」：删光标前一字符（base / cursor 语义同 softKey；光标在首、删后为空拒绝）；拼装块序列随之失效 */
   softBackspace(base?: string, cursor?: number): AppVm
+  /** 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：题面所给词（原形）写入草稿光标处——
+   *  内容 = canonicalForm(given)，与拼装区原形块同一取值；base / cursor 语义同 softKey、可重复按；拼装块序列随之失效 */
+  insertGiven(base?: string, cursor?: number): AppVm
   /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
   setFillMode(mode: FillMode): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */

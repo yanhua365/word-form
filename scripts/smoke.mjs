@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -426,6 +426,22 @@ try {
   await page.click('#p-body .sk-back') // ⌫ 删光标前一字符（写入后光标在 1，删 a）：azz → zz
   await check('⌫ 删光标前一字符（删写入位前字，非恒删末尾）', (await page.inputValue('#p-fill')) === 'zz')
 
+  // 原形速插（fill-edit-ux 03 票）：软键盘档按钮在场；此刻光标在 0——点一下原形写进首部（非恒末尾追加）
+  const givenWord = ((await page.textContent('#p-body .given-word')) ?? '').trim()
+  await page.click('#p-insert-given')
+  await check('速插把原形写入光标处（首部插入，非恒末尾追加）', (await page.inputValue('#p-fill')) === `${givenWord}zz`)
+  await check(
+    '速插后光标停在插入内容之后 + 焦点留在输入框（mousedown 不抢焦点纪律）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === givenWord.length &&
+      (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
+  )
+  await page.click('#p-insert-given') // 可重复按：光标已后移，第二份插在其后
+  await check('速插可重复按（再按再插一份，不覆盖已有内容）', (await page.inputValue('#p-fill')) === `${givenWord}${givenWord}zz`)
+  // 还原草稿给下游（跨方式切换 / 点选构造接管）：物理打字不写引擎草稿（单向同步），
+  // 只能走真实机制——连按 ⌫ 把两份原形与 zz 逐字符删回 'zz'（顺带压 ⌫ 的中段删除路径）
+  for (let i = 0; i < 2 * givenWord.length; i++) await page.click('#p-body .sk-back')
+  await check('速插产物可被 ⌫ 逐字符删净还原', (await page.inputValue('#p-fill')) === 'zz')
+
   // 切换器 → 打字：草稿跨方式共享不丢；切换即写回档案设置（与设置页同一字段，一个状态源）。
   // 验证写回走设置页 tab（纯视图切换，不进选择页——重进档案会作废会话）
   await page.click('#p-fillmode [data-fillmode="type"]')
@@ -434,6 +450,7 @@ try {
     (await page.locator('#p-body .softkb, #p-body .build-zone').count()) === 0 &&
       (await page.inputValue('#p-fill')) === 'zz',
   )
+  await check('打字档速插按钮在场（软键盘 / 打字两式都有）', await page.isVisible('#p-insert-given'))
   await page.click('[data-view="view-settings"]')
   await check('切换器写回档案设置（设置页同一字段选中打字）', await page.isVisible('#set-fillmode .seg-btn.on:has-text("打字")'))
   await page.click('[data-view="view-practice"]')
@@ -447,6 +464,7 @@ try {
       (await page.locator('#p-body .softkb').count()) === 0 &&
       (await page.inputValue('#p-fill')) === 'zz',
   )
+  await check('点选构造档速插按钮隐藏（原形块已在，单入口）', (await page.locator('#p-insert-given').count()) === 0)
   await check(
     '拼装块按词性全量出（>3 块）且无答案高亮形态（防泄底）',
     (await page.locator('#p-body .bt[data-tile]').count()) > 3 &&
@@ -477,6 +495,7 @@ try {
   await check('再试一次 / 看解析出口出现', (await page.isVisible('#p-retry')) && (await page.isVisible('#p-reveal')))
   await page.click('#p-reveal')
   await check('解析出现并点名考点（讲解时才留）', await page.isVisible('#p-body .tag.kp'))
+  await check('题目 resolved 后速插按钮随输入框一并退场', (await page.locator('#p-insert-given').count()) === 0)
   const blankText = (await page.textContent('#p-body .blank')) ?? ''
   await check('解析后空格展示正确形式', blankText.trim().length > 0)
   // 解析组装（06 票）：档位标签 + 相关速查 mini（hl 行，答完即解锁）+ 打开速查表入口
