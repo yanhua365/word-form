@@ -185,7 +185,7 @@ describe('错题自动入队与双维度视图（同一份错题数据）', () =
     const { engine: e2 } = entered(bankOf(A1), clock)
     const wb = e2.startQuiz().wrongbook
     expect(wb!.badge).toBe(0)
-    expect(wb!.emptyHint).toContain('还没有错题')
+    expect(wb!.emptyHint).toContain('记错的题会自动进这里') // 空态压一句（clean-ui-improve 05 票）
     expect(wb!.queue).toHaveLength(0)
   })
 })
@@ -365,7 +365,7 @@ describe('「只练这个考点」：确认文案出自引擎，确认后以临�
     const onlyThis = engine.startQuiz().wrongbook!.groups[0]!.onlyThis
     expect(onlyThis.title).toContain('比较级')
     expect(onlyThis.body).toContain('临时范围')
-    expect(onlyThis.body).toContain('长期范围保持不变')
+    expect(onlyThis.body).toContain('长期范围不变')
     expect(onlyThis.ok).toBe('开始练习')
 
     const vm = engine.startPractice('比较级')

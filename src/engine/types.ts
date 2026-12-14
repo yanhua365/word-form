@@ -439,26 +439,22 @@ export interface ReportVm {
   }
   /** 二、薄弱考点（正确率升序） */
   points: ReportPointVm[]
-  /** 正确率口径说明（教师可核） */
-  pointsNote: string
   pointsEmptyNote: string | null
   /** 三、错因分布（近 30 条记错） */
   causes: ReportCauseVm[]
-  causesNote: string
   causesEmptyNote: string | null
   /** 四、高频错词（与错题本「按单词」维度同源，取前 10） */
   words: WordRowVm[]
-  wordsNote: string
   wordsEmptyNote: string | null
   /** 五、待重做 */
-  redo: { countLabel: string; note: string }
+  redo: { countLabel: string }
   /** 备份与恢复（常驻报告页：上次备份时间 + 导出入口 + 导入确认文案） */
   backup: {
     /** 「上次备份：YYYY-MM-DD HH:mm」或未备份提示（含超 7 天的追补句） */
     lastLabel: string
     /** 未备份或距上次超过 7 天 → 提醒色 */
     stale: boolean
-    /** 备份内容与导入语义说明 */
+    /** 备份内容与导入语义说明（一句，clean-ui-improve 05 票） */
     hint: string
     /** 导入前的确认弹窗文案（确认后才覆盖当前档案的学习状态） */
     importConfirm: ConfirmSpec

@@ -200,6 +200,7 @@ function renderSettings(vm: AppVm): void {
     $('scope-summary').textContent = ''
     $('scope-empty').hidden = true
     $('scope-tree').innerHTML = '<p class="sub">先从选择页进入档案，再设置范围与题数。</p>'
+    $('bank-body').innerHTML = ''
     return
   }
   recent.disabled = false
@@ -207,6 +208,8 @@ function renderSettings(vm: AppVm): void {
   $('set-qcount').innerHTML = segHtml(QUIZ_COUNT_OPTIONS, s.qcount)
   $('set-pcount-note').textContent = `默认 ${PRACTICE_COUNT_DEFAULT} 题 · 一组十分钟内收尾`
   $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题 · 测验成绩可对照中考量感`
+  // 题库卡（clean-ui-improve 05 票移入设置页）：维护功能归设置，报告页只留备份恢复
+  $('bank-body').innerHTML = vm.bank ? bankCardHtml(vm.bank, vm.bankImport) : ''
   // 第 3 步输入方式（soft-keyboard 01 票）：三档现值与注文案全出自 vm，壳只渲染
   $('set-fillmode').innerHTML = s.fillModes
     .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-mode="${f.mode}">${esc(f.label)}</button>`)
@@ -697,13 +700,12 @@ function renderWrongbook(vm: AppVm): void {
     return
   }
   const queueCard = `<div class="card" id="wb-queue">
-    <h3>${esc(wb.queueTitle)}<span class="sub-tag">重做优先出没做过的同考点变式题；再错回队列最前</span></h3>
+    <h3>${esc(wb.queueTitle)}</h3>
     ${wb.redoGateNote ? `<p class="wb-gate">${esc(wb.redoGateNote)}</p>` : ''}
     ${wb.queueEmptyNote ? `<p class="sub">${esc(wb.queueEmptyNote)}</p>` : ''}
     ${wb.queue.map(wbQueueRowHtml).join('')}
   </div>`
-  const pointView = `${wb.groups.map(wbGroupHtml).join('')}
-    <p class="note wb-foot">分组按错题数排序，最薄弱的考点排最上面；「只练这个考点」先确认再以临时范围进入练习——不改设置页的长期范围，重做也不受范围影响。</p>`
+  const pointView = `${wb.groups.map(wbGroupHtml).join('')}`
   const wordView = `<div class="card"><table class="wb-table">
     <thead><tr><th>单词</th><th>错过</th><th>考点</th><th>最近错因</th><th>最后错于</th></tr></thead>
     <tbody>${wb.words.map(wbWordRowHtml).join('')}</tbody></table></div>`
@@ -725,16 +727,15 @@ function bankImportReportHtml(r: BankImportVm): string {
   </div>`
 }
 
-/** 报告页题库卡（06 票）：来源行 + 导入入口 + 恢复出口 + 导入校验报告 */
+/** 设置页题库卡（06 票；clean-ui-improve 05 票移入设置页）：来源行 + 导入入口 + 恢复出口 + 导入校验报告 */
 function bankCardHtml(b: BankVm, report: BankImportVm | null): string {
   return `<p class="bank-source">${esc(b.sourceLabel)}</p>
     ${b.warningsNote ? `<p class="note">${esc(b.warningsNote)}</p>` : ''}
-    <p class="note">导入即校验：题目标注（副考点口径、可拼出、parts 拼回等）必须全过，不过不落库；题数 / 配比 / 叶子覆盖只提示不阻断。导入的题库对全部档案生效，档案、错题本、设置不受影响。</p>
     <div class="next-row">
-      <button type="button" class="btn" id="rep-export-bank">导出题库 JSON</button>
-      <label class="btn" for="rep-import-bank-file">导入题库…</label>
-      <input type="file" id="rep-import-bank-file" accept="application/json,.json" hidden />
-      ${b.restoreConfirm ? '<button type="button" class="btn" id="rep-restore-bank">恢复内置题库</button>' : ''}
+      <button type="button" class="btn" id="bank-export-json">导出题库 JSON</button>
+      <label class="btn" for="bank-import-file">导入题库…</label>
+      <input type="file" id="bank-import-file" accept="application/json,.json" hidden />
+      ${b.restoreConfirm ? '<button type="button" class="btn" id="bank-restore">恢复内置题库</button>' : ''}
     </div>
     ${report && report.blockers.length > 0 ? bankImportReportHtml(report) : ''}`
 }
@@ -760,12 +761,11 @@ function renderReport(vm: AppVm): void {
         <b class="${p.weak ? 'bad' : 'ok'}">${esc(p.accuracyLabel)}</b><span class="note">${esc(p.attemptsLabel)}</span>
         ${p.weak ? '<span class="tag wtag">薄弱</span>' : ''}</div>`,
           )
-          .join('')}</div>
-      <p class="note">${esc(r.pointsNote)}</p>`
+          .join('')}</div>`
   const causesHtml =
     r.causes.length === 0
       ? `<p class="sub">${esc(r.causesEmptyNote ?? '')}</p>`
-      : `<div class="rep-rows">${r.causes.map(repCauseRowHtml).join('')}</div><p class="note">${esc(r.causesNote)}</p>`
+      : `<div class="rep-rows">${r.causes.map(repCauseRowHtml).join('')}</div>`
   const wordsHtml =
     r.words.length === 0
       ? `<p class="sub">${esc(r.wordsEmptyNote ?? '')}</p>`
@@ -774,10 +774,10 @@ function renderReport(vm: AppVm): void {
         <tbody>${r.words.map(wbWordRowHtml).join('')}</tbody></table>`
   body.innerHTML = `
     <div class="card" id="rep-overview">
-      <h3>总体<span class="sub-tag">数字与错题本、练习记录同源</span></h3>
+      <h3>总体</h3>
       ${r.overview.emptyNote ? `<p class="sub">${esc(r.overview.emptyNote)}</p>` : ''}
       <div class="rep-stats">
-        <div class="rep-stat">${esc(r.overview.practicedLabel)}<span>练习口径 · 做过的不重复计</span></div>
+        <div class="rep-stat">${esc(r.overview.practicedLabel)}</div>
         <div class="rep-stat">${esc(r.overview.accuracyLabel)}</div>
         <div class="rep-stat">${esc(r.overview.wrongLabel)}</div>
         <div class="rep-stat">${esc(r.overview.redoLabel)}</div>
@@ -792,13 +792,12 @@ function renderReport(vm: AppVm): void {
       ${causesHtml}
     </div>
     <div class="card" id="rep-words">
-      <h3>高频错词<span class="sub-tag">与错题本「按单词」同源</span></h3>
+      <h3>高频错词</h3>
       ${wordsHtml}
     </div>
     <div class="card" id="rep-redo">
       <h3>待重做<span class="sub-tag">错题自动进队 · 隔天可重做</span></h3>
       <p class="rep-line">${esc(r.redo.countLabel)}</p>
-      <p class="sub">${esc(r.redo.note)}</p>
     </div>
     <div class="card" id="rep-backup">
       <h3>备份与恢复<span class="sub-tag">JSON 备份可导入恢复 · 文本报告微信可发</span></h3>
@@ -810,11 +809,6 @@ function renderReport(vm: AppVm): void {
         <label class="btn" for="rep-import-file">导入备份…</label>
         <input type="file" id="rep-import-file" accept="application/json,.json" hidden />
       </div>
-    </div>
-    <div class="card" id="rep-bank">
-      <h3>题库<span class="sub-tag">JSON · 带逐字段注释模板 · 给改题的人</span></h3>
-      <p class="sub">导出当前生效的题库为 JSON 文件：全部题目（含副考点标注）、速查表与考点范围树，文件里带逐字段注释模板——在文件里改题不需要读源码。</p>
-      ${vm.bank ? bankCardHtml(vm.bank, vm.bankImport) : ''}
     </div>`
 }
 
@@ -1166,8 +1160,6 @@ export function initShell(engine: Engine): void {
   })
 
   // 学情报告（14 票）：导出按钮转发引擎命令（内容与文件名出自引擎；下载落地是壳的外部能力）
-  // 05 票：题库导出入口在备份区旁，同一转发机制（vm.file → downloadFile）
-  // 06 票：恢复内置题库同样先弹引擎文案的确认框，确认才发命令
   $('rep-body').addEventListener('click', (e) => {
     const target = e.target as Element
     if (target.closest('#rep-export-json')) {
@@ -1176,13 +1168,38 @@ export function initShell(engine: Engine): void {
     }
     if (target.closest('#rep-export-txt')) {
       applyVm(engine.exportReport())
-      return
     }
-    if (target.closest('#rep-export-bank')) {
+  })
+  $('rep-body').addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement
+    if (input.id !== 'rep-import-file') return
+    const file = input.files?.[0]
+    input.value = '' // 复位选择，允许紧接着重选同一份文件
+    if (!file) return
+    void file.text().then((text) => {
+      const spec = latestVm!.report?.backup.importConfirm
+      if (!spec) return
+      openConfirm({
+        title: spec.title,
+        body: spec.body,
+        ok: spec.ok,
+        onOk: () => {
+          applyVm(engine.importBackup(text))
+        },
+      })
+    })
+  })
+
+  // 题库卡（clean-ui-improve 05 票移入设置页）：导出同一转发机制；恢复内置先弹引擎确认框；
+  // 导入选文件 → 引擎校验（06 票：vm.bankImport 报告随 vm 渲染，通过才开确认框——不过不落库）。
+  // change 委托在静态容器上——文件输入随每次重渲染重建，直接挂监听会随旧 DOM 一起丢失
+  $('bank-body').addEventListener('click', (e) => {
+    const target = e.target as Element
+    if (target.closest('#bank-export-json')) {
       applyVm(engine.exportBank())
       return
     }
-    if (target.closest('#rep-restore-bank')) {
+    if (target.closest('#bank-restore')) {
       const spec = latestVm!.bank?.restoreConfirm
       if (!spec) return
       openConfirm({
@@ -1196,30 +1213,13 @@ export function initShell(engine: Engine): void {
       })
     }
   })
-  // 导入备份 / 导入题库：选文件 → 读文本 → 引擎把关 → 确认后才发落库命令。
-  // 备份的确认文案先备好（vm.report.backup.importConfirm）；题库先跑引擎校验命令
-  //（06 票导入即校验：vm.bankImport 报告随 vm 渲染，通过才开确认框——不过不落库）。
-  // change 委托在静态容器上——文件输入随每次重渲染重建，直接挂监听会随旧 DOM 一起丢失
-  $('rep-body').addEventListener('change', (e) => {
+  $('bank-body').addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement
-    if (input.id !== 'rep-import-file' && input.id !== 'rep-import-bank-file') return
+    if (input.id !== 'bank-import-file') return
     const file = input.files?.[0]
     input.value = '' // 复位选择，允许紧接着重选同一份文件
     if (!file) return
     void file.text().then((text) => {
-      if (input.id === 'rep-import-file') {
-        const spec = latestVm!.report?.backup.importConfirm
-        if (!spec) return
-        openConfirm({
-          title: spec.title,
-          body: spec.body,
-          ok: spec.ok,
-          onOk: () => {
-            applyVm(engine.importBackup(text))
-          },
-        })
-        return
-      }
       applyVm(engine.importBank(text)) // 校验报告 / 拒绝提示随 vm 呈现；失败路径到此为止
       const spec = latestVm!.bankImport?.confirm
       if (spec) {

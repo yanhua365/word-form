@@ -90,12 +90,11 @@
         </div>
       </section>
 
-      <!-- 错题本（11 票）：待重做队列 + 按考点/按单词双维度；「只练这个考点」确认后以临时范围开组 -->
+      <!-- 错题本（11 票；clean-ui-improve 05 票收敛复述）：待重做队列 + 按考点/按单词双维度；「只练这个考点」确认后以临时范围开组 -->
       <section class="view" id="view-wrongbook" hidden>
         <div class="view-head">
           <div>
             <h2>错题本<span class="sub-tag">按考点 / 按单词 · 待重做队列</span></h2>
-            <p class="sub">每条错题按「单词 × 考点 × 错因」记录；错题自动进待重做队列，隔天可重做，重做全链路对才移出。</p>
           </div>
         </div>
         <div class="wb-head">
@@ -103,16 +102,15 @@
             <button type="button" class="seg-btn on" data-wb="point">按考点分组</button>
             <button type="button" class="seg-btn" data-wb="word">按单词列表</button>
           </span>
-          <span class="note">「只练这个考点」先确认、再以<b>临时范围</b>开一组练习——设置页的长期范围不动</span>
         </div>
         <div id="wb-body"></div>
       </section>
 
-      <!-- 学情报告（14 票）：五节（总体 / 薄弱考点 / 错因分布 / 高频错词 / 待重做）+ 备份与恢复常驻 -->
+      <!-- 学情报告（14 票；clean-ui-improve 05 票只留备份恢复）：五节（总体 / 薄弱考点 / 错因分布 / 高频错词 / 待重做）+ 备份与恢复常驻 -->
       <section class="view" id="view-report" hidden>
         <div class="view-head">
           <h2>学情报告<span class="sub-tag">薄弱考点 · 错因分布 · 备份与恢复</span></h2>
-          <p class="sub">数字与错题本、练习记录同源；文本报告为 UTF-8 纯文本，可直接微信发给老师。</p>
+          <p class="sub">文本报告为纯文本，可直接微信发给老师。</p>
         </div>
         <div id="rep-body"></div>
       </section>
@@ -190,6 +188,12 @@
             <button class="btn" id="set-new-profile">＋ 新建档案</button>
             <span class="note">切换档案：点右上角头像回到选择页 · 删除档案数据不可恢复</span>
           </div>
+        </div>
+        <!-- 题库卡（06 票报告页迁入；clean-ui-improve 05 票）：维护功能归设置页 -->
+        <div class="card" id="set-bank">
+          <h3>题库<span class="sub-tag">JSON · 带逐字段注释模板</span></h3>
+          <p class="note">导入自动校验，不过不落库。</p>
+          <div id="bank-body"></div>
         </div>
       </section>
     </main>

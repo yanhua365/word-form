@@ -562,7 +562,6 @@ button.rrow:hover { background: var(--bg); }
   color: var(--sub); white-space: nowrap; flex: none;
 }
 .wb-date { color: var(--sub); font-size: var(--micro-size); font-variant-numeric: tabular-nums; flex: none; }
-.wb-foot { margin: 4px 0 0; }
 .wb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .wb-table th {
   text-align: left; font-weight: 600; color: var(--sub); font-size: 12.5px;
