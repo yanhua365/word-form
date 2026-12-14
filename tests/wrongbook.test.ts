@@ -216,7 +216,7 @@ describe('隔天门槛（自然日）', () => {
     expect(vm.nav).toBe('practice')
     expect(vm.notice).toContain('变式')
     expect(vm.practice!.sessionNote).toContain('重做')
-    expect(vm.practice!.sessionNote).toContain('不受设置范围影响')
+    expect(vm.practice!.sessionNote).not.toContain('不受设置范围影响') // 规则说明退场，只留状态（clean-ui-improve 02 票）
     expect(currentOf(vm, bank).id).toBe('a1') // 无变式数据 → 直接原题
   })
 
@@ -288,7 +288,7 @@ describe('重做结算：全链路对才移出；再错回队列最前', () => {
 
     const sum = engine.nextQuestion().practice!.summary!
     expect(sum).toMatchObject({ total: 3, clean: 1, flawed: 2 })
-    expect(sum.note).toContain('最前')
+    expect('note' in sum).toBe(false) // 常驻说明纪律：组末规则复述退场（clean-ui-improve 02 票）
   })
 
   it('重做中的作答照常记「本轮已做」（重走练习模式的轮档语义）', () => {

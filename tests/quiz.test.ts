@@ -295,7 +295,6 @@ describe('交卷（submitQuiz）：门禁 + 统一判分 + 出分', () => {
     expect(rows[1]).toMatchObject({ no: 4, raw: 'wrongzz', answer: recOf(bank, pres[3]!).answer, correct: false })
     expect(rows[2]).toMatchObject({ no: 1, pre: pres[0], raw: '  More   Carefully ', answer: a0.answer, correct: true, verdict: '✓ 对' })
     expect(rows[3]).toMatchObject({ no: 2, correct: true })
-    expect(vm.quiz!.result!.note).toContain('错题本')
   })
 
   it('交卷后：题面与门禁收起、作答/交卷命令都拒绝；速查锁与建议用时两态文案', () => {
@@ -304,6 +303,7 @@ describe('交卷（submitQuiz）：门禁 + 统一判分 + 出分', () => {
     const start = engine.startQuiz()
     expect(start.quiz!.lockTag).toContain('锁定')
     expect(start.quiz!.suggestLabel).toContain('建议用时')
+    expect(start.quiz!.suggestLabel).not.toContain('自控节奏') // 常驻说明纪律：尾缀退场（clean-ui-improve 02 票）
     expect(start.quiz!.startedAtMs).toBe(T0) // 走秒显示的引擎权威起点（壳只按它刷数字）
     engine.setQuizAnswer(0, 'more carefully')
     engine.setQuizAnswer(1, 'more carefully')
@@ -612,9 +612,7 @@ describe('完整讲解要素（错题 full：线索 → 考点 → 形式与错�
     engine.setQuizAnswer(0, 'zzz')
     engine.setQuizAnswer(1, 'more carefully')
     const result = engine.submitQuiz().quiz!.result!
-    expect(result.note).toContain('错题默认展开完整讲解')
-    expect(result.note).toContain('简版')
-    expect(result.note).toContain('错题本') // 错题去向仍在（08 票语义保留）
-    expect(result.miniNote).toContain('交卷后')
+    expect('note' in result).toBe(false) // 常驻说明纪律：交卷长注退场（clean-ui-improve 02 票）
+    expect('miniNote' in result).toBe(false)
   })
 })

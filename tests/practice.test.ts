@@ -196,7 +196,6 @@ describe('开始练习（startPractice）', () => {
       'parts',
       'post',
       'pre',
-      'railNote',
       'resolved',
       'stage',
       'steps',
@@ -254,7 +253,6 @@ describe('第 1 步 · 判词性', () => {
     expect(q.stage).toBe(1)
     expect(q.resolved).toBe(false)
     expect(q.intercepts).toBe(1)
-    expect(q.railNote).toContain('拦截 1 次')
     const s1 = q.steps[0]
     expect(s1.state).toBe('active')
     expect(s1.intercept).toEqual({ wrongPick: wrong, why: rec.icptWhy })
@@ -367,7 +365,6 @@ describe('第 2 步 · 选考点多选与宽容判对（02 票 point-multi）', 
     const q = vm.practice!.question!
     expect(q.stage).toBe(2) // 停在第 2 步
     expect(q.intercepts).toBe(2) // 按项记账：两个未标注项各一次
-    expect(q.railNote).toContain('拦截 2 次')
     const s2 = q.steps[1]
     expect(s2.hint).toBe(T3.pointHint)
     // 已选集合保留（可改选重交），错选项标 missed 但仍可点（取消重选）
@@ -851,7 +848,7 @@ describe('展开重看与组推进（组末小结 / 再来一组）', () => {
     expect(vm.practice!.question).toBeNull()
     expect(vm.practice!.summary).toMatchObject({ total: 2, clean: 1, flawed: 1, line: '共 2 题：一次过关 1 题、记错 1 题' })
     expect(vm.practice!.summary!.title).toBe('这一组练完了') // 07 票：小结标题/附注入 vm（临时范围组会点名）
-    expect(vm.practice!.summary!.note).toContain('错题本')
+    expect('note' in vm.practice!.summary!).toBe(false) // 常驻说明纪律：组末规则复述退场（clean-ui-improve 02 票）
     expect(vm.practice!.progressLabel).toBeNull()
 
     // 再来一组：重开新组回到第 1 题

@@ -163,8 +163,6 @@ export interface PracticeQuestionVm {
   parts: SentencePart[]
   /** 拦截计数（第 1/2 步错选次数） */
   intercepts: number
-  /** 步骤栏尾注（如「拦截 2 次 · 全链路对才算过关」） */
-  railNote: string
   /** 第 3 步当前输入方式（进题停在档案默认；切换器现值，soft-keyboard 02 票） */
   fillMode: FillMode
   /** 输入方式三档（切换器渲染数据源：档位 / 中文标签 / 现值态；档位与标签出自引擎，壳只渲染） */
@@ -187,8 +185,6 @@ export interface PracticeSummaryVm {
   flawed: number
   /** 小结一行文案（计数成文出自引擎，壳不拼装） */
   line: string
-  /** 小结附注（错题去向；临时范围组附「长期范围不变」） */
-  note: string
 }
 
 /** 练习会话视图：question 与 summary 互斥（组进行中 / 组末小结） */
@@ -199,7 +195,7 @@ export interface PracticeSessionVm {
   progressLabel: string | null
   /** 临时范围横幅（仅临时会话非 null；题面与组末小结全程携带） */
   tempScope: { point: string; banner: string } | null
-  /** 进度行说明文案（范围模式 + 本组题数；引擎成文） */
+  /** 进度行状态短注（模式名 + 进度，如「本轮进度 3 / 10」；规则说明不给——常驻说明纪律，clean-ui-improve 02 票） */
   sessionNote: string
 }
 
@@ -283,10 +279,6 @@ export interface QuizResultVm {
   durationLabel: string
   /** 结果主行文案（如「50 分 · 答对 2 / 4 题 · 用时 01:05」） */
   line: string
-  /** 结果说明（复盘形态说明 + 错题去向 + 测验只记对错） */
-  note: string
-  /** 相关速查 mini 的提示行文案（测验按卷解锁语义；复盘内每题 mini 共用） */
-  miniNote: string
   rows: QuizReviewRowVm[]
 }
 

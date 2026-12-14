@@ -226,7 +226,7 @@ describe('范围过滤与档位', () => {
     engine.updateSettings({ pcount: 5 })
     const start = engine.startPractice()
     expect(start.practice!.question!.total).toBe(5)
-    expect(start.practice!.sessionNote).toContain('一组 5 题')
+    expect(start.practice!.sessionNote).not.toContain('题卡不带考点标签') // 常驻说明纪律：尾缀退场（clean-ui-improve 02 票）
     expect(start.practice!.sessionNote).toContain('本轮进度 0 / 8') // 开组快照从 0 起
     const g = runGroup(engine, bank)
     expect(g.ids).toHaveLength(5)

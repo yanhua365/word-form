@@ -244,8 +244,6 @@ function quizResultVm(quiz: QuizSession): QuizResultVm {
     total,
     durationLabel,
     line: `${score} 分 · 答对 ${correct} / ${total} 题 · 用时 ${durationLabel}`,
-    note: '错题默认展开完整讲解（判定线索 → 考点 → 形式，难题带成分图解），对题收起只留对勾、可点开简版；相关速查按题给出（交卷后解锁）。本次错题已按「对 / 错」记入错题本与待重做队列——测验不记步骤错因，错因只在练习模式记录。',
-    miniNote: '本题相关 · 交卷后按卷解锁',
     rows: order.map((i) => {
       const it = quiz.items[i]!
       const ok = it.correct!
@@ -298,7 +296,7 @@ function reviewDetailVm(q: QuestionRecord, correct: boolean, raw: string): QuizR
 export function quizVm(quiz: QuizSession | null): QuizSessionVm | null {
   if (!quiz) return null
   const total = quiz.items.length
-  const suggestLabel = `建议用时 ${total} 分钟 · 自控节奏，不强制`
+  const suggestLabel = `建议用时 ${total} 分钟`
   if (quiz.submittedAt !== null) {
     return {
       questions: null,

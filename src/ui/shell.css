@@ -309,7 +309,6 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 .steprail li.ghost { opacity: 0.38; }
 .steprail li.ghost .sr-dot { border-style: dashed; background: var(--bg); }
 .sr-arrow { color: var(--line); list-style: none; }
-.sr-note { margin-left: auto; font-size: var(--note-size); color: var(--sub); }
 
 .step-panel { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 14px; }
 .step-slot { height: 10px; border: 1px dashed var(--line); border-radius: 5px; background: var(--bg); margin: 14px 0 0; }
@@ -365,7 +364,6 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 .icpt-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; font-weight: 600; color: var(--warn-ink); font-size: 13px; flex-wrap: wrap; }
 .icpt-why { margin: 12px 0 0; border-top: 1px dashed var(--warn-line); padding-top: 9px; font-size: 13px; color: var(--ink); line-height: 1.8; }
 .icpt-why b { color: var(--warn-ink); }
-.icpt .note { display: block; margin-top: 6px; font-size: 11.5px; }
 /* 拦截卡内的着色句与图例（06 票：卡内更紧凑） */
 .icpt-head .btn { margin-left: auto; }
 .icpt .sentence { font-size: 16px; }
@@ -413,7 +411,6 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 .sk-back { flex: 0 0 68px; font-size: 15px; }
 
 .banner { margin-top: 14px; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.banner .w { font-weight: 400; color: var(--ink2); }
 .banner.ok { background: var(--good-soft); border: 1px solid #b9d9c4; color: var(--good); }
 .banner.bad { background: var(--bad-soft); border: 1px solid #e8bcbc; color: var(--bad); }
 .attr { margin-top: 10px; font-size: 13px; color: var(--ink2); line-height: 1.8; }

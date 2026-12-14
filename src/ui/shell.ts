@@ -268,13 +268,12 @@ interface SentenceCtx {
 function interceptHtml(i: { wrongPick: string; why: string }, ctx: SentenceCtx): string {
   // why 是题库作者书写的 HTML（<b> 强调等，沿原型按原样呈现；壳不重组题库内容）
   return `<div class="icpt">
-    <div class="icpt-head"><span class="hint-tag">拦截 · 成分着色</span>
+    <div class="icpt-head"><span class="hint-tag">拦截</span>
       <span>「${esc(i.wrongPick)}」不对——看成分，再选一次</span>
       <button type="button" class="btn mini" data-cheat>查全表</button></div>
     ${partsSentenceHtml(ctx.parts, { given: ctx.given })}
     ${partsLegendHtml(ctx.parts)}
     <p class="icpt-why"><b>判定依据：</b>${i.why}</p>
-    <span class="note">依据只说到成分位置为止，「成分 → 词性」这一跳留给你自己完成；这次错选已经记档，乱选骗提示占不到便宜。</span>
   </div>`
 }
 
@@ -283,7 +282,7 @@ function hintHtml(hint: string): string {
 }
 
 function wrongboxHtml(w: { attempt: string; type: string; rule: string }): string {
-  return `<div class="banner bad">判错 · 错因：${esc(w.type)}<span class="w">判分与考试一致，本题先按错记录</span></div>
+  return `<div class="banner bad">判错 · 错因：${esc(w.type)}</div>
   <div class="attr"><span class="at-tag">规则点名：</span>${esc(w.rule)}</div>
   <div class="attr-row"><button class="btn mini" id="p-retry">再试一次</button>
     <button class="btn mini" id="p-reveal">直接看解析（记为错）</button></div>`
@@ -308,7 +307,7 @@ function buildTileHtml(t: BuildTileVm, i: number): string {
 function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
   return `<div class="mode-row"><span class="seg" id="p-fillmode">${q.fillModes
     .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-fillmode="${f.mode}">${esc(f.label)}</button>`)
-    .join('')}</span><span class="note">一次只渲染一种方式，切换即记住为默认</span></div>`
+    .join('')}</span></div>`
 }
 
 /**
@@ -333,8 +332,7 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
       ? `<div class="chiprow">${s.picks!.map((p) => pickHtml(p, 'pos')).join('')}</div>${s.intercept ? interceptHtml(s.intercept, ctx) : ''}`
       : s.step === 2
         ? `<div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>${s.hint ? hintHtml(s.hint) : ''}`
-        : `<div class="fillrow"><input class="fill" value="${esc(s.lastFill ?? '')}" disabled readonly>
-            <span class="note">判分与考试一致，其余差异判错</span></div>${s.fillWrong ? wrongboxHtml(s.fillWrong) : ''}`
+        : `<div class="fillrow"><input class="fill" value="${esc(s.lastFill ?? '')}" disabled readonly></div>${s.fillWrong ? wrongboxHtml(s.fillWrong) : ''}`
   if (s.state === 'active') {
     const label = `第 ${s.step} 步 · ${s.name}`
     if (s.step === 1) {
@@ -346,11 +344,10 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
     }
     if (s.step === 2) {
       return `<div class="step-panel unfold">
-        <div class="step-label">${label} <span class="hint-where">—— 可点选多项，按「确定」提交判分</span></div>
+        <div class="step-label">${label}</div>
         <div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>
         <div class="fillrow point-confirm">
           <button type="button" class="btn primary" id="p-confirm">确定</button>
-          <span class="note">空格里叠加了几种变化就选几项——只要不含没参与变化的选项就算对</span>
         </div>
         ${s.hint ? hintHtml(s.hint) : ''}
       </div>`
@@ -359,8 +356,7 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
     // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）
     const mode = q.fillMode
     const fillRow = `<div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
-        <button type="button" class="btn primary" id="p-submit">提交答案</button>
-        <span class="note">判分与考试一致：忽略首尾空格与大小写，其余差异判错</span></div>`
+        <button type="button" class="btn primary" id="p-submit">提交答案</button></div>`
     const modeBody =
       mode === 'soft'
         ? softKeyboardHtml()
@@ -370,12 +366,11 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
               <div class="build-ops">
                 <button type="button" class="btn mini" id="p-back"${s.build!.canBackspace ? '' : ' disabled'}>⌫ 退格</button>
                 <button type="button" class="btn mini" id="p-clear"${s.build!.canBackspace ? '' : ' disabled'}>清空</button>
-                <span class="note">点块拼答案（所给词原形也在块里），输入框也可直接编辑</span>
               </div>
             </div>`
           : '' // 打字：只有输入框（物理打字归「打字」方式）
     return `<div class="step-panel unfold">
-      <div class="step-label">${label} <span class="hint-where">—— 注意拼写规则：变 y 为 i、双写、不规则变化</span></div>
+      <div class="step-label">${label}</div>
       ${fillModeSwitcherHtml(q)}
       ${fillRow}
       ${modeBody}
@@ -401,14 +396,13 @@ function explainHtml(q: PracticeQuestionVm): string {
   return `<div class="banner ${bannerCls}">${esc(e.banner)}</div>
   <div class="explain">
     <div class="explain-head"><b>解析</b><span class="tag kp">${esc(e.point)}</span>
-      <span class="tag ${e.diagram ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span>
-      <span class="note">考点：做题时藏、讲解时留</span></div>
+      <span class="tag ${e.diagram ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span></div>
     ${e.diagram ? diagramHtml(e.diagram) : ''}
     ${cluesListHtml(e.clues)}
     ${cheatMiniHtml(e.cheatRefs, CHEAT)}
-    <div class="err-log">本次错因记录：<b>${esc(e.causeLine)}</b>（练习按步骤记错因；测验只记对错）</div>
+    <div class="err-log">本次错因记录：<b>${esc(e.causeLine)}</b></div>
     <div class="next-row"><button type="button" class="btn primary" id="p-next">${esc(q.nextLabel ?? '下一题')}</button>
-      ${cheatBtnHtml('打开速查表（全表）')}</div>
+      ${cheatBtnHtml('打开速查表')}</div>
   </div>`
 }
 
@@ -428,13 +422,12 @@ function questionHtml(q: PracticeQuestionVm): string {
     )
     .join('<li class="sr-arrow" aria-hidden="true">→</li>')
   return `<article class="card q-card">
-    <div class="q-meta"><span class="idx">第 ${q.no} 题</span><span class="tag neutral">练习 · 三步引导 · 每步拦截</span></div>
+    <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
     <div class="mark-row">
       <button type="button" class="btn mini" id="p-mark">${esc(q.markLabel)}</button>
-      <span class="note">主动求助：只在原句上标成分（空格也标成分位置），不含词性 / 考点 / 答案</span>
     </div>
     ${sentence}
-    <ol class="steprail">${rail}<li class="sr-note">${esc(q.railNote)}</li></ol>
+    <ol class="steprail">${rail}</ol>
     ${q.steps.map((s) => stepHtml(s, ctx, q)).join('')}
     ${q.resolved && q.explain ? explainHtml(q) : ''}
   </article>`
@@ -457,7 +450,6 @@ function renderPractice(vm: AppVm): void {
     banner.hidden = true
     body.innerHTML = `<div class="card empty">
       <h3>开始一组练习</h3>
-      <p class="sub">三步作答：判词性 → 选考点 → 填形式。范围内随机抽题、本轮内不重复；错题自动进错题本与待重做队列。</p>
       <div class="next-row"><button type="button" class="btn primary" id="p-start">开始练习</button></div>
     </div>`
     return
@@ -466,7 +458,7 @@ function renderPractice(vm: AppVm): void {
     progress.innerHTML = ''
     body.innerHTML = `<div class="card done-card">
       <h3>${esc(p.summary.title)}</h3>
-      <p class="sub">${esc(p.summary.line)}。${esc(p.summary.note)}</p>
+      <p class="sub">${esc(p.summary.line)}</p>
       <div class="next-row"><button type="button" class="btn primary" id="p-again">再来一组</button></div>
     </div>`
     return
@@ -535,8 +527,7 @@ let quizPhase: 'none' | 'empty' | 'answering' | 'result' = 'none'
 
 function quizCardHtml(q: QuizQuestionVm): string {
   return `<article class="card quiz-card">
-    <div class="q-meta"><span class="idx">第 ${q.no} 题</span>
-      <span class="tag neutral">测验 · 连续作答 · 不判步骤</span></div>
+    <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
     <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (${esc(q.given)}) ${esc(q.post)}</div>
   </article>`
 }
@@ -553,17 +544,16 @@ function quizResultHtml(r: QuizResultVm): string {
         ${row.errTag ? `<span class="err-tag">${esc(row.errTag)}</span>` : ''}
         <span class="chev">${esc(row.chevLabel)}</span>
       </button>
-      <div class="rv-detail" ${row.expanded ? '' : 'hidden'}>${reviewDetailHtml(row, CHEAT, r.miniNote)}</div>
+      <div class="rv-detail" ${row.expanded ? '' : 'hidden'}>${reviewDetailHtml(row, CHEAT)}</div>
     </div>`,
     )
     .join('')
   return `<div class="card">
     <div class="hero"><div class="hero-num">${r.score}</div><div class="hero-side">${esc(r.line)}</div></div>
-    <p class="sub" style="margin:0 0 10px">${esc(r.note)}</p>
     ${rows}
     <div class="next-row"><button type="button" class="btn primary" id="q-again">重新测验</button>
       <button type="button" class="btn" id="q-tobook">去看错题本</button>
-      ${cheatBtnHtml('打开速查表（交卷后解锁）')}</div>
+      ${cheatBtnHtml('打开速查表')}</div>
   </div>`
 }
 
@@ -609,7 +599,6 @@ function renderQuiz(vm: AppVm): void {
     if (phase === 'empty') {
       body.innerHTML = `<div class="card empty">
         <h3>开始一张测验卷</h3>
-        <p class="sub">模拟真实考试：连续作答、无提示、不判步骤。范围内按考频配比出卷；交卷统一判分（与练习同口径），只记对 / 错进错题本。进行中速查表锁定、计时自控。</p>
         <div class="next-row"><button type="button" class="btn primary" id="q-start">开始测验</button></div>
       </div>`
     } else if (phase === 'answering') {

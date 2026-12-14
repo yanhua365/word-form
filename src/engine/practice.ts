@@ -502,7 +502,6 @@ export function questionVm(session: PracticeSession, fillMode: PracticeQuestionV
     markLabel: prog.marked ? '收起成分' : '标成分',
     parts: q.parts,
     intercepts: prog.posWrongPicks.length + prog.pointWrongPicks.length,
-    railNote: `拦截 ${prog.posWrongPicks.length + prog.pointWrongPicks.length} 次 · 全链路对才算过关`,
     steps: [stepVm(1, q, prog), stepVm(2, q, prog), stepVm(3, q, prog)],
     explain: prog.resolved ? explainVm(q, prog) : null,
     nextLabel: prog.resolved ? (session.idx < session.queue.length - 1 ? '下一题' : '本组小结') : null,
@@ -521,14 +520,14 @@ export function sessionVm(
         banner: `临时范围 · ${session.tempPoint} —— 仅本次练习生效，设置页的长期范围保持不变`,
       }
     : null
-  // 本轮进度随组内作答推进（开组快照 + 本组已解决数；重置开新轮后从 0 起）
+  // 本轮进度随组内作答推进（开组快照 + 本组已解决数；重置开新轮后从 0 起）。
+  // 进度行只留状态（模式名 + 进度），规则说明不随题复述（常驻说明纪律，clean-ui-improve 02 票）
   const done = session.roundPrior !== null ? session.roundPrior + session.clean + session.flawed : null
-  const modeNote = session.tempPoint
-    ? '临时范围 · 仅本次生效'
+  const sessionNote = session.tempPoint
+    ? '临时范围'
     : session.redoTargets
-      ? `重做 · 待重做队列 ${session.queue.length} 题 · 不受设置范围影响`
-      : `本轮进度 ${done} / ${session.roundTotal} · 范围内随机、不重复（一轮制）`
-  const sessionNote = `${modeNote} · 一组 ${session.queue.length} 题 · 题卡不带考点标签`
+      ? `重做 · 队列 ${session.queue.length} 题`
+      : `本轮进度 ${done} / ${session.roundTotal}`
   const question = questionVm(session, fillMode)
   if (question) {
     return { question, summary: null, progressLabel: `第 ${question.no} / ${question.total} 题`, tempScope, sessionNote }
@@ -541,10 +540,6 @@ export function sessionVm(
         clean: session.clean,
         flawed: session.flawed,
         line: `共 ${session.queue.length} 题：全链路对 ${session.clean} 题、再错 ${session.flawed} 题`,
-        note:
-          session.flawed > 0
-            ? '全链路对的题已移出待重做队列；再错的题回到队列最前，明天起可以再重做。重做只看待重做队列，不受设置范围影响。'
-            : '这组的错题已全部移出待重做队列——全链路对才算掌握。重做不受设置范围影响。',
       }
     : {
         title: session.tempPoint ? '这组临时范围练习完成' : '这一组练完了',
@@ -552,9 +547,6 @@ export function sessionVm(
         clean: session.clean,
         flawed: session.flawed,
         line: counts,
-        note: session.tempPoint
-          ? '下一组自动从这个考点没做过的题里随机抽（临时范围不改动设置页的长期范围）；记错的题已进错题本与待重做队列（隔天可重做）。'
-          : '下一组自动从本轮没做过的题里随机抽，全部做完会自动重开一轮并重新洗牌；记错的题已进错题本与待重做队列（隔天可重做）。',
       }
   return { question: null, summary, progressLabel: null, tempScope, sessionNote }
 }

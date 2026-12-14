@@ -84,13 +84,11 @@ describe('相关条目 mini（cheatMiniHtml）', () => {
     expect(html).toContain('<div class="cheat-g">副词</div>')
   })
 
-  it('组名带头部说明（默认本题相关·做完即解锁），说明可换（测验复盘换文案）', () => {
+  it('组名头部固定为「相关速查」（解锁时机说明退场——常驻说明纪律，clean-ui-improve 02 票）', () => {
     const def = cheatMiniHtml([{ g: '副词', rows: [0] }], FIX_CHEAT)
-    expect(def).toContain('本题相关')
-    expect(def).toContain('做完该题即解锁')
-    const custom = cheatMiniHtml([{ g: '副词', rows: [0] }], FIX_CHEAT, '交卷后按题解锁')
-    expect(custom).toContain('交卷后按题解锁')
-    expect(custom).not.toContain('本题相关')
+    expect(def).toContain('相关速查')
+    expect(def).not.toContain('做完该题即解锁')
+    expect(def).not.toContain('本题相关')
   })
 
   it('引用了不存在的组：静默跳过（校验器是防线，渲染不炸）', () => {
@@ -231,8 +229,9 @@ describe('难题图解（diagramHtml）', () => {
     expect(html).toContain('谓语 · 进行时（空格）')
   })
 
-  it('标题可换（06 解析 / 15 方法页各自措辞），默认「难题讲解默认展开」', () => {
-    expect(diagramHtml(FIX_DIAGRAM_SVC)).toContain('难题讲解默认展开')
+  it('标题可换（06 解析 / 15 方法页各自措辞），默认「成分图解」（行为括注退场——常驻说明纪律，clean-ui-improve 02 票）', () => {
+    expect(diagramHtml(FIX_DIAGRAM_SVC)).toContain('成分图解')
+    expect(diagramHtml(FIX_DIAGRAM_SVC)).not.toContain('难题讲解默认展开')
     expect(diagramHtml(FIX_DIAGRAM_SVC, { title: '成分图解 · 空格位置高亮' })).toContain('成分图解 · 空格位置高亮')
   })
 })
@@ -269,15 +268,14 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         cheatRefs: [{ g: '形容词', rows: [1] }],
       }),
       FIX_CHEAT,
-      '本题相关 · 交卷后按卷解锁',
     )
     expect(html).toContain('<ul class="clues"><li data-n="1">than 是比较级的信号词</li>')
     expect(html).toContain('<span class="tag kp">比较级</span>')
-    expect(html).toContain('做题时藏、讲解时留')
+    expect(html).not.toContain('做题时藏、讲解时留') // 泄底纪律自述退场（clean-ui-improve 02 票）
     expect(html).toContain('<span class="no">more tall</span> → <span class="yes">taller</span>')
     expect(html).toContain('形式错 · tall 是单音节词，比较级直接加 -er')
     expect(html).toContain('dg-sentence') // hard 题图解
-    expect(html).toContain('本题相关 · 交卷后按卷解锁') // mini 提示行文案由引擎给
+    expect(html).toContain('相关速查') // mini 头部固定文案
     expect(html).toContain('<tr class="hl"><td>than</td>') // 引用行高亮
   })
 
@@ -292,7 +290,6 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         cheatRefs: [],
       }),
       FIX_CHEAT,
-      'note',
     )
     expect(html).not.toContain('dg-')
     expect(html).toContain('拼写错 · 变 y 为 i')
@@ -307,7 +304,6 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         cheatRefs: [{ g: '副词', rows: [0] }],
       }),
       FIX_CHEAT,
-      '本题相关 · 交卷后按卷解锁',
     )
     expect(html).toContain('<span class="tag kp">比较级</span>')
     expect(html).toContain('than 是比较级的信号词')
@@ -328,7 +324,6 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         cheatRefs: [],
       }),
       FIX_CHEAT,
-      'note',
     )
     expect(html).toContain('a &lt; b')
     expect(html).toContain('x &amp; y')
