@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -567,6 +567,7 @@ try {
   await page.click('#q-start')
   await check('卷面题卡出现（连续作答）', await page.isVisible('#q-body .quiz-card'))
   await check('作答期无考点标签', !(await page.isVisible('#q-body .tag.kp')))
+  await check('卷面所给词升出醒目层（fill-edit-ux 01 票）', await page.isVisible('#q-body .quiz-card .given-word'))
   await check(
     '测验卷面无切换器无软键盘无拼装区（纯打字不变，soft-keyboard 02 票边界）',
     (await page.locator('#q-body .build-zone, #q-body .bt[data-tile], #q-body .softkb, #q-body .sk, #q-body [data-fillmode]').count()) === 0,

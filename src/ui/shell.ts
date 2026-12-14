@@ -535,7 +535,7 @@ let quizPhase: 'none' | 'empty' | 'answering' | 'result' = 'none'
 function quizCardHtml(q: QuizQuestionVm): string {
   return `<article class="card quiz-card">
     <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
-    <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (${esc(q.given)}) ${esc(q.post)}</div>
+    <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (<b class="given-word">${esc(q.given)}</b>) ${esc(q.post)}</div>
   </article>`
 }
 

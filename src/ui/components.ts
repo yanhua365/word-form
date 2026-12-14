@@ -63,9 +63,9 @@ function partSpanHtml(p: SentencePart, answer: string | null): string {
   return `<span class="pc pc-${p.c}">${esc(p.t)}<i>${esc(p.label ?? '')}</i></span>`
 }
 
-/** 所给词胶囊（普通挖空句与成分着色句共用的同一标记，06 票从两处内联收拢） */
+/** 所给词胶囊（普通挖空句与成分着色句共用的同一标记，06 票从两处内联收拢）；词升出醒目层，前后缀保持小灰字（01 票） */
 export function givenHtml(given: string): string {
-  return `<span class="given">所给词 ${esc(given)}（原形）</span>`
+  return `<span class="given">所给词 <b class="given-word">${esc(given)}</b>（原形）</span>`
 }
 
 /**
