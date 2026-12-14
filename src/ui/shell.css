@@ -396,6 +396,9 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 }
 .sk:hover { background: var(--brand-soft); border-color: #bcd4f2; }
 .sk:active { background: var(--brand); border-color: var(--brand); color: #fff; }
+/* 点键反馈：高亮闪一下即回落（局部更新不整段重画——无整页闪烁） */
+@keyframes sk-hit { from { background: var(--brand); border-color: var(--brand); color: #fff; } }
+.sk-hit { animation: sk-hit 0.3s ease-out; }
 .sk-space { flex: 0 0 150px; font-size: 12.5px; color: var(--ink2); }
 .sk-back { flex: 0 0 68px; font-size: 15px; }
 

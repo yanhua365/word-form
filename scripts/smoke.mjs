@@ -401,6 +401,11 @@ try {
   await page.fill('#p-fill', 'z')
   await page.click('#p-body .sk[data-sk="z"]')
   await check('物理打字与软键盘并用（点键不吞已打的字）', (await page.inputValue('#p-fill')) === 'zz')
+  await check(
+    '点键光标留在输入框 + 按键高亮反馈（局部更新，不整段重画）',
+    (await page.evaluate(() => document.activeElement?.id)) === 'p-fill' &&
+      (await page.evaluate(() => document.querySelector('#p-body .sk-hit') !== null)),
+  )
   await page.click('#p-body .sk[data-sk="z"]') // 再点一键凑成错串 zzz
   await check('逐键追加进输入框', (await page.inputValue('#p-fill')) === 'zzz')
   await page.click('#p-submit')

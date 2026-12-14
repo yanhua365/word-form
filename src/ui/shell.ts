@@ -495,7 +495,7 @@ function renderPractice(vm: AppVm): void {
   }
 }
 
-/** 最近一次应用的视图模型（applyVm 单点维护）：纯视图态切换（范围树展开、错题本双维度档）
+/** 最近一次应用的视图模型（applyVm 与软键局部更新共同维护）：纯视图态切换（范围树展开、错题本双维度档）
  *  需要「按最新 vm 局部重画、不发命令」时读它——命令处理器不必各自记账 vm，杜绝读到陈旧状态 */
 let latestVm: AppVm | null = null
 
@@ -1060,15 +1060,25 @@ export function initShell(engine: Engine): void {
       return
     }
     const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
-    if (sk) {
-      // 软键盘逐键追加：以输入框现文为基础（物理打字与按键并用；字符与步骤守卫都在引擎）
+    const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
+    if (sk || skBack) {
+      // 软键盘逐键：以输入框现文为基础追加/删除（物理打字与按键并用；字符与步骤守卫都在引擎）。
+      // 命中走局部更新（quiz 作答期不重建题面同一机制取向）：不整段重画练习面板——无闪烁，
+      // 输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
       const fill = document.getElementById('p-fill') as HTMLInputElement | null
-      applyVm(engine.softKey(sk.dataset.sk!, fill?.value))
-      return
-    }
-    if (target.closest('[data-sk-back]')) {
-      const fill = document.getElementById('p-fill') as HTMLInputElement | null
-      applyVm(engine.softBackspace(fill?.value)) // 软键盘 ⌫：删输入框现文末字符
+      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value) : engine.softBackspace(fill?.value)
+      if (!vm.ok) {
+        applyVm(vm)
+        return
+      }
+      latestVm = vm // 权威 vm 随局部更新推进：后续纯视图态切换按它重画，不读陈旧值
+      if (fill) fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
+      const key = (sk ?? skBack)!
+      key.classList.remove('sk-hit')
+      void key.offsetWidth // 连点同一键：强制重排重触发动画
+      key.classList.add('sk-hit')
+      key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
+      fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
       return
     }
     const fmb = target.closest<HTMLElement>('[data-fillmode]')
@@ -1104,6 +1114,11 @@ export function initShell(engine: Engine): void {
     if ((e.target as HTMLElement).id !== 'p-fill' || e.key !== 'Enter') return
     const fill = e.target as HTMLInputElement
     applyVm(engine.submitFill(fill.value))
+  })
+  // 软键不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
+  // 点键时光标原地留在输入框（命中处理里另有 focus 兜底，覆盖焦点本来不在框内的情况）
+  pBody.addEventListener('mousedown', (e) => {
+    if ((e.target as Element).closest('.sk')) e.preventDefault()
   })
 
   // 测验视图：输入即时登记（引擎驱动答题卡与门禁；题面不重建——焦点留在输入框）
