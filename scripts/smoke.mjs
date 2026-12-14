@@ -37,7 +37,7 @@ const server = createServer((_req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done))
 const BASE = `http://127.0.0.1:${server.address().port}`
 
-/** 依次尝试系统 Edge / Chrome，最后退回 playwright 自带浏览器查找路径 */
+/** 依次尝试系统 Edge / Chrome，最后退回 playwright 自带浏览器（npx playwright-core install chromium-headless-shell 可装） */
 async function launch() {
   for (const channel of ['msedge', 'chrome']) {
     try {
@@ -46,7 +46,12 @@ async function launch() {
       /* 试下一个 */
     }
   }
-  console.error('[smoke] 未找到 Edge/Chrome：请安装其一后重试')
+  try {
+    return await chromium.launch({ headless: true })
+  } catch {
+    /* 自带浏览器也没装 */
+  }
+  console.error('[smoke] 未找到 Edge/Chrome，playwright 自带浏览器也不可用：请安装其一后重试')
   process.exit(1)
 }
 
