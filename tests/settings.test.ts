@@ -60,7 +60,7 @@ describe('设置视图模型（进入档案后）', () => {
     expect(s.groups.every((g) => g.state === 'on')).toBe(true)
     expect(s.groups.every((g) => g.leaves.every((l) => l.on))).toBe(true)
     expect(s.groups.map((g) => g.count)).toEqual(['2 / 2 个考点', '2 / 2 个考点'])
-    expect(s.scopeSummary).toBe('当前范围：4 / 4 个考点 —— 练习和测验都只在勾选的考点里出题')
+    expect(s.scopeSummary).toBe('当前范围：4 / 4 个考点')
     expect(s.emptyWarning).toBeNull()
     expect(s.pcount).toBe(10)
     expect(s.qcount).toBe(10)
@@ -77,7 +77,7 @@ describe('范围命令（叶子 / 组头 / 全选 / 清空）', () => {
     expect(s.groups[0]).toMatchObject({ g: '形容词', state: 'part', count: '1 / 2 个考点' })
     expect(s.groups[0]!.leaves.find((l) => l.name === '比较级')!.on).toBe(false)
     expect(s.groups[1]!.state).toBe('on')
-    expect(s.scopeSummary).toBe('当前范围：3 / 4 个考点 —— 练习和测验都只在勾选的考点里出题')
+    expect(s.scopeSummary).toBe('当前范围：3 / 4 个考点')
     expect(storage.get('wt.p1.settings')).not.toBeNull()
 
     // 同一 storage 重开引擎（刷新模拟）：勾选态仍在（selectProfile 不改设置，读它即可）
@@ -118,8 +118,8 @@ describe('范围命令（叶子 / 组头 / 全选 / 清空）', () => {
     expect(none.ok).toBe(true)
     expect(none.notice).toContain('范围已清空')
     expect(none.settings!.groups.every((g) => g.state === 'off')).toBe(true)
-    expect(none.settings!.scopeSummary).toBe('当前范围：0 / 4 个考点 —— 练习和测验都只在勾选的考点里出题')
-    expect(none.settings!.emptyWarning).toContain('勾选')
+    expect(none.settings!.scopeSummary).toBe('当前范围：0 / 4 个考点')
+    expect(none.settings!.emptyWarning).toBe('范围是空的：练习 / 测验会先提示勾选考点')
     expect(engine.selectAllScope().settings!.emptyWarning).toBeNull()
   })
 

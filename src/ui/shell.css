@@ -100,7 +100,6 @@ body.picking .topbar, body.picking main, body.picking footer { display: none; }
 }
 .profile-card:hover { border-color: var(--brand); background: var(--brand-soft); }
 .profile-card b { font-size: 15px; }
-.profile-card .pc-sub { font-size: var(--micro-size); color: var(--sub); }
 .avatar {
   width: 34px; height: 34px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;

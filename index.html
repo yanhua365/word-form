@@ -146,10 +146,10 @@
       <section class="view" id="view-settings" hidden>
         <div class="view-head">
           <h2>设置</h2>
-          <p class="sub">范围树、题数与近期练习按档案保存，改动立即生效；档案管理在下方。</p>
+          <p class="sub">范围树、题数与近期练习按档案保存。</p>
         </div>
         <div class="card">
-          <h3>每次题数<span class="sub-tag">改动立即生效 · 下一组按新题数收尾</span></h3>
+          <h3>每次题数</h3>
           <div class="setting-row"><span class="set-k">一次练习题数</span>
             <span class="seg" id="set-pcount"></span>
             <span class="note" id="set-pcount-note"></span></div>
@@ -158,7 +158,7 @@
             <span class="note" id="set-qcount-note"></span></div>
         </div>
         <div class="card">
-          <h3>第 3 步输入方式<span class="sub-tag">三式互斥 · 出厂默认软键盘</span></h3>
+          <h3>第 3 步输入方式<span class="sub-tag">默认软键盘</span></h3>
           <div class="setting-row"><span class="set-k">输入方式</span>
             <span class="seg" id="set-fillmode"></span>
             <span class="note" id="set-fillmode-note"></span></div>
@@ -167,8 +167,7 @@
           <h3>近期练习<span class="sub-tag">只影响测验组卷</span></h3>
           <div class="setting-row"><span class="set-k">按最近</span>
             <input type="range" id="set-recent" aria-label="近期练习次数" />
-            <b id="set-recent-v"></b>
-            <span class="note">测验按这几组练习的考点频次加权组卷、并回避其中的原题；练习的一轮制抽题不受它影响</span></div>
+            <b id="set-recent-v"></b></div>
         </div>
         <div class="card">
           <h3>范围<span class="sub-tag">词性 → 考点 两层勾选 · 组头全选 · 默认全部</span></h3>
@@ -178,7 +177,6 @@
           <div class="setting-row" style="margin-top: 6px">
             <button class="btn mini" id="scope-all">全选</button>
             <button class="btn mini" id="scope-none">全不选</button>
-            <span class="note">改动立即生效：练习与测验都只在勾选的考点里出题；错题本「只练这个考点」的临时范围不受这里影响</span>
           </div>
         </div>
         <div class="card">
@@ -186,7 +184,6 @@
           <div id="profile-rows"></div>
           <div class="setting-row">
             <button class="btn" id="set-new-profile">＋ 新建档案</button>
-            <span class="note">切换档案：点右上角头像回到选择页 · 删除档案数据不可恢复</span>
           </div>
         </div>
         <!-- 题库卡（06 票报告页迁入；clean-ui-improve 05 票）：维护功能归设置页 -->
@@ -203,12 +200,11 @@
     <!-- 档案选择屏：整屏独立，body.picking 时隐藏顶栏/主区/页脚；每次加载都从这里开始 -->
     <section class="view pick-wrap" id="view-pick">
       <div class="pick-brand"><b>适当形式填空 · 步骤训练</b><span class="tag">天津中考</span></div>
-      <p class="pick-sub">选择你的档案进入——每个档案的错题本、练习与测验记录完全独立，无密码。点错了也没关系，回到这里重选即可；档案的新建、改名、删除在设置页。</p>
+      <p class="pick-sub">选择档案进入——每个档案的数据互相独立。</p>
       <div class="profile-grid" id="pick-grid"></div>
       <p class="pick-empty" id="pick-empty" hidden></p>
       <div class="pick-foot">
         <button class="btn" id="pick-new">＋ 新建档案</button>
-        <span class="note">删除档案需要两次确认 · 数据存本机浏览器，按档案独立命名空间</span>
       </div>
     </section>
 

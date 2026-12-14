@@ -4,11 +4,16 @@
 
 **Blocked by:** —
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] 选择页三处删 / 压；`pickHint` 保留
-- [ ] 设置页七处删 / 压（spec 清单为准）
-- [ ] 引擎测试断言同步
-- [ ] `typecheck` + `npm test` + `npm run test:smoke` 过；附选择页 + 设置页改前改后截图
+- [x] 选择页三处删 / 压；`pickHint` 保留
+- [x] 设置页七处删 / 压（spec 清单为准）
+- [x] 引擎测试断言同步
+- [x] `typecheck` + `npm test` + `npm run test:smoke` 过；附选择页 + 设置页改前改后截图
 
 ## Comments
+
+- 2026-12-14（实现）：选择页——`.pick-sub` 压为「选择档案进入——每个档案的数据互相独立。」、pick-foot 两次确认 / 命名空间句删、档案卡 `pc-sub` 副行整删（`p.sub` 无处可编辑、默认「学生」无信息量，`.pc-sub` 孤儿 CSS 随删）；`pickHint` 空态原样保留。
+- 设置页——视图头静态句压「范围树、题数与近期练习按档案保存。」；「改动立即生效」三处全删（每次题数 sub-tag、范围卡注、视图头内嵌半句）；输入方式 sub-tag →「默认软键盘」；近期练习算法句删（「只影响测验组卷」sub-tag 落点保留）；「切换档案：点右上角头像…」整句删；`set-qcount-note` 删「对照中考量感」尾缀（练习侧「一组十分钟内收尾」不在本票清单，未动）。
+- 引擎——`SettingsVm.scopeSummary` 压「当前范围：x / y 个考点」、`emptyWarning` 压「范围是空的：练习 / 测验会先提示勾选考点」（types 注释随改）；settings.test 三处摘要断言翻转、emptyWarning 升为全等断言。`fillModeNote`「只进练习，测验保持打字」原样保留。
+- 验证：`typecheck` 过、`npm test` 321 过、`build` + `test:smoke` 201 通过 0 失败（冒烟只断言「27 / 27 个考点」，新摘要仍含之，未动）；改前截图 `screenshots/before-batch3/`（01 选择页 / 19 设置页），改后 `after-batch3/` 批三完成后统一出。

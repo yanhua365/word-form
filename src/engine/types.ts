@@ -529,7 +529,7 @@ export interface FillModeOptionVm {
 /** 设置页视图模型（07 票）：两层树 + 档位现值；文案全部出自引擎 */
 export interface SettingsVm {
   groups: ScopeGroupVm[]
-  /** 范围摘要行（如「当前范围：13 / 27 个考点 —— …」） */
+  /** 范围摘要行（如「当前范围：13 / 27 个考点」） */
   scopeSummary: string
   /** 空范围守卫提示；非空范围为 null */
   emptyWarning: string | null

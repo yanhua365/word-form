@@ -104,7 +104,7 @@ function renderPick(vm: AppVm): void {
   $('pick-grid').innerHTML = vm.profiles
     .map(
       (p) => `<button class="profile-card" data-id="${p.id}">${avatarHtml(p, 'lg')}
-        <b>${esc(p.name)}</b><span class="pc-sub">${esc(p.sub)} · 独立数据</span></button>`,
+        <b>${esc(p.name)}</b></button>`,
     )
     .join('')
   const empty = $('pick-empty')
@@ -123,7 +123,7 @@ function renderProfileRows(vm: AppVm): void {
     .map((p) => {
       const isCurrent = vm.current?.id === p.id
       return `<div class="profile-row">${avatarHtml(p)}
-        <span class="pr-info"><b>${esc(p.name)}</b> <span class="note">${esc(p.sub)} · 错题本与记录独立</span></span>
+        <span class="pr-info"><b>${esc(p.name)}</b></span>
         ${isCurrent ? '<span class="tag oktag">当前档案</span>' : ''}
         <button class="btn mini pm-rename" data-id="${p.id}">改名</button>
         <button class="btn mini danger pm-del" data-id="${p.id}">删除</button></div>`
@@ -207,7 +207,7 @@ function renderSettings(vm: AppVm): void {
   $('set-pcount').innerHTML = segHtml(PRACTICE_COUNT_OPTIONS, s.pcount)
   $('set-qcount').innerHTML = segHtml(QUIZ_COUNT_OPTIONS, s.qcount)
   $('set-pcount-note').textContent = `默认 ${PRACTICE_COUNT_DEFAULT} 题 · 一组十分钟内收尾`
-  $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题 · 测验成绩可对照中考量感`
+  $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题`
   // 题库卡（clean-ui-improve 05 票移入设置页）：维护功能归设置，报告页只留备份恢复
   $('bank-body').innerHTML = vm.bank ? bankCardHtml(vm.bank, vm.bankImport) : ''
   // 第 3 步输入方式（soft-keyboard 01 票）：三档现值与注文案全出自 vm，壳只渲染
