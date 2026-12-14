@@ -1307,6 +1307,54 @@ describe('第 3 步 · 软键盘与三式互斥切换器（soft-keyboard 02 票�
     expect(after.practice!.question!.steps[2].build!.canBackspace).toBe(false)
   })
 
+  it('光标写入（fill-edit-ux 02 票）：字符写入光标处——中段插入、首部插入、尾界等价追加', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const lastFill = () => engine.toggleMark().practice!.question!.steps[2].lastFill
+    // 中段插入：'more' 光标在 2，点 z → 'mozre'
+    expect(engine.softKey('z', 'more', 2).practice!.question!.steps[2].lastFill).toBe('mozre')
+    // 首部插入：光标 0 → 插在最前
+    expect(engine.softKey('z', 'more', 0).practice!.question!.steps[2].lastFill).toBe('zmore')
+    // 尾界：光标 = 串长，等价旧行为（追加末尾）
+    expect(engine.softKey('z', 'more', 4).practice!.question!.steps[2].lastFill).toBe('morez')
+    expect(lastFill()).toBe('morez')
+  })
+
+  it('光标退格（fill-edit-ux 02 票）：⌫ 删光标前一字符——中段删除、尾界等价删末、光标在首拒绝', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const lastFill = () => engine.toggleMark().practice!.question!.steps[2].lastFill
+    // 中段退格：'more' 光标在 2，删 o → 'mre'
+    expect(engine.softBackspace('more', 2).practice!.question!.steps[2].lastFill).toBe('mre')
+    // 尾界：光标 = 串长，等价旧行为（删末字符）
+    expect(engine.softBackspace('more', 4).practice!.question!.steps[2].lastFill).toBe('mor')
+    expect(lastFill()).toBe('mor')
+    // 光标在首：前面没有字符可删 → 拒绝
+    expect(engine.softBackspace('more', 0).ok).toBe(false)
+  })
+
+  it('光标越界与非法值拒绝且状态不变（fill-edit-ux 02 票）；纯按键流按光标写会话草稿；光标编辑同样使拼装失效', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const lastFill = () => engine.toggleMark().practice!.question!.steps[2].lastFill
+    // 越界 / 非整数 / NaN：一律拒绝（'more' 合法区间 [0,4]）
+    for (const bad of [-1, 5, 1.5, Number.NaN]) {
+      expect(engine.softKey('z', 'more', bad).ok).toBe(false)
+      expect(engine.softBackspace('more', bad).ok).toBe(false)
+    }
+    expect(lastFill()).toBeNull() // 拒绝路径状态不变（会话草稿未被触碰）
+    // 纯按键流（无 base）同样按光标写：草稿 'c' 光标 1 → 'cz'
+    engine.softKey('c')
+    expect(engine.softKey('z', undefined, 1).practice!.question!.steps[2].lastFill).toBe('cz')
+    // 光标编辑与末尾追加同规则：拼装块序列失效
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more)
+    const after = engine.softKey('z', 'more', 2)
+    expect(after.practice!.question!.steps[2].lastFill).toBe('mozre')
+    expect(after.practice!.question!.steps[2].build!.built).toBe('')
+    expect(after.practice!.question!.steps[2].build!.canBackspace).toBe(false)
+  })
+
   it('守卫：不在第 3 步 / 键面外字符 / 空草稿退格 / 已解题，一律拒绝且状态不变', () => {
     const { engine } = entered(SOLO_BANK)
     engine.startPractice() // 第 1 步

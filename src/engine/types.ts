@@ -688,12 +688,12 @@ export interface Engine {
   /** 「清空」重拼（清到零块时输入草稿一并清空） */
   clearBuild(): AppVm
   /* ---- 第 3 步软键盘（soft-keyboard 02 票：全量键面逐键点入，草稿进会话态、三方式共享） ---- */
-  /** 点一个软键盘键：字符追加到草稿末尾（键面外的字符拒绝）；base = 输入框现文
-   *  （与 submitFill 同一信任模型：壳把物理打字后的现文一并交引擎，物理打字与按键并用不互吞）；
-   *  拼装块序列随之失效 */
-  softKey(ch: string, base?: string): AppVm
-  /** 软键盘「⌫」：删草稿末字符（base 语义同 softKey；删后为空拒绝）；拼装块序列随之失效 */
-  softBackspace(base?: string): AppVm
+  /** 点一个软键盘键：字符写入草稿光标处（键面外的字符拒绝）；base = 输入框现文、cursor = 光标位置
+   *  （与 submitFill 同一信任模型：壳把物理打字后的现文连同 selectionStart 一并交引擎，物理打字与按键并用不互吞；
+   *  cursor 不给落在末尾，越界 / 非法值拒绝）；拼装块序列随之失效 */
+  softKey(ch: string, base?: string, cursor?: number): AppVm
+  /** 软键盘「⌫」：删光标前一字符（base / cursor 语义同 softKey；光标在首、删后为空拒绝）；拼装块序列随之失效 */
+  softBackspace(base?: string, cursor?: number): AppVm
   /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
   setFillMode(mode: FillMode): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */

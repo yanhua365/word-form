@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -413,6 +413,18 @@ try {
   await check('再试一次 / 看解析出口出现（三式统一）', (await page.isVisible('#p-retry')) && (await page.isVisible('#p-reveal')))
   await page.click('#p-body .sk-back') // ⌫ 删末字符（错串可删改）
   await check('⌫ 删末字符（错串可删改）', (await page.inputValue('#p-fill')) === 'zz')
+
+  // 光标模型（fill-edit-ux 02 票）：点按输入框定位光标；字符写入光标处；⌫ 删光标前一字符（非恒删末尾）。
+  // 末态回到 zz，下游（跨方式切换 / 点选构造接管）期望不变
+  await page.locator('#p-fill').click({ position: { x: 2, y: 10 } }) // 点按左端（10px 内边距内）：光标定位 0
+  await check(
+    '点按输入框定位光标（真实文本框模型）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0,
+  )
+  await page.click('#p-body .sk[data-sk="a"]') // 光标 0 处写入：zz → azz（非恒追加末尾）
+  await check('字符写入光标处（首部插入）', (await page.inputValue('#p-fill')) === 'azz')
+  await page.click('#p-body .sk-back') // ⌫ 删光标前一字符（写入后光标在 1，删 a）：azz → zz
+  await check('⌫ 删光标前一字符（删写入位前字，非恒删末尾）', (await page.inputValue('#p-fill')) === 'zz')
 
   // 切换器 → 打字：草稿跨方式共享不丢；切换即写回档案设置（与设置页同一字段，一个状态源）。
   // 验证写回走设置页 tab（纯视图切换，不进选择页——重进档案会作废会话）

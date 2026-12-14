@@ -473,6 +473,10 @@ function renderPractice(vm: AppVm): void {
   }
   const q = p.question!
   body.innerHTML = questionHtml(q, p.progressLabel ?? '', p.sessionNote)
+  const fill = document.getElementById('p-fill') as HTMLInputElement | null
+  // 光标纪律（fill-edit-ux 02 票）：全量重渲染后光标回输入框末尾（spec 接受）——软键点按读
+  // selectionStart 前先归位，判错重画等旧选区不会把写入点带偏；下面的焦点段只聚焦、不动选区
+  fill?.setSelectionRange(fill.value.length, fill.value.length)
   // 拦截卡只在计数增长（错选刚发生）时滚动进视野——开着拦截卡切换标成分不跳视口
   const interceptJumped = q.intercepts > lastIntercepts && !q.resolved
   lastIntercepts = q.intercepts
@@ -485,7 +489,6 @@ function renderPractice(vm: AppVm): void {
   const enteredStage3 = !q.resolved && q.stage === 3 && lastStage !== 3
   lastStage = q.resolved ? null : q.stage
   if (enteredStage3 || fillJumped) {
-    const fill = document.getElementById('p-fill') as HTMLInputElement | null
     fill?.focus()
   } else if (interceptJumped && q.stage === 1) {
     document.querySelector('#p-body .icpt')?.scrollIntoView({ block: 'nearest' })
@@ -1049,17 +1052,24 @@ export function initShell(engine: Engine): void {
     const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
     const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
     if (sk || skBack) {
-      // 软键盘逐键：以输入框现文为基础追加/删除（物理打字与按键并用；字符与步骤守卫都在引擎）。
-      // 命中走局部更新（quiz 作答期不重建题面同一机制取向）：不整段重画练习面板——无闪烁，
-      // 输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
+      // 软键盘逐键：以输入框现文为基础、在光标处写入/删除（fill-edit-ux 02 票真实文本框模型；
+      // 物理打字与按键并用，字符与步骤守卫都在引擎）。命中走局部更新（quiz 作答期不重建题面
+      // 同一机制取向）：不整段重画练习面板——无闪烁，输入框与光标原地保住；拒绝路径才走
+      // applyVm 完整重画出 toast
       const fill = document.getElementById('p-fill') as HTMLInputElement | null
-      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value) : engine.softBackspace(fill?.value)
+      // 光标随现文一并交引擎（selectionStart 无值回落串长）；成功后本地复位光标
+      const at = fill ? (fill.selectionStart ?? fill.value.length) : undefined
+      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value, at) : engine.softBackspace(fill?.value, at)
       if (!vm.ok) {
         applyVm(vm)
         return
       }
       latestVm = vm // 权威 vm 随局部更新推进：后续纯视图态切换按它重画，不读陈旧值
-      if (fill) fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
+      if (fill && at !== undefined) {
+        fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
+        const caret = sk ? at + 1 : at - 1 // 插入一位 +1、退格 −1（空格 / 撇号同理；退格 0 已被引擎拒绝）
+        fill.setSelectionRange(caret, caret)
+      }
       const key = (sk ?? skBack)!
       key.classList.remove('sk-hit')
       void key.offsetWidth // 连点同一键：强制重排重触发动画

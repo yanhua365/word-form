@@ -37,7 +37,6 @@ import {
   type Settings,
 } from './settings'
 import {
-  appendSoftKey,
   bumpDaily,
   buildTilesOf,
   commitResolution,
@@ -52,6 +51,7 @@ import {
   sessionVm,
   setBuild,
   softBackspace,
+  softInsert,
   SOFT_KEYS,
   type PracticeSession,
   type ProfileRecords,
@@ -323,6 +323,14 @@ export function createEngine(deps: EngineDeps): Engine {
     const prog = session?.prog
     if (!prog || prog.resolved || prog.stage !== step) return { vm: reject(notice) }
     return { prog }
+  }
+
+  /** 光标守卫（fill-edit-ux 02 票）：越界 / 非整数一律非法（首界 0 合法，退格另有「前无字符」守卫）；
+   *  现文长度按 base 优先——与纯函数「给了 base 就以它为准」同一语义 */
+  function cursorOutOfBounds(cursor: number | undefined, base: string | undefined, draftLen: number): boolean {
+    if (cursor === undefined) return false
+    const len = typeof base === 'string' ? base.length : draftLen
+    return !Number.isInteger(cursor) || cursor < 0 || cursor > len
   }
 
   /** 开当前题：新作答轨迹，考点显示序经注入 rng 洗牌定死（重渲染稳定） */
@@ -622,21 +630,25 @@ export function createEngine(deps: EngineDeps): Engine {
       setBuild(gate.prog, [], session!.queue[session!.idx]!)
       return buildVm({ ok: true })
     },
-    softKey(ch, base) {
+    softKey(ch, base, cursor) {
       const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
       // 键面校验：只收键面上的单字符（键面全量固定、与题无关——防泄底纪律）
       if (typeof ch !== 'string' || ch.length !== 1 || !SOFT_KEYS.has(ch)) return reject('软键盘没有这个键')
       if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法录入')
-      appendSoftKey(gate.prog, ch, base)
+      // 光标校验（fill-edit-ux 02 票）：越界 / 非整数按既有守卫拒绝路径处理，状态不变
+      if (cursorOutOfBounds(cursor, base, gate.prog.lastFill.length)) return reject('光标位置无效，无法录入')
+      softInsert(gate.prog, ch, base, cursor)
       return buildVm({ ok: true })
     },
-    softBackspace(base) {
+    softBackspace(base, cursor) {
       const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
       if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法删除')
       if ((base ?? gate.prog.lastFill) === '') return reject('还没有可删的字符')
-      softBackspace(gate.prog, base)
+      if (cursorOutOfBounds(cursor, base, gate.prog.lastFill.length)) return reject('光标位置无效，无法删除')
+      if (cursor === 0) return reject('光标前没有可删的字符')
+      softBackspace(gate.prog, base, cursor)
       return buildVm({ ok: true })
     },
     setFillMode(mode) {
