@@ -624,19 +624,21 @@ export function createEngine(deps: EngineDeps): Engine {
       setBuild(gate.prog, [], session!.queue[session!.idx]!)
       return buildVm({ ok: true })
     },
-    softKey(ch) {
+    softKey(ch, base) {
       const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
       // 键面校验：只收键面上的单字符（键面全量固定、与题无关——防泄底纪律）
       if (typeof ch !== 'string' || ch.length !== 1 || !SOFT_KEYS.has(ch)) return reject('软键盘没有这个键')
-      appendSoftKey(gate.prog, ch)
+      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法录入')
+      appendSoftKey(gate.prog, ch, base)
       return buildVm({ ok: true })
     },
-    softBackspace() {
+    softBackspace(base) {
       const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
-      if (gate.prog.lastFill === '') return reject('还没有可删的字符')
-      softBackspace(gate.prog)
+      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法删除')
+      if ((base ?? gate.prog.lastFill) === '') return reject('还没有可删的字符')
+      softBackspace(gate.prog, base)
       return buildVm({ ok: true })
     },
     setFillMode(mode) {

@@ -1291,6 +1291,26 @@ describe('第 3 步 · 软键盘与三式互斥切换器（soft-keyboard 02 票�
     expect(data.data.causes).toEqual({ 词性判错: 0, 考点判错: 0, 形式错: 1, 拼写错: 1 })
   })
 
+  it('按键以输入框现文为基础追加/删除（base 语义）：物理打字与软键盘并用不互吞', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    engine.softKey('c') // 纯按键流：基于会话草稿
+    const vm = engine.softKey('a', 'Xy') // base = 物理打字后的输入框现文：覆写过期草稿再追加
+    expect(vm.practice!.question!.steps[2].lastFill).toBe('Xya')
+    const cut = engine.softBackspace('Xya') // ⌫ 同语义：删现文末字符
+    expect(cut.practice!.question!.steps[2].lastFill).toBe('Xy')
+    // base 给空串：等价清稿再录入
+    expect(engine.softKey('z', '').practice!.question!.steps[2].lastFill).toBe('z')
+    expect(engine.softBackspace('').ok).toBe(false) // 现文为空无可删
+    // 拼装接管后软键编辑仍使块序列失效（base 不变式）
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more)
+    const after = engine.softKey('z', 'more')
+    expect(after.practice!.question!.steps[2].lastFill).toBe('morez')
+    expect(after.practice!.question!.steps[2].build!.built).toBe('')
+    expect(after.practice!.question!.steps[2].build!.canBackspace).toBe(false)
+  })
+
   it('守卫：不在第 3 步 / 键面外字符 / 空草稿退格 / 已解题，一律拒绝且状态不变', () => {
     const { engine } = entered(SOLO_BANK)
     engine.startPractice() // 第 1 步

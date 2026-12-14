@@ -342,17 +342,21 @@ export function setBuild(prog: QuestionProgress, seq: readonly number[], q: Ques
 
 /**
  * 软键盘草稿编辑（soft-keyboard 02 票）：末尾追加 / 末尾删除会话草稿 lastFill。
+ * base = 输入框现文（物理打字存活在 DOM，04 票单向同步语义）：给了就以它为准再追加/删除——
+ * 物理打字与按键并用不互吞（与 submitFill 同一「壳交现文、引擎为准」的信任模型）。
  * 软键盘一编辑，拼装块序列即失效（草稿不再对应块序列——spec 确定性规则）；
  * 之后点块经 setBuild 重新接管（setBuild 仍是拼装块序列的唯一写路径，此处只清空）。
  * 三方式读写同一草稿串：切换方式不丢草稿。
  */
-export function appendSoftKey(prog: QuestionProgress, ch: string): void {
+export function appendSoftKey(prog: QuestionProgress, ch: string, base?: string): void {
   prog.buildSeq = []
+  if (typeof base === 'string') prog.lastFill = base
   prog.lastFill += ch
 }
 
-export function softBackspace(prog: QuestionProgress): void {
+export function softBackspace(prog: QuestionProgress, base?: string): void {
   prog.buildSeq = []
+  if (typeof base === 'string') prog.lastFill = base
   prog.lastFill = prog.lastFill.slice(0, -1)
 }
 

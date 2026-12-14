@@ -393,17 +393,20 @@ try {
     (await page.locator('#p-body .sk.on, #p-body .sk.hl, #p-body .sk.picked, #p-body .sk[disabled]').count()) === 0,
   )
   await check(
-    '软键盘方式显示框只读、不抢焦点（焦点纪律）',
-    (await page.locator('#p-fill[readonly]').count()) === 1 &&
-      (await page.evaluate(() => document.activeElement?.id)) !== 'p-fill',
+    '软键盘方式输入框可编辑、刚进第 3 步焦点落在输入框（三式统一焦点纪律）',
+    (await page.locator('#p-fill[readonly]').count()) === 0 &&
+      (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
   )
-  // 逐键点错串 zzz：判错与打字同口径；错串保留、⌫ 可删改
-  for (let i = 0; i < 3; i++) await page.click('#p-body .sk[data-sk="z"]')
-  await check('逐键追加进只读显示框', (await page.inputValue('#p-fill')) === 'zzz')
+  // 物理打字与按键并用：先物理打一半再点软键——按键以输入框现文为基础追加（不吞已打的字）
+  await page.fill('#p-fill', 'z')
+  await page.click('#p-body .sk[data-sk="z"]')
+  await check('物理打字与软键盘并用（点键不吞已打的字）', (await page.inputValue('#p-fill')) === 'zz')
+  await page.click('#p-body .sk[data-sk="z"]') // 再点一键凑成错串 zzz
+  await check('逐键追加进输入框', (await page.inputValue('#p-fill')) === 'zzz')
   await page.click('#p-submit')
   await check('软键盘拼错进 wrong 归因（判错横幅，与打字同口径）', await page.isVisible('#p-body .banner.bad'))
   await check('判错后错串保留', (await page.inputValue('#p-fill')) === 'zzz')
-  await check('软键盘方式无「再试一次」（键盘即重试路径）、看解析出口在', !(await page.isVisible('#p-retry')))
+  await check('再试一次 / 看解析出口出现（三式统一）', (await page.isVisible('#p-retry')) && (await page.isVisible('#p-reveal')))
   await page.click('#p-body .sk-back') // ⌫ 删末字符（错串可删改）
   await check('⌫ 删末字符（错串可删改）', (await page.inputValue('#p-fill')) === 'zz')
 
