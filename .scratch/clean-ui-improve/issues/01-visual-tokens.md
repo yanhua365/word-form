@@ -4,11 +4,16 @@
 
 **Blocked by:** —
 
-**Status:** claimed
+**Status:** done
 
-- [ ] 弱化文字样式单一定义，全仓引用统一；grep 无游离的灰色小字 `font-size` 散值
-- [ ] 弹层确认 / 取消按钮主次样式统一且视觉可区分
-- [ ] `[hidden] { display: none }` 兜底纪律不破坏（见 CODING_STANDARDS UI 壳机制）
-- [ ] `typecheck` + `npm test` + `npm run test:smoke` 过；附首页 / 练习题卡 / 设置页 / 一个弹层的改前改后截图
+- [x] 弱化文字样式单一定义，全仓引用统一；grep 无游离的灰色小字 `font-size` 散值
+- [x] 弹层确认 / 取消按钮主次样式统一且视觉可区分
+- [x] `[hidden] { display: none }` 兜底纪律不破坏（见 CODING_STANDARDS UI 壳机制）
+- [x] `typecheck` + `npm test` + `npm run test:smoke` 过；附首页 / 练习题卡 / 设置页 / 一个弹层的改前改后截图
 
 ## Comments
+
+- 2026-12-14（实现）：定两级字阶 token——`--note-size: 13px`（说明注族：`.note`/`.sub`/`.pick-sub`/`.pick-empty`/`.sr-note`/`.err-log`/`.big-entry p`/`.bank-issues`/`.step3 p`）与 `--micro-size: 12px`（组件内微型元数据族：`.sub-tag`/`.pc-sub`/`.cnt`/`.sl-step`/`.sl-chev`/`.given`/`.wb-cnt`/`.wb-date`/`.tile .t-label`/`.dg-title`/`.cheat-mini-head`/footer），原 12/12.5/13.5/11.5px 散值全部收敛；标签胶囊（`.tag*`）属标签族不在此列。
+- 按钮主次：primary 实心主色 + hover 加深、次级描边 hover 只加深描边（不抢主色权重）、danger 红描边 hover 补底色；新增 `:focus-visible` 焦点环。`.icpt .note` 11.5px 覆盖未动（02 票随标记删除一并清）。
+- 改前截图 21 张（`.scratch/clean-ui-improve/screenshots/before/`，含拦截卡入镜）；`scripts/shoot.mjs` 沉淀为目检基建，`.gitignore` 盖住截图目录。
+- 验证：`typecheck` 过、`npm test` 322 过、`build` + `test:smoke` 202 通过 0 失败。
