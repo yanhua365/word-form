@@ -9,7 +9,7 @@ import type { MemoryStorage } from './helpers/doubles'
 /**
  * 13 票引擎接缝测试：首页与今日摘要。
  * 五块数字与当前档案数据一致（练习/测验后任意命令的 vm 即刷新）、当日无数据出空态行不出空仪表、
- * 空态行与大入口的题数跟随设置档位、出题说明卡的 N 值跟随近期练习设置、每日计数跨日清零且持久化。
+ * 空态行与大入口的题数跟随设置档位、每日计数跨日清零且持久化。
  * 只发命令、断言 vm 与注入 storage 的副作用；时间用可快进 clock（本地日历日构造，测试机时区不影响判定）。
  */
 
@@ -118,7 +118,7 @@ describe('今日摘要：空态与五块数字', () => {
     const { engine } = entered(steppingClock(DAY0).clock)
     const home = engine.openApp().home!
     expect(home.todayEmpty).toBe('今天还没练，来 10 题？')
-    expect(home.tiles.map((t) => t.label)).toEqual(['待重做', '当前范围 · 设置页可改', '本轮进度 · 一轮制'])
+    expect(home.tiles.map((t) => t.label)).toEqual(['待重做', '当前范围', '本轮进度'])
     expect(tileOf(engine.openApp(), '待重做')!.value).toBe('0')
     expect(tileOf(engine.openApp(), '当前范围')!.value).toBe('全部')
     expect(tileOf(engine.openApp(), '当前范围')!.unit).toBe('4 / 4')
@@ -194,9 +194,9 @@ describe('今日摘要：空态与五块数字', () => {
     engine.updateSettings({ pcount: 5 })
     vm = engine.openApp()
     expect(vm.home!.todayEmpty).toBe('今天还没练，来 5 题？')
-    expect(vm.home!.practiceEntry.note).toBe('5 题 · 一组十分钟内收尾')
+    expect(vm.home!.practiceEntry.note).toBe('5 题')
     expect(vm.home!.practiceEntry.action).toBe('开始练习')
-    expect(vm.home!.quizEntry.note).toBe('10 题 · 模拟真实考试')
+    expect(vm.home!.quizEntry.note).toBe('10 题')
     expect(vm.home!.quizEntry.action).toBe('开始测验')
   })
 })
@@ -242,21 +242,7 @@ describe('今日摘要：跨日与持久化', () => {
   })
 })
 
-describe('出题说明卡与首页杂项', () => {
-  it('说明卡两行与 07/09 行为一致：N 值跟随近期练习设置', () => {
-    const { engine } = entered(steppingClock(DAY0).clock)
-    let home = engine.openApp().home!
-    expect(home.algoPractice).toContain('本轮已做')
-    expect(home.algoPractice).toContain('上一轮末尾做过的题排到新轮靠后')
-    expect(home.algoQuiz).toContain('最近 3 次')
-    expect(home.algoQuiz).toContain('先出没练过的题、再退回练过但不在近期的题、最后才让近期原题进卷')
-    expect(home.algoQuiz).toContain('按范围内考频配比出卷')
-    engine.updateSettings({ recent: 5 })
-    home = engine.openApp().home!
-    expect(home.algoQuiz).toContain('最近 5 次')
-    expect(home.algoQuiz).not.toContain('最近 3 次')
-  })
-
+describe('首页杂项', () => {
   it('头部标签点名当前档案；未进入档案时 home 为 null；档案间摘要隔离', () => {
     const storage = memoryStorage()
     const engine = makeEngine(storage, steppingClock(DAY0).clock)

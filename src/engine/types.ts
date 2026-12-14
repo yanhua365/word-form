@@ -574,7 +574,7 @@ export interface HomeEntryVm {
   action: string
 }
 
-/** 首页视图模型：今日摘要 + 大小入口 + 出题说明；文案全部出自引擎，壳零派生计算 */
+/** 首页视图模型：今日摘要 + 大小入口；文案全部出自引擎，壳零派生计算 */
 export interface HomeVm {
   /** 头部标签（如「小林的主场」） */
   titleTag: string
@@ -584,10 +584,6 @@ export interface HomeVm {
   tiles: HomeTileVm[]
   practiceEntry: HomeEntryVm
   quizEntry: HomeEntryVm
-  /** 「出题怎么选」练习行（一轮制；与 07 票行为一致） */
-  algoPractice: string
-  /** 「出题怎么选」测验行（近期跟随；N = 设置值，与 09 票行为一致） */
-  algoQuiz: string
 }
 
 /**

@@ -150,8 +150,6 @@ function renderHome(vm: AppVm): void {
     $('home-title-tag').textContent = ''
     $('home-practice-note').textContent = ''
     $('home-quiz-note').textContent = ''
-    $('home-algo-practice').textContent = ''
-    $('home-algo-quiz').textContent = ''
     const wb = $('home-wb-badge')
     wb.textContent = ''
     wb.hidden = true
@@ -164,8 +162,6 @@ function renderHome(vm: AppVm): void {
   tiles.innerHTML = h.tiles.map(tileHtml).join('')
   $('home-practice-note').textContent = h.practiceEntry.note
   $('home-quiz-note').textContent = h.quizEntry.note
-  $('home-algo-practice').textContent = h.algoPractice
-  $('home-algo-quiz').textContent = h.algoQuiz
   // 错题本小入口 badge 与顶栏 tab badge 同源（vm.wrongbook.badge）
   const wb = $('home-wb-badge')
   const n = vm.wrongbook?.badge ?? 0
