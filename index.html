@@ -65,7 +65,6 @@
           </div>
         </div>
         <div class="temp-banner" id="p-temp-banner" hidden></div>
-        <div class="p-progress" id="p-progress"></div>
         <div id="p-body"></div>
       </section>
 
@@ -82,12 +81,12 @@
           <span id="q-answered"></span>
           <span class="tag wtag" id="q-lock"></span>
           <div class="sheet" id="q-sheet"></div>
+          <div class="quiz-submit" id="q-submitbox" hidden>
+            <span class="note" id="q-submit-note"></span>
+            <button class="btn primary" id="q-submit" disabled>交卷判分</button>
+          </div>
         </div>
         <div id="q-body"></div>
-        <div class="quiz-submit" id="q-submitbar" hidden>
-          <button class="btn primary" id="q-submit" disabled>交卷判分</button>
-          <span class="note" id="q-submit-note"></span>
-        </div>
       </section>
 
       <!-- 错题本（11 票；clean-ui-improve 05 票收敛复述）：待重做队列 + 按考点/按单词双维度；「只练这个考点」确认后以临时范围开组 -->

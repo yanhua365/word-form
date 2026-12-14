@@ -283,7 +283,7 @@ function hintHtml(hint: string): string {
 function wrongboxHtml(w: { attempt: string; type: string; rule: string }): string {
   return `<div class="banner bad">判错 · 错因：${esc(w.type)}</div>
   <div class="attr"><span class="at-tag">规则点名：</span>${esc(w.rule)}</div>
-  <div class="attr-row"><button class="btn mini" id="p-retry">再试一次</button>
+  <div class="attr-row"><button class="btn mini primary" id="p-retry">再试一次</button>
     <button class="btn mini" id="p-reveal">直接看解析（记为错）</button></div>`
 }
 
@@ -405,7 +405,7 @@ function explainHtml(q: PracticeQuestionVm): string {
   </div>`
 }
 
-function questionHtml(q: PracticeQuestionVm): string {
+function questionHtml(q: PracticeQuestionVm, progressLabel: string, sessionNote: string): string {
   const ctx: SentenceCtx = { parts: q.parts, given: q.given }
   // 句面两形态：普通挖空句 / 「标成分」开启的着色句（resolved 后着色句空格填正确形式）
   const sentence = q.marked
@@ -420,21 +420,32 @@ function questionHtml(q: PracticeQuestionVm): string {
           : `<li class="ghost"><span class="sr-dot">${s.step}</span></li>`,
     )
     .join('<li class="sr-arrow" aria-hidden="true">→</li>')
+  // 状态条一行（clean-ui-improve 08 票交互项 3）：组内序号 / 拦截数 / 步骤链 / 会话短注 + 标成分出口
   return `<article class="card q-card">
-    <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
-    <div class="mark-row">
+    <div class="q-status">
+      <span class="idx">${esc(progressLabel)}</span>
+      ${q.intercepts > 0 ? `<span class="tag wtag">拦截 ${q.intercepts}</span>` : ''}
+      <ol class="steprail">${rail}</ol>
+      <span class="note">${esc(sessionNote)}</span>
       <button type="button" class="btn mini" id="p-mark">${esc(q.markLabel)}</button>
     </div>
     ${sentence}
-    <ol class="steprail">${rail}</ol>
     ${q.steps.map((s) => stepHtml(s, ctx, q)).join('')}
     ${q.resolved && q.explain ? explainHtml(q) : ''}
   </article>`
 }
 
+/** 空态卡统一骨架（clean-ui-improve 08 票交互项 6）：标题 / 一句 / 主按钮三槽，缺槽不渲染；单一 class = .card.empty */
+function emptyCardHtml(parts: { title?: string; sub?: string; action?: string }): string {
+  return `<div class="card empty">
+    ${parts.title ? `<h3>${esc(parts.title)}</h3>` : ''}
+    ${parts.sub ? `<p class="sub">${esc(parts.sub)}</p>` : ''}
+    ${parts.action ? `<div class="next-row">${parts.action}</div>` : ''}
+  </div>`
+}
+
 function renderPractice(vm: AppVm): void {
   const body = $('p-body')
-  const progress = $('p-progress')
   const banner = $('p-temp-banner')
   const p = vm.practice
   // 临时范围横幅全程随会话（题面与组末小结都显示）；文案出自引擎
@@ -445,16 +456,14 @@ function renderPractice(vm: AppVm): void {
     banner.hidden = true
   }
   if (!p) {
-    progress.innerHTML = ''
     banner.hidden = true
-    body.innerHTML = `<div class="card empty">
-      <h3>开始一组练习</h3>
-      <div class="next-row"><button type="button" class="btn primary" id="p-start">开始练习</button></div>
-    </div>`
+    body.innerHTML = emptyCardHtml({
+      title: '开始一组练习',
+      action: '<button type="button" class="btn primary" id="p-start">开始练习</button>',
+    })
     return
   }
   if (p.summary) {
-    progress.innerHTML = ''
     body.innerHTML = `<div class="card done-card">
       <h3>${esc(p.summary.title)}</h3>
       <p class="sub">${esc(p.summary.line)}</p>
@@ -463,8 +472,7 @@ function renderPractice(vm: AppVm): void {
     return
   }
   const q = p.question!
-  progress.innerHTML = `${esc(p.progressLabel ?? '')}<span class="note">${esc(p.sessionNote)}</span>`
-  body.innerHTML = questionHtml(q)
+  body.innerHTML = questionHtml(q, p.progressLabel ?? '', p.sessionNote)
   // 拦截卡只在计数增长（错选刚发生）时滚动进视野——开着拦截卡切换标成分不跳视口
   const interceptJumped = q.intercepts > lastIntercepts && !q.resolved
   lastIntercepts = q.intercepts
@@ -596,10 +604,10 @@ function renderQuiz(vm: AppVm): void {
     quizPhase = phase
     const body = $('q-body')
     if (phase === 'empty') {
-      body.innerHTML = `<div class="card empty">
-        <h3>开始一张测验卷</h3>
-        <div class="next-row"><button type="button" class="btn primary" id="q-start">开始测验</button></div>
-      </div>`
+      body.innerHTML = emptyCardHtml({
+        title: '开始一张测验卷',
+        action: '<button type="button" class="btn primary" id="q-start">开始测验</button>',
+      })
     } else if (phase === 'answering') {
       body.innerHTML = q!.questions!.map(quizCardHtml).join('')
     } else {
@@ -609,13 +617,13 @@ function renderQuiz(vm: AppVm): void {
     // 复盘切换（toggleReviewItem）改 vm：结果卡无输入元素，直接按 vm 重画
     $('q-body').innerHTML = quizResultHtml(q!.result!)
   }
-  const submitbar = $('q-submitbar')
+  const submitbox = $('q-submitbox')
   if (phase === 'answering') {
     ;($('q-submit') as HTMLButtonElement).disabled = q!.canSubmit === false // 未答完禁交卷
     $('q-submit-note').textContent = q!.submitNote ?? ''
-    submitbar.hidden = false
+    submitbox.hidden = false
   } else {
-    submitbar.hidden = true
+    submitbox.hidden = true
   }
   syncQuizTimer()
 }
@@ -692,11 +700,11 @@ function renderWrongbook(vm: AppVm): void {
 
   const body = $('wb-body')
   if (!wb) {
-    body.innerHTML = '<div class="card empty"><p class="sub">先从选择页进入档案，再看这个档案的错题本。</p></div>'
+    body.innerHTML = emptyCardHtml({ sub: '先从选择页进入档案，再看这个档案的错题本。' })
     return
   }
   if (wb.emptyHint) {
-    body.innerHTML = `<div class="card empty"><h3>还没有错题</h3><p class="sub">${esc(wb.emptyHint)}</p></div>`
+    body.innerHTML = emptyCardHtml({ title: '还没有错题', sub: wb.emptyHint })
     return
   }
   const queueCard = `<div class="card" id="wb-queue">
@@ -749,7 +757,7 @@ function renderReport(vm: AppVm): void {
   const body = $('rep-body')
   const r = vm.report
   if (!r) {
-    body.innerHTML = '<div class="card empty"><p class="sub">先从选择页进入档案，再看这个档案的学情报告。</p></div>'
+    body.innerHTML = emptyCardHtml({ sub: '先从选择页进入档案，再看这个档案的学情报告。' })
     return
   }
   const pointsHtml =

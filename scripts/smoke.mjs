@@ -480,7 +480,7 @@ try {
   await page.keyboard.press('Escape')
   await check('Esc 关闭浮层回到解析', !(await page.isVisible('#cheat-modal')))
   await page.click('#p-next')
-  await check('推进到下一题', await page.isVisible('#p-body .q-meta:has-text("第 2 题")'))
+  await check('推进到下一题', await page.isVisible('#p-body .q-status:has-text("第 2 /")'))
 
   // 7.9 全流程要「答一题含拦截」：首题没拦到（首点恰为正确词性）就答下一题再试（最多四题）
   let practiceDone = 1 // 今日练动态计数：第 7 段已答完 1 题，重试每答一题 +1（8.8 首页断言按此核对）
