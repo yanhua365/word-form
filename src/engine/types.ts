@@ -163,8 +163,6 @@ export interface PracticeQuestionVm {
   parts: SentencePart[]
   /** 拦截计数（第 1/2 步错选次数） */
   intercepts: number
-  /** 步骤栏尾注（如「拦截 2 次 · 全链路对才算过关」） */
-  railNote: string
   /** 第 3 步当前输入方式（进题停在档案默认；切换器现值，soft-keyboard 02 票） */
   fillMode: FillMode
   /** 输入方式三档（切换器渲染数据源：档位 / 中文标签 / 现值态；档位与标签出自引擎，壳只渲染） */
@@ -187,8 +185,6 @@ export interface PracticeSummaryVm {
   flawed: number
   /** 小结一行文案（计数成文出自引擎，壳不拼装） */
   line: string
-  /** 小结附注（错题去向；临时范围组附「长期范围不变」） */
-  note: string
 }
 
 /** 练习会话视图：question 与 summary 互斥（组进行中 / 组末小结） */
@@ -199,7 +195,7 @@ export interface PracticeSessionVm {
   progressLabel: string | null
   /** 临时范围横幅（仅临时会话非 null；题面与组末小结全程携带） */
   tempScope: { point: string; banner: string } | null
-  /** 进度行说明文案（范围模式 + 本组题数；引擎成文） */
+  /** 进度行状态短注（模式名 + 进度，如「本轮进度 3 / 10」；规则说明不给——常驻说明纪律，clean-ui-improve 02 票） */
   sessionNote: string
 }
 
@@ -283,10 +279,6 @@ export interface QuizResultVm {
   durationLabel: string
   /** 结果主行文案（如「50 分 · 答对 2 / 4 题 · 用时 01:05」） */
   line: string
-  /** 结果说明（复盘形态说明 + 错题去向 + 测验只记对错） */
-  note: string
-  /** 相关速查 mini 的提示行文案（测验按卷解锁语义；复盘内每题 mini 共用） */
-  miniNote: string
   rows: QuizReviewRowVm[]
 }
 
@@ -447,26 +439,22 @@ export interface ReportVm {
   }
   /** 二、薄弱考点（正确率升序） */
   points: ReportPointVm[]
-  /** 正确率口径说明（教师可核） */
-  pointsNote: string
   pointsEmptyNote: string | null
   /** 三、错因分布（近 30 条记错） */
   causes: ReportCauseVm[]
-  causesNote: string
   causesEmptyNote: string | null
   /** 四、高频错词（与错题本「按单词」维度同源，取前 10） */
   words: WordRowVm[]
-  wordsNote: string
   wordsEmptyNote: string | null
   /** 五、待重做 */
-  redo: { countLabel: string; note: string }
+  redo: { countLabel: string }
   /** 备份与恢复（常驻报告页：上次备份时间 + 导出入口 + 导入确认文案） */
   backup: {
     /** 「上次备份：YYYY-MM-DD HH:mm」或未备份提示（含超 7 天的追补句） */
     lastLabel: string
     /** 未备份或距上次超过 7 天 → 提醒色 */
     stale: boolean
-    /** 备份内容与导入语义说明 */
+    /** 备份内容与导入语义说明（一句，clean-ui-improve 05 票） */
     hint: string
     /** 导入前的确认弹窗文案（确认后才覆盖当前档案的学习状态） */
     importConfirm: ConfirmSpec
@@ -541,7 +529,7 @@ export interface FillModeOptionVm {
 /** 设置页视图模型（07 票）：两层树 + 档位现值；文案全部出自引擎 */
 export interface SettingsVm {
   groups: ScopeGroupVm[]
-  /** 范围摘要行（如「当前范围：13 / 27 个考点 —— …」） */
+  /** 范围摘要行（如「当前范围：13 / 27 个考点」） */
   scopeSummary: string
   /** 空范围守卫提示；非空范围为 null */
   emptyWarning: string | null
@@ -582,7 +570,7 @@ export interface HomeEntryVm {
   action: string
 }
 
-/** 首页视图模型：今日摘要 + 大小入口 + 出题说明；文案全部出自引擎，壳零派生计算 */
+/** 首页视图模型：今日摘要 + 大小入口；文案全部出自引擎，壳零派生计算 */
 export interface HomeVm {
   /** 头部标签（如「小林的主场」） */
   titleTag: string
@@ -592,10 +580,6 @@ export interface HomeVm {
   tiles: HomeTileVm[]
   practiceEntry: HomeEntryVm
   quizEntry: HomeEntryVm
-  /** 「出题怎么选」练习行（一轮制；与 07 票行为一致） */
-  algoPractice: string
-  /** 「出题怎么选」测验行（近期跟随；N = 设置值，与 09 票行为一致） */
-  algoQuiz: string
 }
 
 /**

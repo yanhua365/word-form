@@ -196,7 +196,6 @@ describe('开始练习（startPractice）', () => {
       'parts',
       'post',
       'pre',
-      'railNote',
       'resolved',
       'stage',
       'steps',
@@ -254,7 +253,6 @@ describe('第 1 步 · 判词性', () => {
     expect(q.stage).toBe(1)
     expect(q.resolved).toBe(false)
     expect(q.intercepts).toBe(1)
-    expect(q.railNote).toContain('拦截 1 次')
     const s1 = q.steps[0]
     expect(s1.state).toBe('active')
     expect(s1.intercept).toEqual({ wrongPick: wrong, why: rec.icptWhy })
@@ -367,7 +365,6 @@ describe('第 2 步 · 选考点多选与宽容判对（02 票 point-multi）', 
     const q = vm.practice!.question!
     expect(q.stage).toBe(2) // 停在第 2 步
     expect(q.intercepts).toBe(2) // 按项记账：两个未标注项各一次
-    expect(q.railNote).toContain('拦截 2 次')
     const s2 = q.steps[1]
     expect(s2.hint).toBe(T3.pointHint)
     // 已选集合保留（可改选重交），错选项标 missed 但仍可点（取消重选）
@@ -503,7 +500,7 @@ describe('「标成分」开关（toggleMark · 主动求助，只标成分）',
     expect(engine.toggleMark().ok).toBe(false)
   })
 
-  it('开题默认关闭；开启后开关态与按钮文案切换、题面携带成分数组，并提示只标成分', () => {
+  it('开题默认关闭；开启后开关态与按钮文案切换、题面携带成分数组，并提示已标出', () => {
     const { engine } = entered(SOLO_BANK)
     const q0 = engine.startPractice().practice!.question!
     expect(q0.marked).toBe(false)
@@ -511,7 +508,7 @@ describe('「标成分」开关（toggleMark · 主动求助，只标成分）',
 
     const vm = engine.toggleMark()
     expect(vm.ok).toBe(true)
-    expect(vm.notice).toContain('只标成分')
+    expect(vm.notice).toBe('已标出句子成分')
     const q = vm.practice!.question!
     expect(q.marked).toBe(true)
     expect(q.markLabel).toBe('收起成分')
@@ -851,7 +848,7 @@ describe('展开重看与组推进（组末小结 / 再来一组）', () => {
     expect(vm.practice!.question).toBeNull()
     expect(vm.practice!.summary).toMatchObject({ total: 2, clean: 1, flawed: 1, line: '共 2 题：一次过关 1 题、记错 1 题' })
     expect(vm.practice!.summary!.title).toBe('这一组练完了') // 07 票：小结标题/附注入 vm（临时范围组会点名）
-    expect(vm.practice!.summary!.note).toContain('错题本')
+    expect('note' in vm.practice!.summary!).toBe(false) // 常驻说明纪律：组末规则复述退场（clean-ui-improve 02 票）
     expect(vm.practice!.progressLabel).toBeNull()
 
     // 再来一组：重开新组回到第 1 题
@@ -955,11 +952,11 @@ describe('解析组装（06 票：考点讲解时才点名 + 图解/线索分档
   })
 })
 
-describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
-  it('非作答态：提示为通用说明（按词性分组、与方法页同源）', () => {
+describe('速查表浮层提示（05 票：答题期间只有全表；clean-ui-improve 04 票压一句）', () => {
+  it('非作答态：提示为通用说明（按词性分组）', () => {
     const { engine } = entered()
     const vm = engine.selectProfile('p1')
-    expect(vm.cheatNote).toContain('方法页')
+    expect(vm.cheatNote).toBe('按词性分组')
     expect(vm.cheatNote).not.toContain('答题期间')
   })
 
@@ -967,8 +964,7 @@ describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
     const { engine } = entered(SOLO_BANK)
     engine.startPractice()
     const vm = engine.pickPos(wrongPosOf(T1)) // 停在第 1 步，仍在作答
-    expect(vm.cheatNote).toContain('全表')
-    expect(vm.cheatNote).toContain('答题期间')
+    expect(vm.cheatNote).toBe('作答期间只显示全表')
   })
 
   it('题目 resolved 后回落为通用提示；下一题开题又回到作答期提示', () => {
@@ -976,10 +972,10 @@ describe('速查表浮层提示（05 票：答题期间只有全表）', () => {
     const rec = toStage3(engine)
     engine.submitFill(rec.answer)
     const resolved = engine.toggleStepDetail(1)
-    expect(resolved.cheatNote).not.toContain('答题期间')
+    expect(resolved.cheatNote).not.toContain('作答期间')
     engine.nextQuestion() // 单题库 → 组末小结，无进行中题目
     const summary = engine.startPractice() // 再开一组，回到作答期
-    expect(summary.cheatNote).toContain('答题期间')
+    expect(summary.cheatNote).toContain('作答期间')
   })
 })
 

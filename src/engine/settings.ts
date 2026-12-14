@@ -136,8 +136,8 @@ export function settingsVm(settings: Settings, scopeTree: readonly ScopeGroup[])
   const total = allLeaves(scopeTree).length
   return {
     groups,
-    scopeSummary: `当前范围：${totalOn} / ${total} 个考点 —— 练习和测验都只在勾选的考点里出题`,
-    emptyWarning: totalOn === 0 ? '范围是空的：练习 / 测验都会提示先来勾选考点，不会静默空转' : null,
+    scopeSummary: `当前范围：${totalOn} / ${total} 个考点`,
+    emptyWarning: totalOn === 0 ? '范围是空的：练习 / 测验会先提示勾选考点' : null,
     pcount: settings.pcount,
     qcount: settings.qcount,
     recent: settings.recent,

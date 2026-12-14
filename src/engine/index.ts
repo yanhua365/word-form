@@ -252,7 +252,7 @@ export function createEngine(deps: EngineDeps): Engine {
       restoreConfirm: imported
         ? {
             title: '恢复内置题库？',
-            body: `将弃用导入的题库（${bank.questions.length} 题），回到应用内置题库（${seedBank.questions.length} 题）。档案、错题本、设置等学习状态不受影响；进行中的练习 / 测验进度会作废。`,
+            body: `将弃用导入的题库（${bank.questions.length} 题），回到内置题库；学习状态不受影响，进行中的练习 / 测验进度会作废。`,
             ok: '恢复内置题库',
           }
         : null,
@@ -298,10 +298,8 @@ export function createEngine(deps: EngineDeps): Engine {
         records && round && settings && currentRecord
           ? homeVm({ records, bank, settings, roundDone: round.done, now, name: currentRecord.name })
           : null,
-      // q6：答题期间速查表只有全表、绝无「本题相关」——浮层提示行说明这一点
-      cheatNote: answering
-        ? '答题期间打开的是全表，不做「本题相关」高亮——相关条目在做完该题后的解析里解锁'
-        : '按词性分组 · 与方法页同一份 · 做完的题在其解析里高亮相关条目',
+      // q6：答题期间速查表只有全表、绝无「本题相关」——浮层提示行说明这一点（clean-ui-improve 04 票压一句）
+      cheatNote: answering ? '作答期间只显示全表' : '按词性分组',
       cheatLocked: quizActive,
       cheatLabel: quizActive ? '速查表（测验中锁定）' : '速查表',
       settings: settings ? settingsVm(settings, bank.scope) : null,
@@ -408,7 +406,7 @@ export function createEngine(deps: EngineDeps): Engine {
       return buildVm({
         ok: true,
         nav: 'home',
-        notice: `欢迎回来，${record.name}！这是你的独立数据空间`,
+        notice: `欢迎回来，${record.name}`,
       })
     },
 
@@ -425,7 +423,7 @@ export function createEngine(deps: EngineDeps): Engine {
       commitProfile(next, { id, name: valid.name, sub: '', av: valid.av })
       return buildVm({
         ok: true,
-        notice: `已创建档案【${valid.name}】——回到选择页（或设置页）点击即可进入`,
+        notice: `已创建档案【${valid.name}】`,
         onboarding: firstEver ? ONBOARDING_PROMPT : undefined,
       })
     },
@@ -541,7 +539,7 @@ export function createEngine(deps: EngineDeps): Engine {
       prog.marked = !prog.marked
       return buildVm({
         ok: true,
-        notice: prog.marked ? '已标出句子成分：只标成分，不提示词性 / 考点 / 答案' : undefined,
+        notice: prog.marked ? '已标出句子成分' : undefined,
       })
     },
     pickPos(pos) {
@@ -701,8 +699,8 @@ export function createEngine(deps: EngineDeps): Engine {
       if (queue.length === 0) {
         return reject(
           records.redo.length === 0
-            ? '错题本还没有待重做的错题——练习和测验里记错的题会自动进队列'
-            : '今天的错题要过一晚才能重做——明天再来，隔天回忆才有效',
+            ? '错题本还没有待重做的错题'
+            : '今天的错题要过一晚才能重做——明天再来',
         )
       }
       session = {
@@ -720,7 +718,7 @@ export function createEngine(deps: EngineDeps): Engine {
       return buildVm({
         ok: true,
         nav: 'practice',
-        notice: '重做开始：优先出没做过的同考点变式题；全链路对才移出队列，再错回队列最前',
+        notice: '重做开始',
       })
     },
 
@@ -903,8 +901,7 @@ export function createEngine(deps: EngineDeps): Engine {
         )
       }
       pendingImport = { text, bank: parsed }
-      const warnNote =
-        warnings.length > 0 ? `，${warnings.length} 条形态提示（${BANK_SHAPE_NOTE}——不阻断，个人题库可自由增删，导入后题库卡会常驻提示）` : ''
+      const warnNote = warnings.length > 0 ? `，另有 ${warnings.length} 条形态提示（不阻断）` : ''
       return buildVm({
         ok: true,
         bankImport: {
@@ -914,7 +911,7 @@ export function createEngine(deps: EngineDeps): Engine {
           warningsLabel: null,
           confirm: {
             title: '导入这份题库？',
-            body: `校验通过：${parsed.questions.length} 题${warnNote}。导入后应用优先使用这份题库（重新打开仍在）；档案、错题本、设置等学习状态不受影响；进行中的练习 / 测验进度会作废。`,
+            body: `校验通过：${parsed.questions.length} 题${warnNote}。导入后优先使用这份题库，进行中的练习 / 测验进度会作废。`,
             ok: '导入题库',
           },
         },
@@ -933,7 +930,7 @@ export function createEngine(deps: EngineDeps): Engine {
       quiz = null
       return buildVm({
         ok: true,
-        notice: `已导入题库（${count} 题）——应用现在优先使用这份题库；「恢复内置题库」随时可退回`,
+        notice: `已导入题库（${count} 题）——现在优先使用这份题库`,
       })
     },
 

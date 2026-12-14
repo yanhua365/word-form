@@ -308,10 +308,10 @@ export function reportVm(input: ReportInput): ReportVm {
           ? `上次备份：${dateTime(backupMeta.lastAt)} ——已超过 ${STALE_DAYS} 天，建议再导出一份`
           : `上次备份：${dateTime(backupMeta.lastAt)}`,
     stale,
-    hint: 'JSON 备份包含设置、范围、错题本、待重做队列、本轮标记与统计；导入恢复只写当前档案（档案名与头像不变，其他档案不受影响）。',
+    hint: '备份含设置、范围、错题本与统计；导入恢复只写当前档案。',
     importConfirm: {
       title: '导入备份并覆盖当前档案？',
-      body: `将用这份备份覆盖【${name}】的学习状态：设置、范围、错题本、待重做队列、本轮标记与统计都会回到备份时的样子（档案名与头像不变，其他档案不受影响）。进行中的练习 / 测验进度会作废。`,
+      body: `将以备份时的状态覆盖【${name}】的学习记录，档案名与头像不变；进行中的练习 / 测验进度会作废。`,
       ok: '导入恢复',
     },
   }
@@ -319,17 +319,13 @@ export function reportVm(input: ReportInput): ReportVm {
   return {
     overview,
     points,
-    pointsNote: `按题去重：做过 = 练过的题与记错的题取并集，错过 = 错题本条目（历史记错，重做通过后仍保留）；正确率低于 ${Math.round(WEAK_LINE * 100)}% 标薄弱。`,
     pointsEmptyNote: points.length === 0 ? '还没有做过的题——先练一组，正确率才会出现' : null,
     causes,
-    causesNote: `统计最近 ${windowEntries.length} 条记错：每条按其最近一次错因计（一条可含多类），测验记错单列`,
     causesEmptyNote: windowEntries.length === 0 ? '还没有记错——练习与测验里记错的题会出现在这里' : null,
     words,
-    wordsNote: `与错题本「按单词列表」同源，取前 ${WORDS_TOP} 个`,
     wordsEmptyNote: words.length === 0 ? '还没有错词——记错的题会按单词聚在这里' : null,
     redo: {
       countLabel: `待重做 ${records.redo.length} 题`,
-      note: '错题自动进队、隔天（自然日）起可重做、变式优先；重做全链路对才移出，队列不受设置范围影响。',
     },
     backup,
   }
@@ -348,17 +344,17 @@ export function reportText(vm: ReportVm, name: string, now: number): string {
   L.push(`· ${vm.overview.accuracyLabel}`)
   L.push(`· ${vm.overview.wrongLabel} · ${vm.overview.redoLabel}`)
   L.push('')
-  L.push('二、薄弱考点（正确率从低到高；低于 60% 标【薄弱】）')
+  L.push('二、薄弱考点（正确率从低到高）')
   if (vm.points.length === 0) L.push('暂无——还没有做过的题')
   vm.points.forEach((p, i) => {
     L.push(`${i + 1}. ${p.point} —— ${p.accuracyLabel}（${p.attemptsLabel}）${p.weak ? '【薄弱】' : ''}`)
   })
-  L.push(`口径：${vm.pointsNote}`)
+  L.push(`口径：做过 = 练过的题与记错的题取并集；正确率低于 ${Math.round(WEAK_LINE * 100)}% 标【薄弱】`)
   L.push('')
   L.push('三、错因分布')
   if (vm.causes.length === 0) L.push('暂无——还没有记错')
   vm.causes.forEach((c) => L.push(`· ${c.label} ${c.count} 条 · 占 ${c.shareLabel}`))
-  L.push(`口径：${vm.causesNote}`)
+  L.push('口径：每条按其最近一次错因计（一条可含多类），测验记错单列')
   L.push('')
   L.push('四、高频错词（按错过次数从多到少）')
   if (vm.words.length === 0) L.push('暂无——还没有错词')
@@ -366,8 +362,8 @@ export function reportText(vm: ReportVm, name: string, now: number): string {
   L.push('')
   L.push('五、待重做')
   L.push(`· ${vm.redo.countLabel}`)
-  L.push(`· ${vm.redo.note}`)
+  L.push('· 错题自动进队、隔天可重做；全链路对才移出')
   L.push('')
-  L.push('——数字与错题本、练习记录同源；数据按档案隔离存于本机浏览器。')
+  L.push('——数据按档案隔离存于本机浏览器。')
   return L.join('\n')
 }

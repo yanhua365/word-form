@@ -309,8 +309,7 @@ try {
   await check('空态只有常驻三块（不出空仪表）', (await page.locator('#home-tiles .tile').count()) === 3)
   await check('空态不出今日练/正确率块', !(await page.isVisible('#home-tiles .tile .t-label:has-text("今日练")')))
   await check('头部标签点名档案', await page.isVisible('#home-title-tag:has-text("小林")'))
-  await check('出题说明卡练习行（一轮制）', await page.isVisible('#home-algo-practice:has-text("本轮已做")'))
-  await check('出题说明卡测验行（近期跟随，N=设置值）', await page.isVisible('#home-algo-quiz:has-text("最近 3 次")'))
+  await check('出题说明卡退场（clean-ui-improve 03 票）', (await page.locator('#home-algo-practice, .algo-row').count()) === 0)
   await check('练习大入口副注带题数', await page.isVisible('#home-practice-note:has-text("10 题")'))
   await check('测验大入口副注带题数', await page.isVisible('#home-quiz-note:has-text("10 题")'))
   await check('四个小入口齐备（方法/错题本/学情报告/设置）', (await page.locator('.home-small [data-view]').count()) === 4)
@@ -344,7 +343,7 @@ try {
     '标成分后出着色句与成分图例',
     (await page.isVisible('#p-body .sentence.parts')) && (await page.isVisible('#p-body .pc-legend')),
   )
-  await check('标成分 toast 说明只标成分', await page.isVisible('#toast:has-text("只标成分")'))
+  await check('标成分 toast 只说结果', await page.isVisible('#toast:has-text("已标出句子成分")'))
   await page.click('#p-mark')
   await check('收起成分回到普通挖空句', !(await page.isVisible('#p-body .sentence.parts')))
 
@@ -481,7 +480,7 @@ try {
   await page.keyboard.press('Escape')
   await check('Esc 关闭浮层回到解析', !(await page.isVisible('#cheat-modal')))
   await page.click('#p-next')
-  await check('推进到下一题', await page.isVisible('#p-body .q-meta:has-text("第 2 题")'))
+  await check('推进到下一题', await page.isVisible('#p-body .q-status:has-text("第 2 /")'))
 
   // 7.9 全流程要「答一题含拦截」：首题没拦到（首点恰为正确词性）就答下一题再试（最多四题）
   let practiceDone = 1 // 今日练动态计数：第 7 段已答完 1 题，重试每答一题 +1（8.8 首页断言按此核对）
@@ -681,10 +680,12 @@ try {
   check('导出成功提示出现', await page.isVisible('#toast:has-text("JSON 备份")'))
   await page.click('#rep-export-txt')
   check('文本报告导出提示出现', await page.isVisible('#toast:has-text("文本报告")'))
-  // 题库导出（05 票）：入口在备份区旁，同一 vm.file → 下载机制；导出题库不刷新备份提醒
+  // 题库导出（clean-ui-improve 05 票入口移设置页）：同一 vm.file → 下载机制；导出题库不刷新备份提醒
   const backupLabelBefore = await page.textContent('#rep-backup .rep-backup')
-  await page.click('#rep-export-bank')
+  await page.click('[data-view="view-settings"]')
+  await page.click('#bank-export-json')
   check('题库导出提示出现', await page.isVisible('#toast:has-text("题库 JSON")'))
+  await page.click('[data-view="view-report"]')
   check(
     '导出题库后备份提醒原样不动（不当作备份）',
     (await page.textContent('#rep-backup .rep-backup')) === backupLabelBefore,
@@ -702,35 +703,35 @@ try {
   check('旧备份无输入方式键回落软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
 
   // 8.95 题库导入（06 票）：导入即校验的两条路径 + 打开应用优先加载 + 恢复内置。
-  // （排在 8.9 之后：同一报告页题库卡；本节以「恢复内置」收尾，净效果回到内置题库）
-  await page.click('[data-view="view-report"]')
+  // （排在 8.9 之后；clean-ui-improve 05 票起题库卡在设置页——本节以「恢复内置」收尾，净效果回到内置题库）
+  await page.click('[data-view="view-settings"]')
   // 失败路径：结构性阻断 → 校验报告视图呈现、不过不落库
-  await page.setInputFiles('#rep-import-bank-file', badBankPath)
+  await page.setInputFiles('#bank-import-file', badBankPath)
   // 文件读取是异步的（file.text()）：等校验报告出现而不是立即断言
   await page.waitForSelector('#bank-import-report', { state: 'visible', timeout: 3000 })
   check('坏题库：校验报告出现（不过不落库）', await page.isVisible('#bank-import-report:has-text("校验未过")'))
   check('坏题库：报告点名具体阻断问题', await page.isVisible('#bank-import-report:has-text("范围树缺少规格组")'))
-  check('坏题库：来源行仍为内置题库', await page.isVisible('#rep-bank .bank-source:has-text("内置题库 · 50 题")'))
+  check('坏题库：来源行仍为内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 50 题")'))
   // 成功路径：题级全过（bank 级只提示）→ 确认框 → 落库生效
-  await page.setInputFiles('#rep-import-bank-file', goodBankPath)
+  await page.setInputFiles('#bank-import-file', goodBankPath)
   await page.waitForSelector('#confirm-modal #cf-title:has-text("导入这份题库")', { state: 'visible', timeout: 3000 })
   check('好题库：校验通过才出确认框（文案带形态提示口径）', await page.isVisible('#confirm-modal #cf-body:has-text("形态提示")'))
   await page.click('#cf-ok')
   check('导入成功提示出现', await page.isVisible('#toast:has-text("已导入题库")'))
-  check('来源行切换为导入的题库', await page.isVisible('#rep-bank .bank-source:has-text("导入的题库 · 2 题")'))
-  check('bank 级形态提示常驻题库卡（不阻断）', await page.isVisible('#rep-bank .note:has-text("形态提示")'))
+  check('来源行切换为导入的题库', await page.isVisible('#set-bank .bank-source:has-text("导入的题库 · 2 题")'))
+  check('bank 级形态提示常驻题库卡（不阻断）', await page.isVisible('#set-bank .note:has-text("形态提示")'))
   // 重开应用：优先加载导入的题库
   await page.reload({ waitUntil: 'load' })
   await page.click('.profile-card:has-text("小林")')
-  await page.click('[data-view="view-report"]')
-  check('重新打开优先加载导入的题库', await page.isVisible('#rep-bank .bank-source:has-text("导入的题库 · 2 题")'))
+  await page.click('[data-view="view-settings"]')
+  check('重新打开优先加载导入的题库', await page.isVisible('#set-bank .bank-source:has-text("导入的题库 · 2 题")'))
   // 恢复内置题库（同样先确认）
-  await page.click('#rep-restore-bank')
+  await page.click('#bank-restore')
   await page.waitForSelector('#confirm-modal #cf-title:has-text("恢复内置题库")', { state: 'visible', timeout: 3000 })
   await page.click('#cf-ok')
   check('恢复内置成功提示', await page.isVisible('#toast:has-text("已恢复内置题库")'))
-  check('来源行回到内置题库', await page.isVisible('#rep-bank .bank-source:has-text("内置题库 · 50 题")'))
-  check('恢复入口随内置生效消失', !(await page.isVisible('#rep-restore-bank')))
+  check('来源行回到内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 50 题")'))
+  check('恢复入口随内置生效消失', !(await page.isVisible('#bank-restore')))
 
   // 8.10 方法页（15 票）：三要素齐；速查表与浮层同源同渲染（同一数据、同一渲染函数）。
   // （排在 8.9 之后：方法页无档案数据依赖，与导入恢复互不影响）
@@ -744,7 +745,7 @@ try {
   )
   await check('例题空格展示正确形式（讲解形态）', await page.isVisible('#method-example .pc-blank b:has-text("beautiful")'))
   await check('例题三步走查齐（判词性/定考点/定形式）', (await page.locator('#method-example .demo-steps li').count()) === 3)
-  await check('例题注明拦截卡就是这张图的形态', await page.isVisible('#method-example .note:has-text("拦截卡")'))
+  await check('例题跨页导览尾注退场（clean-ui-improve 04 票）', (await page.locator('#method-example .note').count()) === 0)
   await page.click('#btn-cheat-method')
   await check('方法页按钮打开同一速查浮层', await page.isVisible('#cheat-modal .cheat-g'))
   await check(

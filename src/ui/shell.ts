@@ -104,7 +104,7 @@ function renderPick(vm: AppVm): void {
   $('pick-grid').innerHTML = vm.profiles
     .map(
       (p) => `<button class="profile-card" data-id="${p.id}">${avatarHtml(p, 'lg')}
-        <b>${esc(p.name)}</b><span class="pc-sub">${esc(p.sub)} · 独立数据</span></button>`,
+        <b>${esc(p.name)}</b></button>`,
     )
     .join('')
   const empty = $('pick-empty')
@@ -123,7 +123,7 @@ function renderProfileRows(vm: AppVm): void {
     .map((p) => {
       const isCurrent = vm.current?.id === p.id
       return `<div class="profile-row">${avatarHtml(p)}
-        <span class="pr-info"><b>${esc(p.name)}</b> <span class="note">${esc(p.sub)} · 错题本与记录独立</span></span>
+        <span class="pr-info"><b>${esc(p.name)}</b></span>
         ${isCurrent ? '<span class="tag oktag">当前档案</span>' : ''}
         <button class="btn mini pm-rename" data-id="${p.id}">改名</button>
         <button class="btn mini danger pm-del" data-id="${p.id}">删除</button></div>`
@@ -150,8 +150,6 @@ function renderHome(vm: AppVm): void {
     $('home-title-tag').textContent = ''
     $('home-practice-note').textContent = ''
     $('home-quiz-note').textContent = ''
-    $('home-algo-practice').textContent = ''
-    $('home-algo-quiz').textContent = ''
     const wb = $('home-wb-badge')
     wb.textContent = ''
     wb.hidden = true
@@ -164,8 +162,6 @@ function renderHome(vm: AppVm): void {
   tiles.innerHTML = h.tiles.map(tileHtml).join('')
   $('home-practice-note').textContent = h.practiceEntry.note
   $('home-quiz-note').textContent = h.quizEntry.note
-  $('home-algo-practice').textContent = h.algoPractice
-  $('home-algo-quiz').textContent = h.algoQuiz
   // 错题本小入口 badge 与顶栏 tab badge 同源（vm.wrongbook.badge）
   const wb = $('home-wb-badge')
   const n = vm.wrongbook?.badge ?? 0
@@ -204,13 +200,16 @@ function renderSettings(vm: AppVm): void {
     $('scope-summary').textContent = ''
     $('scope-empty').hidden = true
     $('scope-tree').innerHTML = '<p class="sub">先从选择页进入档案，再设置范围与题数。</p>'
+    $('bank-body').innerHTML = ''
     return
   }
   recent.disabled = false
   $('set-pcount').innerHTML = segHtml(PRACTICE_COUNT_OPTIONS, s.pcount)
   $('set-qcount').innerHTML = segHtml(QUIZ_COUNT_OPTIONS, s.qcount)
   $('set-pcount-note').textContent = `默认 ${PRACTICE_COUNT_DEFAULT} 题 · 一组十分钟内收尾`
-  $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题 · 测验成绩可对照中考量感`
+  $('set-qcount-note').textContent = `默认 ${QUIZ_COUNT_DEFAULT} 题`
+  // 题库卡（clean-ui-improve 05 票移入设置页）：维护功能归设置，报告页只留备份恢复
+  $('bank-body').innerHTML = vm.bank ? bankCardHtml(vm.bank, vm.bankImport) : ''
   // 第 3 步输入方式（soft-keyboard 01 票）：三档现值与注文案全出自 vm，壳只渲染
   $('set-fillmode').innerHTML = s.fillModes
     .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-mode="${f.mode}">${esc(f.label)}</button>`)
@@ -268,13 +267,12 @@ interface SentenceCtx {
 function interceptHtml(i: { wrongPick: string; why: string }, ctx: SentenceCtx): string {
   // why 是题库作者书写的 HTML（<b> 强调等，沿原型按原样呈现；壳不重组题库内容）
   return `<div class="icpt">
-    <div class="icpt-head"><span class="hint-tag">拦截 · 成分着色</span>
+    <div class="icpt-head"><span class="hint-tag">拦截</span>
       <span>「${esc(i.wrongPick)}」不对——看成分，再选一次</span>
       <button type="button" class="btn mini" data-cheat>查全表</button></div>
     ${partsSentenceHtml(ctx.parts, { given: ctx.given })}
     ${partsLegendHtml(ctx.parts)}
     <p class="icpt-why"><b>判定依据：</b>${i.why}</p>
-    <span class="note">依据只说到成分位置为止，「成分 → 词性」这一跳留给你自己完成；这次错选已经记档，乱选骗提示占不到便宜。</span>
   </div>`
 }
 
@@ -283,9 +281,9 @@ function hintHtml(hint: string): string {
 }
 
 function wrongboxHtml(w: { attempt: string; type: string; rule: string }): string {
-  return `<div class="banner bad">判错 · 错因：${esc(w.type)}<span class="w">判分与考试一致，本题先按错记录</span></div>
+  return `<div class="banner bad">判错 · 错因：${esc(w.type)}</div>
   <div class="attr"><span class="at-tag">规则点名：</span>${esc(w.rule)}</div>
-  <div class="attr-row"><button class="btn mini" id="p-retry">再试一次</button>
+  <div class="attr-row"><button class="btn mini primary" id="p-retry">再试一次</button>
     <button class="btn mini" id="p-reveal">直接看解析（记为错）</button></div>`
 }
 
@@ -308,7 +306,7 @@ function buildTileHtml(t: BuildTileVm, i: number): string {
 function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
   return `<div class="mode-row"><span class="seg" id="p-fillmode">${q.fillModes
     .map((f) => `<button type="button" class="seg-btn${f.on ? ' on' : ''}" data-fillmode="${f.mode}">${esc(f.label)}</button>`)
-    .join('')}</span><span class="note">一次只渲染一种方式，切换即记住为默认</span></div>`
+    .join('')}</span></div>`
 }
 
 /**
@@ -333,8 +331,7 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
       ? `<div class="chiprow">${s.picks!.map((p) => pickHtml(p, 'pos')).join('')}</div>${s.intercept ? interceptHtml(s.intercept, ctx) : ''}`
       : s.step === 2
         ? `<div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>${s.hint ? hintHtml(s.hint) : ''}`
-        : `<div class="fillrow"><input class="fill" value="${esc(s.lastFill ?? '')}" disabled readonly>
-            <span class="note">判分与考试一致，其余差异判错</span></div>${s.fillWrong ? wrongboxHtml(s.fillWrong) : ''}`
+        : `<div class="fillrow"><input class="fill" value="${esc(s.lastFill ?? '')}" disabled readonly></div>${s.fillWrong ? wrongboxHtml(s.fillWrong) : ''}`
   if (s.state === 'active') {
     const label = `第 ${s.step} 步 · ${s.name}`
     if (s.step === 1) {
@@ -346,11 +343,10 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
     }
     if (s.step === 2) {
       return `<div class="step-panel unfold">
-        <div class="step-label">${label} <span class="hint-where">—— 可点选多项，按「确定」提交判分</span></div>
+        <div class="step-label">${label}</div>
         <div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>
         <div class="fillrow point-confirm">
           <button type="button" class="btn primary" id="p-confirm">确定</button>
-          <span class="note">空格里叠加了几种变化就选几项——只要不含没参与变化的选项就算对</span>
         </div>
         ${s.hint ? hintHtml(s.hint) : ''}
       </div>`
@@ -359,8 +355,7 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
     // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）
     const mode = q.fillMode
     const fillRow = `<div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
-        <button type="button" class="btn primary" id="p-submit">提交答案</button>
-        <span class="note">判分与考试一致：忽略首尾空格与大小写，其余差异判错</span></div>`
+        <button type="button" class="btn primary" id="p-submit">提交答案</button></div>`
     const modeBody =
       mode === 'soft'
         ? softKeyboardHtml()
@@ -370,12 +365,11 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
               <div class="build-ops">
                 <button type="button" class="btn mini" id="p-back"${s.build!.canBackspace ? '' : ' disabled'}>⌫ 退格</button>
                 <button type="button" class="btn mini" id="p-clear"${s.build!.canBackspace ? '' : ' disabled'}>清空</button>
-                <span class="note">点块拼答案（所给词原形也在块里），输入框也可直接编辑</span>
               </div>
             </div>`
           : '' // 打字：只有输入框（物理打字归「打字」方式）
     return `<div class="step-panel unfold">
-      <div class="step-label">${label} <span class="hint-where">—— 注意拼写规则：变 y 为 i、双写、不规则变化</span></div>
+      <div class="step-label">${label}</div>
       ${fillModeSwitcherHtml(q)}
       ${fillRow}
       ${modeBody}
@@ -401,18 +395,17 @@ function explainHtml(q: PracticeQuestionVm): string {
   return `<div class="banner ${bannerCls}">${esc(e.banner)}</div>
   <div class="explain">
     <div class="explain-head"><b>解析</b><span class="tag kp">${esc(e.point)}</span>
-      <span class="tag ${e.diagram ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span>
-      <span class="note">考点：做题时藏、讲解时留</span></div>
+      <span class="tag ${e.diagram ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span></div>
     ${e.diagram ? diagramHtml(e.diagram) : ''}
     ${cluesListHtml(e.clues)}
     ${cheatMiniHtml(e.cheatRefs, CHEAT)}
-    <div class="err-log">本次错因记录：<b>${esc(e.causeLine)}</b>（练习按步骤记错因；测验只记对错）</div>
+    <div class="err-log">本次错因记录：<b>${esc(e.causeLine)}</b></div>
     <div class="next-row"><button type="button" class="btn primary" id="p-next">${esc(q.nextLabel ?? '下一题')}</button>
-      ${cheatBtnHtml('打开速查表（全表）')}</div>
+      ${cheatBtnHtml('打开速查表')}</div>
   </div>`
 }
 
-function questionHtml(q: PracticeQuestionVm): string {
+function questionHtml(q: PracticeQuestionVm, progressLabel: string, sessionNote: string): string {
   const ctx: SentenceCtx = { parts: q.parts, given: q.given }
   // 句面两形态：普通挖空句 / 「标成分」开启的着色句（resolved 后着色句空格填正确形式）
   const sentence = q.marked
@@ -427,22 +420,32 @@ function questionHtml(q: PracticeQuestionVm): string {
           : `<li class="ghost"><span class="sr-dot">${s.step}</span></li>`,
     )
     .join('<li class="sr-arrow" aria-hidden="true">→</li>')
+  // 状态条一行（clean-ui-improve 08 票交互项 3）：组内序号 / 拦截数 / 步骤链 / 会话短注 + 标成分出口
   return `<article class="card q-card">
-    <div class="q-meta"><span class="idx">第 ${q.no} 题</span><span class="tag neutral">练习 · 三步引导 · 每步拦截</span></div>
-    <div class="mark-row">
+    <div class="q-status">
+      <span class="idx">${esc(progressLabel)}</span>
+      ${q.intercepts > 0 ? `<span class="tag wtag">拦截 ${q.intercepts}</span>` : ''}
+      <ol class="steprail">${rail}</ol>
+      <span class="note">${esc(sessionNote)}</span>
       <button type="button" class="btn mini" id="p-mark">${esc(q.markLabel)}</button>
-      <span class="note">主动求助：只在原句上标成分（空格也标成分位置），不含词性 / 考点 / 答案</span>
     </div>
     ${sentence}
-    <ol class="steprail">${rail}<li class="sr-note">${esc(q.railNote)}</li></ol>
     ${q.steps.map((s) => stepHtml(s, ctx, q)).join('')}
     ${q.resolved && q.explain ? explainHtml(q) : ''}
   </article>`
 }
 
+/** 空态卡统一骨架（clean-ui-improve 08 票交互项 6）：标题 / 一句 / 主按钮三槽，缺槽不渲染；单一 class = .card.empty */
+function emptyCardHtml(parts: { title?: string; sub?: string; action?: string }): string {
+  return `<div class="card empty">
+    ${parts.title ? `<h3>${esc(parts.title)}</h3>` : ''}
+    ${parts.sub ? `<p class="sub">${esc(parts.sub)}</p>` : ''}
+    ${parts.action ? `<div class="next-row">${parts.action}</div>` : ''}
+  </div>`
+}
+
 function renderPractice(vm: AppVm): void {
   const body = $('p-body')
-  const progress = $('p-progress')
   const banner = $('p-temp-banner')
   const p = vm.practice
   // 临时范围横幅全程随会话（题面与组末小结都显示）；文案出自引擎
@@ -453,27 +456,23 @@ function renderPractice(vm: AppVm): void {
     banner.hidden = true
   }
   if (!p) {
-    progress.innerHTML = ''
     banner.hidden = true
-    body.innerHTML = `<div class="card empty">
-      <h3>开始一组练习</h3>
-      <p class="sub">三步作答：判词性 → 选考点 → 填形式。范围内随机抽题、本轮内不重复；错题自动进错题本与待重做队列。</p>
-      <div class="next-row"><button type="button" class="btn primary" id="p-start">开始练习</button></div>
-    </div>`
+    body.innerHTML = emptyCardHtml({
+      title: '开始一组练习',
+      action: '<button type="button" class="btn primary" id="p-start">开始练习</button>',
+    })
     return
   }
   if (p.summary) {
-    progress.innerHTML = ''
     body.innerHTML = `<div class="card done-card">
       <h3>${esc(p.summary.title)}</h3>
-      <p class="sub">${esc(p.summary.line)}。${esc(p.summary.note)}</p>
+      <p class="sub">${esc(p.summary.line)}</p>
       <div class="next-row"><button type="button" class="btn primary" id="p-again">再来一组</button></div>
     </div>`
     return
   }
   const q = p.question!
-  progress.innerHTML = `${esc(p.progressLabel ?? '')}<span class="note">${esc(p.sessionNote)}</span>`
-  body.innerHTML = questionHtml(q)
+  body.innerHTML = questionHtml(q, p.progressLabel ?? '', p.sessionNote)
   // 拦截卡只在计数增长（错选刚发生）时滚动进视野——开着拦截卡切换标成分不跳视口
   const interceptJumped = q.intercepts > lastIntercepts && !q.resolved
   lastIntercepts = q.intercepts
@@ -535,8 +534,7 @@ let quizPhase: 'none' | 'empty' | 'answering' | 'result' = 'none'
 
 function quizCardHtml(q: QuizQuestionVm): string {
   return `<article class="card quiz-card">
-    <div class="q-meta"><span class="idx">第 ${q.no} 题</span>
-      <span class="tag neutral">测验 · 连续作答 · 不判步骤</span></div>
+    <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
     <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (${esc(q.given)}) ${esc(q.post)}</div>
   </article>`
 }
@@ -553,17 +551,16 @@ function quizResultHtml(r: QuizResultVm): string {
         ${row.errTag ? `<span class="err-tag">${esc(row.errTag)}</span>` : ''}
         <span class="chev">${esc(row.chevLabel)}</span>
       </button>
-      <div class="rv-detail" ${row.expanded ? '' : 'hidden'}>${reviewDetailHtml(row, CHEAT, r.miniNote)}</div>
+      <div class="rv-detail" ${row.expanded ? '' : 'hidden'}>${reviewDetailHtml(row, CHEAT)}</div>
     </div>`,
     )
     .join('')
   return `<div class="card">
     <div class="hero"><div class="hero-num">${r.score}</div><div class="hero-side">${esc(r.line)}</div></div>
-    <p class="sub" style="margin:0 0 10px">${esc(r.note)}</p>
     ${rows}
     <div class="next-row"><button type="button" class="btn primary" id="q-again">重新测验</button>
       <button type="button" class="btn" id="q-tobook">去看错题本</button>
-      ${cheatBtnHtml('打开速查表（交卷后解锁）')}</div>
+      ${cheatBtnHtml('打开速查表')}</div>
   </div>`
 }
 
@@ -607,11 +604,10 @@ function renderQuiz(vm: AppVm): void {
     quizPhase = phase
     const body = $('q-body')
     if (phase === 'empty') {
-      body.innerHTML = `<div class="card empty">
-        <h3>开始一张测验卷</h3>
-        <p class="sub">模拟真实考试：连续作答、无提示、不判步骤。范围内按考频配比出卷；交卷统一判分（与练习同口径），只记对 / 错进错题本。进行中速查表锁定、计时自控。</p>
-        <div class="next-row"><button type="button" class="btn primary" id="q-start">开始测验</button></div>
-      </div>`
+      body.innerHTML = emptyCardHtml({
+        title: '开始一张测验卷',
+        action: '<button type="button" class="btn primary" id="q-start">开始测验</button>',
+      })
     } else if (phase === 'answering') {
       body.innerHTML = q!.questions!.map(quizCardHtml).join('')
     } else {
@@ -621,13 +617,13 @@ function renderQuiz(vm: AppVm): void {
     // 复盘切换（toggleReviewItem）改 vm：结果卡无输入元素，直接按 vm 重画
     $('q-body').innerHTML = quizResultHtml(q!.result!)
   }
-  const submitbar = $('q-submitbar')
+  const submitbox = $('q-submitbox')
   if (phase === 'answering') {
     ;($('q-submit') as HTMLButtonElement).disabled = q!.canSubmit === false // 未答完禁交卷
     $('q-submit-note').textContent = q!.submitNote ?? ''
-    submitbar.hidden = false
+    submitbox.hidden = false
   } else {
-    submitbar.hidden = true
+    submitbox.hidden = true
   }
   syncQuizTimer()
 }
@@ -704,21 +700,20 @@ function renderWrongbook(vm: AppVm): void {
 
   const body = $('wb-body')
   if (!wb) {
-    body.innerHTML = '<div class="card empty"><p class="sub">先从选择页进入档案，再看这个档案的错题本。</p></div>'
+    body.innerHTML = emptyCardHtml({ sub: '先从选择页进入档案，再看这个档案的错题本。' })
     return
   }
   if (wb.emptyHint) {
-    body.innerHTML = `<div class="card empty"><h3>还没有错题</h3><p class="sub">${esc(wb.emptyHint)}</p></div>`
+    body.innerHTML = emptyCardHtml({ title: '还没有错题', sub: wb.emptyHint })
     return
   }
   const queueCard = `<div class="card" id="wb-queue">
-    <h3>${esc(wb.queueTitle)}<span class="sub-tag">重做优先出没做过的同考点变式题；再错回队列最前</span></h3>
+    <h3>${esc(wb.queueTitle)}</h3>
     ${wb.redoGateNote ? `<p class="wb-gate">${esc(wb.redoGateNote)}</p>` : ''}
     ${wb.queueEmptyNote ? `<p class="sub">${esc(wb.queueEmptyNote)}</p>` : ''}
     ${wb.queue.map(wbQueueRowHtml).join('')}
   </div>`
-  const pointView = `${wb.groups.map(wbGroupHtml).join('')}
-    <p class="note wb-foot">分组按错题数排序，最薄弱的考点排最上面；「只练这个考点」先确认再以临时范围进入练习——不改设置页的长期范围，重做也不受范围影响。</p>`
+  const pointView = `${wb.groups.map(wbGroupHtml).join('')}`
   const wordView = `<div class="card"><table class="wb-table">
     <thead><tr><th>单词</th><th>错过</th><th>考点</th><th>最近错因</th><th>最后错于</th></tr></thead>
     <tbody>${wb.words.map(wbWordRowHtml).join('')}</tbody></table></div>`
@@ -740,16 +735,15 @@ function bankImportReportHtml(r: BankImportVm): string {
   </div>`
 }
 
-/** 报告页题库卡（06 票）：来源行 + 导入入口 + 恢复出口 + 导入校验报告 */
+/** 设置页题库卡（06 票；clean-ui-improve 05 票移入设置页）：来源行 + 导入入口 + 恢复出口 + 导入校验报告 */
 function bankCardHtml(b: BankVm, report: BankImportVm | null): string {
   return `<p class="bank-source">${esc(b.sourceLabel)}</p>
     ${b.warningsNote ? `<p class="note">${esc(b.warningsNote)}</p>` : ''}
-    <p class="note">导入即校验：题目标注（副考点口径、可拼出、parts 拼回等）必须全过，不过不落库；题数 / 配比 / 叶子覆盖只提示不阻断。导入的题库对全部档案生效，档案、错题本、设置不受影响。</p>
     <div class="next-row">
-      <button type="button" class="btn" id="rep-export-bank">导出题库 JSON</button>
-      <label class="btn" for="rep-import-bank-file">导入题库…</label>
-      <input type="file" id="rep-import-bank-file" accept="application/json,.json" hidden />
-      ${b.restoreConfirm ? '<button type="button" class="btn" id="rep-restore-bank">恢复内置题库</button>' : ''}
+      <button type="button" class="btn" id="bank-export-json">导出题库 JSON</button>
+      <label class="btn" for="bank-import-file">导入题库…</label>
+      <input type="file" id="bank-import-file" accept="application/json,.json" hidden />
+      ${b.restoreConfirm ? '<button type="button" class="btn" id="bank-restore">恢复内置题库</button>' : ''}
     </div>
     ${report && report.blockers.length > 0 ? bankImportReportHtml(report) : ''}`
 }
@@ -763,7 +757,7 @@ function renderReport(vm: AppVm): void {
   const body = $('rep-body')
   const r = vm.report
   if (!r) {
-    body.innerHTML = '<div class="card empty"><p class="sub">先从选择页进入档案，再看这个档案的学情报告。</p></div>'
+    body.innerHTML = emptyCardHtml({ sub: '先从选择页进入档案，再看这个档案的学情报告。' })
     return
   }
   const pointsHtml =
@@ -775,12 +769,11 @@ function renderReport(vm: AppVm): void {
         <b class="${p.weak ? 'bad' : 'ok'}">${esc(p.accuracyLabel)}</b><span class="note">${esc(p.attemptsLabel)}</span>
         ${p.weak ? '<span class="tag wtag">薄弱</span>' : ''}</div>`,
           )
-          .join('')}</div>
-      <p class="note">${esc(r.pointsNote)}</p>`
+          .join('')}</div>`
   const causesHtml =
     r.causes.length === 0
       ? `<p class="sub">${esc(r.causesEmptyNote ?? '')}</p>`
-      : `<div class="rep-rows">${r.causes.map(repCauseRowHtml).join('')}</div><p class="note">${esc(r.causesNote)}</p>`
+      : `<div class="rep-rows">${r.causes.map(repCauseRowHtml).join('')}</div>`
   const wordsHtml =
     r.words.length === 0
       ? `<p class="sub">${esc(r.wordsEmptyNote ?? '')}</p>`
@@ -789,10 +782,10 @@ function renderReport(vm: AppVm): void {
         <tbody>${r.words.map(wbWordRowHtml).join('')}</tbody></table>`
   body.innerHTML = `
     <div class="card" id="rep-overview">
-      <h3>总体<span class="sub-tag">数字与错题本、练习记录同源</span></h3>
+      <h3>总体</h3>
       ${r.overview.emptyNote ? `<p class="sub">${esc(r.overview.emptyNote)}</p>` : ''}
       <div class="rep-stats">
-        <div class="rep-stat">${esc(r.overview.practicedLabel)}<span>练习口径 · 做过的不重复计</span></div>
+        <div class="rep-stat">${esc(r.overview.practicedLabel)}</div>
         <div class="rep-stat">${esc(r.overview.accuracyLabel)}</div>
         <div class="rep-stat">${esc(r.overview.wrongLabel)}</div>
         <div class="rep-stat">${esc(r.overview.redoLabel)}</div>
@@ -807,13 +800,12 @@ function renderReport(vm: AppVm): void {
       ${causesHtml}
     </div>
     <div class="card" id="rep-words">
-      <h3>高频错词<span class="sub-tag">与错题本「按单词」同源</span></h3>
+      <h3>高频错词</h3>
       ${wordsHtml}
     </div>
     <div class="card" id="rep-redo">
       <h3>待重做<span class="sub-tag">错题自动进队 · 隔天可重做</span></h3>
       <p class="rep-line">${esc(r.redo.countLabel)}</p>
-      <p class="sub">${esc(r.redo.note)}</p>
     </div>
     <div class="card" id="rep-backup">
       <h3>备份与恢复<span class="sub-tag">JSON 备份可导入恢复 · 文本报告微信可发</span></h3>
@@ -825,11 +817,6 @@ function renderReport(vm: AppVm): void {
         <label class="btn" for="rep-import-file">导入备份…</label>
         <input type="file" id="rep-import-file" accept="application/json,.json" hidden />
       </div>
-    </div>
-    <div class="card" id="rep-bank">
-      <h3>题库<span class="sub-tag">JSON · 带逐字段注释模板 · 给改题的人</span></h3>
-      <p class="sub">导出当前生效的题库为 JSON 文件：全部题目（含副考点标注）、速查表与考点范围树，文件里带逐字段注释模板——在文件里改题不需要读源码。</p>
-      ${vm.bank ? bankCardHtml(vm.bank, vm.bankImport) : ''}
     </div>`
 }
 
@@ -963,12 +950,12 @@ export function initShell(engine: Engine): void {
     if (!target) return
     openConfirm({
       title: `删除档案【${target.name}】？`,
-      body: `会连同 ${target.name} 的错题本、练习与测验记录一起删除，且无法恢复。建议先在学情报告里导出备份。这是第一次确认。`,
-      ok: '继续',
+      body: `会连同 ${target.name} 的错题本、练习与测验记录一起删除，且无法恢复。建议先在学情报告里导出备份。`,
+      ok: '删除',
       onOk: () =>
         openConfirm({
           title: `再确认一次：真的删除【${target.name}】？`,
-          body: '这是第二次确认。删除后数据不可找回。',
+          body: '删除后数据不可找回。',
           ok: '确认删除',
           danger: true,
           onOk: () => {
@@ -1181,8 +1168,6 @@ export function initShell(engine: Engine): void {
   })
 
   // 学情报告（14 票）：导出按钮转发引擎命令（内容与文件名出自引擎；下载落地是壳的外部能力）
-  // 05 票：题库导出入口在备份区旁，同一转发机制（vm.file → downloadFile）
-  // 06 票：恢复内置题库同样先弹引擎文案的确认框，确认才发命令
   $('rep-body').addEventListener('click', (e) => {
     const target = e.target as Element
     if (target.closest('#rep-export-json')) {
@@ -1191,13 +1176,38 @@ export function initShell(engine: Engine): void {
     }
     if (target.closest('#rep-export-txt')) {
       applyVm(engine.exportReport())
-      return
     }
-    if (target.closest('#rep-export-bank')) {
+  })
+  $('rep-body').addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement
+    if (input.id !== 'rep-import-file') return
+    const file = input.files?.[0]
+    input.value = '' // 复位选择，允许紧接着重选同一份文件
+    if (!file) return
+    void file.text().then((text) => {
+      const spec = latestVm!.report?.backup.importConfirm
+      if (!spec) return
+      openConfirm({
+        title: spec.title,
+        body: spec.body,
+        ok: spec.ok,
+        onOk: () => {
+          applyVm(engine.importBackup(text))
+        },
+      })
+    })
+  })
+
+  // 题库卡（clean-ui-improve 05 票移入设置页）：导出同一转发机制；恢复内置先弹引擎确认框；
+  // 导入选文件 → 引擎校验（06 票：vm.bankImport 报告随 vm 渲染，通过才开确认框——不过不落库）。
+  // change 委托在静态容器上——文件输入随每次重渲染重建，直接挂监听会随旧 DOM 一起丢失
+  $('bank-body').addEventListener('click', (e) => {
+    const target = e.target as Element
+    if (target.closest('#bank-export-json')) {
       applyVm(engine.exportBank())
       return
     }
-    if (target.closest('#rep-restore-bank')) {
+    if (target.closest('#bank-restore')) {
       const spec = latestVm!.bank?.restoreConfirm
       if (!spec) return
       openConfirm({
@@ -1211,30 +1221,13 @@ export function initShell(engine: Engine): void {
       })
     }
   })
-  // 导入备份 / 导入题库：选文件 → 读文本 → 引擎把关 → 确认后才发落库命令。
-  // 备份的确认文案先备好（vm.report.backup.importConfirm）；题库先跑引擎校验命令
-  //（06 票导入即校验：vm.bankImport 报告随 vm 渲染，通过才开确认框——不过不落库）。
-  // change 委托在静态容器上——文件输入随每次重渲染重建，直接挂监听会随旧 DOM 一起丢失
-  $('rep-body').addEventListener('change', (e) => {
+  $('bank-body').addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement
-    if (input.id !== 'rep-import-file' && input.id !== 'rep-import-bank-file') return
+    if (input.id !== 'bank-import-file') return
     const file = input.files?.[0]
     input.value = '' // 复位选择，允许紧接着重选同一份文件
     if (!file) return
     void file.text().then((text) => {
-      if (input.id === 'rep-import-file') {
-        const spec = latestVm!.report?.backup.importConfirm
-        if (!spec) return
-        openConfirm({
-          title: spec.title,
-          body: spec.body,
-          ok: spec.ok,
-          onOk: () => {
-            applyVm(engine.importBackup(text))
-          },
-        })
-        return
-      }
       applyVm(engine.importBank(text)) // 校验报告 / 拒绝提示随 vm 呈现；失败路径到此为止
       const spec = latestVm!.bankImport?.confirm
       if (spec) {

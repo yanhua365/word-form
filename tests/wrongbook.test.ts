@@ -185,7 +185,7 @@ describe('错题自动入队与双维度视图（同一份错题数据）', () =
     const { engine: e2 } = entered(bankOf(A1), clock)
     const wb = e2.startQuiz().wrongbook
     expect(wb!.badge).toBe(0)
-    expect(wb!.emptyHint).toContain('还没有错题')
+    expect(wb!.emptyHint).toContain('记错的题会自动进这里') // 空态压一句（clean-ui-improve 05 票）
     expect(wb!.queue).toHaveLength(0)
   })
 })
@@ -214,9 +214,9 @@ describe('隔天门槛（自然日）', () => {
     const vm = engine.startRedo()
     expect(vm.ok).toBe(true)
     expect(vm.nav).toBe('practice')
-    expect(vm.notice).toContain('变式')
+    expect(vm.notice).toBe('重做开始')
     expect(vm.practice!.sessionNote).toContain('重做')
-    expect(vm.practice!.sessionNote).toContain('不受设置范围影响')
+    expect(vm.practice!.sessionNote).not.toContain('不受设置范围影响') // 规则说明退场，只留状态（clean-ui-improve 02 票）
     expect(currentOf(vm, bank).id).toBe('a1') // 无变式数据 → 直接原题
   })
 
@@ -288,7 +288,7 @@ describe('重做结算：全链路对才移出；再错回队列最前', () => {
 
     const sum = engine.nextQuestion().practice!.summary!
     expect(sum).toMatchObject({ total: 3, clean: 1, flawed: 2 })
-    expect(sum.note).toContain('最前')
+    expect('note' in sum).toBe(false) // 常驻说明纪律：组末规则复述退场（clean-ui-improve 02 票）
   })
 
   it('重做中的作答照常记「本轮已做」（重走练习模式的轮档语义）', () => {
@@ -365,7 +365,7 @@ describe('「只练这个考点」：确认文案出自引擎，确认后以临�
     const onlyThis = engine.startQuiz().wrongbook!.groups[0]!.onlyThis
     expect(onlyThis.title).toContain('比较级')
     expect(onlyThis.body).toContain('临时范围')
-    expect(onlyThis.body).toContain('长期范围保持不变')
+    expect(onlyThis.body).toContain('长期范围不变')
     expect(onlyThis.ok).toBe('开始练习')
 
     const vm = engine.startPractice('比较级')

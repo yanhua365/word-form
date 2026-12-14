@@ -327,7 +327,7 @@ describe('薄弱考点：正确率升序、低于 60% 标薄弱', () => {
       ['不可数名词', '100%', '做过 1 题'],
     ])
     expect(rep.points.map((p) => p.weak)).toEqual([true, true, false]) // 60% 恰好不标（低于才标）
-    expect(rep.pointsNote).toContain('并集')
+    expect('pointsNote' in rep).toBe(false) // 页面口径注退场（clean-ui-improve 05 票）；口径随文本报告带走
   })
 
   it('恰 60% 不标薄弱（5 做过 2 错——「低于 60%」才是薄弱）；无做过题给空态', () => {
@@ -394,7 +394,7 @@ describe('错因分布：近 30 条窗口', () => {
       ['测验记错', 10],
     ])
     expect(rep.causes.every((c) => c.shareLabel === '25%')).toBe(true)
-    expect(rep.causesNote).toContain('30')
+    expect('causesNote' in rep).toBe(false) // 页面口径注退场（clean-ui-improve 05 票）
     expect(rep.causes.find((c) => c.label === '考点判错')).toBeUndefined()
   })
 
@@ -409,7 +409,6 @@ describe('错因分布：近 30 条窗口', () => {
     quizWrong(engine, bank, ['a1'])
     const rep2 = engine.openApp().report!
     expect(rep2.causes).toEqual([{ label: '测验记错', count: 1, shareLabel: '100%' }])
-    expect(rep2.causesNote).toContain('最近 1 条')
   })
 })
 
@@ -431,6 +430,7 @@ describe('文本报告：五节齐全、UTF-8 纯文本、文件名含档案名�
     expect(text).toContain(before.overview.accuracyLabel)
     expect(text).toContain(before.points[0]!.accuracyLabel)
     expect(text).toContain('【薄弱】') // 低于 60% 的行带薄弱标记
+    expect(text).toContain('口径：做过 = 练过的题与记错的题取并集') // 口径随文本报告带走（clean-ui-improve 05 票）
     expect(text).toContain(`· ${before.redo.countLabel}`)
     expect(text.startsWith('【适当形式填空 · 学情报告】')).toBe(true) // 纯文本头部
     expect(typeof text).toBe('string') // UTF-8 由 Blob 写出（壳），内容为全中文纯文本

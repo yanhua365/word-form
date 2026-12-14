@@ -73,7 +73,7 @@ export function causeLabelOf(w: WrongRecord): string {
 function onlyThisConfirm(point: string): WrongbookGroupVm['onlyThis'] {
   return {
     title: `本次只练【${point}】？`,
-    body: `将以临时范围开始一组练习：只出「${point}」的题（优先没做过的），设置页的长期范围保持不变。`,
+    body: '将以临时范围开一组练习，设置页的长期范围不变。',
     ok: '开始练习',
   }
 }
@@ -195,10 +195,10 @@ export function wrongbookVm(
     queueTitle: `待重做 · ${queue.length} 题`,
     queue,
     canRedo,
-    redoGateNote: !canRedo && queue.length > 0 ? '今天的错题要过一晚才能重做——明天再来，隔天回忆才有效' : null,
-    queueEmptyNote: queue.length === 0 && !empty ? '队列是空的：记错的题隔天自动可重做，重做全链路对才移出。' : null,
+    redoGateNote: !canRedo && queue.length > 0 ? '今天的错题要过一晚才能重做——明天再来' : null,
+    queueEmptyNote: queue.length === 0 && !empty ? '队列是空的：记错的题隔天自动可重做。' : null,
     groups,
     words,
-    emptyHint: empty ? '还没有错题——练习和测验里记错的题会自动进这里；隔天可以重做，重做全链路对才移出队列。' : null,
+    emptyHint: empty ? '练习和测验里记错的题会自动进这里，隔天可以重做。' : null,
   }
 }
