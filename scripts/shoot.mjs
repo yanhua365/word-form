@@ -116,6 +116,15 @@ try {
   await page.waitForTimeout(150)
   await shot('19-settings')
 
+  // 07 票：删档两次确认第一弹入镜（建第二个档案删它——最后一个档案不可删）
+  await page.click('#set-new-profile')
+  await page.fill('#pm-name', '小红')
+  await page.click('#pm-ok')
+  await page.waitForTimeout(200)
+  await page.locator('#profile-rows .pm-del').last().click()
+  await shot('22-delete-confirm')
+  await page.click('#cf-cancel')
+
   await page.click('[data-view="view-practice"]')
   await shot('05-practice-empty')
   await page.click('#p-start')

@@ -500,7 +500,7 @@ describe('「标成分」开关（toggleMark · 主动求助，只标成分）',
     expect(engine.toggleMark().ok).toBe(false)
   })
 
-  it('开题默认关闭；开启后开关态与按钮文案切换、题面携带成分数组，并提示只标成分', () => {
+  it('开题默认关闭；开启后开关态与按钮文案切换、题面携带成分数组，并提示已标出', () => {
     const { engine } = entered(SOLO_BANK)
     const q0 = engine.startPractice().practice!.question!
     expect(q0.marked).toBe(false)
@@ -508,7 +508,7 @@ describe('「标成分」开关（toggleMark · 主动求助，只标成分）',
 
     const vm = engine.toggleMark()
     expect(vm.ok).toBe(true)
-    expect(vm.notice).toContain('只标成分')
+    expect(vm.notice).toBe('已标出句子成分')
     const q = vm.practice!.question!
     expect(q.marked).toBe(true)
     expect(q.markLabel).toBe('收起成分')

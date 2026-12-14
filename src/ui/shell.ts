@@ -942,12 +942,12 @@ export function initShell(engine: Engine): void {
     if (!target) return
     openConfirm({
       title: `删除档案【${target.name}】？`,
-      body: `会连同 ${target.name} 的错题本、练习与测验记录一起删除，且无法恢复。建议先在学情报告里导出备份。这是第一次确认。`,
-      ok: '继续',
+      body: `会连同 ${target.name} 的错题本、练习与测验记录一起删除，且无法恢复。建议先在学情报告里导出备份。`,
+      ok: '删除',
       onOk: () =>
         openConfirm({
           title: `再确认一次：真的删除【${target.name}】？`,
-          body: '这是第二次确认。删除后数据不可找回。',
+          body: '删除后数据不可找回。',
           ok: '确认删除',
           danger: true,
           onOk: () => {

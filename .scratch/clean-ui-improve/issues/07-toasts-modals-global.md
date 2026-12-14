@@ -4,12 +4,18 @@
 
 **Blocked by:** —
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] toast 清单逐条压短（spec「弹层与 toast」节）
-- [ ] 删档两次确认按钮语义化；三个破坏性确认压短留后果要点
-- [ ] 全局页脚删；「点右上角头像」grep 归零
-- [ ] 引擎测试断言同步
-- [ ] `typecheck` + `npm test` + `npm run test:smoke` 过；附一个删除确认弹层 + 一条 toast 的改前改后截图
+- [x] toast 清单逐条压短（spec「弹层与 toast」节）
+- [x] 删档两次确认按钮语义化；三个破坏性确认压短留后果要点
+- [x] 全局页脚删；「点右上角头像」grep 归零
+- [x] 引擎测试断言同步
+- [x] `typecheck` + `npm test` + `npm run test:smoke` 过；附一个删除确认弹层 + 一条 toast 的改前改后截图
 
 ## Comments
+
+- 2026-12-14（实现）：toast——欢迎回来压「欢迎回来，{name}」、建档压「已创建档案【{name}】」（删档 toast 本已是「已删除档案【{name}】」，未动）、标成分压「已标出句子成分」、重做开始压「重做开始」；错题本两条拒绝按 `redoGateNote` 同款压短（空队列删「自动进队列」规则句、隔天门槛删「隔天回忆才有效」论证）。另按 spec「toast 只说结果与下一步」原则把导入题库成功 toast 的「恢复内置题库随时可退回」尾句删了（退回按钮本就在题库卡上）。
+- 确认弹窗——删档两次确认：机械句「这是第一次确认 / 这是第二次确认」全删，按钮语义化（第一弹「删除」、第二弹「确认删除」，后果要点与备份建议保留）；导入备份压「将以备份时的状态覆盖【{name}】的学习记录，档案名与头像不变；进行中的练习 / 测验进度会作废。」；恢复内置压短（删种子题数与「应用」措辞，留弃用后果与进度作废）；导入题库确认压短（warnNote 压「另有 N 条形态提示（不阻断）」，删「个人题库可自由增删 / 题库卡会常驻提示」元说明）。
+- 全局——`index.html` footer 删（孤儿 CSS 随删，`main` 补底 padding、`body.picking` 选择器去 footer 项）；「点右上角头像」grep 归零（06 票删的设置页句是最后一处，本票无新增）。
+- 测试同步——practice.test 标成分断言翻转为全等「已标出句子成分」、wrongbook.test 重做 notice 断言翻转（`toContain('变式')` → `toBe('重做开始')`）、smoke「标成分 toast」断言随文案改。bank-import.test 的「形态提示」点名断言与 smoke 的「已创建档案 / 欢迎回来 / 已导入题库 / 形态提示」前缀断言全部自然存活，未动。
+- 验证：`typecheck` 过、`npm test` 321 过、`build` + `test:smoke` 201 通过 0 失败。截图——删除确认弹层改前 `before-batch3/22-delete-confirm.png`（HEAD 状态补拍，shoot.mjs 本票起加 22 镜头）、改后在 `after-batch3/`；toast 改前改后 = `04-home-empty`（欢迎回来旧文案带「独立数据空间」尾句 vs 新短句）。

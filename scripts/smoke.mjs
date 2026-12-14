@@ -343,7 +343,7 @@ try {
     '标成分后出着色句与成分图例',
     (await page.isVisible('#p-body .sentence.parts')) && (await page.isVisible('#p-body .pc-legend')),
   )
-  await check('标成分 toast 说明只标成分', await page.isVisible('#toast:has-text("只标成分")'))
+  await check('标成分 toast 只说结果', await page.isVisible('#toast:has-text("已标出句子成分")'))
   await page.click('#p-mark')
   await check('收起成分回到普通挖空句', !(await page.isVisible('#p-body .sentence.parts')))
 

@@ -70,17 +70,12 @@ b { font-weight: 600; }
 }
 
 /* ---- 主区视图 ---- */
-main { max-width: 860px; margin: 0 auto; padding: 20px; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 20px 32px; }
 .view-head h2 { margin: 0 0 6px; }
 .sub { color: var(--sub); font-size: 14px; margin: 0; }
 
-footer {
-  max-width: 860px; margin: 0 auto; padding: 16px 20px 32px;
-  color: var(--sub); font-size: var(--micro-size);
-}
-
 /* ---- 档案选择屏（整屏独立） ---- */
-body.picking .topbar, body.picking main, body.picking footer { display: none; }
+body.picking .topbar, body.picking main { display: none; }
 .pick-wrap { max-width: 600px; margin: 10vh auto 0; padding: 0 20px; }
 .pick-brand { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
 .pick-sub { color: var(--sub); font-size: var(--note-size); margin: 0 0 22px; line-height: 1.8; }

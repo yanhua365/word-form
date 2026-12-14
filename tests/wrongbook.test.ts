@@ -214,7 +214,7 @@ describe('隔天门槛（自然日）', () => {
     const vm = engine.startRedo()
     expect(vm.ok).toBe(true)
     expect(vm.nav).toBe('practice')
-    expect(vm.notice).toContain('变式')
+    expect(vm.notice).toBe('重做开始')
     expect(vm.practice!.sessionNote).toContain('重做')
     expect(vm.practice!.sessionNote).not.toContain('不受设置范围影响') // 规则说明退场，只留状态（clean-ui-improve 02 票）
     expect(currentOf(vm, bank).id).toBe('a1') // 无变式数据 → 直接原题
