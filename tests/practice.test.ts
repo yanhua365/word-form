@@ -1197,8 +1197,9 @@ describe('第 3 步 · 软键盘与三式互斥切换器（soft-keyboard 02 票�
     expect(letters).toHaveLength(26)
     expect(new Set(letters).size).toBe(26)
     expect(flat.filter((c) => !/[a-z]/.test(c))).toEqual(["'", ' '])
-    // 三行 QWERTY 排布（壳照抄渲染，不重排不裁剪）
-    expect(SOFT_KEY_ROWS.map((row) => row.join(''))).toEqual(['qwertyuiop', 'asdfghjkl', "zxcvbnm' "])
+    // 四行 QWERTY 排布（fill-edit-ux 04 票）：三行纯字母（第三行 'zxcvbnm'）+ 第四行功能行
+    // （撇号 / 空格）；⌫ 是动作不是字符，由壳渲染在功能行尾，不入本常量（壳照抄渲染，不重排不裁剪）
+    expect(SOFT_KEY_ROWS.map((row) => row.join(''))).toEqual(['qwertyuiop', 'asdfghjkl', 'zxcvbnm', "' "])
   })
 
   it('软键盘逐键点出 children\'s（撇号入草稿）：判对过关、一次过关', () => {

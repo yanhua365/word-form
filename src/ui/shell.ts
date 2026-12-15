@@ -310,8 +310,9 @@ function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
 }
 
 /**
- * 软键盘键面（soft-keyboard 02 票）：QWERTY 小写全量 26 键 + 撇号 + 空格三行，⌫ 动作键只在末行一枚。
- * 键面常量单源于引擎 SOFT_KEY_ROWS（防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排。
+ * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排）：三行纯字母 QWERTY + 第四行功能行
+ * （撇号 / 空格，末尾缀 ⌫ 动作键一枚）。键面常量单源于引擎 SOFT_KEY_ROWS
+ * （防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排。
  */
 function softKeyboardHtml(): string {
   const keyHtml = (ch: string) =>

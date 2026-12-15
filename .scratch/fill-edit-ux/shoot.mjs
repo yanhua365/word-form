@@ -1,6 +1,7 @@
 /**
  * 一次性截图脚本（fill-edit-ux 01 票终验用）：驱动到练习题面，拍普通句与标成分两种变体。
  * fill-edit-ux 03 票追加：推进到第 3 步，拍速插按钮三态（软键盘 / 打字 / build 隐藏）。
+ * fill-edit-ux 04 票复用：拍键面改前（`04-before`）/ 改后（`04`）——只取 soft 张入库存证。
  * 用法：npm run build && node .scratch/fill-edit-ux/shoot.mjs <输出目录前缀>
  */
 import { createServer } from 'node:http'

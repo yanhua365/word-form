@@ -387,6 +387,18 @@ try {
       skChars.includes(' ') &&
       (await page.locator('#p-body .sk-back').count()) === 1,
   )
+  // 键面四行（fill-edit-ux 04 票）：第三行回归纯字母 z–m，第四行功能行 [撇号 空格] 尾缀 ⌫；
+  // ←/→ 归 05 票，本票功能行不渲染死键（行内按钮恰 3 枚）
+  const skRowChars = await page
+    .locator('#p-body .sk-row')
+    .evaluateAll((rows) => rows.map((row) => [...row.querySelectorAll('.sk[data-sk]')].map((e) => e.dataset.sk).join('')))
+  await check(
+    '键面四行：第三行纯字母 z–m，第四行功能行 [撇号 空格] 尾缀 ⌫（不渲染死键）',
+    skRowChars.length === 4 &&
+      skRowChars[2] === 'zxcvbnm' &&
+      skRowChars[3] === "' " &&
+      (await page.locator('#p-body .sk-row').last().locator('.sk').count()) === 3,
+  )
   await check(
     '键面无答案指向高亮形态（防泄底）',
     (await page.locator('#p-body .sk.on, #p-body .sk.hl, #p-body .sk.picked, #p-body .sk[disabled]').count()) === 0,

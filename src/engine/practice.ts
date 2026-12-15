@@ -27,15 +27,18 @@ import type {
 export const STEP_NAMES: Readonly<Record<1 | 2 | 3, string>> = { 1: '判词性', 2: '选考点', 3: '填形式' }
 
 /**
- * 软键盘键面（soft-keyboard 02 票，GLOSSARY：软键盘）：QWERTY 小写全量 26 键 + 撇号 + 空格，三行。
+ * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排，GLOSSARY：软键盘）：
+ * QWERTY 小写全量 26 键三行纯字母 + 第四行功能行（撇号 / 空格自第三行迁入）。
  * 字母全集固定、绝不按本题答案裁剪、无任何指向答案的视觉突出（防泄底纪律）；
  * 引擎按此全集校验按键命令，壳按此常量渲染键面（跨层常量单源，壳不复制数值）。
- * 「⌫」是动作不是字符：壳另渲染动作键，引擎走 softBackspace 命令。
+ * 「⌫」是动作不是字符：壳另渲染动作键于功能行尾，引擎走 softBackspace 命令；
+ * ←/→ 方向键（05 票）为纯 DOM 光标操作不经引擎，届时同样由壳渲染入功能行。
  */
 export const SOFT_KEY_ROWS: readonly (readonly string[])[] = [
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
   ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
-  ['z', 'x', 'c', 'v', 'b', 'n', 'm', "'", ' '],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+  ["'", ' '],
 ]
 
 /** 软键盘可录入字符全集（softKey 命令侧校验单源；与键面同一常量派生） */
