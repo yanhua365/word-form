@@ -684,8 +684,9 @@ export interface Engine {
   tapBuildTile(index: number): AppVm
   /** 「⌫」退格删末块（清到零块时输入草稿一并清空） */
   backspaceBuild(): AppVm
-  /** 「清空」重拼（清到零块时输入草稿一并清空） */
-  clearBuild(): AppVm
+  /** 「清空」作答草稿（input-button-improve 票三档统一）：拼装块序列与文本草稿一体清空（setBuild 同步
+   *  lastFill）；base = 输入框现文（打字草稿活在 DOM，壳交现文判「有没有可清」）；全空拒绝 */
+  clearDraft(base?: string): AppVm
   /* ---- 第 3 步软键盘（soft-keyboard 02 票：全量键面逐键点入，草稿进会话态、三方式共享） ---- */
   /** 点一个软键盘键：字符写入草稿光标处（键面外的字符拒绝）；base = 输入框现文、cursor = 光标位置
    *  （与 submitFill 同一信任模型：壳把物理打字后的现文连同 selectionStart 一并交引擎，物理打字与按键并用不互吞；
@@ -693,11 +694,15 @@ export interface Engine {
   softKey(ch: string, base?: string, cursor?: number): AppVm
   /** 软键盘「⌫」：删光标前一字符（base / cursor 语义同 softKey；光标在首、删后为空拒绝）；拼装块序列随之失效 */
   softBackspace(base?: string, cursor?: number): AppVm
-  /** 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：题面所给词（原形）写入草稿光标处——
-   *  内容 = canonicalForm(given)，与拼装区原形块同一取值；base / cursor 语义同 softKey、可重复按；拼装块序列随之失效 */
+  /** 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：软键盘 / 打字档把题面所给词（原形）写入草稿
+   *  光标处——内容 = canonicalForm(given)，base / cursor 语义同 softKey、可重复按、拼装块序列随之失效；
+   *  点选构造档走词块本币（input-button-improve 票三档恒显）：等效点原形块（tiles[0] 居首），不可接拒绝 */
   insertGiven(base?: string, cursor?: number): AppVm
-  /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
-  setFillMode(mode: FillMode): AppVm
+  /** 第 3 步输入方式切换（设置页 seg 与练习页同一写路径）：写回档案设置——一个状态源；
+   *  base = 输入框现文：soft / type 目标随切同步进草稿（切档不丢字），进 build 不带（点块即接管） */
+  setFillMode(mode: FillMode, base?: string): AppVm
+  /** 输入方式循环切换（作答行循环按钮，input-button-improve 票）：按 FILL_MODES 档位序循环到下一档，余同 setFillMode */
+  cycleFillMode(base?: string): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */
   revealAnswer(): AppVm
   /** 展开/收起已完成步骤的重看内容 */

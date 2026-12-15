@@ -185,3 +185,24 @@ export function methodExampleHtml(): string {
     <li data-n="定形式">所给词 beautifully 是副词 → 去掉 -ly 还原成形容词 → 填 <b>beautiful</b></li>
   </ol>`
 }
+
+/* ---- 作答行图标（input-button-improve 票）：内联 SVG 单源、currentColor 着色、零依赖 ---- */
+
+/** 第 3 步作答行字形集：三档输入方式（软键盘 / 点选构造 / 打字，档位名即字形名）+ 插入原形 + 清空 + 退格 */
+export type FillIconName = 'soft' | 'build' | 'type' | 'insert' | 'clear' | 'backspace'
+
+/** 24 视箱细线字形（无填充、圆角端点，随按钮文字色着色；路径为静态字面，无题目信息） */
+const FILL_ICON_PATHS: Record<FillIconName, string> = {
+  soft: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M6 12h.01"/><path d="M10 12h.01"/><path d="M14 12h.01"/><path d="M18 12h.01"/><path d="M7 16h10"/>',
+  build: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  type: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="M12 8v8"/><path d="M10 8h4"/><path d="M10 16h4"/>',
+  insert: '<path d="M3 12h13"/><path d="m11 7 5 5-5 5"/><path d="M20 5v14"/>',
+  clear: '<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.836 21"/><path d="m5.082 11.09 8.828 8.828"/>',
+  backspace:
+    '<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>',
+}
+
+/** 图标按钮的字面：装饰性图形对读屏隐身（语义在按钮的 aria-label / title，由壳组装引擎 label） */
+export function fillIconHtml(name: FillIconName): string {
+  return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FILL_ICON_PATHS[name]}</svg>`
+}
