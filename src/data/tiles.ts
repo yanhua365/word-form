@@ -32,6 +32,10 @@ export type BuildTile =
 /**
  * 动词块：进行/时态功能词 + 四类词缀 + 否定前缀 dis-（agree → disagree）。
  * 否定前缀跨词性出现（形容词/副词集合也有 un-/im-/dis-），动词集合按全量口径收录 dis-。
+ * question-db 01 票增将来时 / 过去分词两叶的触发块：will、going to（is/am/are + going to
+ * + 原形，恰三块不超上限）、完成时 have / has / had；过去分词走 -ed 通路 + 不规则分词
+ * 全表（整词块，词干替换无法由词缀拼出，与名词复数全表同纪律——中考高频集，题目用到
+ * 集合外的分词时「可拼出」断言会拦住缺口）。
  */
 const VERB_TILES: readonly BuildTile[] = [
   { kind: 'func', text: 'to' },
@@ -40,6 +44,11 @@ const VERB_TILES: readonly BuildTile[] = [
   { kind: 'func', text: 'are' },
   { kind: 'func', text: 'was' },
   { kind: 'func', text: 'were' },
+  { kind: 'func', text: 'will' },
+  { kind: 'func', text: 'going to' },
+  { kind: 'func', text: 'have' },
+  { kind: 'func', text: 'has' },
+  { kind: 'func', text: 'had' },
   { kind: 'suffix', text: '-s', ops: ['append'] },
   // 三单 -es 含变 y 为 i 通路（study → studies、carry → carries）；动词集合没有 -ies 块，
   // 缺这条通路会把合法未来题误判拼不出
@@ -47,13 +56,40 @@ const VERB_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-ed', ops: ['drop-e', 'y-to-i', 'double', 'append'] },
   { kind: 'suffix', text: '-ing', ops: ['drop-e', 'double', 'append'] },
   { kind: 'prefix', text: 'dis-' },
+  { kind: 'word', text: 'done' },
+  { kind: 'word', text: 'made' },
+  { kind: 'word', text: 'built' },
+  { kind: 'word', text: 'written' },
+  { kind: 'word', text: 'taken' },
+  { kind: 'word', text: 'given' },
+  { kind: 'word', text: 'seen' },
+  { kind: 'word', text: 'known' },
+  { kind: 'word', text: 'spoken' },
+  { kind: 'word', text: 'eaten' },
+  { kind: 'word', text: 'forgotten' },
+  { kind: 'word', text: 'sent' },
+  { kind: 'word', text: 'met' },
+  { kind: 'word', text: 'told' },
+  { kind: 'word', text: 'sold' },
+  { kind: 'word', text: 'bought' },
+  { kind: 'word', text: 'brought' },
+  { kind: 'word', text: 'thought' },
+  { kind: 'word', text: 'caught' },
+  { kind: 'word', text: 'taught' },
+  { kind: 'word', text: 'kept' },
+  { kind: 'word', text: 'found' },
+  { kind: 'word', text: 'held' },
 ]
 
-/** 形容词 / 副词共用同一份集合（单源：两键引用同一数组，壳与引擎只消费不复制） */
+/** 形容词 / 副词共用同一份集合（单源：两键引用同一数组，壳与引擎只消费不复制）。
+ * question-db 01 票增词性转换叶的名→形派生后缀 -ous / -ful（danger→dangerous、care→careful）。
+ */
 const ADJ_ADV_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-er', ops: ['y-to-i', 'drop-e', 'double', 'append'] },
   { kind: 'suffix', text: '-est', ops: ['y-to-i', 'drop-e', 'double', 'append'] },
   { kind: 'suffix', text: '-ly', ops: ['y-to-i', 'append'] },
+  { kind: 'suffix', text: '-ous', ops: ['drop-e', 'append'] },
+  { kind: 'suffix', text: '-ful', ops: ['append'] },
   { kind: 'func', text: 'more' },
   { kind: 'func', text: 'most' },
   { kind: 'prefix', text: 'un-' },
@@ -65,6 +101,9 @@ const ADJ_ADV_TILES: readonly BuildTile[] = [
  * 名词块：单复数词缀（-ies 即「去尾变 y」）、两式所有格、of 结构块，
  * 加不规则复数全表（整词块，与人称代词全表同纪律）——men / children 这类词干替换
  * 无法由词缀拼出，靠全表覆盖；将来扩表按需。
+ * question-db 01 票增词性转换叶的动→名 / 形→名派生后缀：-ment / -tion / -ing（动词→名词）
+ * 与 -ness（形容词→名词，含辅音字母 + y 变 i 通路 happy→happiness）。
+ * 后缀面取派生正字法的通用形：动→名用 -ion（-ment / -ing 同族），计划票里的 -tion 是它的 t 词干形态。
  */
 const NOUN_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-s', ops: ['append'] },
@@ -72,6 +111,12 @@ const NOUN_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-ies', ops: ['replace-y'] },
   { kind: 'suffix', text: "'s", ops: ['append'] },
   { kind: 'suffix', text: "'", ops: ['append'] },
+  { kind: 'suffix', text: '-ment', ops: ['append'] },
+  // 动→名 -ion：直加（invent→invention、act→action）与去 e（educate→education、
+  // celebrate→celebration）两条通路；discuss→discussion 的 -sion 是另一条通路，不声明
+  { kind: 'suffix', text: '-ion', ops: ['drop-e', 'append'] },
+  { kind: 'suffix', text: '-ness', ops: ['y-to-i', 'append'] },
+  { kind: 'suffix', text: '-ing', ops: ['drop-e', 'double', 'append'] },
   { kind: 'func', text: 'of' },
   { kind: 'word', text: 'men' },
   { kind: 'word', text: 'women' },

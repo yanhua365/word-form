@@ -104,7 +104,8 @@ export type {
   StepVm,
   WrongCause,
 } from './types'
-export type { BankIssue, BankValidationReport } from './validate'
+export type { BankIssue, BankValidationReport, BankContentContract } from './validate'
+export { bankContentIssues, BANK_CONTENT_CONTRACT } from './validate'
 export type {
   DailyCount,
   FillAttempt,

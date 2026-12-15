@@ -112,6 +112,27 @@ const SOLO_CROSS_BANK: Bank = {
 }
 
 /**
+ * 单题库（同形词）：所给词原形即答案（slow → slow）——「判断无需变化」的一键速插路径。
+ * 原锚内置库 unc1（sugar → sugar），question-db 01 票撤「不可数名词」叶后改手工小题。
+ */
+const SOLO_SAME_BANK: Bank = {
+  questions: [
+    {
+      ...T1,
+      id: 'same1',
+      given: 'slow',
+      point: '修饰实义动词',
+      pointOptions: ['修饰实义动词', '形容词变副词', '副词比较级 / 最高级', '比较级'],
+      answer: 'slow',
+      wrong: {},
+      clues: ['CLUE-SAME'],
+    },
+  ],
+  cheat: [],
+  scope: [{ g: '副词', leaves: ['修饰实义动词'] }],
+}
+
+/**
  * 手工题四（04 票）：动词三块拼装——are + play + -ing = are playing
  * （功能词前导自成一词 + 词缀合并进末词，票面点名的多词答案形态之一）
  */
@@ -1379,19 +1400,18 @@ describe('第 3 步 · 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速
     expect(engine.insertGiven().ok).toBe(false) // resolved 后不再受理
   })
 
-  it('同形词一键即正确（sugar → sugar）：速插一按提交即一次过关——「判断无需变化」是用户的作答', () => {
+  it('同形词一键即正确（slow → slow）：速插一按提交即一次过关——「判断无需变化」是用户的作答', () => {
     const storage = memoryStorage()
-    const engine = createEngine({ storage, clock: fixedClock(T0), rng: seededRng(7), bank: SEED_BANK })
+    const engine = createEngine({ storage, clock: fixedClock(T0), rng: seededRng(7), bank: SOLO_SAME_BANK })
     engine.openApp()
     engine.createProfile({ name: '小林', av: 0 })
     engine.selectProfile('p1')
-    const unc1 = SEED_BANK.questions.find((q) => q.id === 'unc1')!
-    engine.startPractice(unc1.point) // 临时范围锁定唯一题
-    engine.pickPos(unc1.pos)
-    engine.pickPoint(unc1.point)
+    engine.startPractice('修饰实义动词') // 单题库：临时范围锁定唯一题
+    engine.pickPos('副词')
+    engine.pickPoint('修饰实义动词')
     const vm = engine.insertGiven() // 一键：所给词原形即正确形式
     const s3 = vm.practice!.question!.steps[2]
-    expect(s3.lastFill).toBe(unc1.given)
+    expect(s3.lastFill).toBe('slow')
     const done = engine.submitFill(s3.lastFill!)
     expect(done.practice!.question!.resolved).toBe(true)
     expect(done.practice!.question!.explain!.outcome).toBe('clean')
@@ -1463,14 +1483,20 @@ describe('第 3 步 · 作答行工具组命令（input-button-improve 票：三
   })
 })
 
-describe('poss1 真题纵切（种子题库唯一副考点标注题：child → children\'s）', () => {
+describe('poss1 真题纵切（种子题库副考点标注题：child → children\'s；01 票起所有格叶有四题，纵切走单题注入库锁定）', () => {
   it('临时范围锁定 poss1：只主过、主+副过、含未标注项拦且按项记账（真实标注驱动判分集合）', () => {
     const storage = memoryStorage()
-    const engine = createEngine({ storage, clock: fixedClock(T0), rng: seededRng(7), bank: SEED_BANK })
+    const poss1 = SEED_BANK.questions.find((q) => q.id === 'poss1')!
+    const engine = createEngine({
+      storage,
+      clock: fixedClock(T0),
+      rng: seededRng(7),
+      // 只注 poss1 一题（cheat/范围树沿用种子库：相关条目行号与考点名都真实）
+      bank: { questions: [poss1], cheat: SEED_BANK.cheat, scope: SEED_BANK.scope },
+    })
     engine.openApp()
     engine.createProfile({ name: '小林', av: 0 })
     engine.selectProfile('p1')
-    const poss1 = SEED_BANK.questions.find((q) => q.id === 'poss1')!
 
     // 只选主考点「所有格 · 's/of」：严格必选下不推进（计数 1/2，停在第 2 步）
     engine.startPractice(poss1.point)

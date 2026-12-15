@@ -58,7 +58,7 @@ async function launch() {
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })
 
-// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 28）
+// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 29）
 const backupPath = join(tmpdir(), 'word-form-smoke-backup.json')
 await writeFile(
   backupPath,
@@ -91,14 +91,26 @@ await writeFile(
     data: {
       scope: [
         { g: '形容词', leaves: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'] },
-        { g: '副词', leaves: ['修饰实义动词', '修饰整句'] },
-        { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', '不可数名词', "所有格 · 's/of"] },
-        { g: '动词', leaves: ['一般现在时', '三单（主谓一致）', '一般过去时', '现在进行时', '情态动词后接原形'] },
+        { g: '副词', leaves: ['修饰实义动词', '副词比较级 / 最高级'] },
+        { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', "所有格 · 's/of"] },
+        {
+          g: '动词',
+          leaves: [
+            '一般现在时',
+            '三单（主谓一致）',
+            '一般过去时',
+            '现在进行时',
+            '一般将来时',
+            '过去进行时',
+            '过去分词（被动 / 完成）',
+            '情态动词后接原形',
+          ],
+        },
         { g: '代词', leaves: ['主格 / 宾格', '形容词性物主', '名词性物主', '反身代词'] },
         { g: '数词', leaves: ['基数词变序数词', 'the + 序数词表"第几"'] },
-        { g: '所有格', leaves: ["'s 所有格", 'of 结构'] },
-        { g: '否定前缀', leaves: ['un- / in- / dis-', 'im-（p / b / m 开头）'] },
-        { g: '非谓语', leaves: ['动名词作宾语', '表目的 to do', '介词后 doing'] },
+        { g: '否定前缀', leaves: ['un- / in- / dis-'] },
+        { g: '非谓语', leaves: ['动名词作宾语', '表目的 to do', '介词后 doing', '不定式作宾语'] },
+        { g: '词性转换', leaves: ['派生（名词↔动词↔形容词）'] },
       ],
       cheat: [
         { g: '形容词', rows: [['句中出现 than / much / even', '往往是比较级信号']] },
@@ -602,19 +614,19 @@ try {
 
   // 8. 设置页机制（07 票）：范围树默认全部、组头半选、清空守卫提示、档位按钮
   await page.click('[data-view="view-settings"]')
-  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
+  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("29 / 29 个考点")'))
   const firstLeaf = page.locator('#scope-tree .leaf input').first()
   await firstLeaf.uncheck()
-  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("27 / 28 个考点")'))
+  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("28 / 29 个考点")'))
   const firstGroupChk = page.locator('#scope-tree .gchk').first()
   await check('组头转半选（indeterminate）', await firstGroupChk.evaluate((el) => el.indeterminate))
   await firstGroupChk.click() // 半选 → 全选（反转规则在引擎）
   await check('组头点回全选', await firstGroupChk.evaluate((el) => el.checked && !el.indeterminate))
   await page.click('#scope-none')
   await check('全不选出现空范围守卫提示', await page.isVisible('#scope-empty'))
-  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 28 个考点")'))
+  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 29 个考点")'))
   await page.click('#scope-all')
-  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
+  await check('全选恢复 29 / 29', await page.isVisible('#scope-summary:has-text("29 / 29 个考点")'))
   await page.click('#set-pcount .seg-btn[data-v="5"]')
   await check('练习题数档位选中 5', await page.isVisible('#set-pcount .seg-btn.on[data-v="5"]'))
   await check('档位保存提示出现', await page.isVisible('#toast:has-text("已保存")'))
@@ -633,18 +645,19 @@ try {
   await page.click('[data-view="view-settings"]')
   await check('重进档案后输入方式仍保持', await page.isVisible('#set-fillmode .seg-btn.on:has-text("点选构造")'))
 
-  // 8.4 拼装通过路径（04 票）：范围清空后只勾「不可数名词」——该考点唯一题 unc1（sugar → sugar，
-  //     答案即所给词原形）→ 第 3 步只点原形块提交即正确答案，确定性驱动「点选拼出正确答案提交通过」。
+  // 8.4 拼装通过路径（04 票；question-db 01 票换锚）：范围清空后只勾「三单（主谓一致）」——
+  //     该考点唯一题 tri2（go → goes）→ 第 3 步点原形块再点 -es 块提交即正确答案，
+  //     确定性驱动「点选拼出正确答案提交通过」（原锚 unc1 随撤叶删除）。
   //     7.9 段的练习会话还挂着（未推进），重进档案作废后再开新组，新范围才生效
   await page.click('#scope-none')
-  // 名词组默认收起（范围树只展开第 0 组）：先展开再勾叶子，否则 input 不可见。
+  // 动词组默认收起（范围树只展开第 0 组）：先展开再勾叶子，否则 input 不可见。
   // 按组头精确过滤——子串会撞「人称代词 / 动名词」的叶子
   await page
     .locator('#scope-tree .tree-group')
-    .filter({ has: page.locator('.glabel b', { hasText: '名词' }) })
+    .filter({ has: page.locator('.glabel b', { hasText: '动词' }) })
     .locator('.chev')
     .click()
-  await page.locator('#scope-tree .leaf input[data-leaf="不可数名词"]').check()
+  await page.locator('#scope-tree .leaf input[data-leaf="三单（主谓一致）"]').check()
   await page.click('#chip')
   await page.click('.profile-card')
   await page.waitForTimeout(200)
@@ -661,13 +674,14 @@ try {
     '其余方式焦点纪律不变（刚进第 3 步焦点落在输入框，04 票语义）',
     (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
   )
-  await page.locator('#p-body .bt[data-tile]:not([disabled])').first().click() // 原形块（居首）= 本题正确答案
+  await page.locator('#p-body .bt[data-tile]:not([disabled])').first().click() // 原形块（居首）go
+  await page.locator('#p-body .bt[data-tile]:not([disabled])', { hasText: /^-es$/ }).click() // -es → goes
   await page.click('#p-submit')
   await check('点选拼出正确答案提交通过（解析出现）', await page.isVisible('#p-body .explain .tag.kp'))
   practiceDone += 1 // 今日练动态计数：本节又答完一题（8.8 首页断言按此核对）
   await page.click('[data-view="view-settings"]') // 恢复全范围，后续测验组卷不受影响
   await page.click('#scope-all')
-  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
+  await check('全选恢复 29 / 29', await page.isVisible('#scope-summary:has-text("29 / 29 个考点")'))
 
   // 8.5 测验闭环（08 票）：锁定 → 实时已答 → 门禁 → 计时起停/冻结 → 交卷出分 → 解锁
   await page.click('[data-view="view-quiz"]')
@@ -808,7 +822,7 @@ try {
   await page.click('#cf-ok')
   check('导入成功提示出现', await page.isVisible('#toast:has-text("已导入恢复")'))
   await page.click('[data-view="view-settings"]')
-  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 28 个考点")'))
+  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 29 个考点")'))
   // 旧备份无 fillMode 键（soft-keyboard 01 票）：读档回落软键盘——8.1 的换档值随导入被覆盖
   check('旧备份无输入方式键回落软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
 

@@ -3,3 +3,4 @@ dist/
 *.log
 .DS_Store
 .scratch/clean-ui-improve/screenshots/
+.scratch/question-db/raw/

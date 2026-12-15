@@ -49,7 +49,8 @@ describe('导出题库 JSON：结构完整', () => {
     // 副考点字段（01 票 schema；ADR-0003 起共 13 题标注）：原样携带
     const poss1 = doc.data.questions.find((q) => q.id === 'poss1')!
     expect(poss1.subPoints).toEqual(['单复数（不规则）'])
-    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(13)
+    // sen1/sen2 的副考点叶已并入主考点（question-db 01 票）：双考点清单 13 → 11
+    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(11)
   })
 
   it('文件名含日期、沿备份命名习惯；题库不属档案，无档案名段', () => {

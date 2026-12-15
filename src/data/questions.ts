@@ -2,7 +2,11 @@ import type { QuestionRecord } from './types'
 
 /**
  * 题库（12 号票扩至 50 题）：前 8 题为 v2 原型迁移的种子（见下），后 42 题为本票编写。
- * 内容承诺（校验器 bank 级断言把关）：50 题、覆盖全部 27 个叶子考点、基础:中考 = 15:35（≈3:7）。
+ * 内容承诺（question-db 01 票起以 BANK_CONTENT_CONTRACT 显式化，导入路径降为警告）：
+ * 50 题、覆盖遗留 23 个叶子考点（新 6 叶的题由 question-db 200 题库补）、基础:中考 = 15:35（≈3:7）。
+ * 01 票范围树改造迁移：im- 题（q4/imp1）并入 un- / in- / dis-；修饰整句题（sen1/sen2）
+ * 并入形容词变副词（副考点撤）；独立所有格题（ap1/ap2/ofp1）并入所有格 · 's/of；
+ * unc1（不可数名词）随撤叶删除，由 rul1（box→boxes）等位替补。
  * 逐题标注纪律：
  * - icptWhy 只说到成分位置为止，以问句收尾把最后一跳留给学生（校验器正则把关）；
  * - 同考点的题目共用 variantGroup（变式组号），供待重做队列「变式优先」换题不换考点；
@@ -102,7 +106,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'student',
     pos: '名词',
     point: '单复数（规则）',
-    pointOptions: ['单复数（规则）', "所有格 · 's/of", '不可数名词', '基数词变序数词'],
+    pointOptions: ['单复数（规则）', "所有格 · 's/of", '单复数（不规则）', '基数词变序数词'],
     pointHint: '关键词是 one of（"……之一"）：of 后面接复数名词——所以这里考单复数。',
     icptWhy:
       '空格和前面的 one of the best 连在一起，在系动词 is 后面充当<b>表语</b>；the best 修饰的正是空格这个位置。想想：被"the best + ……"修饰的，是什么词性的词？',
@@ -130,7 +134,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'family',
     pos: '名词',
     point: '单复数（规则）',
-    pointOptions: ['单复数（规则）', '单复数（不规则）', '不可数名词', "所有格 · 's/of"],
+    pointOptions: ['单复数（规则）', '单复数（不规则）', '三单（主谓一致）', "所有格 · 's/of"],
     pointHint: '数词 two 大于 1，后面要接复数名词；family 是规则变化（变 y 为 i 加 -es）——考规则单复数。',
     icptWhy:
       '空格前面的 <b>Two</b> 是数词，空格和它一起充当这句话的<b>主语</b>——后面的 live 正是"空格这群人"做的事。想想：能和数词连用作主语的，是什么词性的词？',
@@ -219,9 +223,9 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ' to talk with your mouth full.',
     given: 'polite',
     pos: '形容词',
-    point: 'im-（p / b / m 开头）',
-    pointOptions: ['im-（p / b / m 开头）', 'un- / in- / dis-', '比较级', '最高级'],
-    pointHint: '句意"嘴里含着东西说话"是不礼貌 → 要加否定前缀；polite 以 p 开头 → 用 im-。',
+    point: 'un- / in- / dis-',
+    pointOptions: ['un- / in- / dis-', '形容词变副词', '比较级', '最高级'],
+    pointHint: '句意"嘴里含着东西说话"是不礼貌 → 要加否定前缀；polite 以 p 开头 → 用 im-——考 un- / in- / dis-（im- 是它 p / b / m 开头的分支）。',
     icptWhy:
       "<b>It's</b>（It is）里的 is 是<b>系动词</b>，空格就在系动词后面，充当<b>表语</b>。想想：能站上表语位置的，是什么词性的词？",
     answer: 'impolite',
@@ -487,7 +491,7 @@ export const QUESTIONS: QuestionRecord[] = [
     variantGroup: 5,
   },
 
-  // ---- 副词组（修饰实义动词 ×2 / 修饰整句 ×2）----
+  // ---- 副词组（修饰实义动词 ×2 / 句首修饰整句归形容词变副词 ×2）----
 
   {
     id: 'adv1',
@@ -497,7 +501,7 @@ export const QUESTIONS: QuestionRecord[] = [
     pos: '副词',
     point: '修饰实义动词',
     subPoints: ['形容词变副词'],
-    pointOptions: ['修饰实义动词', '形容词变副词', '修饰整句', '比较级'],
+    pointOptions: ['修饰实义动词', '形容词变副词', '副词比较级 / 最高级', '比较级'],
     pointHint:
       '空格紧跟着 walks，修饰的是这个动作本身（不是整句话）——考修饰实义动词和形容词变副词（slow 变副词）两个考点。',
     icptWhy:
@@ -528,7 +532,7 @@ export const QUESTIONS: QuestionRecord[] = [
     pos: '副词',
     point: '修饰实义动词',
     subPoints: ['形容词变副词'],
-    pointOptions: ['修饰实义动词', '形容词变副词', '修饰整句', '比较级'],
+    pointOptions: ['修饰实义动词', '形容词变副词', '副词比较级 / 最高级', '比较级'],
     pointHint:
       '空格紧跟 danced、修饰这个动作——考修饰实义动词和形容词变副词（beautiful 整词加 -ly）两个考点。',
     icptWhy:
@@ -557,11 +561,10 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ', a kind farmer came and helped us.',
     given: 'lucky',
     pos: '副词',
-    point: '修饰整句',
-    subPoints: ['形容词变副词'],
-    pointOptions: ['修饰整句', '形容词变副词', '修饰实义动词', '系动词后接形容词'],
+    point: '形容词变副词',
+    pointOptions: ['形容词变副词', '修饰实义动词', '系动词后接形容词', '副词比较级 / 最高级'],
     pointHint:
-      '空格站在第二句的开头、逗号前面，管的是整句话的语气——考修饰整句和形容词变副词（lucky 变 y 为 i 加 -ly）两个考点。',
+      '空格站在第二句的开头、逗号前面，管的是整句话的语气；luck 是形容词 lucky 的名词形——这里要把 lucky 变副词：考形容词变副词（变 y 为 i 加 -ly）。',
     icptWhy:
       '空格在第二句的<b>句首</b>、逗号前面，后面跟着整句话 <b>a kind farmer came and helped us</b>——它评论的是整件事。想想：能站在句首、给整句话加上"态度"的，是什么词性的词？',
     answer: 'luckily',
@@ -588,11 +591,10 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ', nobody was hurt.',
     given: 'fortunate',
     pos: '副词',
-    point: '修饰整句',
-    subPoints: ['形容词变副词'],
-    pointOptions: ['修饰整句', '形容词变副词', '修饰实义动词', '系动词后接形容词'],
+    point: '形容词变副词',
+    pointOptions: ['形容词变副词', '修饰实义动词', '系动词后接形容词', '副词比较级 / 最高级'],
     pointHint:
-      '空格在第二句句首、逗号前面，评论的是"没人受伤"整件事——考修饰整句和形容词变副词（fortunate 变 y 为 i 加 -ly）两个考点。',
+      '空格在第二句句首、逗号前面，评论的是"没人受伤"整件事；句首修饰整句用副词——考形容词变副词（fortunate 去 e 加 -ly）。',
     icptWhy:
       '空格在第二句的<b>句首</b>、逗号前面，后面跟着整句话 <b>nobody was hurt</b>——它评论的是整件事。想想：能站在句首、给整句话加上"态度"的，是什么词性的词？',
     answer: 'fortunately',
@@ -614,7 +616,7 @@ export const QUESTIONS: QuestionRecord[] = [
     variantGroup: 7,
   },
 
-  // ---- 名词组（单复数（不规则）×2 / 不可数名词 ×1 / 所有格 · 's/of ×1）----
+  // ---- 名词组（单复数（不规则）×2 / 所有格 · 's/of ×1）----
 
   {
     id: 'irr1',
@@ -623,7 +625,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'man',
     pos: '名词',
     point: '单复数（不规则）',
-    pointOptions: ['单复数（不规则）', '单复数（规则）', '不可数名词', "所有格 · 's/of"],
+    pointOptions: ['单复数（不规则）', '单复数（规则）', '三单（主谓一致）', "所有格 · 's/of"],
     pointHint: 'two 后面要复数；man 的复数不是加 -s——考单复数（不规则）。',
     icptWhy:
       '空格前面的 <b>Two</b> 是数词，空格和它一起充当这句话的<b>主语</b>——后面的 are talking 正是"空格这群人"在做的事。想想：能和数词连用作主语的，是什么词性的词？',
@@ -651,7 +653,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'child',
     pos: '名词',
     point: '单复数（不规则）',
-    pointOptions: ['单复数（不规则）', '单复数（规则）', '不可数名词', "所有格 · 's/of"],
+    pointOptions: ['单复数（不规则）', '单复数（规则）', '三单（主谓一致）', "所有格 · 's/of"],
     pointHint: '谓语 are 说明主语是"一群"；child 的复数不能加 -s——考单复数（不规则）。',
     icptWhy:
       '空格前面的 <b>All the</b> 表示"全体"，空格充当这句话的<b>主语</b>——后面的 are watering 正是"空格这群人"在做的事。想想：能带 all the、又配 are 的主语，是什么词性的词？',
@@ -673,32 +675,35 @@ export const QUESTIONS: QuestionRecord[] = [
     variantGroup: 8,
   },
   {
-    id: 'unc1',
-    pre: "Don't put too much ",
-    post: ' in the soup.',
-    given: 'sugar',
+    // unc1（不可数名词）随撤叶删除（question-db 01 票：不可数性不产生词形变化、无题可出），
+    // 由本题等位替补（基础档，维持 15:35 配比与 50 题规模）
+    id: 'rul1',
+    pre: 'There are three ',
+    post: ' on the desk.',
+    given: 'box',
     pos: '名词',
-    point: '不可数名词',
-    pointOptions: ['不可数名词', '单复数（规则）', '单复数（不规则）', "所有格 · 's/of"],
-    pointHint: '空格跟在 too much 后面——much 只能陪"数不清"的名词；sugar 正是这类——考不可数名词。',
+    point: '单复数（规则）',
+    pointOptions: ['单复数（规则）', '单复数（不规则）', "所有格 · 's/of", '三单（主谓一致）'],
+    pointHint: '数词 three 大于 1，后面要接复数名词；box 以 x 结尾，复数加 -es——考单复数（规则）。',
     icptWhy:
-      '空格紧挨在动词 <b>put</b> 后面（和 too much 一起），充当<b>宾语</b>；它前面的 <b>too much</b> 说明这个东西"量不可数"。想想：能被 too much 管着的，是什么词性的词？',
-    answer: 'sugar',
+      '空格前面的 <b>three</b> 是数词，空格和它一起充当这句话的<b>主语</b>——are 说明"空格这些东西"不止一个。想想：能和数词连用作主语的，是什么词性的词？',
+    answer: 'boxes',
     wrong: {
-      sugars: { type: '形式错', rule: 'sugar 是不可数名词，much 后面用原形，不加 -s' },
-      suger: { type: '拼写错', rule: 'sugar 的拼写是 su-gar（中间是 a，不是 e）' },
+      box: { type: '形式错', rule: 'three 是数词且大于 1，后面必须用复数 boxes' },
+      boxs: { type: '拼写错', rule: 'box 以 x 结尾，直接加 -s 读不出来——要用 -es：boxes' },
+      boxies: { type: '拼写错', rule: 'box 不以辅音字母 + y 结尾，不变 y 为 i——直接加 -es：boxes' },
     },
-    clues: ['too much 后面 → 不可数名词', 'sugar 不可数 → 保持原形（考点在"敢不敢不加 -s"）'],
-    cheatRefs: [{ g: '名词', rows: [5] }],
+    clues: ['three > 1 → 复数', 'box 以 x 结尾 → 加 -es：boxes'],
+    cheatRefs: [{ g: '名词', rows: [4] }],
     parts: [
-      { t: "Don't", c: 'adv', label: '否定' },
-      { t: 'put', c: 'pred', label: '谓语' },
-      { t: 'too much', c: 'attrib', label: '数量定语' },
-      { t: '', blank: true, label: '宾语位置' },
-      { t: 'in the soup.', c: 'adv', label: '地点状语' },
+      { t: 'There are', c: 'pred', label: '谓语（there be）' },
+      { t: 'three', c: 'attrib', label: '数词定语' },
+      { t: '', blank: true, label: '主语位置' },
+      { t: 'on the desk.', c: 'adv', label: '地点状语' },
     ],
     hard: false,
     difficulty: '基础',
+    variantGroup: 1,
   },
   {
     id: 'poss1',
@@ -709,7 +714,7 @@ export const QUESTIONS: QuestionRecord[] = [
     point: "所有格 · 's/of",
     // 产出交叉：child → children（不规则复数）→ children's（所有格）——首个标注（01 票）；严格必选见 ADR-0003
     subPoints: ['单复数（不规则）'],
-    pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '不可数名词'],
+    pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '基数词变序数词'],
     pointHint:
       '空格和 Day 连在一起，是"孩子们的节日"——"谁的"要用名词所有格，child → children 是不规则复数——考所有格 · \'s/of 和单复数（不规则）两个考点。',
     icptWhy:
@@ -721,10 +726,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "childrens'": { type: '拼写错', rule: "children 不以 s 结尾，不能把撇号加在 s 后——写 children's" },
     },
     clues: ['"六一"是"孩子们的"节日 → 名词所有格', "child → 复数 children → 所有格 children's"],
-    cheatRefs: [
-      { g: '所有格', rows: [0] },
-      { g: '名词', rows: [7] },
-    ],
+    cheatRefs: [{ g: '名词', rows: [7, 8] }],
     parts: [
       { t: 'Today is June 1st.', c: 'adv', label: '上一句' },
       { t: "It's", c: 'subj', label: '形式主语' },
@@ -1273,7 +1275,7 @@ export const QUESTIONS: QuestionRecord[] = [
     variantGroup: 17,
   },
 
-  // ---- 所有格组（'s 所有格 ×2 / of 结构 ×1）----
+  // ---- 名词组所有格（原独立「所有格」组三题并入组合叶，question-db 01 票）----
 
   {
     id: 'ap1',
@@ -1281,9 +1283,9 @@ export const QUESTIONS: QuestionRecord[] = [
     post: " birthday.",
     given: 'sister',
     pos: '名词',
-    point: "'s 所有格",
-    pointOptions: ["'s 所有格", 'of 结构', '单复数（规则）', '不可数名词'],
-    pointHint: "空格和 birthday 连在一起，表示\"姐姐的生日\"——\"某某的\"用名词加 's：考 's 所有格。",
+    point: "所有格 · 's/of",
+    pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '形容词性物主'],
+    pointHint: "空格和 birthday 连在一起，表示\"姐姐的生日\"——\"某某的\"用名词加 's：考所有格 · 's/of。",
     icptWhy:
       '空格在 <b>my</b> 后面、名词 <b>birthday</b> 前面，和 birthday 一起表示"谁的生日"。想想：能带上"…的"意思、贴在名词前面的，是什么词性的词？',
     answer: "sister's",
@@ -1293,7 +1295,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "sisters'": { type: '形式错', rule: "sisters' 是复数的所有格（姐姐们的）；这里只有一个姐姐，用 sister's" },
     },
     clues: ['空格和后面的 birthday 连成"谁的生日" → 名词所有格', "单个姐姐 → sister + 's → sister's"],
-    cheatRefs: [{ g: '所有格', rows: [0] }],
+    cheatRefs: [{ g: '名词', rows: [8] }],
     parts: [
       { t: 'Tomorrow', c: 'subj', label: '主语' },
       { t: 'is', c: 'pred', label: '系动词' },
@@ -1311,9 +1313,9 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ' bedroom is big and bright.',
     given: 'twins',
     pos: '名词',
-    point: "'s 所有格",
-    pointOptions: ["'s 所有格", 'of 结构', '单复数（规则）', '不可数名词'],
-    pointHint: "空格表示\"双胞胎（两人）的卧室\"——先复数、再表\"谁的\"：考 's 所有格（s 结尾只加撇号）。",
+    point: "所有格 · 's/of",
+    pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '形容词性物主'],
+    pointHint: "空格表示\"双胞胎（两人）的卧室\"——先复数、再表\"谁的\"：考所有格 · 's/of（s 结尾只加撇号）。",
     icptWhy:
       '空格在 <b>the</b> 后面、名词 <b>bedroom</b> 前面，和 bedroom 连在一起表示"谁的卧室"。想想：能带上"…的"意思、贴在名词前面的，是什么词性的词？',
     answer: "twins'",
@@ -1323,7 +1325,7 @@ export const QUESTIONS: QuestionRecord[] = [
       twin: { type: '形式错', rule: "句子说的是双胞胎（两人）共用的卧室——先用复数 twins，再加所有格" },
     },
     clues: ['空格和 bedroom 连成"双胞胎的卧室" → 所有格', "twins 以 s 结尾 → 只加 '：twins'"],
-    cheatRefs: [{ g: '所有格', rows: [0] }],
+    cheatRefs: [{ g: '名词', rows: [8] }],
     parts: [
       { t: 'The', c: 'attrib', label: '冠词' },
       { t: '', blank: true, label: '定语位置' },
@@ -1340,9 +1342,9 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ' on the wall.',
     given: 'China',
     pos: '名词',
-    point: 'of 结构',
-    pointOptions: ['of 结构', "'s 所有格", '单复数（规则）', '不可数名词'],
-    pointHint: '空格把 map 和 China 连成"中国的地图"——事物表所属用 of：考 of 结构。',
+    point: "所有格 · 's/of",
+    pointOptions: ["所有格 · 's/of", '单复数（规则）', '派生（名词↔动词↔形容词）', '形容词性物主'],
+    pointHint: '空格把 map 和 China 连成"中国的地图"——事物表所属用 of：考所有格 · \'s/of（of 一式）。',
     icptWhy:
       '空格紧挨在名词 <b>map</b> 后面，它要说清这是"哪里的地图"（中国的）——空格的核心就是所给的 China。想想：能跟上另一个名词、表示"……的"关系的，是什么词性的词？',
     answer: 'of china',
@@ -1352,7 +1354,7 @@ export const QUESTIONS: QuestionRecord[] = [
       'of chinese': { type: '形式错', rule: 'Chinese 是"中国的（形容词）/ 汉语"；"……的地图"用 of + 名词 China' },
     },
     clues: ['map 和 China 是所属关系（"中国的地图"）→ of 结构', '无生命 / 事物表所属用 of：the map of China'],
-    cheatRefs: [{ g: '所有格', rows: [1] }],
+    cheatRefs: [{ g: '名词', rows: [9] }],
     parts: [
       { t: 'Look at the map', c: 'pred', label: '谓语（祈使句）' },
       { t: '', blank: true, label: '定语位置（表所属）' },
@@ -1362,7 +1364,7 @@ export const QUESTIONS: QuestionRecord[] = [
     difficulty: '中考',
   },
 
-  // ---- 否定前缀组（un- / in- / dis- ×2 / im- ×1）----
+  // ---- 否定前缀组（un- / in- / dis- ×4，im- 两题并入）----
 
   {
     id: 'neg1',
@@ -1371,7 +1373,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'agree',
     pos: '动词',
     point: 'un- / in- / dis-',
-    pointOptions: ['un- / in- / dis-', 'im-（p / b / m 开头）', '一般过去时', '一般现在时'],
+    pointOptions: ['un- / in- / dis-', '一般过去时', '一般现在时', '情态动词后接原形'],
     pointHint: '句意需要"反过来"——agree 不以 p / b / m 开头，反义词前缀用 dis-：考 un- / in- / dis-。',
     icptWhy:
       '空格前面是主语 <b>I</b>，空格本身就是这句话的<b>谓语</b>位置，后面的 with you 是它的搭配。想想：能作谓语的，是什么词性的词？',
@@ -1399,7 +1401,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'happy',
     pos: '形容词',
     point: 'un- / in- / dis-',
-    pointOptions: ['un- / in- / dis-', 'im-（p / b / m 开头）', '比较级', '最高级'],
+    pointOptions: ['un- / in- / dis-', '形容词变副词', '比较级', '最高级'],
     pointHint: '句意"丢了钢笔"需要否定；happy 不以 p / b / m 开头 → 用 un-：考 un- / in- / dis-。',
     icptWhy:
       '空格在 <b>looked</b> 后面。这里的 look 是"看起来"的意思，作<b>系动词</b>；空格就在系动词后面，充当<b>表语</b>；后面的 because 从句说明了原因。想想：能站上表语位置的，是什么词性的词？',
@@ -1437,9 +1439,9 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ' to finish so much homework in an hour.',
     given: 'possible',
     pos: '形容词',
-    point: 'im-（p / b / m 开头）',
-    pointOptions: ['im-（p / b / m 开头）', 'un- / in- / dis-', '比较级', '最高级'],
-    pointHint: '句意需要否定；possible 以 p 开头 → 用 im-：考 im-（p / b / m 开头）。',
+    point: 'un- / in- / dis-',
+    pointOptions: ['un- / in- / dis-', '形容词变副词', '比较级', '最高级'],
+    pointHint: '句意需要否定；possible 以 p 开头 → 用 im-——考 un- / in- / dis-（im- 是它 p / b / m 开头的分支）。',
     icptWhy:
       "<b>It's</b>（It is）里的 is 是<b>系动词</b>，空格就在系动词后面，充当<b>表语</b>。想想：能站上表语位置的，是什么词性的词？",
     answer: 'impossible',

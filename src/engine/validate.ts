@@ -16,23 +16,102 @@ export interface BankValidationReport {
   issues: BankIssue[]
 }
 
-/** 范围树结构规格（spec 数据模型）：9 组 28 叶，各组叶子数锁定 */
+/** 范围树结构规格（spec 数据模型 + question-db 01 票修订）：10 组 29 叶，各组叶子数锁定 */
 const SCOPE_SHAPE: Record<string, number> = {
   形容词: 4,
   副词: 2,
-  名词: 4,
-  动词: 5,
+  名词: 3,
+  动词: 8,
   代词: 4,
   数词: 2,
-  所有格: 2,
-  否定前缀: 2,
-  非谓语: 3,
+  否定前缀: 1,
+  非谓语: 4,
+  词性转换: 1,
 }
 
-/** bank 级内容承诺（spec 数据模型 / 12 票）：50 题、基础:中考 ≈ 3:7 */
-const BANK_SIZE = 50
-const RATIO_TARGET = 0.3 // 基础:中考 = 3:7
-const RATIO_TOLERANCE = 0.06 // 按占比给、不随题量缩放（50 题时相当于 ±3 题）
+/**
+ * bank 级内容契约（question-db 01 票起撤出 validateBank，改为显式契约 + 纯函数）：
+ * validateBank 只管「结构合法 + 逐题标注合法」——叶覆盖/题数/配比是**每份题库各自的承诺**，
+ * 不是普适语法。内置 50 题库的承诺在此（spec 数据模型 / 12 票）；范围树扩到 29 叶后，
+ * 新 6 叶的题目由 question-db 200 题库补足、不回填内置库，故遗留覆盖名单显式列出 23 叶。
+ */
+export interface BankContentContract {
+  /** 目标题数（恰等） */
+  size: number
+  /** 必须有题覆盖的叶子考点名（遗留覆盖名单；缺任一即记 bank/coverage） */
+  requiredLeaves: readonly string[]
+  /** 基础题占比目标与容差（按占比给、不随题量缩放；50 题时 ±0.06 相当于 ±3 题） */
+  ratioTarget: number
+  ratioTolerance: number
+}
+
+/** 遗留 23 叶（01 票改造前既有的叶子；内置库全覆盖承诺以此为限） */
+const LEGACY_LEAVES = [
+  '比较级',
+  '最高级',
+  '形容词变副词',
+  '系动词后接形容词',
+  '修饰实义动词',
+  '单复数（规则）',
+  '单复数（不规则）',
+  "所有格 · 's/of",
+  '一般现在时',
+  '三单（主谓一致）',
+  '一般过去时',
+  '现在进行时',
+  '情态动词后接原形',
+  '主格 / 宾格',
+  '形容词性物主',
+  '名词性物主',
+  '反身代词',
+  '基数词变序数词',
+  'the + 序数词表"第几"',
+  'un- / in- / dis-',
+  '动名词作宾语',
+  '表目的 to do',
+  '介词后 doing',
+] satisfies readonly string[]
+
+/** 内置种子题库的内容承诺：50 题、遗留 23 叶全覆盖、基础:中考 ≈ 3:7 */
+export const BANK_CONTENT_CONTRACT: BankContentContract = {
+  size: 50,
+  requiredLeaves: LEGACY_LEAVES,
+  ratioTarget: 0.3,
+  ratioTolerance: 0.06,
+}
+
+/** 按契约对一份题库跑 bank 级内容断言（题数 / 覆盖 / 配比）——CLI 校验新题库时传自己的契约 */
+export function bankContentIssues(bank: Bank, contract: BankContentContract): BankIssue[] {
+  const issues: BankIssue[] = []
+  if (bank.questions.length !== contract.size) {
+    issues.push({
+      code: 'bank/size',
+      message: `题库应为 ${contract.size} 题（内容契约），实际 ${bank.questions.length} 题`,
+    })
+  }
+  const covered = new Set(bank.questions.map((q) => q.point))
+  const leafOwner = new Map<string, string>()
+  for (const group of bank.scope) for (const leaf of group.leaves) leafOwner.set(leaf, group.g)
+  for (const leaf of contract.requiredLeaves) {
+    if (!covered.has(leaf)) {
+      issues.push({
+        code: 'bank/coverage',
+        message: `叶子考点 "${leaf}"（${leafOwner.get(leaf) ?? '规格外'}组）没有任何题目覆盖`,
+      })
+    }
+  }
+  if (bank.questions.length > 0) {
+    const basics = bank.questions.filter((q) => q.difficulty === '基础').length
+    const ratio = basics / bank.questions.length
+    if (Math.abs(ratio - contract.ratioTarget) > contract.ratioTolerance) {
+      issues.push({
+        code: 'bank/ratio',
+        message: `基础:中考 配比应 ≈ ${contract.ratioTarget}:${1 - contract.ratioTarget}（容差 ±${contract.ratioTolerance}），实际 基础 ${basics} / 共 ${bank.questions.length}`,
+      })
+    }
+  }
+  return issues
+}
 
 /**
  * icptWhy 词性结论越界检测：「填/用/选 + 六词性」直接说出了该填什么词性。
@@ -52,7 +131,7 @@ export function validateBank(bank: Bank): BankValidationReport {
   const push = (code: string, message: string, questionId?: string) =>
     issues.push({ code, message, questionId })
 
-  // ---- 范围树结构：9 组 28 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
+  // ---- 范围树结构：10 组 29 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
   const expected = new Map(Object.entries(SCOPE_SHAPE))
   const leafOwner = new Map<string, string>() // 叶子名 → 组名
   for (const group of bank.scope) {
@@ -119,24 +198,9 @@ export function validateBank(bank: Bank): BankValidationReport {
     }
   }
 
-  // ---- bank 级内容承诺（12 票）：规模、28 叶全覆盖、基础:中考 ≈ 3:7 ----
-  if (bank.questions.length !== BANK_SIZE) {
-    push('bank/size', `题库应为 ${BANK_SIZE} 题（spec 内容承诺），实际 ${bank.questions.length} 题`)
-  }
-  const covered = new Set(bank.questions.map((q) => q.point))
-  for (const [leaf, group] of leafOwner) {
-    if (!covered.has(leaf)) push('bank/coverage', `叶子考点 "${leaf}"（${group}组）没有任何题目覆盖`)
-  }
-  if (bank.questions.length > 0) {
-    const basics = bank.questions.filter((q) => q.difficulty === '基础').length
-    const ratio = basics / bank.questions.length
-    if (Math.abs(ratio - RATIO_TARGET) > RATIO_TOLERANCE) {
-      push(
-        'bank/ratio',
-        `基础:中考 配比应 ≈ 3:7（容差 ±${RATIO_TOLERANCE}），实际 基础 ${basics} / 共 ${bank.questions.length}`,
-      )
-    }
-  }
+  // ---- bank 级内容承诺已撤出（question-db 01 票）：题数 / 叶覆盖 / 3:7 是每份题库各自的
+  // 契约，走 bankContentIssues(bank, 契约)——内置库契约在 BANK_CONTENT_CONTRACT，
+  // 导入路径（bankio.checkImportable）以它降级为警告，CLI 脚本对新题库传自己的契约。
 
   return { ok: issues.length === 0, issues }
 }

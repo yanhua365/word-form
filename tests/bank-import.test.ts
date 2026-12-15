@@ -165,7 +165,7 @@ describe('题库导入：确认后落库生效', () => {
     engine.importBank(text)
     const vm = engine.confirmBankImport()
     expect(vm.settings!.pcount).toBe(20)
-    expect(vm.settings!.scopeSummary).toContain('28 / 28') // 范围照旧（同一份范围树）
+    expect(vm.settings!.scopeSummary).toContain('29 / 29') // 范围照旧（同一份范围树）
     expect(vm.practice).toBeNull()
     expect(vm.profiles).toHaveLength(1) // 档案不动
   })

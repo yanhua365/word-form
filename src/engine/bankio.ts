@@ -6,7 +6,7 @@
  */
 import type { Bank, CheatRef, QuestionRecord, SentencePart } from '../data/types'
 import type { StorageAdapter } from './types'
-import { validateBank } from './validate'
+import { bankContentIssues, BANK_CONTENT_CONTRACT, validateBank } from './validate'
 import { BANK_STORE_KEY } from './persistence'
 
 /** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝） */
@@ -247,7 +247,10 @@ export interface ImportCheck {
   warnings: string[]
 }
 
-/** 对一份已解析的题库跑两级校验（守门员就是题库校验器，不另立口径） */
+/** 对一份已解析的题库跑两级校验（守门员就是题库校验器，不另立口径）；
+ * bank 级内容断言以**内置库契约**跑（题数 / 遗留叶覆盖 / 配比）——导入的题库按这份契约
+ * 提示形态漂移、不阻断（question-db 01 票起内容契约显式化：CLI 脚本校验 200 题库时
+ * 用同一纯函数传自己的契约，不改这里） */
 export function checkImportable(bank: Bank): ImportCheck {
   const blockers: string[] = []
   const warnings: string[] = []
@@ -255,6 +258,7 @@ export function checkImportable(bank: Bank): ImportCheck {
     if (issue.code.startsWith('bank/')) warnings.push(issue.message)
     else blockers.push(issue.message)
   }
+  for (const issue of bankContentIssues(bank, BANK_CONTENT_CONTRACT)) warnings.push(issue.message)
   return { blockers, warnings }
 }
 
