@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）；fill-edit-ux 05 票加功能行方向键 ←/→ 断言（单击移一格 / 两端边界原地不动 / 纯 DOM 移动零字变）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -387,17 +387,20 @@ try {
       skChars.includes(' ') &&
       (await page.locator('#p-body .sk-back').count()) === 1,
   )
-  // 键面四行（fill-edit-ux 04 票）：第三行回归纯字母 z–m，第四行功能行 [撇号 空格] 尾缀 ⌫；
-  // ←/→ 归 05 票，本票功能行不渲染死键（行内按钮恰 3 枚）
+  // 键面四行（fill-edit-ux 04 票重排、05 票功能行终态）：第三行纯字母 z–m，第四行功能行
+  // [← → 撇号 空格] 尾缀 ⌫（行内按钮恰 5 枚，←/→ 动作键居前两位、不入 data-sk 字符全集）
   const skRowChars = await page
     .locator('#p-body .sk-row')
     .evaluateAll((rows) => rows.map((row) => [...row.querySelectorAll('.sk[data-sk]')].map((e) => e.dataset.sk).join('')))
+  const fnRow = page.locator('#p-body .sk-row').last()
   await check(
-    '键面四行：第三行纯字母 z–m，第四行功能行 [撇号 空格] 尾缀 ⌫（不渲染死键）',
+    '键面四行：第三行纯字母 z–m，第四行功能行 [← → 撇号 空格] 尾缀 ⌫',
     skRowChars.length === 4 &&
       skRowChars[2] === 'zxcvbnm' &&
       skRowChars[3] === "' " &&
-      (await page.locator('#p-body .sk-row').last().locator('.sk').count()) === 3,
+      (await fnRow.locator('.sk').count()) === 5 &&
+      (await fnRow.locator('.sk').first().evaluate((el) => el.dataset.skArrow)) === 'left' &&
+      (await fnRow.locator('.sk').nth(1).evaluate((el) => el.dataset.skArrow)) === 'right',
   )
   await check(
     '键面无答案指向高亮形态（防泄底）',
@@ -437,6 +440,33 @@ try {
   await check('字符写入光标处（首部插入）', (await page.inputValue('#p-fill')) === 'azz')
   await page.click('#p-body .sk-back') // ⌫ 删光标前一字符（写入后光标在 1，删 a）：azz → zz
   await check('⌫ 删光标前一字符（删写入位前字，非恒删末尾）', (await page.inputValue('#p-fill')) === 'zz')
+
+  // 方向键 ←/→（fill-edit-ux 05 票）：功能行前两位，纯 DOM 光标移动不经引擎（光标是渲染间隙的
+  // DOM 态，答案串零变化）。进块光标在 0（上块 ⌫ 删净后）：先验行首边界，再验逐格移动与串尾
+  // 边界，末态回光标 0 交下游速插块
+  await page.click('#p-body [data-sk-arrow="left"]') // 行首边界：原地不动
+  await check(
+    '← 在行首边界原地不动（光标 0 不越界）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0,
+  )
+  await page.click('#p-body [data-sk-arrow="right"]') // 0 → 1
+  await check(
+    '→ 单击右移一格（0 → 1）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 1,
+  )
+  await page.click('#p-body [data-sk-arrow="right"]') // 1 → 2（到串尾）
+  await page.click('#p-body [data-sk-arrow="right"]') // 串尾边界：原地不动
+  await check(
+    '→ 在串尾边界原地不动（光标停串长 2）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 2,
+  )
+  await page.click('#p-body [data-sk-arrow="left"]') // 2 → 1
+  await page.click('#p-body [data-sk-arrow="left"]') // 1 → 0（末态交下游速插块：光标 0）
+  await check(
+    '← 单击左移一格逐格回行首（2 → 1 → 0）且移动零字变（答案串仍 zz）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0 &&
+      (await page.inputValue('#p-fill')) === 'zz',
+  )
 
   // 原形速插（fill-edit-ux 03 票）：软键盘档按钮在场；此刻光标在 0——点一下原形写进首部（非恒末尾追加）
   const givenWord = ((await page.textContent('#p-body .given-word')) ?? '').trim()

@@ -392,9 +392,9 @@ body.picking .topbar, body.picking main { display: none; }
 /* 第 3 步三式互斥切换器（soft-keyboard 02 票）：档位 seg 复用 .seg/.seg-btn */
 .mode-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
 
-/* 软键盘（soft-keyboard 02 票立、fill-edit-ux 04 票重排）：三行纯字母 + 第四行功能行（撇号 / 空格 / ⌫）；
-   功能行随 .sk-row 居中，键位宽窄分级（空格宽键、⌫ 窄键，宽度余量留 05 票 ←/→）；
-   键面无任何「答案高亮」形态（防泄底） */
+/* 软键盘（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态）：三行纯字母 +
+   第四行功能行 [← → 撇号 空格] 尾缀 ⌫（←/→ 动作键壳渲染、纯 DOM 光标操作）；功能行随
+   .sk-row 居中，键位宽窄分级（空格宽键、⌫ 窄键）；键面无任何「答案高亮」形态（防泄底） */
 .softkb { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 7px; justify-content: center; }
 .sk-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
 .sk {

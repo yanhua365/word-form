@@ -310,19 +310,32 @@ function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
 }
 
 /**
- * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排）：三行纯字母 QWERTY + 第四行功能行
- * （撇号 / 空格，末尾缀 ⌫ 动作键一枚）。键面常量单源于引擎 SOFT_KEY_ROWS
- * （防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排。
+ * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态）：三行纯字母
+ * QWERTY + 第四行功能行 [← → 撇号 空格] 尾缀 ⌫ 动作键。字符键面常量单源于引擎 SOFT_KEY_ROWS
+ * （防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排；←/→ 同为动作非字符（05 票）：纯 DOM
+ * 光标操作不经引擎，由壳渲染入功能行前两位（不入键面常量——混入即污染 SOFT_KEYS 录入全集）。
  */
 function softKeyboardHtml(): string {
   const keyHtml = (ch: string) =>
     `<button type="button" class="sk${ch === ' ' ? ' sk-space' : ''}" data-sk="${esc(ch)}">${ch === ' ' ? '空格' : esc(ch)}</button>`
+  const arrowHtml = (dir: 'left' | 'right') =>
+    `<button type="button" class="sk" data-sk-arrow="${dir}" aria-label="${dir === 'left' ? '光标左移' : '光标右移'}">${dir === 'left' ? '←' : '→'}</button>`
   const backHtml = '<button type="button" class="sk sk-back" data-sk-back aria-label="退格">⌫</button>'
   const rows = SOFT_KEY_ROWS.map((row, ri) => {
-    const back = ri === SOFT_KEY_ROWS.length - 1 ? backHtml : ''
-    return `<div class="sk-row">${row.map(keyHtml).join('')}${back}</div>`
+    const fnRow = ri === SOFT_KEY_ROWS.length - 1
+    const head = fnRow ? `${arrowHtml('left')}${arrowHtml('right')}` : ''
+    const back = fnRow ? backHtml : ''
+    return `<div class="sk-row">${head}${row.map(keyHtml).join('')}${back}</div>`
   })
   return `<div class="softkb" aria-label="软键盘">${rows.join('')}</div>`
+}
+
+/** 软键点击反馈（soft-keyboard 02 票）：高亮闪一下即回落（局部更新不整段重画——无整页闪烁） */
+function flashSoftKey(key: HTMLElement): void {
+  key.classList.remove('sk-hit')
+  void key.offsetWidth // 连点同一键：强制重排重触发动画
+  key.classList.add('sk-hit')
+  key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
 }
 
 function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
@@ -1076,6 +1089,20 @@ export function initShell(engine: Engine): void {
       fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
       return
     }
+    const skArrow = target.closest<HTMLButtonElement>('[data-sk-arrow]')
+    if (skArrow) {
+      // 方向键 ←/→（fill-edit-ux 05 票）：纯 DOM 光标操作不经引擎——光标是渲染间隙的 DOM 态，
+      // 答案串零变化。单击移一格，两端边界（0 / 串长）原地不动；无长按连发、无行首行尾跳转
+      const fill = document.getElementById('p-fill') as HTMLInputElement | null
+      if (fill) {
+        const at = fill.selectionStart ?? fill.value.length
+        const to = skArrow.dataset.skArrow === 'left' ? Math.max(0, at - 1) : Math.min(fill.value.length, at + 1)
+        fill.setSelectionRange(to, to)
+      }
+      flashSoftKey(skArrow)
+      fill?.focus() // 光标留在输入框（mousedown 已保焦点；兜底覆盖焦点本不在框内的情况）
+      return
+    }
     const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
     const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
     if (sk || skBack) {
@@ -1097,11 +1124,7 @@ export function initShell(engine: Engine): void {
         const caret = sk ? at + 1 : at - 1 // 插入一位 +1、退格 −1（空格 / 撇号同理；退格 0 已被引擎拒绝）
         fill.setSelectionRange(caret, caret)
       }
-      const key = (sk ?? skBack)!
-      key.classList.remove('sk-hit')
-      void key.offsetWidth // 连点同一键：强制重排重触发动画
-      key.classList.add('sk-hit')
-      key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
+      flashSoftKey((sk ?? skBack)!)
       fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
       return
     }

@@ -32,7 +32,8 @@ export const STEP_NAMES: Readonly<Record<1 | 2 | 3, string>> = { 1: '判词性',
  * 字母全集固定、绝不按本题答案裁剪、无任何指向答案的视觉突出（防泄底纪律）；
  * 引擎按此全集校验按键命令，壳按此常量渲染键面（跨层常量单源，壳不复制数值）。
  * 「⌫」是动作不是字符：壳另渲染动作键于功能行尾，引擎走 softBackspace 命令；
- * ←/→ 方向键（05 票）为纯 DOM 光标操作不经引擎，届时同样由壳渲染入功能行。
+ * ←/→ 方向键（fill-edit-ux 05 票）同为动作非字符：纯 DOM 光标操作不经引擎，壳渲染入功能行
+ * 前两位（不入本常量——混入即污染 SOFT_KEYS 可录入全集）。
  */
 export const SOFT_KEY_ROWS: readonly (readonly string[])[] = [
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
