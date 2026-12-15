@@ -58,7 +58,7 @@ async function launch() {
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })
 
-// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 27）
+// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 28）
 const backupPath = join(tmpdir(), 'word-form-smoke-backup.json')
 await writeFile(
   backupPath,
@@ -93,7 +93,7 @@ await writeFile(
         { g: '形容词', leaves: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'] },
         { g: '副词', leaves: ['修饰实义动词', '修饰整句'] },
         { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', '不可数名词', "所有格 · 's/of"] },
-        { g: '动词', leaves: ['一般现在时（三单）', '一般过去时', '现在进行时', '情态动词后接原形'] },
+        { g: '动词', leaves: ['一般现在时', '三单（主谓一致）', '一般过去时', '现在进行时', '情态动词后接原形'] },
         { g: '代词', leaves: ['主格 / 宾格', '形容词性物主', '名词性物主', '反身代词'] },
         { g: '数词', leaves: ['基数词变序数词', 'the + 序数词表"第几"'] },
         { g: '所有格', leaves: ["'s 所有格", 'of 结构'] },
@@ -566,19 +566,19 @@ try {
 
   // 8. 设置页机制（07 票）：范围树默认全部、组头半选、清空守卫提示、档位按钮
   await page.click('[data-view="view-settings"]')
-  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
   const firstLeaf = page.locator('#scope-tree .leaf input').first()
   await firstLeaf.uncheck()
-  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("26 / 27 个考点")'))
+  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("27 / 28 个考点")'))
   const firstGroupChk = page.locator('#scope-tree .gchk').first()
   await check('组头转半选（indeterminate）', await firstGroupChk.evaluate((el) => el.indeterminate))
   await firstGroupChk.click() // 半选 → 全选（反转规则在引擎）
   await check('组头点回全选', await firstGroupChk.evaluate((el) => el.checked && !el.indeterminate))
   await page.click('#scope-none')
   await check('全不选出现空范围守卫提示', await page.isVisible('#scope-empty'))
-  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 27 个考点")'))
+  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 28 个考点")'))
   await page.click('#scope-all')
-  await check('全选恢复 27 / 27', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
   await page.click('#set-pcount .seg-btn[data-v="5"]')
   await check('练习题数档位选中 5', await page.isVisible('#set-pcount .seg-btn.on[data-v="5"]'))
   await check('档位保存提示出现', await page.isVisible('#toast:has-text("已保存")'))
@@ -631,7 +631,7 @@ try {
   practiceDone += 1 // 今日练动态计数：本节又答完一题（8.8 首页断言按此核对）
   await page.click('[data-view="view-settings"]') // 恢复全范围，后续测验组卷不受影响
   await page.click('#scope-all')
-  await check('全选恢复 27 / 27', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
 
   // 8.5 测验闭环（08 票）：锁定 → 实时已答 → 门禁 → 计时起停/冻结 → 交卷出分 → 解锁
   await page.click('[data-view="view-quiz"]')
@@ -772,7 +772,7 @@ try {
   await page.click('#cf-ok')
   check('导入成功提示出现', await page.isVisible('#toast:has-text("已导入恢复")'))
   await page.click('[data-view="view-settings"]')
-  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 27 个考点")'))
+  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 28 个考点")'))
   // 旧备份无 fillMode 键（soft-keyboard 01 票）：读档回落软键盘——8.1 的换档值随导入被覆盖
   check('旧备份无输入方式键回落软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
 

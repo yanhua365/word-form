@@ -243,7 +243,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'play',
     pos: '动词',
     point: '现在进行时',
-    pointOptions: ['现在进行时', '一般现在时（三单）', '一般过去时', '情态动词后接原形'],
+    pointOptions: ['现在进行时', '一般现在时', '一般过去时', '情态动词后接原形'],
     pointHint: 'Look! 提示动作正在发生 → 现在进行时；the children 是复数 → be 动词用 are。',
     icptWhy:
       '空格前面是主语 <b>The children</b>，空格本身就是这句话的<b>谓语</b>位置，后面还带着宾语 football。想想：能作谓语的，是什么词性的词？',
@@ -721,7 +721,7 @@ export const QUESTIONS: QuestionRecord[] = [
     difficulty: '中考',
   },
 
-  // ---- 动词组（一般现在时（三单）×2 / 一般过去时 ×2 / 现在进行时 ×1 / 情态动词后接原形 ×2）----
+  // ---- 动词组（tri1/tri2 双考点：一般现在时、三单（主谓一致）各领一主；一般过去时 ×2 / 现在进行时 / 情态动词后接原形）----
 
   {
     id: 'tri1',
@@ -729,9 +729,11 @@ export const QUESTIONS: QuestionRecord[] = [
     post: " up at six o'clock.",
     given: 'get',
     pos: '动词',
-    point: '一般现在时（三单）',
-    pointOptions: ['一般现在时（三单）', '一般过去时', '现在进行时', '情态动词后接原形'],
-    pointHint: 'usually 表习惯 → 一般现在时；主语 Mike 是三单——考一般现在时（三单）。',
+    point: '一般现在时',
+    subPoints: ['三单（主谓一致）'],
+    pointOptions: ['一般现在时', '三单（主谓一致）', '一般过去时', '现在进行时'],
+    pointHint:
+      'usually 表习惯 → 一般现在时；主语 Mike 是三单 → 动词要加 -s——考一般现在时和三单（主谓一致）两个考点。',
     icptWhy:
       '空格前面是主语 <b>Mike</b>，空格本身就是这句话的<b>谓语</b>位置，usually 说明这是"他通常做的事"。想想：能作谓语的，是什么词性的词？',
     answer: 'gets',
@@ -759,9 +761,11 @@ export const QUESTIONS: QuestionRecord[] = [
     post: ' to school by bike every day.',
     given: 'go',
     pos: '动词',
-    point: '一般现在时（三单）',
-    pointOptions: ['一般现在时（三单）', '一般过去时', '现在进行时', '情态动词后接原形'],
-    pointHint: 'every day 表习惯 → 一般现在时；go 的三单形式是加 -es——考一般现在时（三单）。',
+    point: '三单（主谓一致）',
+    subPoints: ['一般现在时'],
+    pointOptions: ['三单（主谓一致）', '一般现在时', '一般过去时', '现在进行时'],
+    pointHint:
+      '主语 My sister 是第三人称单数 → go 要加 -es；every day 表习惯定了一般现在时——考三单（主谓一致）和一般现在时两个考点。',
     icptWhy:
       '空格前面是主语 <b>My sister</b>，空格本身就是这句话的<b>谓语</b>位置，every day 说明这是"她每天做的事"。想想：能作谓语的，是什么词性的词？',
     answer: 'goes',
@@ -788,7 +792,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'visit',
     pos: '动词',
     point: '一般过去时',
-    pointOptions: ['一般过去时', '一般现在时（三单）', '现在进行时', '情态动词后接原形'],
+    pointOptions: ['一般过去时', '一般现在时', '现在进行时', '情态动词后接原形'],
     pointHint: 'last Sunday 点明动作发生在过去——先把时态定下来再变形：考一般过去时。',
     icptWhy:
       '空格前面是主语 <b>We</b>，空格本身就是这句话的<b>谓语</b>位置；句末的 <b>last Sunday</b> 说明动作发生在过去。想想：能作谓语的，是什么词性的词？',
@@ -817,7 +821,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'stop',
     pos: '动词',
     point: '一般过去时',
-    pointOptions: ['一般过去时', '一般现在时（三单）', '现在进行时', '情态动词后接原形'],
+    pointOptions: ['一般过去时', '一般现在时', '现在进行时', '情态动词后接原形'],
     pointHint: '从句 came in 定下过去时；stop 的过去式要双写——考一般过去时。',
     icptWhy:
       '空格前面是主语 <b>The boys</b>，空格本身就是这句话的<b>谓语</b>位置；后面 when 从句里的 <b>came</b> 已经把时间定在过去。想想：能作谓语的，是什么词性的词？',
@@ -846,7 +850,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'sing',
     pos: '动词',
     point: '现在进行时',
-    pointOptions: ['现在进行时', '一般现在时（三单）', '一般过去时', '情态动词后接原形'],
+    pointOptions: ['现在进行时', '一般现在时', '一般过去时', '情态动词后接原形'],
     pointHint: 'Listen! 说明歌声正在教室里响着——考现在进行时（someone 配 is）。',
     icptWhy:
       '空格前面是主语 <b>Someone</b>，空格本身就是这句话的<b>谓语</b>位置；开头的 <b>Listen!</b> 说明动作正在发生。想想：能作谓语的，是什么词性的词？',
@@ -875,7 +879,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'eat',
     pos: '动词',
     point: '情态动词后接原形',
-    pointOptions: ['情态动词后接原形', '一般现在时（三单）', '表目的 to do', '动名词作宾语'],
+    pointOptions: ['情态动词后接原形', '一般现在时', '表目的 to do', '动名词作宾语'],
     pointHint: 'should 是情态动词——它后面永远站动词原形：考情态动词后接原形。',
     icptWhy:
       '空格前面是 <b>should</b>，空格在它后面充当谓语的核心，后面还带着宾语 <b>more vegetables</b>。想想：能站在情态动词后面顶谓语的，是什么词性的词？',
@@ -905,7 +909,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'take',
     pos: '动词',
     point: '情态动词后接原形',
-    pointOptions: ['情态动词后接原形', '一般现在时（三单）', '表目的 to do', '动名词作宾语'],
+    pointOptions: ['情态动词后接原形', '一般现在时', '表目的 to do', '动名词作宾语'],
     pointHint: "mustn't 只是 must 的否定形式——它还是情态动词，后面接动词原形。",
     icptWhy:
       "空格前面是 <b>mustn't</b>（must not），空格在它后面充当谓语的核心，后面还带着宾语 <b>photos</b>。想想：能站在情态动词否定式后面的，是什么词性的词？",
@@ -1349,7 +1353,7 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'agree',
     pos: '动词',
     point: 'un- / in- / dis-',
-    pointOptions: ['un- / in- / dis-', 'im-（p / b / m 开头）', '一般过去时', '一般现在时（三单）'],
+    pointOptions: ['un- / in- / dis-', 'im-（p / b / m 开头）', '一般过去时', '一般现在时'],
     pointHint: '句意需要"反过来"——agree 不以 p / b / m 开头，反义词前缀用 dis-：考 un- / in- / dis-。',
     icptWhy:
       '空格前面是主语 <b>I</b>，空格本身就是这句话的<b>谓语</b>位置，后面的 with you 是它的搭配。想想：能作谓语的，是什么词性的词？',
