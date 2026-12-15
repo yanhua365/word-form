@@ -46,10 +46,10 @@ describe('导出题库 JSON：结构完整', () => {
     // 题库本体三段原样导出：题目 / 速查表 / 范围树（与校验器一体校验的同一份）
     expect(doc.data).toEqual({ questions: SEED_BANK.questions, cheat: SEED_BANK.cheat, scope: SEED_BANK.scope })
     expect(doc.data.questions).toHaveLength(SEED_BANK.questions.length)
-    // 副考点字段（01 票 schema）：poss1 唯一标注，原样携带
+    // 副考点字段（01 票 schema；ADR-0003 起共 13 题标注）：原样携带
     const poss1 = doc.data.questions.find((q) => q.id === 'poss1')!
     expect(poss1.subPoints).toEqual(['单复数（不规则）'])
-    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(1)
+    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(13)
   })
 
   it('文件名含日期、沿备份命名习惯；题库不属档案，无档案名段', () => {

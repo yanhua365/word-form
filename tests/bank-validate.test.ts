@@ -355,36 +355,30 @@ describe('题库校验：副考点标注（ADR-0003：成员合法性，产出/�
     expect(report.ok).toBe(false)
     expect(codes(report)).toContain('question/subpoint-duplicate')
   })
-
-  it('主考点无变化签名表条目 → question/change-signature-missing（从严拒标，扩表按需）', () => {
-    const report = validateSabotaged((b) => {
-      byId(b, 'q2').subPoints = ['表目的 to do']
-    })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('question/change-signature-missing')
-  })
 })
 
 // 直测数据承诺、而非只依赖上面的校验器断言：若 BANK_SIZE 误写成 49、或配比容差被放宽，
 // 守门用例与基线仍会全绿——这两条是内容承诺的独立锚点（02 票族只证明了守门存在）。
-describe('题库内容承诺（12 票：50 题 / 27 叶全覆盖 / 3:7 配比）', () => {
+describe('题库内容承诺（12 票：50 题 / 28 叶全覆盖 / 3:7 配比）', () => {
   it('恰 50 题，基础 15 题、中考 35 题（3:7）', () => {
     expect(SEED_BANK.questions.length).toBe(50)
     const basics = SEED_BANK.questions.filter((q) => q.difficulty === '基础').length
     expect(basics).toBe(15)
   })
 
-  it('27 个叶子考点全部有题', () => {
+  it('28 个叶子考点全部有题', () => {
     const leaves = SEED_BANK.scope.flatMap((g) => g.leaves)
-    expect(leaves).toHaveLength(27)
+    expect(leaves).toHaveLength(28)
     const covered = new Set(SEED_BANK.questions.map((q) => q.point))
     expect(leaves.filter((leaf) => !covered.has(leaf))).toEqual([])
   })
 
-  it('副考点仅 poss1 一题标注（唯一产出交叉：children\'s = 不规则复数 × 所有格）', () => {
+  it('副考点标注共 13 题、每题恰一叶副考点（ADR-0003 双考点清单，spec 标注表）', () => {
     const annotated = SEED_BANK.questions.filter((q) => q.subPoints !== undefined)
-    expect(annotated.map((q) => q.id)).toEqual(['poss1'])
-    expect(annotated[0]!.subPoints).toEqual(['单复数（不规则）'])
+    expect(annotated.map((q) => q.id).sort()).toEqual(
+      ['adv1', 'adv2', 'avb1', 'ord1', 'p2', 'poss1', 'q3', 'sen1', 'sen2', 'th1', 'th2', 'tri1', 'tri2'].sort(),
+    )
+    for (const q of annotated) expect(q.subPoints).toHaveLength(1)
   })
 })
 

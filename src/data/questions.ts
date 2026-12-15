@@ -64,8 +64,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'heavy',
     pos: '副词',
     point: '形容词变副词',
-    pointOptions: ['形容词变副词', '比较级', '最高级', '单复数（规则）'],
-    pointHint: '句子里没有 than，也没有比较范围；空格修饰的是动词 rained → 考形容词变副词。',
+    subPoints: ['修饰实义动词'],
+    pointOptions: ['形容词变副词', '修饰实义动词', '比较级', '最高级'],
+    pointHint:
+      '空格修饰的是动词 rained → 要用副词；heavy → heavily（变 y 为 i 加 -ly）——考形容词变副词和修饰实义动词两个考点。',
     icptWhy:
       '空格紧挨在 <b>rained</b> 后面——rained 是句子的<b>谓语动词</b>，空格修饰这个动作，充当<b>状语</b>。想想：修饰动词的，是什么词性的词？',
     answer: 'heavily',
@@ -187,8 +189,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'nine',
     pos: '数词',
     point: '基数词变序数词',
-    pointOptions: ['基数词变序数词', '最高级', '单复数（规则）', '不可数名词'],
-    pointHint: '空格前的 the 加句意"第九个月"提示要用序数词；nine → ninth 是拼写变化——考基数词变序数词。',
+    subPoints: ['the + 序数词表"第几"'],
+    pointOptions: ['基数词变序数词', 'the + 序数词表"第几"', '最高级', '单复数（规则）'],
+    pointHint:
+      '空格前的 the 和句意"第九个月"提示要用序数词；nine → ninth 是拼写变化——考基数词变序数词和 the + 序数词表"第几"两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>month</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'ninth',
@@ -427,8 +431,9 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'careful',
     pos: '副词',
     point: '形容词变副词',
-    pointOptions: ['形容词变副词', '比较级', '最高级', '系动词后接形容词'],
-    pointHint: '空格修饰的是动作 listen，要把 careful 变成副词——考形容词变副词。',
+    subPoints: ['修饰实义动词'],
+    pointOptions: ['形容词变副词', '修饰实义动词', '比较级', '最高级'],
+    pointHint: '空格修饰的是动作 listen，要把 careful 变成副词（直接加 -ly）——考形容词变副词和修饰实义动词两个考点。',
     icptWhy:
       '空格紧挨在 <b>listen</b> 后面（to the teacher 是听的对象）。listen 是这句话的<b>谓语动词</b>，空格修饰这个动作，充当<b>状语</b>。想想：修饰动作的，是什么词性的词？',
     answer: 'carefully',
@@ -491,8 +496,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'slow',
     pos: '副词',
     point: '修饰实义动词',
-    pointOptions: ['修饰实义动词', '修饰整句', '形容词变副词', '比较级'],
-    pointHint: '空格紧跟着 walks，修饰的是这个动作本身（不是整句话）——考修饰实义动词。',
+    subPoints: ['形容词变副词'],
+    pointOptions: ['修饰实义动词', '形容词变副词', '修饰整句', '比较级'],
+    pointHint:
+      '空格紧跟着 walks，修饰的是这个动作本身（不是整句话）——考修饰实义动词和形容词变副词（slow 变副词）两个考点。',
     icptWhy:
       '空格紧挨在 <b>walks</b> 后面。walks 是这句话的<b>谓语动词</b>，空格修饰这个动作，充当<b>状语</b>。想想：修饰动作的，是什么词性的词？',
     answer: 'slowly',
@@ -520,8 +527,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'beautiful',
     pos: '副词',
     point: '修饰实义动词',
-    pointOptions: ['修饰实义动词', '修饰整句', '形容词变副词', '比较级'],
-    pointHint: '空格紧跟 danced、修饰这个动作——考修饰实义动词（顺带考 beautiful 变副词的拼写）。',
+    subPoints: ['形容词变副词'],
+    pointOptions: ['修饰实义动词', '形容词变副词', '修饰整句', '比较级'],
+    pointHint:
+      '空格紧跟 danced、修饰这个动作——考修饰实义动词和形容词变副词（beautiful 整词加 -ly）两个考点。',
     icptWhy:
       '空格紧挨在 <b>danced</b> 后面。danced 是这句话的<b>谓语动词</b>，空格修饰这个动作，充当<b>状语</b>。想想：修饰动作的，是什么词性的词？',
     answer: 'beautifully',
@@ -549,8 +558,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'lucky',
     pos: '副词',
     point: '修饰整句',
-    pointOptions: ['修饰整句', '修饰实义动词', '形容词变副词', '系动词后接形容词'],
-    pointHint: '空格站在第二句的开头、逗号前面，管的是整句话的语气——考修饰整句。',
+    subPoints: ['形容词变副词'],
+    pointOptions: ['修饰整句', '形容词变副词', '修饰实义动词', '系动词后接形容词'],
+    pointHint:
+      '空格站在第二句的开头、逗号前面，管的是整句话的语气——考修饰整句和形容词变副词（lucky 变 y 为 i 加 -ly）两个考点。',
     icptWhy:
       '空格在第二句的<b>句首</b>、逗号前面，后面跟着整句话 <b>a kind farmer came and helped us</b>——它评论的是整件事。想想：能站在句首、给整句话加上"态度"的，是什么词性的词？',
     answer: 'luckily',
@@ -578,8 +589,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'fortunate',
     pos: '副词',
     point: '修饰整句',
-    pointOptions: ['修饰整句', '修饰实义动词', '形容词变副词', '系动词后接形容词'],
-    pointHint: '空格在第二句句首、逗号前面，评论的是"没人受伤"整件事——考修饰整句。',
+    subPoints: ['形容词变副词'],
+    pointOptions: ['修饰整句', '形容词变副词', '修饰实义动词', '系动词后接形容词'],
+    pointHint:
+      '空格在第二句句首、逗号前面，评论的是"没人受伤"整件事——考修饰整句和形容词变副词（fortunate 变 y 为 i 加 -ly）两个考点。',
     icptWhy:
       '空格在第二句的<b>句首</b>、逗号前面，后面跟着整句话 <b>nobody was hurt</b>——它评论的是整件事。想想：能站在句首、给整句话加上"态度"的，是什么词性的词？',
     answer: 'fortunately',
@@ -694,10 +707,11 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'child',
     pos: '名词',
     point: "所有格 · 's/of",
-    // 产出交叉：child → children（不规则复数）→ children's（所有格）——50 题里唯一标注（01 票）
+    // 产出交叉：child → children（不规则复数）→ children's（所有格）——首个标注（01 票）；严格必选见 ADR-0003
     subPoints: ['单复数（不规则）'],
     pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '不可数名词'],
-    pointHint: '空格和 Day 连在一起，是"孩子们的节日"——"谁的"要用名词所有格：考所有格 · \'s/of。',
+    pointHint:
+      '空格和 Day 连在一起，是"孩子们的节日"——"谁的"要用名词所有格，child → children 是不规则复数——考所有格 · \'s/of 和单复数（不规则）两个考点。',
     icptWhy:
       "空格在 <b>It's</b>（It is）后面充当<b>表语</b>，并且紧贴着后面的名词 <b>Day</b>——空格和 Day 连在一起表示\"______ 的节日\"。想想：能带上\"…的\"意思、贴在名词前面的，是什么词性的词？",
     answer: "children's",
@@ -1159,8 +1173,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'twelve',
     pos: '数词',
     point: '基数词变序数词',
+    subPoints: ['the + 序数词表"第几"'],
     pointOptions: ['基数词变序数词', 'the + 序数词表"第几"', '单复数（规则）', '最高级'],
-    pointHint: '空格前的 the 和句意"第十二个月"提示用序数词；twelve → twelfth 是拼写变化——考基数词变序数词。',
+    pointHint:
+      '空格前的 the 和句意"第十二个月"提示用序数词；twelve → twelfth 是拼写变化——考基数词变序数词和 the + 序数词表"第几"两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>month</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'twelfth',
@@ -1189,9 +1205,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'four',
     pos: '数词',
     point: 'the + 序数词表"第几"',
+    subPoints: ['基数词变序数词'],
     pointOptions: ['the + 序数词表"第几"', '基数词变序数词', '单复数（规则）', '比较级'],
     pointHint:
-      '空格前的 the 和后面的名词 floor 连着——"第几层"这个位置要用序数词；four → fourth 没有拼写难点，考点是认出这个结构：the + 序数词表"第几"。',
+      '空格前的 the 和后面的名词 floor 连着——"第几层"这个位置要用序数词；four → fourth 直接加 th——考 the + 序数词表"第几"和基数词变序数词两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>floor</b>，充当<b>定语</b>；它说的是教室在第几层。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'fourth',
@@ -1220,9 +1237,10 @@ export const QUESTIONS: QuestionRecord[] = [
     given: 'two',
     pos: '数词',
     point: 'the + 序数词表"第几"',
+    subPoints: ['基数词变序数词'],
     pointOptions: ['the + 序数词表"第几"', '基数词变序数词', '单复数（规则）', '比较级'],
     pointHint:
-      '空格和 the 连着、后面还跟着 longest——"第几 + 最……"结构要用序数词；two → second 的拼写没有新难点，考点是认出这个结构：the + 序数词表"第几"。',
+      '空格和 the 连着、后面还跟着 longest——"第几 + 最……"结构要用序数词；two → second 是基变序的不规则变化——考 the + 序数词表"第几"和基数词变序数词两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格后面紧跟着 <b>longest</b>，一起修饰名词 <b>river</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'second',
