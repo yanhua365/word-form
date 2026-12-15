@@ -356,12 +356,11 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
       </div>`
     }
     if (s.step === 2) {
+      // n/N 考点计数徽标（ADR-0003 逐项即判）：状态标签，单考点题显示 1/1——统一显示不作缺位信号
+      const count = s.counter ? ` <span class="pt-count">${s.counter.picked}/${s.counter.total}</span>` : ''
       return `<div class="step-panel unfold">
-        <div class="step-label">${label}</div>
+        <div class="step-label">${label}${count}</div>
         <div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>
-        <div class="fillrow point-confirm">
-          <button type="button" class="btn primary" id="p-confirm">确定</button>
-        </div>
         ${s.hint ? hintHtml(s.hint) : ''}
       </div>`
     }
@@ -1150,11 +1149,7 @@ export function initShell(engine: Engine): void {
     }
     const opt = target.closest<HTMLButtonElement>(".opt[data-point]")
     if (opt && !opt.disabled) {
-      applyVm(engine.togglePoint(opt.dataset.point!)) // 多选暂存（增/减），判分在「确定」
-      return
-    }
-    if (target.closest('#p-confirm')) {
-      applyVm(engine.submitPoints())
+      applyVm(engine.pickPoint(opt.dataset.point!)) // 逐项即判（ADR-0003）：选对计入徽标、错选锁定出线索
     }
   })
   pBody.addEventListener('keydown', (e) => {

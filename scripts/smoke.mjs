@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）；fill-edit-ux 05 票加功能行方向键 ←/→ 断言（单击移一格 / 两端边界原地不动 / 纯 DOM 移动零字变）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）；fill-edit-ux 05 票加功能行方向键 ←/→ 断言（单击移一格 / 两端边界原地不动 / 纯 DOM 移动零字变）；point-strict-multi 04 票改第 2 步逐项即判断言（无确定按钮、n/N 徽标、集齐自动进第 3 步）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -200,21 +200,21 @@ async function noteIntercept(target, seen) {
 }
 
 /**
- * 第 2 步多选驱动（02 票 point-multi）：全选 →「确定」必被拦（判分集合至多 2 项，全选 4 项
- * 必含未标注项）→ 按 missed 标记取消错项（标记不随取消消失，按位置逐个点）→ 再「确定」通过。
- * 不预知题目也确定性走通「拦截 → 改选重交」两条路径；返回是否见到文字线索与错项数。
+ * 第 2 步逐项即判驱动（ADR-0003）：无「确定」按钮，逐枚点可点 chips——选对计入徽标（on 且锁定）、
+ * 错选标 missed 并锁定、集齐全部标注考点自动进第 3 步。不预知题目也确定性走通：
+ * 每轮点「第一枚未锁定的 chip」，点满 4 轮内必集齐；返回是否见到文字线索与错项数（命中与否随题）。
  */
 async function completeStep2(target) {
-  const opts = target.locator('#p-body .opt[data-point]')
-  const n = await opts.count()
-  for (let i = 0; i < n; i++) await opts.nth(i).click()
-  await target.click('#p-confirm')
-  const hadHint = await target.isVisible('#p-body .hint') // 拦截路径：被拦提交出文字线索
-  const missedN = await target.locator('#p-body .opt.missed').count()
-  for (let i = 0; i < n; i++) {
-    if (await opts.nth(i).evaluate((el) => el.classList.contains('missed'))) await opts.nth(i).click()
+  let hadHint = false
+  let missedN = 0
+  for (let i = 0; i < 4; i++) {
+    if (!(await target.isVisible('#p-body .optlist'))) break
+    const next = target.locator('#p-body .opt[data-point]:not([disabled])')
+    if ((await next.count()) === 0) break
+    await next.first().click()
+    hadHint ||= await target.isVisible('#p-body .hint')
+    missedN = await target.locator('#p-body .opt.missed').count()
   }
-  await target.click('#p-confirm') // 改选重交：剩余选中 = 判分集合，含主考点 → 通过
   return { hadHint, missedN }
 }
 
@@ -359,11 +359,14 @@ try {
   await check('第 1 步过后第 2 步考点选项出现', await page.isVisible('#p-body .optlist'))
   await check('已完成第 1 步收敛为一行小结', await page.isVisible('#p-body .step-line'))
 
-  // 第 2 步（02 票多选形态）：chips 可增减、「确定」提交；断言拦截与通过两条路径
-  await check('第 2 步多选形态：确定按钮出现', await page.isVisible('#p-confirm'))
-  const step2 = await completeStep2(page)
-  await check('多选拦截路径：全选确定后被拦（文字线索 + 错项标记）', step2.hadHint && step2.missedN >= 2)
-  await check('取消错项改选重交通过（第 3 步面板出现）', await page.isVisible('#p-fill'))
+  // 第 2 步（ADR-0003 逐项即判）：无「确定」按钮、n/N 徽标在场；点满自动进第 3 步
+  await check(
+    '第 2 步逐项即判：无确定按钮、计数徽标出现',
+    (await page.locator('#p-confirm').count()) === 0 && (await page.isVisible('#p-body .pt-count')),
+  )
+  await completeStep2(page)
+  await check('集齐考点自动进第 3 步（第 3 步面板出现）', await page.isVisible('#p-fill'))
+  await check('第 2 步徽标退场（done 收敛）', (await page.locator('#p-body .pt-count').count()) === 0)
 
   // 第 3 步（soft-keyboard 02 票三式互斥）：进题停在档案默认「软键盘」，一次只渲染一种方式
   await check(
@@ -615,7 +618,7 @@ try {
   await page.click('[data-view="view-practice"]')
   await page.click('#p-start')
   await completeStep1(page, { icptChecked: true }) // 第 1 步点到推进（拦截核验已在第 7 段做过）
-  await completeStep2(page) // 第 2 步多选两段式
+  await completeStep2(page) // 第 2 步逐项即判：点满自动进第 3 步
   // 重进练习停在最后用的方式（02 票：切换器写回的档案默认随新组生效）
   await check(
     '重进练习停在最后用的方式（点选构造档）',
