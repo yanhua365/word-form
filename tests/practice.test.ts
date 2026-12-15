@@ -1029,10 +1029,10 @@ describe('第 3 步 · 点选构造拼装区（04 票）', () => {
     expect(engine.backspaceBuild().ok).toBe(false) // 无块可退
 
     engine.tapBuildTile(more)
-    const cleared = engine.clearBuild()
+    const cleared = engine.clearDraft()
     expect(cleared.practice!.question!.steps[2].build!.built).toBe('')
     expect(cleared.practice!.question!.steps[2].lastFill).toBeNull() // 草稿一并清空
-    expect(engine.clearBuild().ok).toBe(false) // 无块可清
+    expect(engine.clearDraft().ok).toBe(false) // 无块可清
   })
 
   it('守卫：不在第 3 步 / 越界下标 / 未拼时接词缀块，一律拒绝且状态不变', () => {
@@ -1040,7 +1040,7 @@ describe('第 3 步 · 点选构造拼装区（04 票）', () => {
     engine.startPractice()
     expect(engine.tapBuildTile(0).ok).toBe(false) // 第 1 步
     expect(engine.backspaceBuild().ok).toBe(false)
-    expect(engine.clearBuild().ok).toBe(false)
+    expect(engine.clearDraft().ok).toBe(false)
     const rec = toStage3(engine)
     expect(engine.tapBuildTile(99).ok).toBe(false)
     const suffix = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.kind === 'suffix')
@@ -1395,6 +1395,71 @@ describe('第 3 步 · 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速
     const done = engine.submitFill(s3.lastFill!)
     expect(done.practice!.question!.resolved).toBe(true)
     expect(done.practice!.question!.explain!.outcome).toBe('clean')
+  })
+})
+
+describe('第 3 步 · 作答行工具组命令（input-button-improve 票：三档统一清空 / 循环切换草稿跟随 / build 档速插走词块）', () => {
+  it('clearDraft 三档统一：build 档清块序列与草稿；soft/type 档以 base 现文为准清文本草稿；全空拒绝', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more)
+    engine.softKey('z') // 软编辑使块序列失效：草稿 'morez'、块序列已空
+    const vmText = engine.clearDraft('morez') // 现文交引擎（打字草稿活在 DOM）：有内容可清
+    expect(vmText.practice!.question!.steps[2].lastFill).toBeNull()
+    expect(vmText.practice!.question!.steps[2].build!.built).toBe('')
+
+    engine.tapBuildTile(more)
+    engine.tapBuildTile(0) // 块序列两块：build 档清空（base 不给，看草稿折算）
+    const vmBuild = engine.clearDraft()
+    expect(vmBuild.practice!.question!.steps[2].build!.built).toBe('')
+    expect(vmBuild.practice!.question!.steps[2].build!.canBackspace).toBe(false)
+    expect(vmBuild.practice!.question!.steps[2].lastFill).toBeNull()
+    expect(engine.clearDraft('').ok).toBe(false) // 空草稿（现文空串）拒绝：还没有可清的内容
+    expect(engine.toggleMark().practice!.question!.steps[2].lastFill).toBeNull() // 拒绝路径状态不变
+  })
+
+  it('切档草稿跟随：type 目标把 DOM 现文同步进草稿（物理打字不入引擎的缺口补上）；现文同草稿则块序列保留', () => {
+    const { engine } = entered(SOLO_BANK)
+    toStage3(engine)
+    // 现文 'zz'（引擎草稿 'ca' 之外的物理打字态）：切 soft 同步——切档不丢字
+    const carried = engine.setFillMode('type', 'zz')
+    expect(carried.practice!.question!.steps[2].lastFill).toBe('zz')
+
+    // 现文与草稿一致：不动（块序列原样保留，已拼块跨切换不散）
+    const more = engine.toggleMark().practice!.question!.steps[2].build!.tiles.findIndex((t) => t.text === 'more')
+    engine.tapBuildTile(more) // built='more'、lastFill='more'
+    const kept = engine.setFillMode('soft', 'more')
+    expect(kept.practice!.question!.steps[2].lastFill).toBe('more')
+    expect(kept.practice!.question!.steps[2].build!.built).toBe('more')
+
+    // 进 build 不带：点块即接管（现文不写入草稿）
+    const intoBuild = engine.setFillMode('build', 'zz')
+    expect(intoBuild.practice!.question!.steps[2].lastFill).toBe('more')
+  })
+
+  it('cycleFillMode 按 FILL_MODES 档位序循环一圈并写回档案默认；草稿跟随与 setFillMode 同路径', () => {
+    const { engine, storage } = entered(SOLO_BANK)
+    toStage3(engine)
+    expect(engine.cycleFillMode().practice!.question!.fillMode).toBe('build') // soft → build
+    expect(engine.cycleFillMode().practice!.question!.fillMode).toBe('type') // build → type
+    const wrap = engine.cycleFillMode('zz') // type → soft（绕回），现文随切同步进草稿
+    expect(wrap.practice!.question!.fillMode).toBe('soft')
+    expect(wrap.practice!.question!.steps[2].lastFill).toBe('zz')
+    expect(storage.get('wt.p1.settings')).toContain('"fillMode":"soft"') // 循环也写回档案默认
+    expect(engine.cycleFillMode().practice!.question!.fillMode).toBe('build') // soft → build（循环闭合）
+  })
+
+  it('build 档速插走词块本币：等效点原形块（居首）追加进块序列；soft 档照旧文本插入', () => {
+    const { engine } = entered(SOLO_BANK)
+    const rec = toStage3(engine)
+    engine.setFillMode('build')
+    expect(engine.insertGiven().practice!.question!.steps[2].build!.built).toBe(rec.given) // 原形块折算进串
+    // 追加的块真实在序列里：⌫ 退格撤掉（块序列而非文本编辑）
+    expect(engine.backspaceBuild().practice!.question!.steps[2].build!.built).toBe('')
+    // soft 档回归文本插入语义
+    expect(engine.setFillMode('soft', '').practice!.question!.steps[2].lastFill).toBeNull() // 空草稿渲染为 null
+    expect(engine.insertGiven().practice!.question!.steps[2].lastFill).toBe(rec.given)
   })
 })
 

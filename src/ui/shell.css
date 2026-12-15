@@ -377,7 +377,22 @@ body.picking .topbar, body.picking main { display: none; }
 
 /* 「标成分」开关行（06 票：主动求助，只标成分） */
 
-.fillrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* 第 3 步作答行（input-button-improve 票）：[方式循环|插入原形|清空] 胶囊工具组 + 输入框 + 提交，
+   整行居中；工具组带内分隔线读作一组按钮 */
+.fillrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.toolgroup {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); overflow: hidden;
+}
+.tbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 32px; padding: 0; border: 0; background: transparent;
+  color: var(--ink2);
+}
+.tbtn + .tbtn { border-left: 1px solid var(--line); }
+.tbtn:hover:not(:disabled) { background: var(--brand-soft); color: var(--brand); }
+.tbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ic { width: 17px; height: 17px; }
 .fill {
   border: 0; border-bottom: 2px solid var(--line); background: transparent; padding: 7px 10px;
   font-size: 16.5px; width: 240px; color: var(--ink);
@@ -385,23 +400,25 @@ body.picking .topbar, body.picking main { display: none; }
 .fill:focus { outline: none; border-bottom-color: var(--brand); }
 .fill:disabled { color: var(--sub); }
 
-/* 第 3 步拼装区（04 票）：按词性全量块 + ⌫/清空；块面无任何「答案高亮」形态（防泄底） */
-.build-zone { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+/* 第 3 步拼装区（04 票；input-button-improve 票轻容器化 + ⌫ icon-only 右对齐，「清空」上行工具组）：
+   按词性全量块；块面无任何「答案高亮」形态（防泄底） */
+.build-zone { margin-top: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .bt-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .bt { border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 5px 11px; font-size: 13px; }
 .bt:hover:not(:disabled) { background: var(--brand-soft); border-color: #bcd4f2; }
 .bt-word, .bt-func { font-weight: 600; }
 .bt-suffix, .bt-prefix { border-style: dashed; color: var(--brand-deep); }
 .bt:disabled { opacity: 0.4; cursor: not-allowed; }
-.build-ops { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.build-ops { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; }
 
-/* 第 3 步三式互斥切换器（soft-keyboard 02 票）：档位 seg 复用 .seg/.seg-btn */
-.mode-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
-
-/* 软键盘（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态）：三行纯字母 +
-   第四行功能行 [← → 撇号 空格] 尾缀 ⌫（←/→ 动作键壳渲染、纯 DOM 光标操作）；功能行随
-   .sk-row 居中，键位宽窄分级（空格宽键、⌫ 窄键）；键面无任何「答案高亮」形态（防泄底） */
-.softkb { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 7px; justify-content: center; }
+/* 软键盘（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态；input-button-improve 票轻容器化）：
+   三行纯字母 + 第四行功能行 [← → 撇号 空格] 尾缀 ⌫（←/→ 动作键壳渲染、纯 DOM 光标操作）；功能行随
+   .sk-row 居中，键面读作一块整体（浅底圆角容器），键宽归一（空格保持宽键、其余等宽）；
+   键面无任何「答案高亮」形态（防泄底） */
+.softkb {
+  margin-top: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+  display: grid; gap: 7px; justify-content: center;
+}
 .sk-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
 .sk {
   min-width: 36px; height: 40px; padding: 0 6px;
@@ -413,9 +430,9 @@ body.picking .topbar, body.picking main { display: none; }
 /* 点键反馈：高亮闪一下即回落（局部更新不整段重画——无整页闪烁） */
 @keyframes sk-hit { from { background: var(--brand); border-color: var(--brand); color: #fff; } }
 .sk-hit { animation: sk-hit 0.3s ease-out; }
-/* 功能行键位分级（fill-edit-ux 04 票）：空格宽键、⌫ 窄键（字母键 36px 基准） */
+/* 功能行键位分级（fill-edit-ux 04 票；input-button-improve 票键宽归一）：空格宽键，⌫ 回归字母键等宽 */
 .sk-space { flex: 0 0 150px; font-size: 12.5px; color: var(--ink2); }
-.sk-back { flex: 0 0 68px; font-size: 15px; }
+.sk-back { font-size: 15px; }
 
 .banner { margin-top: 14px; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .banner.ok { background: var(--good-soft); border: 1px solid #b9d9c4; color: var(--good); }

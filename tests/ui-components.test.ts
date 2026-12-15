@@ -5,6 +5,7 @@ import {
   cheatMiniHtml,
   cluesListHtml,
   diagramHtml,
+  fillIconHtml,
   givenHtml,
   methodExampleHtml,
   partsLegendHtml,
@@ -374,5 +375,29 @@ describe('方法页例题（methodExampleHtml，15 票）', () => {
     expect(html).toContain('判定依据')
     expect(html).toContain('系动词')
     expect(html).not.toContain('拦截卡')
+  })
+})
+
+describe('作答行图标（fillIconHtml，input-button-improve 票）', () => {
+  it('三档方式字形与档位同名：soft / build / type 各出一张 svg 字面', () => {
+    for (const name of ['soft', 'build', 'type'] as const) {
+      const html = fillIconHtml(name)
+      expect(html).toContain('<svg class="ic"')
+      expect(html).toContain('viewBox="0 0 24 24"')
+      expect(html).toMatch(/<\/svg>$/)
+    }
+    // 档位字形互不相同（方式循环按钮换档换字形的根据）
+    expect(new Set(['soft', 'build', 'type'].map((n) => fillIconHtml(n as 'soft'))).size).toBe(3)
+  })
+
+  it('动作字形在集：插入原形 / 清空 / 退格各自有字面', () => {
+    for (const name of ['insert', 'clear', 'backspace'] as const) {
+      expect(fillIconHtml(name)).toContain('stroke="currentColor"')
+    }
+  })
+
+  it('装饰性图形对读屏隐身（语义在按钮 aria-label，由壳组装）', () => {
+    expect(fillIconHtml('soft')).toContain('aria-hidden="true"')
+    expect(fillIconHtml('clear')).not.toContain('<title>')
   })
 })

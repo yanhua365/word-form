@@ -6,6 +6,7 @@ import type {
   EngineDeps,
   EngineState,
   ExportFileVm,
+  FillMode,
   ProfileInput,
   ProfileRecord,
   ReportVm,
@@ -31,6 +32,7 @@ import {
   defaultSettings,
   emptyScopeNotice,
   FILL_MODE_DEFAULT,
+  FILL_MODES,
   loadSettings,
   saveSettings,
   settingsVm,
@@ -415,6 +417,28 @@ export function createEngine(deps: EngineDeps): Engine {
     return buildVm({ ok: true, notice })
   }
 
+  /**
+   * 第 3 步输入方式切换的共用实现（setFillMode / cycleFillMode 两命令同走）：
+   * 档位写回档案默认（applyPatch 校验，与设置页同一状态源）+ 草稿跟随（input-button-improve 票）——
+   * soft / type 目标把输入框现文（base）同步进草稿，物理打字的 DOM 态切档不丢字；
+   * 现文与草稿一致则不动（块序列原样保留，已拼块跨切换不散）；进 build 不带
+   * （点块即接管，spec 确定性规则）。现文与块折算分叉即失效序列（softInsert 同一规则）。
+   * 顺序纪律：草稿同步必须发生在 buildVm 之前——vm 是会话态的快照，成帧后再改 prog 不进帧
+   * （不走 withSettings：它落盘即成 vm，插不进同步这一步）。
+   */
+  function applyFillMode(mode: FillMode, base?: string): AppVm {
+    if (!state.currentProfileId) return reject('先在选择页进入你的档案，再改设置')
+    const next = applyPatch(loadSettings(storage, state.currentProfileId, bank.scope), { fillMode: mode })
+    if (typeof next === 'string') return reject(next)
+    saveSettings(storage, state.currentProfileId, next)
+    const prog = session?.prog
+    if (prog && !prog.resolved && mode !== 'build' && typeof base === 'string' && base !== prog.lastFill) {
+      prog.lastFill = base
+      prog.buildSeq = []
+    }
+    return buildVm({ ok: true })
+  }
+
   return {
     state,
     validateBank: () => validateBank(bank),
@@ -633,11 +657,14 @@ export function createEngine(deps: EngineDeps): Engine {
       setBuild(prog, prog.buildSeq.slice(0, -1), session!.queue[session!.idx]!)
       return buildVm({ ok: true })
     },
-    clearBuild() {
+    clearDraft(base) {
       const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
-      if (gate.prog.buildSeq.length === 0) return reject('还没有可拼的块')
-      setBuild(gate.prog, [], session!.queue[session!.idx]!)
+      if (base !== undefined && typeof base !== 'string') return reject('输入框现文无效，无法清空')
+      // 有没有可清看两头：块序列（build 档的实体）与草稿串（base 现文优先——打字草稿活在 DOM）
+      const draft = typeof base === 'string' ? base : gate.prog.lastFill
+      if (gate.prog.buildSeq.length === 0 && draft === '') return reject('还没有可清的内容')
+      setBuild(gate.prog, [], session!.queue[session!.idx]!) // 块序列与文本草稿一体清空（setBuild 同步 lastFill）
       return buildVm({ ok: true })
     },
     softKey(ch, base, cursor) {
@@ -657,14 +684,33 @@ export function createEngine(deps: EngineDeps): Engine {
       return buildVm({ ok: true })
     },
     insertGiven(base, cursor) {
-      const gate = draftEditGate('插入', base, cursor)
+      const gate = stepGate(3, '现在不在第 3 步')
       if ('vm' in gate) return gate.vm
-      insertGiven(gate.prog, session!.queue[session!.idx]!.given, base, cursor)
+      const q = session!.queue[session!.idx]!
+      // build 档（input-button-improve 票三档恒显后）：速插走词块本币——等效点原形块（tiles[0] 居首）。
+      // 文本插入会在下一次点块的 fold 接管里被吞（当初隐藏按钮的根因）；可接性校验与 tapBuildTile 同一条
+      if (loadSettings(storage, state.currentProfileId!, bank.scope).fillMode === 'build') {
+        const tiles = buildTilesOf(q)
+        if (applyTile(foldBuild(gate.prog.buildSeq, tiles), tiles[0]!) === null) return reject('这个块现在接不上')
+        setBuild(gate.prog, [...gate.prog.buildSeq, 0], q)
+        return buildVm({ ok: true })
+      }
+      const dgate = draftEditGate('插入', base, cursor)
+      if ('vm' in dgate) return dgate.vm
+      insertGiven(gate.prog, q.given, base, cursor)
       return buildVm({ ok: true })
     },
-    setFillMode(mode) {
+    setFillMode(mode, base) {
       // 练习切换器与设置页同一写路径（applyPatch 档位校验）：一个状态源，无提示地写回档案默认
-      return withSettings((s) => applyPatch(s, { fillMode: mode }))
+      return applyFillMode(mode, base)
+    },
+    cycleFillMode(base) {
+      // 作答行循环按钮：按 FILL_MODES 档位序循环一圈（soft → build → type → soft），余同 setFillMode
+      const cur = state.currentProfileId
+        ? loadSettings(storage, state.currentProfileId, bank.scope).fillMode
+        : FILL_MODE_DEFAULT // 无档案时落到默认档算出 next，交 applyFillMode 的档案守卫统一拒绝
+      const next = FILL_MODES[(FILL_MODES.indexOf(cur) + 1) % FILL_MODES.length]!
+      return applyFillMode(next, base)
     },
     revealAnswer() {
       const gate = stepGate(3, '现在不能看解析')
