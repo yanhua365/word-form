@@ -145,12 +145,12 @@ describe('成分着色句（partsSentenceHtml）', () => {
 
   it('所给词随句尾给出（given 选项）', () => {
     const html = partsSentenceHtml(FIX_PARTS, { given: 'sweet' })
-    expect(html).toContain('<span class="given">所给词 sweet（原形）</span>')
+    expect(html).toContain('<span class="given">所给词 <b class="given-word">sweet</b>（原形）</span>')
   })
 
-  it('所给词胶囊独立导出（普通挖空句面与着色句共用的同一标记，06 票收拢）', () => {
-    expect(givenHtml('sweet')).toBe('<span class="given">所给词 sweet（原形）</span>')
-    expect(givenHtml('a & b')).toBe('<span class="given">所给词 a &amp; b（原形）</span>')
+  it('所给词胶囊独立导出：词升出醒目层，前后缀保持小灰字（01 票分层；06 票收拢的共用标记）', () => {
+    expect(givenHtml('sweet')).toBe('<span class="given">所给词 <b class="given-word">sweet</b>（原形）</span>')
+    expect(givenHtml('a & b')).toBe('<span class="given">所给词 <b class="given-word">a &amp; b</b>（原形）</span>')
   })
 
   it('成分文本转义', () => {
@@ -361,7 +361,7 @@ describe('方法页例题（methodExampleHtml，15 票）', () => {
 
   it('讲解形态：空格填正确形式 beautiful、附所给词胶囊 beautifully', () => {
     expect(html).toContain('<b>beautiful</b>')
-    expect(html).toContain('beautifully（原形）')
+    expect(html).toContain('<b class="given-word">beautifully</b>（原形）')
   })
 
   it('三步走查齐：判词性 / 定考点 / 定形式 各一条 demo-step', () => {

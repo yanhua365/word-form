@@ -21,6 +21,7 @@
      字级灰阶单源；标签胶囊（.tag*）属标签族，不在此列 */
   --note-size: 13px;
   --micro-size: 12px;
+  --sentence-size: 17.5px;
 }
 * { box-sizing: border-box; }
 body {
@@ -286,12 +287,14 @@ body.picking .topbar, body.picking main { display: none; }
 .tag.kp { font-size: 11.5px; color: var(--brand-deep); border: 1px solid #bcd4f2; background: var(--brand-soft); border-radius: 999px; padding: 0 8px; }
 .tag.hard { font-size: 11.5px; color: #8a3d00; border: 1px solid #e5c49a; background: #fdf4ea; border-radius: 999px; padding: 0 8px; }
 
-.sentence { font-size: 17.5px; line-height: 2; }
+.sentence { font-size: var(--sentence-size); line-height: 2; }
 .blank {
   display: inline-block; min-width: 120px; border-bottom: 2px solid var(--ink);
   text-align: center; letter-spacing: 2px; margin: 0 4px; font-weight: 600; color: var(--good);
 }
 .given { margin-left: 10px; font-size: var(--micro-size); color: var(--sub); white-space: nowrap; }
+/* 01 票：所给词升出醒目层，字号随句身（--sentence-size 单源，icpt / 测验卡降档自动跟随） */
+.given-word { font-size: var(--sentence-size); font-weight: 700; color: var(--brand); }
 
 .steprail { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--sub); flex-wrap: wrap; }
 .steprail li { display: flex; align-items: center; gap: 6px; }
@@ -313,6 +316,12 @@ body.picking .topbar, body.picking main { display: none; }
 .step-panel.unfold { animation: unfold 0.28s ease; }
 .step-label { font-size: 13.5px; font-weight: 600; margin-bottom: 10px; }
 .step-label .hint-where { color: var(--sub); font-weight: 400; }
+/* 第 2 步 n/N 考点计数徽标（ADR-0003 逐项即判）：状态标签，随作答即时变化 */
+.pt-count {
+  margin-left: 7px; padding: 1px 8px; border-radius: 999px;
+  font-size: var(--micro-size); font-weight: 600;
+  color: var(--brand-deep); background: var(--brand-soft);
+}
 
 .step-done { margin-top: 14px; }
 .step-line {
@@ -357,13 +366,13 @@ body.picking .topbar, body.picking main { display: none; }
 .icpt {
   margin-top: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line);
   border-radius: 10px; padding: 12px 14px;
+  --sentence-size: 16px; /* 06 票：卡内更紧凑（句身与所给词经变量一并降档） */
 }
 .icpt-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; font-weight: 600; color: var(--warn-ink); font-size: 13px; flex-wrap: wrap; }
 .icpt-why { margin: 12px 0 0; border-top: 1px dashed var(--warn-line); padding-top: 9px; font-size: 13px; color: var(--ink); line-height: 1.8; }
 .icpt-why b { color: var(--warn-ink); }
 /* 拦截卡内的着色句与图例（06 票：卡内更紧凑） */
 .icpt-head .btn { margin-left: auto; }
-.icpt .sentence { font-size: 16px; }
 .icpt .pc-legend { margin-top: 22px; margin-bottom: 2px; }
 
 /* 「标成分」开关行（06 票：主动求助，只标成分） */
@@ -389,7 +398,9 @@ body.picking .topbar, body.picking main { display: none; }
 /* 第 3 步三式互斥切换器（soft-keyboard 02 票）：档位 seg 复用 .seg/.seg-btn */
 .mode-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
 
-/* 软键盘（soft-keyboard 02 票）：全量小写键面三行 + ⌫；键面无任何「答案高亮」形态（防泄底） */
+/* 软键盘（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态）：三行纯字母 +
+   第四行功能行 [← → 撇号 空格] 尾缀 ⌫（←/→ 动作键壳渲染、纯 DOM 光标操作）；功能行随
+   .sk-row 居中，键位宽窄分级（空格宽键、⌫ 窄键）；键面无任何「答案高亮」形态（防泄底） */
 .softkb { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 7px; justify-content: center; }
 .sk-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
 .sk {
@@ -402,6 +413,7 @@ body.picking .topbar, body.picking main { display: none; }
 /* 点键反馈：高亮闪一下即回落（局部更新不整段重画——无整页闪烁） */
 @keyframes sk-hit { from { background: var(--brand); border-color: var(--brand); color: #fff; } }
 .sk-hit { animation: sk-hit 0.3s ease-out; }
+/* 功能行键位分级（fill-edit-ux 04 票）：空格宽键、⌫ 窄键（字母键 36px 基准） */
 .sk-space { flex: 0 0 150px; font-size: 12.5px; color: var(--ink2); }
 .sk-back { flex: 0 0 68px; font-size: 15px; }
 
@@ -449,7 +461,7 @@ body.picking .topbar, body.picking main { display: none; }
   font-variant-numeric: tabular-nums;
 }
 .cell.answered { background: var(--brand-soft); border-color: #bcd4f2; color: var(--brand-deep); font-weight: 650; }
-.quiz-card .sentence { font-size: 16.5px; }
+.quiz-card { --sentence-size: 16.5px; } /* 卷面句身与所给词醒目层随变量降一档 */
 .fill-inline {
   width: 130px; max-width: 40vw; border: none; border-bottom: 2px solid var(--ink); background: transparent;
   text-align: center; font-size: 15.5px; font-weight: 600; padding: 2px 4px; color: var(--ink);

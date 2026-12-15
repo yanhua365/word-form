@@ -52,7 +52,7 @@ describe('题库校验：种子数据全绿（基线）', () => {
 })
 
 describe('题库校验：范围树与速查表结构', () => {
-  it('删掉一个叶子 → scope/leaf-count 变红（27 叶规格被破坏）', () => {
+  it('删掉一个叶子 → scope/leaf-count 变红（28 叶规格被破坏）', () => {
     const report = validateSabotaged((b) => {
       b.scope.find((g) => g.g === '名词')!.leaves.pop()
     })
@@ -270,7 +270,7 @@ describe('题库校验：bank 级内容断言（12 票）', () => {
     expect(codes(report)).toContain('bank/size')
   })
 
-  it('某叶子考点没有任何题目 → bank/coverage（27 叶全覆盖）', () => {
+  it('某叶子考点没有任何题目 → bank/coverage（28 叶全覆盖）', () => {
     const report = validateSabotaged((b) => {
       b.questions = b.questions.filter((q) => q.point !== '不可数名词')
     })
@@ -313,8 +313,8 @@ describe('题库校验：bank 级内容断言（12 票）', () => {
   })
 })
 
-describe('题库校验：副考点标注（01 票：仅产出交叉）', () => {
-  it('poss1 真标注过校验（child → children\'s = 不规则复数 × 所有格 的产出交叉）', () => {
+describe('题库校验：副考点标注（ADR-0003：成员合法性，产出/结构皆可标）', () => {
+  it('poss1 真标注过校验（child → children\'s = 不规则复数 × 所有格）', () => {
     const report = validateSabotaged((b) => {
       byId(b, 'poss1').subPoints = ['单复数（不规则）']
     })
@@ -322,28 +322,14 @@ describe('题库校验：副考点标注（01 票：仅产出交叉）', () => {
     expect(report.issues).toEqual([])
   })
 
-  it('q1 标「单复数（不规则）」拒（families 的 -es 来自主考点自身变化，无残留）', () => {
+  it('结构依赖过校验：sup2 标「单复数（规则）」（festivals 复数在句面——ADR-0003 起合法，人工把关）', () => {
     const report = validateSabotaged((b) => {
-      byId(b, 'q1').subPoints = ['单复数（不规则）']
+      const sup2 = byId(b, 'sup2')
+      sup2.subPoints = ['单复数（规则）']
+      delete sup2.variantGroup // 单改 sup2 的标注集合会牵动变式组签名，与本断言无关，摘掉隔离
     })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('question/subpoint-not-crossing')
-  })
-
-  it('sup2 标「单复数（规则）」拒（结构交叉冒充：festivals 复数在句面，空格只产出 happiest）', () => {
-    const report = validateSabotaged((b) => {
-      byId(b, 'sup2').subPoints = ['单复数（规则）']
-    })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('question/subpoint-not-crossing')
-  })
-
-  it('ap2 标「单复数（规则）」拒（twins 复数是给定的，undo{主} 即还原）', () => {
-    const report = validateSabotaged((b) => {
-      byId(b, 'ap2').subPoints = ['单复数（规则）']
-    })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('question/subpoint-not-crossing')
+    expect(report.ok).toBe(true)
+    expect(report.issues).toEqual([])
   })
 
   it('副考点不在 pointOptions → question/subpoint-not-in-options', () => {
@@ -369,36 +355,30 @@ describe('题库校验：副考点标注（01 票：仅产出交叉）', () => {
     expect(report.ok).toBe(false)
     expect(codes(report)).toContain('question/subpoint-duplicate')
   })
-
-  it('主考点无变化签名表条目 → question/change-signature-missing（从严拒标，扩表按需）', () => {
-    const report = validateSabotaged((b) => {
-      byId(b, 'q2').subPoints = ['表目的 to do']
-    })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('question/change-signature-missing')
-  })
 })
 
 // 直测数据承诺、而非只依赖上面的校验器断言：若 BANK_SIZE 误写成 49、或配比容差被放宽，
 // 守门用例与基线仍会全绿——这两条是内容承诺的独立锚点（02 票族只证明了守门存在）。
-describe('题库内容承诺（12 票：50 题 / 27 叶全覆盖 / 3:7 配比）', () => {
+describe('题库内容承诺（12 票：50 题 / 28 叶全覆盖 / 3:7 配比）', () => {
   it('恰 50 题，基础 15 题、中考 35 题（3:7）', () => {
     expect(SEED_BANK.questions.length).toBe(50)
     const basics = SEED_BANK.questions.filter((q) => q.difficulty === '基础').length
     expect(basics).toBe(15)
   })
 
-  it('27 个叶子考点全部有题', () => {
+  it('28 个叶子考点全部有题', () => {
     const leaves = SEED_BANK.scope.flatMap((g) => g.leaves)
-    expect(leaves).toHaveLength(27)
+    expect(leaves).toHaveLength(28)
     const covered = new Set(SEED_BANK.questions.map((q) => q.point))
     expect(leaves.filter((leaf) => !covered.has(leaf))).toEqual([])
   })
 
-  it('副考点仅 poss1 一题标注（唯一产出交叉：children\'s = 不规则复数 × 所有格）', () => {
+  it('副考点标注共 13 题、每题恰一叶副考点（ADR-0003 双考点清单，spec 标注表）', () => {
     const annotated = SEED_BANK.questions.filter((q) => q.subPoints !== undefined)
-    expect(annotated.map((q) => q.id)).toEqual(['poss1'])
-    expect(annotated[0]!.subPoints).toEqual(['单复数（不规则）'])
+    expect(annotated.map((q) => q.id).sort()).toEqual(
+      ['adv1', 'adv2', 'avb1', 'ord1', 'p2', 'poss1', 'q3', 'sen1', 'sen2', 'th1', 'th2', 'tri1', 'tri2'].sort(),
+    )
+    for (const q of annotated) expect(q.subPoints).toHaveLength(1)
   })
 })
 

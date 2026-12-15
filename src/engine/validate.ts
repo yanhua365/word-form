@@ -1,6 +1,5 @@
-import type { Bank, QuestionRecord, SurfaceChange } from '../data/types'
+import type { Bank, QuestionRecord } from '../data/types'
 import { POS } from '../data/pos'
-import { POINT_CHANGES } from '../data/point-changes'
 import { canonicalForm } from './normalize'
 import { assemblableByTiles } from './tilebuild'
 
@@ -17,12 +16,12 @@ export interface BankValidationReport {
   issues: BankIssue[]
 }
 
-/** 范围树结构规格（spec 数据模型）：9 组 27 叶，各组叶子数锁定 */
+/** 范围树结构规格（spec 数据模型）：9 组 28 叶，各组叶子数锁定 */
 const SCOPE_SHAPE: Record<string, number> = {
   形容词: 4,
   副词: 2,
   名词: 4,
-  动词: 4,
+  动词: 5,
   代词: 4,
   数词: 2,
   所有格: 2,
@@ -41,43 +40,11 @@ const RATIO_TOLERANCE = 0.06 // 按占比给、不随题量缩放（50 题时相
  */
 const ICPT_CONCLUSION_RE = /(填|用|选)(形容词|副词|名词|动词|代词|数词)/
 
-/** 变化签名表按叶子索引（数据声明，消费侧一次构建；03 票「可拼出」断言复用同表） */
-const changeByLeaf = new Map(POINT_CHANGES.map((e) => [e.leaf, e.changes]))
-
-/** 施加一步表层变化；声明不适用（词尾不匹配 / 词干不在对照表）返回 null */
-function applyChange(form: string, change: SurfaceChange): string | null {
-  if ('keep' in change) return form
-  if ('word' in change) return `${change.word} ${form}`
-  if ('stem' in change) return change.stem[form] ?? null
-  if ('drop' in change) {
-    return form.endsWith(change.drop) ? form.slice(0, -change.drop.length) + change.add : null
-  }
-  return form + change.add
-}
-
-/** given 施加一组考点变化能产出的全部表层形式（任意施加顺序、每叶子任选一条声明） */
-function producibleForms(given: string, leaves: string[]): Set<string> {
-  const results = new Set<string>()
-  const walk = (form: string, remaining: string[]) => {
-    if (remaining.length === 0) {
-      results.add(form)
-      return
-    }
-    remaining.forEach((leaf, i) => {
-      for (const change of changeByLeaf.get(leaf) ?? []) {
-        const next = applyChange(form, change)
-        if (next !== null) walk(next, remaining.filter((_, j) => j !== i))
-      }
-    })
-  }
-  walk(canonicalForm(given), leaves)
-  return results
-}
-
 /**
  * 题库校验器（02 票）：后续扩题（12 号票）与一切抽题逻辑的守门员。
  * 校验范围树/速查表结构与逐题标注（point、pointOptions、wrong、cheatRefs、parts、
- * diagram、pos、difficulty、id；01 票起含 subPoints 的仅产出交叉口径）。
+ * diagram、pos、difficulty、id；01 票起含 subPoints 的成员合法性口径——ADR-0003 起
+ * 产出交叉与结构依赖皆可标，标注纪律人工把关，校验器只查成员合法）。
  * 坏数据的用例族见 tests/bank-validate.test.ts。
  */
 export function validateBank(bank: Bank): BankValidationReport {
@@ -85,7 +52,7 @@ export function validateBank(bank: Bank): BankValidationReport {
   const push = (code: string, message: string, questionId?: string) =>
     issues.push({ code, message, questionId })
 
-  // ---- 范围树结构：9 组 27 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
+  // ---- 范围树结构：9 组 28 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
   const expected = new Map(Object.entries(SCOPE_SHAPE))
   const leafOwner = new Map<string, string>() // 叶子名 → 组名
   for (const group of bank.scope) {
@@ -123,12 +90,13 @@ export function validateBank(bank: Bank): BankValidationReport {
 
   // ---- 逐题校验 ----
   const seenIds = new Set<string>()
-  const variantPoint = new Map<number, string>() // 变式组号 → 组内已见的考点
+  const variantPoint = new Map<number, string>() // 变式组号 → 组内已见的考点集合签名
   for (const q of bank.questions) {
     if (seenIds.has(q.id)) push('question/dup-id', `题目 id 重复："${q.id}"`, q.id)
     seenIds.add(q.id)
     validateQuestion(q, { push, leafOwner, cheatGroupRows })
-    // 变式组（预留字段）：同组必须同考点——待重做的「变式优先」靠它换题不换考点
+    // 变式组（预留字段）：同组必须同一组考点——待重做的「变式优先」靠它换题不换考点。
+    // 多考点题（ADR-0003）同组可主次互换（如 tri1/tri2），按标注集合（主 + 副排序）比对
     if (q.variantGroup !== undefined) {
       if (!Number.isInteger(q.variantGroup) || q.variantGroup < 1) {
         push(
@@ -137,12 +105,13 @@ export function validateBank(bank: Bank): BankValidationReport {
           q.id,
         )
       } else {
+        const sig = [q.point, ...(q.subPoints ?? [])].sort().join('|')
         const known = variantPoint.get(q.variantGroup)
-        if (known === undefined) variantPoint.set(q.variantGroup, q.point)
-        else if (known !== q.point) {
+        if (known === undefined) variantPoint.set(q.variantGroup, sig)
+        else if (known !== sig) {
           push(
             'question/variant-group-mismatch',
-            `变式组 ${q.variantGroup} 混入了不同考点："${known}" 与 "${q.point}"`,
+            `变式组 ${q.variantGroup} 混入了不同考点集合："${known}" 与 "${sig}"`,
             q.id,
           )
         }
@@ -150,7 +119,7 @@ export function validateBank(bank: Bank): BankValidationReport {
     }
   }
 
-  // ---- bank 级内容承诺（12 票）：规模、27 叶全覆盖、基础:中考 ≈ 3:7 ----
+  // ---- bank 级内容承诺（12 票）：规模、28 叶全覆盖、基础:中考 ≈ 3:7 ----
   if (bank.questions.length !== BANK_SIZE) {
     push('bank/size', `题库应为 ${BANK_SIZE} 题（spec 内容承诺），实际 ${bank.questions.length} 题`)
   }
@@ -207,13 +176,13 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
   // 考点 = 范围树叶子
   if (!leafOwner.has(q.point)) at('question/point-not-leaf', `考点 "${q.point}" 不是范围树叶子`)
 
-  // pointOptions：恰含正确考点 + 3 个互异干扰项（均为真实叶子——学生看到的选项必须是真考点）
+  // pointOptions：恰含主考点 + 副考点（如有）+ 互异干扰项，共 4 项（均为真实叶子——学生看到的选项必须是真考点）
   const opts = q.pointOptions ?? []
   if (opts.length !== 4) {
-    at('question/pointoptions-size', `pointOptions 应为 4 项（正确考点 + 3 个干扰项），实际 ${opts.length} 项`)
+    at('question/pointoptions-size', `pointOptions 应为 4 项（主考点 + 副考点（如有）+ 干扰项），实际 ${opts.length} 项`)
   }
   if (!opts.includes(q.point)) {
-    at('question/pointoptions-missing-point', `pointOptions 不含正确考点 "${q.point}"`)
+    at('question/pointoptions-missing-point', `pointOptions 不含主考点 "${q.point}"`)
   }
   if (new Set(opts).size !== opts.length) {
     at('question/pointoptions-duplicate', 'pointOptions 存在重复选项')
@@ -224,7 +193,7 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
     }
   }
 
-  // 副考点（01 票）：判分集合 = { 主考点 } ∪ subPoints（消费在练习判分），仅产出交叉可标。
+  // 副考点（01 票 schema；ADR-0003 起严格必选）：判分集合 = { 主考点 } ∪ subPoints。
   // ∈ pointOptions 即自动保证是真叶子（上面对 pointOptions 把过关），故这里不再查叶子。
   const subs = q.subPoints ?? []
   if (subs.length > 0) {
@@ -239,27 +208,8 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
     if (new Set(subs).size !== subs.length) {
       at('question/subpoint-duplicate', '副考点彼此重复')
     }
-    // 从严拒标：主/副任一叶子在变化签名表无条目即拒（首版覆盖 名词组/所有格两族/比较级最高级，扩表按需）
-    const uncovered = [q.point, ...subs].filter((leaf) => !changeByLeaf.has(leaf))
-    if (uncovered.length > 0) {
-      at(
-        'question/change-signature-missing',
-        `副考点标注涉及的变化签名表缺条目：${uncovered.join('、')}（首版仅支持名词组、所有格两族、比较级/最高级）`,
-      )
-    } else {
-      // 产出交叉判据 = 两条等式同时成立：
-      // ① answer ∉ apply{主}(given)——存在主考点解释不掉的残留（防「词缀恰好出现」的假阳性：
-      //    来自主考点自身变化的词缀不产生残留，标了也过不去）；
-      // ② answer ∈ apply{主∪副}(given)——主 + 副恰好解释全部差异（结构交叉在句面，解释不了空格）。
-      const answer = canonicalForm(q.answer)
-      const byMainOnly = producibleForms(q.given, [q.point])
-      if (byMainOnly.has(answer) || !producibleForms(q.given, [q.point, ...subs]).has(answer)) {
-        at(
-          'question/subpoint-not-crossing',
-          `副考点 [${subs.join('、')}] 不是产出交叉：对应变化未真实出现在 given "${q.given}" → answer "${q.answer}" 的差异中（结构交叉不标）`,
-        )
-      }
-    }
+    // 产出交叉与结构依赖皆可标（ADR-0003）——变化是否真实参与由人工命题把关，
+    // 校验器只守成员合法（∈ options / ≠ 主 / 互异），不再做变化签名表机械判据。
   }
 
   // answer 与 wrong 的键：一律规范形；错误形不能就是答案、彼此不能碰撞

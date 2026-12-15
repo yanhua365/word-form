@@ -27,15 +27,19 @@ import type {
 export const STEP_NAMES: Readonly<Record<1 | 2 | 3, string>> = { 1: '判词性', 2: '选考点', 3: '填形式' }
 
 /**
- * 软键盘键面（soft-keyboard 02 票，GLOSSARY：软键盘）：QWERTY 小写全量 26 键 + 撇号 + 空格，三行。
+ * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排，GLOSSARY：软键盘）：
+ * QWERTY 小写全量 26 键三行纯字母 + 第四行功能行（撇号 / 空格自第三行迁入）。
  * 字母全集固定、绝不按本题答案裁剪、无任何指向答案的视觉突出（防泄底纪律）；
  * 引擎按此全集校验按键命令，壳按此常量渲染键面（跨层常量单源，壳不复制数值）。
- * 「⌫」是动作不是字符：壳另渲染动作键，引擎走 softBackspace 命令。
+ * 「⌫」是动作不是字符：壳另渲染动作键于功能行尾，引擎走 softBackspace 命令；
+ * ←/→ 方向键（fill-edit-ux 05 票）同为动作非字符：纯 DOM 光标操作不经引擎，壳渲染入功能行
+ * 前两位（不入本常量——混入即污染 SOFT_KEYS 可录入全集）。
  */
 export const SOFT_KEY_ROWS: readonly (readonly string[])[] = [
   ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
   ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
-  ['z', 'x', 'c', 'v', 'b', 'n', 'm', "'", ' '],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+  ["'", ' '],
 ]
 
 /** 软键盘可录入字符全集（softKey 命令侧校验单源；与键面同一常量派生） */
@@ -56,12 +60,10 @@ export interface QuestionProgress {
   /** 走了「直接看解析」 */
   revealed: boolean
   posWrongPicks: Pos[]
-  /** 第 2 步的未标注错选项累计（按项记账：每次被拦提交把其中每个未标注已选项记一次；口径与第 1 步连错连记同粒度） */
+  /** 第 2 步的错选项累计（逐项即判：点错即记一次「考点判错」并锁定该 chip；口径与第 1 步连错连记同粒度） */
   pointWrongPicks: string[]
-  /** 第 2 步多选暂存集合（chips 点选增减，「确定」才判分；被拦后保留供改选重交） */
+  /** 第 2 步已选对的考点（逐项即判：选对即入集合，集齐全部标注考点自动进下一步） */
   pointSelected: string[]
-  /** 第 2 步有过被拦的「确定」提交（文字线索出现的门——漏主考点而无未标注项的提交不记账，但线索仍要出） */
-  pointBlocked: boolean
   /** 考点选项的显示序（开题时经 rng 洗牌定死——题库存储序正确项恒居首，照抄即可被位置猜对） */
   pointOrder: string[]
   /** 全部判错提交（归因逐次记录，错因计数按类累计） */
@@ -82,7 +84,6 @@ export function freshProgress(pointOptions: readonly string[], rng: Rng): Questi
     posWrongPicks: [],
     pointWrongPicks: [],
     pointSelected: [],
-    pointBlocked: false,
     pointOrder: shuffle(pointOptions, rng),
     fills: [],
     lastFill: '',
@@ -305,18 +306,18 @@ export function isCleanPass(prog: QuestionProgress): boolean {
 
 /* ---- 视图模型（引擎唯一出口形状；壳零派生计算） ---- */
 
-/** 判分集合 = { 主考点 } ∪ 副考点（宽容判对的「已标注」边界；01 票 schema 的消费点） */
+/** 判分集合 = { 主考点 } ∪ 副考点（严格必选的全部标注考点；01 票 schema、ADR-0003 口径的消费点） */
 export function judgingSetOf(q: QuestionRecord): Set<string> {
   return new Set([q.point, ...(q.subPoints ?? [])])
 }
 
-/** 讲解语境的考点点名：主考点，有副考点标注时后括注（done 小结与解析共用；作答期绝不出现） */
+/** 讲解语境的考点点名：标注考点主次并列（done 小结与解析共用；作答期绝不出现） */
 function pointLabel(q: QuestionRecord): string {
-  return q.subPoints?.length ? `${q.point}（副：${q.subPoints.join('、')}）` : q.point
+  return [q.point, ...(q.subPoints ?? [])].join('、')
 }
 
-/** chip 锁定档：'all' = done 重看全禁用；'missed' = 只禁错选（第 1 步单选点选即判）；'none' = 全可点（第 2 步多选，取消错项改选重交） */
-type PickLock = 'all' | 'missed' | 'none'
+/** chip 锁定档：'all' = done 重看全禁用；'missed' = 禁错选与已选对（第 1/2 步逐项即判，点过的不再可点） */
+type PickLock = 'all' | 'missed'
 
 /** 第 3 步拼装块表：原形块居首 + 所给词词性的固定全量集合（静态单源，不裁剪不排序） */
 export function buildTilesOf(q: QuestionRecord): readonly BuildTile[] {
@@ -341,23 +342,37 @@ export function setBuild(prog: QuestionProgress, seq: readonly number[], q: Ques
 }
 
 /**
- * 软键盘草稿编辑（soft-keyboard 02 票）：末尾追加 / 末尾删除会话草稿 lastFill。
- * base = 输入框现文（物理打字存活在 DOM，04 票单向同步语义）：给了就以它为准再追加/删除——
+ * 软键盘草稿编辑（soft-keyboard 02 票；fill-edit-ux 02 票扩光标）：字符写入光标处 / 删光标前一字符。
+ * base = 输入框现文（物理打字存活在 DOM，04 票单向同步语义）：给了就以它为准再写入/删除——
  * 物理打字与按键并用不互吞（与 submitFill 同一「壳交现文、引擎为准」的信任模型）。
+ * cursor = 光标位置（渲染间隙的 DOM 态，壳从 selectionStart 读入）：给了就写入/删除该处，
+ * 不给落在末尾（越界与非法值由命令守卫拒绝，纯函数只收已验证的位置）。
  * 软键盘一编辑，拼装块序列即失效（草稿不再对应块序列——spec 确定性规则）；
  * 之后点块经 setBuild 重新接管（setBuild 仍是拼装块序列的唯一写路径，此处只清空）。
  * 三方式读写同一草稿串：切换方式不丢草稿。
  */
-export function appendSoftKey(prog: QuestionProgress, ch: string, base?: string): void {
+export function softInsert(prog: QuestionProgress, ch: string, base?: string, cursor?: number): void {
   prog.buildSeq = []
   if (typeof base === 'string') prog.lastFill = base
-  prog.lastFill += ch
+  const at = cursor ?? prog.lastFill.length
+  prog.lastFill = prog.lastFill.slice(0, at) + ch + prog.lastFill.slice(at)
 }
 
-export function softBackspace(prog: QuestionProgress, base?: string): void {
+export function softBackspace(prog: QuestionProgress, base?: string, cursor?: number): void {
   prog.buildSeq = []
   if (typeof base === 'string') prog.lastFill = base
-  prog.lastFill = prog.lastFill.slice(0, -1)
+  const at = cursor ?? prog.lastFill.length
+  prog.lastFill = prog.lastFill.slice(0, at - 1) + prog.lastFill.slice(at)
+}
+
+/**
+ * 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：把题面所给词（原形）写入草稿光标处。
+ * 内容 = canonicalForm(given)——与拼装区「原形块」同一取值（引擎成文；词本就在题面，无题面外信息）；
+ * 可重复按（再按再插一份，草稿接着长）。base / cursor 语义与 softInsert 同一
+ * （壳交现文与光标，不给 cursor 落末尾）；拼装块序列即失效，点块经 setBuild 重新接管。
+ */
+export function insertGiven(prog: QuestionProgress, given: string, base?: string, cursor?: number): void {
+  softInsert(prog, canonicalForm(given), base, cursor)
 }
 
 function pickStates(
@@ -366,11 +381,12 @@ function pickStates(
 ): PickVm[] {
   return options.map((label) => {
     const state = marks.missed?.includes(label) ? 'missed' : marks.picked?.includes(label) ? 'picked' : 'idle'
+    const on = marks.on?.includes(label) ?? false
     return {
       label,
       state,
-      on: marks.on?.includes(label) ?? false,
-      disabled: marks.lock === 'all' || (marks.lock === 'missed' && state === 'missed'),
+      on,
+      disabled: marks.lock === 'all' || (marks.lock === 'missed' && (state === 'missed' || on)),
     }
   })
 }
@@ -400,7 +416,11 @@ function stepVm(step: 1 | 2 | 3, q: QuestionRecord, prog: QuestionProgress): Ste
       step === 1 && prog.posWrongPicks.length > 0
         ? { wrongPick: prog.posWrongPicks[prog.posWrongPicks.length - 1]!, why: q.icptWhy }
         : null,
-    hint: step === 2 && prog.pointBlocked ? q.pointHint : null,
+    hint: step === 2 && prog.pointWrongPicks.length > 0 ? q.pointHint : null,
+    counter:
+      step === 2 && state === 'active'
+        ? { picked: prog.pointSelected.length, total: judgingSetOf(q).size }
+        : null,
     lastFill: step === 3 && prog.lastFill ? prog.lastFill : null,
     fillWrong: step === 3 && prog.fills.length > 0 ? prog.fills[prog.fills.length - 1]! : null,
   }
@@ -415,8 +435,8 @@ function stepVm(step: 1 | 2 | 3, q: QuestionRecord, prog: QuestionProgress): Ste
         step === 1
           ? pickStates(POS, { missed: prog.posWrongPicks, lock: 'missed' })
           : step === 2
-            ? // 作答期只标错项与暂存态，绝不标出主/副考点（泄底纪律）；错选项保持可点（取消重选）
-              pickStates(prog.pointOrder, { missed: prog.pointWrongPicks, on: prog.pointSelected, lock: 'none' })
+            ? // 逐项即判：错选即时标 missed 并锁定，已选对标 on 锁定；未选过的标注考点绝不标出（泄底纪律）
+              pickStates(prog.pointOrder, { missed: prog.pointWrongPicks, on: prog.pointSelected, lock: 'missed' })
             : null,
     }
   }

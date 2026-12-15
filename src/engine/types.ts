@@ -73,10 +73,9 @@ export type WrongCause = '词性判错' | '考点判错' | '形式错' | '拼写
 export interface PickVm {
   label: string
   state: 'idle' | 'picked' | 'missed'
-  /** 第 2 步多选作答态：学生当前已选（02 票；第 1 步单选点选即判，恒 false） */
+  /** 第 2 步逐项即判的已选对态：学生已选对的标注考点（选对即判即标记；第 1 步恒 false） */
   on: boolean
-  /** chip 可否点击（规则在引擎）：done 重看全禁用；第 1 步错选禁用（单选点选即判）；
-   *  第 2 步错选不禁用——多选要能取消错项改选重交（02 票） */
+  /** chip 可否点击（规则在引擎）：done 重看全禁用；逐项即判下错选与已选对都锁定（点不出第二次） */
   disabled: boolean
 }
 
@@ -109,13 +108,15 @@ export interface StepVm {
   summary: { ok: boolean; text: string } | null
   /** done 步骤的展开重看态（初始收起，toggleStepDetail 切换） */
   expanded: boolean
-  /** 第 1/2 步选项（active 面板与 done 展开重看渲染；ghost 为 null；第 2 步 active 另携带 on 多选暂存态） */
+  /** 第 1/2 步选项（active 面板与 done 展开重看渲染；ghost 为 null；第 2 步 active 另携带 on 已选对态） */
   picks: PickVm[] | null
+  /** 第 2 步作答中的 n/N 考点计数徽标（picked = 已选对数，total = 标注考点总数；done/ghost 为 null） */
+  counter: { picked: number; total: number } | null
   /** 第 3 步拼装区（仅作答中的第 3 步非 null；04 票） */
   build: BuildVm | null
   /** 第 1 步文字版拦截（最近一次词性错选 + 判定依据；无错选为 null；成分着色形态 06 票） */
   intercept: { wrongPick: string; why: string } | null
-  /** 第 2 步「确定」提交被拦后的文字线索（被拦过即非空；04 票为文字版，02 票起门是被拦提交） */
+  /** 第 2 步考点错选后的文字线索（pointHint；门 = 错选过即非空，与第 1 步 intercept 门同构） */
   hint: string | null
   /** 第 3 步最近一次提交（未提交为 null） */
   lastFill: string | null
@@ -128,7 +129,7 @@ export interface ExplainVm {
   /** clean=一次过关（三步无错且首填即对）/ flawed=中途有错最终填对 / failed=看了解析记为错 */
   outcome: 'clean' | 'flawed' | 'failed'
   banner: string
-  /** 讲解时才出现的考点标签（主考点；有副考点标注时后括注，如「所有格 · 's/of（副：单复数（不规则））」） */
+  /** 讲解时才出现的考点标签（标注考点主次并列，如「所有格 · 's/of、单复数（不规则）」） */
   point: string
   /** 档位标签文案（'图解档 · 成分分析' / '线索档 · 关键词线索'）——不出现「难度」字样 */
   modeTag: string
@@ -529,7 +530,7 @@ export interface FillModeOptionVm {
 /** 设置页视图模型（07 票）：两层树 + 档位现值；文案全部出自引擎 */
 export interface SettingsVm {
   groups: ScopeGroupVm[]
-  /** 范围摘要行（如「当前范围：13 / 27 个考点」） */
+  /** 范围摘要行（如「当前范围：13 / 28 个考点」） */
   scopeSummary: string
   /** 空范围守卫提示；非空范围为 null */
   emptyWarning: string | null
@@ -673,11 +674,9 @@ export interface Engine {
   toggleMark(): AppVm
   /** 第 1 步选词性：错选记拦截（文字版判定依据），对则进第 2 步 */
   pickPos(pos: Pos): AppVm
-  /** 第 2 步点选/取消一个考点 chip（02 票多选暂存，不判分；判分在「确定」） */
-  togglePoint(option: string): AppVm
-  /** 第 2 步「确定」提交：宽容判对——选中集合含主考点且不含任何未标注项（判分集合 = 主 ∪ 副考点）
-   *  即进第 3 步；否则每个未标注的已选项各记一次「考点判错」，已选集合保留、文字线索出现，可改选重交 */
-  submitPoints(): AppVm
+  /** 第 2 步点选一个考点 chip，逐项即判（ADR-0003 严格必选）：选对即入已选集合（集齐全部标注考点
+   *  自动进第 3 步）；选错即刻记一次「考点判错」并锁定该 chip、文字线索出现。无「确定」按钮 */
+  pickPoint(option: string): AppVm
   /** 第 3 步提交形式：规范化后与答案全等判对（考试同口径），否则查 wrong 映射归因 */
   submitFill(text: string): AppVm
   /* ---- 第 3 步点选构造（04 票：拼装区与打字并存，判分口径零改动） ---- */
@@ -688,12 +687,15 @@ export interface Engine {
   /** 「清空」重拼（清到零块时输入草稿一并清空） */
   clearBuild(): AppVm
   /* ---- 第 3 步软键盘（soft-keyboard 02 票：全量键面逐键点入，草稿进会话态、三方式共享） ---- */
-  /** 点一个软键盘键：字符追加到草稿末尾（键面外的字符拒绝）；base = 输入框现文
-   *  （与 submitFill 同一信任模型：壳把物理打字后的现文一并交引擎，物理打字与按键并用不互吞）；
-   *  拼装块序列随之失效 */
-  softKey(ch: string, base?: string): AppVm
-  /** 软键盘「⌫」：删草稿末字符（base 语义同 softKey；删后为空拒绝）；拼装块序列随之失效 */
-  softBackspace(base?: string): AppVm
+  /** 点一个软键盘键：字符写入草稿光标处（键面外的字符拒绝）；base = 输入框现文、cursor = 光标位置
+   *  （与 submitFill 同一信任模型：壳把物理打字后的现文连同 selectionStart 一并交引擎，物理打字与按键并用不互吞；
+   *  cursor 不给落在末尾，越界 / 非法值拒绝）；拼装块序列随之失效 */
+  softKey(ch: string, base?: string, cursor?: number): AppVm
+  /** 软键盘「⌫」：删光标前一字符（base / cursor 语义同 softKey；光标在首、删后为空拒绝）；拼装块序列随之失效 */
+  softBackspace(base?: string, cursor?: number): AppVm
+  /** 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：题面所给词（原形）写入草稿光标处——
+   *  内容 = canonicalForm(given)，与拼装区原形块同一取值；base / cursor 语义同 softKey、可重复按；拼装块序列随之失效 */
+  insertGiven(base?: string, cursor?: number): AppVm
   /** 第 3 步输入方式切换（练习页切换器）：写回档案设置——与设置页读写同一字段，一个状态源 */
   setFillMode(mode: FillMode): AppVm
   /** 第 3 步判错后直接看解析：本题记为错并进错题本/待重做队列 */

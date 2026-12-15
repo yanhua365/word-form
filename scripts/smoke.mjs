@@ -1,5 +1,5 @@
 /**
- * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置）。
+ * UI 壳冒烟（03 票弹窗 bug 后沉淀；04 票加练习三步闭环；07 票加设置页范围树与档位；08 票加测验闭环；11 票加错题本机制；13 票加首页摘要与大入口；14 票加报告与数据出口；15 票加方法页、首访引导、全流程含拦截与断网终验；point-multi 02 票加第 2 步多选确定与拦截/重交两路径；point-multi 04 票加第 3 步拼装区与拼错/拼对两路径；soft-keyboard 01 票加输入方式三档 seg 与旧档回落软键盘；soft-keyboard 02 票加第 3 步三式互斥切换器与软键盘键面、草稿跨方式共享、切换写回档案设置；fill-edit-ux 01 票加卷面所给词醒目层断言；fill-edit-ux 02 票加软键盘光标模型断言（点按定位 / 光标处写入 / ⌫ 删光标前字）；fill-edit-ux 03 票加原形速插按钮三态断言（软键盘 / 打字在场、点选构造隐藏）与速插行为（光标处插入、可重复按、光标停在插入内容之后、resolved 退场）；fill-edit-ux 05 票加功能行方向键 ←/→ 断言（单击移一格 / 两端边界原地不动 / 纯 DOM 移动零字变）；point-strict-multi 04 票改第 2 步逐项即判断言（无确定按钮、n/N 徽标、集齐自动进第 3 步）。
  *
  * 用法：npm run build && npm run test:smoke
  * 前置：本机装有 Edge 或 Chrome（playwright-core 经 channel 驱动系统浏览器，不下载浏览器）。
@@ -58,7 +58,7 @@ async function launch() {
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })
 
-// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 27）
+// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 28）
 const backupPath = join(tmpdir(), 'word-form-smoke-backup.json')
 await writeFile(
   backupPath,
@@ -93,7 +93,7 @@ await writeFile(
         { g: '形容词', leaves: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'] },
         { g: '副词', leaves: ['修饰实义动词', '修饰整句'] },
         { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', '不可数名词', "所有格 · 's/of"] },
-        { g: '动词', leaves: ['一般现在时（三单）', '一般过去时', '现在进行时', '情态动词后接原形'] },
+        { g: '动词', leaves: ['一般现在时', '三单（主谓一致）', '一般过去时', '现在进行时', '情态动词后接原形'] },
         { g: '代词', leaves: ['主格 / 宾格', '形容词性物主', '名词性物主', '反身代词'] },
         { g: '数词', leaves: ['基数词变序数词', 'the + 序数词表"第几"'] },
         { g: '所有格', leaves: ["'s 所有格", 'of 结构'] },
@@ -200,21 +200,21 @@ async function noteIntercept(target, seen) {
 }
 
 /**
- * 第 2 步多选驱动（02 票 point-multi）：全选 →「确定」必被拦（判分集合至多 2 项，全选 4 项
- * 必含未标注项）→ 按 missed 标记取消错项（标记不随取消消失，按位置逐个点）→ 再「确定」通过。
- * 不预知题目也确定性走通「拦截 → 改选重交」两条路径；返回是否见到文字线索与错项数。
+ * 第 2 步逐项即判驱动（ADR-0003）：无「确定」按钮，逐枚点可点 chips——选对计入徽标（on 且锁定）、
+ * 错选标 missed 并锁定、集齐全部标注考点自动进第 3 步。不预知题目也确定性走通：
+ * 每轮点「第一枚未锁定的 chip」，点满 4 轮内必集齐；返回是否见到文字线索与错项数（命中与否随题）。
  */
 async function completeStep2(target) {
-  const opts = target.locator('#p-body .opt[data-point]')
-  const n = await opts.count()
-  for (let i = 0; i < n; i++) await opts.nth(i).click()
-  await target.click('#p-confirm')
-  const hadHint = await target.isVisible('#p-body .hint') // 拦截路径：被拦提交出文字线索
-  const missedN = await target.locator('#p-body .opt.missed').count()
-  for (let i = 0; i < n; i++) {
-    if (await opts.nth(i).evaluate((el) => el.classList.contains('missed'))) await opts.nth(i).click()
+  let hadHint = false
+  let missedN = 0
+  for (let i = 0; i < 4; i++) {
+    if (!(await target.isVisible('#p-body .optlist'))) break
+    const next = target.locator('#p-body .opt[data-point]:not([disabled])')
+    if ((await next.count()) === 0) break
+    await next.first().click()
+    hadHint ||= await target.isVisible('#p-body .hint')
+    missedN = await target.locator('#p-body .opt.missed').count()
   }
-  await target.click('#p-confirm') // 改选重交：剩余选中 = 判分集合，含主考点 → 通过
   return { hadHint, missedN }
 }
 
@@ -359,11 +359,14 @@ try {
   await check('第 1 步过后第 2 步考点选项出现', await page.isVisible('#p-body .optlist'))
   await check('已完成第 1 步收敛为一行小结', await page.isVisible('#p-body .step-line'))
 
-  // 第 2 步（02 票多选形态）：chips 可增减、「确定」提交；断言拦截与通过两条路径
-  await check('第 2 步多选形态：确定按钮出现', await page.isVisible('#p-confirm'))
-  const step2 = await completeStep2(page)
-  await check('多选拦截路径：全选确定后被拦（文字线索 + 错项标记）', step2.hadHint && step2.missedN >= 2)
-  await check('取消错项改选重交通过（第 3 步面板出现）', await page.isVisible('#p-fill'))
+  // 第 2 步（ADR-0003 逐项即判）：无「确定」按钮、n/N 徽标在场；点满自动进第 3 步
+  await check(
+    '第 2 步逐项即判：无确定按钮、计数徽标出现',
+    (await page.locator('#p-confirm').count()) === 0 && (await page.isVisible('#p-body .pt-count')),
+  )
+  await completeStep2(page)
+  await check('集齐考点自动进第 3 步（第 3 步面板出现）', await page.isVisible('#p-fill'))
+  await check('第 2 步徽标退场（done 收敛）', (await page.locator('#p-body .pt-count').count()) === 0)
 
   // 第 3 步（soft-keyboard 02 票三式互斥）：进题停在档案默认「软键盘」，一次只渲染一种方式
   await check(
@@ -386,6 +389,21 @@ try {
       skChars.includes("'") &&
       skChars.includes(' ') &&
       (await page.locator('#p-body .sk-back').count()) === 1,
+  )
+  // 键面四行（fill-edit-ux 04 票重排、05 票功能行终态）：第三行纯字母 z–m，第四行功能行
+  // [← → 撇号 空格] 尾缀 ⌫（行内按钮恰 5 枚，←/→ 动作键居前两位、不入 data-sk 字符全集）
+  const skRowChars = await page
+    .locator('#p-body .sk-row')
+    .evaluateAll((rows) => rows.map((row) => [...row.querySelectorAll('.sk[data-sk]')].map((e) => e.dataset.sk).join('')))
+  const fnRow = page.locator('#p-body .sk-row').last()
+  await check(
+    '键面四行：第三行纯字母 z–m，第四行功能行 [← → 撇号 空格] 尾缀 ⌫',
+    skRowChars.length === 4 &&
+      skRowChars[2] === 'zxcvbnm' &&
+      skRowChars[3] === "' " &&
+      (await fnRow.locator('.sk').count()) === 5 &&
+      (await fnRow.locator('.sk').first().evaluate((el) => el.dataset.skArrow)) === 'left' &&
+      (await fnRow.locator('.sk').nth(1).evaluate((el) => el.dataset.skArrow)) === 'right',
   )
   await check(
     '键面无答案指向高亮形态（防泄底）',
@@ -414,6 +432,61 @@ try {
   await page.click('#p-body .sk-back') // ⌫ 删末字符（错串可删改）
   await check('⌫ 删末字符（错串可删改）', (await page.inputValue('#p-fill')) === 'zz')
 
+  // 光标模型（fill-edit-ux 02 票）：点按输入框定位光标；字符写入光标处；⌫ 删光标前一字符（非恒删末尾）。
+  // 末态回到 zz，下游（跨方式切换 / 点选构造接管）期望不变
+  await page.locator('#p-fill').click({ position: { x: 2, y: 10 } }) // 点按左端（10px 内边距内）：光标定位 0
+  await check(
+    '点按输入框定位光标（真实文本框模型）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0,
+  )
+  await page.click('#p-body .sk[data-sk="a"]') // 光标 0 处写入：zz → azz（非恒追加末尾）
+  await check('字符写入光标处（首部插入）', (await page.inputValue('#p-fill')) === 'azz')
+  await page.click('#p-body .sk-back') // ⌫ 删光标前一字符（写入后光标在 1，删 a）：azz → zz
+  await check('⌫ 删光标前一字符（删写入位前字，非恒删末尾）', (await page.inputValue('#p-fill')) === 'zz')
+
+  // 方向键 ←/→（fill-edit-ux 05 票）：功能行前两位，纯 DOM 光标移动不经引擎（光标是渲染间隙的
+  // DOM 态，答案串零变化）。进块光标在 0（上块 ⌫ 删净后）：先验行首边界，再验逐格移动与串尾
+  // 边界，末态回光标 0 交下游速插块
+  await page.click('#p-body [data-sk-arrow="left"]') // 行首边界：原地不动
+  await check(
+    '← 在行首边界原地不动（光标 0 不越界）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0,
+  )
+  await page.click('#p-body [data-sk-arrow="right"]') // 0 → 1
+  await check(
+    '→ 单击右移一格（0 → 1）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 1,
+  )
+  await page.click('#p-body [data-sk-arrow="right"]') // 1 → 2（到串尾）
+  await page.click('#p-body [data-sk-arrow="right"]') // 串尾边界：原地不动
+  await check(
+    '→ 在串尾边界原地不动（光标停串长 2）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 2,
+  )
+  await page.click('#p-body [data-sk-arrow="left"]') // 2 → 1
+  await page.click('#p-body [data-sk-arrow="left"]') // 1 → 0（末态交下游速插块：光标 0）
+  await check(
+    '← 单击左移一格逐格回行首（2 → 1 → 0）且移动零字变（答案串仍 zz）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === 0 &&
+      (await page.inputValue('#p-fill')) === 'zz',
+  )
+
+  // 原形速插（fill-edit-ux 03 票）：软键盘档按钮在场；此刻光标在 0——点一下原形写进首部（非恒末尾追加）
+  const givenWord = ((await page.textContent('#p-body .given-word')) ?? '').trim()
+  await page.click('#p-insert-given')
+  await check('速插把原形写入光标处（首部插入，非恒末尾追加）', (await page.inputValue('#p-fill')) === `${givenWord}zz`)
+  await check(
+    '速插后光标停在插入内容之后 + 焦点留在输入框（mousedown 不抢焦点纪律）',
+    (await page.evaluate(() => document.getElementById('p-fill')?.selectionStart)) === givenWord.length &&
+      (await page.evaluate(() => document.activeElement?.id)) === 'p-fill',
+  )
+  await page.click('#p-insert-given') // 可重复按：光标已后移，第二份插在其后
+  await check('速插可重复按（再按再插一份，不覆盖已有内容）', (await page.inputValue('#p-fill')) === `${givenWord}${givenWord}zz`)
+  // 还原草稿给下游（跨方式切换 / 点选构造接管）：物理打字不写引擎草稿（单向同步），
+  // 只能走真实机制——连按 ⌫ 把两份原形与 zz 逐字符删回 'zz'（顺带压 ⌫ 的中段删除路径）
+  for (let i = 0; i < 2 * givenWord.length; i++) await page.click('#p-body .sk-back')
+  await check('速插产物可被 ⌫ 逐字符删净还原', (await page.inputValue('#p-fill')) === 'zz')
+
   // 切换器 → 打字：草稿跨方式共享不丢；切换即写回档案设置（与设置页同一字段，一个状态源）。
   // 验证写回走设置页 tab（纯视图切换，不进选择页——重进档案会作废会话）
   await page.click('#p-fillmode [data-fillmode="type"]')
@@ -422,6 +495,7 @@ try {
     (await page.locator('#p-body .softkb, #p-body .build-zone').count()) === 0 &&
       (await page.inputValue('#p-fill')) === 'zz',
   )
+  await check('打字档速插按钮在场（软键盘 / 打字两式都有）', await page.isVisible('#p-insert-given'))
   await page.click('[data-view="view-settings"]')
   await check('切换器写回档案设置（设置页同一字段选中打字）', await page.isVisible('#set-fillmode .seg-btn.on:has-text("打字")'))
   await page.click('[data-view="view-practice"]')
@@ -435,6 +509,7 @@ try {
       (await page.locator('#p-body .softkb').count()) === 0 &&
       (await page.inputValue('#p-fill')) === 'zz',
   )
+  await check('点选构造档速插按钮隐藏（原形块已在，单入口）', (await page.locator('#p-insert-given').count()) === 0)
   await check(
     '拼装块按词性全量出（>3 块）且无答案高亮形态（防泄底）',
     (await page.locator('#p-body .bt[data-tile]').count()) > 3 &&
@@ -465,6 +540,7 @@ try {
   await check('再试一次 / 看解析出口出现', (await page.isVisible('#p-retry')) && (await page.isVisible('#p-reveal')))
   await page.click('#p-reveal')
   await check('解析出现并点名考点（讲解时才留）', await page.isVisible('#p-body .tag.kp'))
+  await check('题目 resolved 后速插按钮随输入框一并退场', (await page.locator('#p-insert-given').count()) === 0)
   const blankText = (await page.textContent('#p-body .blank')) ?? ''
   await check('解析后空格展示正确形式', blankText.trim().length > 0)
   // 解析组装（06 票）：档位标签 + 相关速查 mini（hl 行，答完即解锁）+ 打开速查表入口
@@ -493,19 +569,19 @@ try {
 
   // 8. 设置页机制（07 票）：范围树默认全部、组头半选、清空守卫提示、档位按钮
   await page.click('[data-view="view-settings"]')
-  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('设置页范围摘要默认全部', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
   const firstLeaf = page.locator('#scope-tree .leaf input').first()
   await firstLeaf.uncheck()
-  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("26 / 27 个考点")'))
+  await check('取消一个叶子后摘要递减', await page.isVisible('#scope-summary:has-text("27 / 28 个考点")'))
   const firstGroupChk = page.locator('#scope-tree .gchk').first()
   await check('组头转半选（indeterminate）', await firstGroupChk.evaluate((el) => el.indeterminate))
   await firstGroupChk.click() // 半选 → 全选（反转规则在引擎）
   await check('组头点回全选', await firstGroupChk.evaluate((el) => el.checked && !el.indeterminate))
   await page.click('#scope-none')
   await check('全不选出现空范围守卫提示', await page.isVisible('#scope-empty'))
-  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 27 个考点")'))
+  await check('空范围摘要为 0', await page.isVisible('#scope-summary:has-text("0 / 28 个考点")'))
   await page.click('#scope-all')
-  await check('全选恢复 27 / 27', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
   await page.click('#set-pcount .seg-btn[data-v="5"]')
   await check('练习题数档位选中 5', await page.isVisible('#set-pcount .seg-btn.on[data-v="5"]'))
   await check('档位保存提示出现', await page.isVisible('#toast:has-text("已保存")'))
@@ -542,7 +618,7 @@ try {
   await page.click('[data-view="view-practice"]')
   await page.click('#p-start')
   await completeStep1(page, { icptChecked: true }) // 第 1 步点到推进（拦截核验已在第 7 段做过）
-  await completeStep2(page) // 第 2 步多选两段式
+  await completeStep2(page) // 第 2 步逐项即判：点满自动进第 3 步
   // 重进练习停在最后用的方式（02 票：切换器写回的档案默认随新组生效）
   await check(
     '重进练习停在最后用的方式（点选构造档）',
@@ -558,7 +634,7 @@ try {
   practiceDone += 1 // 今日练动态计数：本节又答完一题（8.8 首页断言按此核对）
   await page.click('[data-view="view-settings"]') // 恢复全范围，后续测验组卷不受影响
   await page.click('#scope-all')
-  await check('全选恢复 27 / 27', await page.isVisible('#scope-summary:has-text("27 / 27 个考点")'))
+  await check('全选恢复 28 / 28', await page.isVisible('#scope-summary:has-text("28 / 28 个考点")'))
 
   // 8.5 测验闭环（08 票）：锁定 → 实时已答 → 门禁 → 计时起停/冻结 → 交卷出分 → 解锁
   await page.click('[data-view="view-quiz"]')
@@ -567,6 +643,7 @@ try {
   await page.click('#q-start')
   await check('卷面题卡出现（连续作答）', await page.isVisible('#q-body .quiz-card'))
   await check('作答期无考点标签', !(await page.isVisible('#q-body .tag.kp')))
+  await check('卷面所给词升出醒目层（fill-edit-ux 01 票）', await page.isVisible('#q-body .quiz-card .given-word'))
   await check(
     '测验卷面无切换器无软键盘无拼装区（纯打字不变，soft-keyboard 02 票边界）',
     (await page.locator('#q-body .build-zone, #q-body .bt[data-tile], #q-body .softkb, #q-body .sk, #q-body [data-fillmode]').count()) === 0,
@@ -698,7 +775,7 @@ try {
   await page.click('#cf-ok')
   check('导入成功提示出现', await page.isVisible('#toast:has-text("已导入恢复")'))
   await page.click('[data-view="view-settings"]')
-  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 27 个考点")'))
+  check('导入恢复的范围生效', await page.isVisible('#scope-summary:has-text("1 / 28 个考点")'))
   // 旧备份无 fillMode 键（soft-keyboard 01 票）：读档回落软键盘——8.1 的换档值随导入被覆盖
   check('旧备份无输入方式键回落软键盘', await page.isVisible('#set-fillmode .seg-btn.on:has-text("软键盘")'))
 

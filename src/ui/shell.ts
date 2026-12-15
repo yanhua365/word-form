@@ -310,18 +310,32 @@ function fillModeSwitcherHtml(q: PracticeQuestionVm): string {
 }
 
 /**
- * 软键盘键面（soft-keyboard 02 票）：QWERTY 小写全量 26 键 + 撇号 + 空格三行，⌫ 动作键只在末行一枚。
- * 键面常量单源于引擎 SOFT_KEY_ROWS（防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排。
+ * 软键盘键面（soft-keyboard 02 票立、fill-edit-ux 04 票重排、05 票功能行终态）：三行纯字母
+ * QWERTY + 第四行功能行 [← → 撇号 空格] 尾缀 ⌫ 动作键。字符键面常量单源于引擎 SOFT_KEY_ROWS
+ * （防泄底：全量固定、绝不按题裁剪），壳照抄渲染不重排；←/→ 同为动作非字符（05 票）：纯 DOM
+ * 光标操作不经引擎，由壳渲染入功能行前两位（不入键面常量——混入即污染 SOFT_KEYS 录入全集）。
  */
 function softKeyboardHtml(): string {
   const keyHtml = (ch: string) =>
     `<button type="button" class="sk${ch === ' ' ? ' sk-space' : ''}" data-sk="${esc(ch)}">${ch === ' ' ? '空格' : esc(ch)}</button>`
+  const arrowHtml = (dir: 'left' | 'right') =>
+    `<button type="button" class="sk" data-sk-arrow="${dir}" aria-label="${dir === 'left' ? '光标左移' : '光标右移'}">${dir === 'left' ? '←' : '→'}</button>`
   const backHtml = '<button type="button" class="sk sk-back" data-sk-back aria-label="退格">⌫</button>'
   const rows = SOFT_KEY_ROWS.map((row, ri) => {
-    const back = ri === SOFT_KEY_ROWS.length - 1 ? backHtml : ''
-    return `<div class="sk-row">${row.map(keyHtml).join('')}${back}</div>`
+    const fnRow = ri === SOFT_KEY_ROWS.length - 1
+    const head = fnRow ? `${arrowHtml('left')}${arrowHtml('right')}` : ''
+    const back = fnRow ? backHtml : ''
+    return `<div class="sk-row">${head}${row.map(keyHtml).join('')}${back}</div>`
   })
   return `<div class="softkb" aria-label="软键盘">${rows.join('')}</div>`
+}
+
+/** 软键点击反馈（soft-keyboard 02 票）：高亮闪一下即回落（局部更新不整段重画——无整页闪烁） */
+function flashSoftKey(key: HTMLElement): void {
+  key.classList.remove('sk-hit')
+  void key.offsetWidth // 连点同一键：强制重排重触发动画
+  key.classList.add('sk-hit')
+  key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
 }
 
 function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
@@ -342,19 +356,23 @@ function stepHtml(s: StepVm, ctx: SentenceCtx, q: PracticeQuestionVm): string {
       </div>`
     }
     if (s.step === 2) {
+      // n/N 考点计数徽标（ADR-0003 逐项即判）：状态标签，单考点题显示 1/1——统一显示不作缺位信号
+      const count = s.counter ? ` <span class="pt-count">${s.counter.picked}/${s.counter.total}</span>` : ''
       return `<div class="step-panel unfold">
-        <div class="step-label">${label}</div>
+        <div class="step-label">${label}${count}</div>
         <div class="optlist">${s.picks!.map((p) => pickHtml(p, 'point')).join('')}</div>
-        <div class="fillrow point-confirm">
-          <button type="button" class="btn primary" id="p-confirm">确定</button>
-        </div>
         ${s.hint ? hintHtml(s.hint) : ''}
       </div>`
     }
     // 第 3 步三式互斥（02 票）：一次只渲染一种方式，档位出自 vm（进题停在档案默认）。
-    // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）
+    // 输入框三式统一可编辑（物理打字与软键盘/拼装并用——用户修订，2026-12-14）。
+    // 原形速插（fill-edit-ux 03 票，GLOSSARY：原形速插）：fillrow 三元素 [插入原形（次级 mini）] [输入框] [提交答案（主）]；
+    // 静态文案「插入原形」不随题变词，点选构造档隐藏（原形块已在，双入口徒增噪音）；
+    // resolved 后整面板退场，按钮随之失效（done 重看只有只读输入框）
     const mode = q.fillMode
-    const fillRow = `<div class="fillrow"><input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
+    const insertGivenBtn =
+      mode === 'build' ? '' : '<button type="button" class="btn mini" id="p-insert-given">插入原形</button>'
+    const fillRow = `<div class="fillrow">${insertGivenBtn}<input class="fill" id="p-fill" autocomplete="off" spellcheck="false" placeholder="填适当形式" value="${esc(s.lastFill ?? '')}">
         <button type="button" class="btn primary" id="p-submit">提交答案</button></div>`
     const modeBody =
       mode === 'soft'
@@ -473,6 +491,10 @@ function renderPractice(vm: AppVm): void {
   }
   const q = p.question!
   body.innerHTML = questionHtml(q, p.progressLabel ?? '', p.sessionNote)
+  const fill = document.getElementById('p-fill') as HTMLInputElement | null
+  // 光标纪律（fill-edit-ux 02 票）：全量重渲染后光标回输入框末尾（spec 接受）——软键点按读
+  // selectionStart 前先归位，判错重画等旧选区不会把写入点带偏；下面的焦点段只聚焦、不动选区
+  fill?.setSelectionRange(fill.value.length, fill.value.length)
   // 拦截卡只在计数增长（错选刚发生）时滚动进视野——开着拦截卡切换标成分不跳视口
   const interceptJumped = q.intercepts > lastIntercepts && !q.resolved
   lastIntercepts = q.intercepts
@@ -485,7 +507,6 @@ function renderPractice(vm: AppVm): void {
   const enteredStage3 = !q.resolved && q.stage === 3 && lastStage !== 3
   lastStage = q.resolved ? null : q.stage
   if (enteredStage3 || fillJumped) {
-    const fill = document.getElementById('p-fill') as HTMLInputElement | null
     fill?.focus()
   } else if (interceptJumped && q.stage === 1) {
     document.querySelector('#p-body .icpt')?.scrollIntoView({ block: 'nearest' })
@@ -535,7 +556,7 @@ let quizPhase: 'none' | 'empty' | 'answering' | 'result' = 'none'
 function quizCardHtml(q: QuizQuestionVm): string {
   return `<article class="card quiz-card">
     <div class="q-meta"><span class="idx">第 ${q.no} 题</span></div>
-    <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (${esc(q.given)}) ${esc(q.post)}</div>
+    <div class="sentence">${esc(q.pre)}<input class="fill-inline" data-i="${q.no - 1}" autocomplete="off" spellcheck="false" aria-label="第 ${q.no} 题答案" value="${esc(q.answer ?? '')}"> (<b class="given-word">${esc(q.given)}</b>) ${esc(q.post)}</div>
   </article>`
 }
 
@@ -1046,25 +1067,63 @@ export function initShell(engine: Engine): void {
       applyVm(engine.clearBuild()) // 清空重拼
       return
     }
+    if (target.closest('#p-insert-given')) {
+      // 原形速插（fill-edit-ux 03 票）：以输入框现文为基础、在光标处插入原形（内容出自引擎，
+      // 与软键同一「壳交现文 + selectionStart」信任模型）。命中走局部更新（软键同机制）：不整段
+      // 重画，输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
+      const fill = document.getElementById('p-fill') as HTMLInputElement | null
+      const at = fill ? (fill.selectionStart ?? fill.value.length) : undefined
+      const vm = engine.insertGiven(fill?.value, at)
+      if (!vm.ok) {
+        applyVm(vm)
+        return
+      }
+      latestVm = vm // 权威 vm 随局部更新推进（软键同款）
+      if (fill && at !== undefined) {
+        const next = vm.practice!.question!.steps[2].lastFill ?? ''
+        const caret = at + (next.length - fill.value.length) // 多字插入前进 = 插入串长（02 票评审：勿沿用 +1）；插入只增不减，差值即串长
+        fill.value = next
+        fill.setSelectionRange(caret, caret) // 光标停在插入内容之后
+      }
+      fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
+      return
+    }
+    const skArrow = target.closest<HTMLButtonElement>('[data-sk-arrow]')
+    if (skArrow) {
+      // 方向键 ←/→（fill-edit-ux 05 票）：纯 DOM 光标操作不经引擎——光标是渲染间隙的 DOM 态，
+      // 答案串零变化。单击移一格，两端边界（0 / 串长）原地不动；无长按连发、无行首行尾跳转
+      const fill = document.getElementById('p-fill') as HTMLInputElement | null
+      if (fill) {
+        const at = fill.selectionStart ?? fill.value.length
+        const to = skArrow.dataset.skArrow === 'left' ? Math.max(0, at - 1) : Math.min(fill.value.length, at + 1)
+        fill.setSelectionRange(to, to)
+      }
+      flashSoftKey(skArrow)
+      fill?.focus() // 光标留在输入框（mousedown 已保焦点；兜底覆盖焦点本不在框内的情况）
+      return
+    }
     const sk = target.closest<HTMLButtonElement>('.sk[data-sk]')
     const skBack = target.closest<HTMLButtonElement>('[data-sk-back]')
     if (sk || skBack) {
-      // 软键盘逐键：以输入框现文为基础追加/删除（物理打字与按键并用；字符与步骤守卫都在引擎）。
-      // 命中走局部更新（quiz 作答期不重建题面同一机制取向）：不整段重画练习面板——无闪烁，
-      // 输入框与光标原地保住；拒绝路径才走 applyVm 完整重画出 toast
+      // 软键盘逐键：以输入框现文为基础、在光标处写入/删除（fill-edit-ux 02 票真实文本框模型；
+      // 物理打字与按键并用，字符与步骤守卫都在引擎）。命中走局部更新（quiz 作答期不重建题面
+      // 同一机制取向）：不整段重画练习面板——无闪烁，输入框与光标原地保住；拒绝路径才走
+      // applyVm 完整重画出 toast
       const fill = document.getElementById('p-fill') as HTMLInputElement | null
-      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value) : engine.softBackspace(fill?.value)
+      // 光标随现文一并交引擎（selectionStart 无值回落串长）；成功后本地复位光标
+      const at = fill ? (fill.selectionStart ?? fill.value.length) : undefined
+      const vm = sk ? engine.softKey(sk.dataset.sk!, fill?.value, at) : engine.softBackspace(fill?.value, at)
       if (!vm.ok) {
         applyVm(vm)
         return
       }
       latestVm = vm // 权威 vm 随局部更新推进：后续纯视图态切换按它重画，不读陈旧值
-      if (fill) fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
-      const key = (sk ?? skBack)!
-      key.classList.remove('sk-hit')
-      void key.offsetWidth // 连点同一键：强制重排重触发动画
-      key.classList.add('sk-hit')
-      key.addEventListener('animationend', () => key.classList.remove('sk-hit'), { once: true })
+      if (fill && at !== undefined) {
+        fill.value = vm.practice!.question!.steps[2].lastFill ?? ''
+        const caret = sk ? at + 1 : at - 1 // 插入一位 +1、退格 −1（空格 / 撇号同理；退格 0 已被引擎拒绝）
+        fill.setSelectionRange(caret, caret)
+      }
+      flashSoftKey((sk ?? skBack)!)
       fill?.focus() // 光标留在输入框（已在框内时 no-op，选区不动）
       return
     }
@@ -1090,11 +1149,7 @@ export function initShell(engine: Engine): void {
     }
     const opt = target.closest<HTMLButtonElement>(".opt[data-point]")
     if (opt && !opt.disabled) {
-      applyVm(engine.togglePoint(opt.dataset.point!)) // 多选暂存（增/减），判分在「确定」
-      return
-    }
-    if (target.closest('#p-confirm')) {
-      applyVm(engine.submitPoints())
+      applyVm(engine.pickPoint(opt.dataset.point!)) // 逐项即判（ADR-0003）：选对计入徽标、错选锁定出线索
     }
   })
   pBody.addEventListener('keydown', (e) => {
@@ -1102,10 +1157,10 @@ export function initShell(engine: Engine): void {
     const fill = e.target as HTMLInputElement
     applyVm(engine.submitFill(fill.value))
   })
-  // 软键不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
+  // 软键 / 速插按钮不抢焦点（壳层机制）：mousedown 默认行为会把焦点移到按键上、输入框失焦——阻止之，
   // 点键时光标原地留在输入框（命中处理里另有 focus 兜底，覆盖焦点本来不在框内的情况）
   pBody.addEventListener('mousedown', (e) => {
-    if ((e.target as Element).closest('.sk')) e.preventDefault()
+    if ((e.target as Element).closest('.sk, #p-insert-given')) e.preventDefault()
   })
 
   // 测验视图：输入即时登记（引擎驱动答题卡与门禁；题面不重建——焦点留在输入框）
