@@ -77,8 +77,7 @@ function runGroup(engine: Engine, bank: Bank, tempPoint?: string): string[] {
     const rec = bank.questions.find((b) => b.pre === vm.practice!.question!.pre)!
     ids.push(rec.id)
     engine.pickPos(rec.pos)
-    engine.togglePoint(rec.point)
-    engine.submitPoints()
+    engine.pickPoint(rec.point)
     vm = engine.submitFill(rec.answer)
     vm = engine.nextQuestion()
   }
@@ -120,8 +119,7 @@ describe('近期练习档案的记与不记（wt.<id>.recent）', () => {
       const rec = bank.questions.find((b) => b.pre === vm.practice!.question!.pre)!
       part.push(rec.id)
       engine.pickPos(rec.pos)
-      engine.togglePoint(rec.point)
-      engine.submitPoints()
+      engine.pickPoint(rec.point)
       vm = engine.submitFill(rec.answer)
       vm = engine.nextQuestion()
     }
@@ -130,8 +128,7 @@ describe('近期练习档案的记与不记（wt.<id>.recent）', () => {
     while (vm.practice?.question) {
       const rec = bank.questions.find((b) => b.pre === vm.practice!.question!.pre)!
       engine.pickPos(rec.pos)
-      engine.togglePoint(rec.point)
-      engine.submitPoints()
+      engine.pickPoint(rec.point)
       vm = engine.submitFill(rec.answer)
       vm = engine.nextQuestion()
     }
@@ -263,8 +260,7 @@ describe('空态退回考频配比（新档案 / 无近期数据 / 范围刚改�
       let vm = engine.startPractice()
       const rec = bank.questions.find((b) => b.pre === vm.practice!.question!.pre)!
       engine.pickPos(rec.pos)
-      engine.togglePoint(rec.point)
-      engine.submitPoints()
+      engine.pickPoint(rec.point)
       vm = engine.submitFill(rec.answer)
       engine.nextQuestion() // 只做完 1 题，组未走完
       expect(pointCounts(bank, engine)).toEqual({ 比较级: 5, 最高级: 3, '单复数（规则）': 2 })

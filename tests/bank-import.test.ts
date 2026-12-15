@@ -257,8 +257,7 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     const face = vm.practice!.question!
     const q = SEED_BANK.questions.find((x) => x.pre === face.pre && x.given === face.given)!
     engine.pickPos(q.pos)
-    engine.togglePoint(q.point)
-    engine.submitPoints()
+    engine.pickPoint(q.point)
     const done = engine.submitFill(q.answer)
     expect(done.ok).toBe(true)
     expect(done.practice!.question!.resolved).toBe(true)
@@ -279,8 +278,8 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     expect(vm.practice!.question!.given).toBe('child')
     const q = SEED_BANK.questions.find((x) => x.id === 'poss1')!
     engine.pickPos(q.pos)
-    engine.togglePoint(q.point)
-    engine.submitPoints()
+    engine.pickPoint(q.point)
+    engine.pickPoint(q.subPoints![0]!) // 严格必选：双考点集齐才进第 3 步
     expect(engine.submitFill(q.answer).practice!.question!.resolved).toBe(true)
   })
 })

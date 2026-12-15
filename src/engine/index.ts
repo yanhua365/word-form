@@ -581,31 +581,21 @@ export function createEngine(deps: EngineDeps): Engine {
       }
       return buildVm({ ok: true })
     },
-    togglePoint(option) {
+    pickPoint(option) {
       const gate = stepGate(2, '现在不在第 2 步')
       if ('vm' in gate) return gate.vm
       const prog = gate.prog
       if (!prog.pointOrder.includes(option)) return reject('没有这个考点选项')
-      prog.pointSelected = prog.pointSelected.includes(option)
-        ? prog.pointSelected.filter((o) => o !== option)
-        : [...prog.pointSelected, option]
-      return buildVm({ ok: true })
-    },
-    submitPoints() {
-      const gate = stepGate(2, '现在不在第 2 步')
-      if ('vm' in gate) return gate.vm
-      const prog = gate.prog
-      if (prog.pointSelected.length === 0) return reject('先选一个考点，再按「确定」')
+      if (prog.pointSelected.includes(option)) return reject('这个考点已经选对了')
+      if (prog.pointWrongPicks.includes(option)) return reject('这个考点已判错锁定')
       const q = session!.queue[session!.idx]!
-      const judging = judgingSetOf(q)
-      const wrong = prog.pointSelected.filter((o) => !judging.has(o))
-      // 宽容判对：含主考点且不含任何未标注项（判分集合 = 主 ∪ 副考点）
-      if (wrong.length === 0 && prog.pointSelected.includes(q.point)) {
-        prog.stage = 3
+      if (judgingSetOf(q).has(option)) {
+        // 逐项即判（ADR-0003 严格必选）：选对即入集合，集齐全部标注考点自动进下一步
+        prog.pointSelected.push(option)
+        if (prog.pointSelected.length === judgingSetOf(q).size) prog.stage = 3
       } else {
-        // 按项记账：每个未标注的已选项各记一次「考点判错」；已选集合保留供改选重交
-        prog.pointBlocked = true
-        prog.pointWrongPicks.push(...wrong)
+        // 错选即记账即锁定（每项一次）；文字线索门 = 错选项非空（与第 1 步 intercept 同构）
+        prog.pointWrongPicks.push(option)
       }
       return buildVm({ ok: true })
     },
