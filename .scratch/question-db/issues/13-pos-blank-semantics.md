@@ -1,6 +1,6 @@
 # 13 票：pos 语义翻转——第 1 步判「空格处需要的词性」（givenPos 承接拼装机制）
 
-Status: ready-for-human
+Status: resolved
 
 ## 背景（用户报告）
 
@@ -144,3 +144,7 @@ typecheck ✓ / tests ✓ / test:smoke ✓；600 题翻转清单逐题留痕于�
 - b12-adv2｜happy→happily｜形容词→副词｜The old man lives _ in the countryside, but he never feels lonely.
 - b12-adv3｜slow→slowly｜形容词→副词｜The door opened _ , and everyone looked at it.
 - b12-acp2｜fast→faster｜形容词→副词｜Who runs _ , Tom or Jack?
+
+### 收口（2026-12-16）
+
+人工验收通过（用户实做跨词性题确认：形→副题第 1 步判「副词」、派生题判目标词性、拦截文案问而不答）。Status: resolved。观察项 b6-acp1 叶子归属移交 15 票（needs-triage）。

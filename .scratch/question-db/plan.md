@@ -163,3 +163,7 @@ raw/ 已交付：赠品专项练习 doc ~150 个（文本可提取，主改编�
 | 10 | 批 9–12：AI 补产收口 + 终库契约盯进度 | ✅ 已完成（batch-9..12 各 50 题全 AI 生成阻断清零；600 题终库契约 0 阻断——29 叶全部达标、配比 0.308；防撞零重复（拦下 5 处换句）；tiles 扩表名→形 -ly，tests 361/361；hard 0 / 双考点 0 / 语篇抽空 0 留档、人查跳过；issues/10） |
 | 11 | 二期终检：600 题按 §10.5 验收 | ✅ 已完成（终库 600 题契约 0 阻断、29 叶全覆盖每叶 ≥12、配比 0.308、零句面重复；词表警告 390 词全类消解——vocab 补录 7 词条 + AI 题超纲换词 3 处 + skins 真题原词注明；批 8 红线程序化终核干净；hard 50 / 双考点 14 / 语篇抽空 33 清单复核一致、人查跳过；tests 361/361；issues/11 + issues/02 评论） |
 | 12 | 合并进程序：600 题终库上位内置库、旧 50 题撤出（ADR-0005） | ✅ 已完成（gen-bank.mjs 生成 src/data/questions.ts、旧库迁 tests/fixtures 夹具；契约归一引擎 BUILT_IN_BANK_CONTRACT + BUILT_IN_MIN_PER_LEAF + leafMinIssues，CLI/tests 同源；tests 362/362、smoke 226/226、qdb CLI 0 阻断；拼装路径改单题库导入机制、最稀词性改副词 7/600；issues/12 + docs/adr/0005） |
+| 13 | pos 语义翻转：第 1 步判「空格处需要的词性」，givenPos 承接拼装机制（ADR-0006，schemaVersion 2） | ✅ 已完成（90 道跨词性题逐题过句面翻转、qdb-migrate-pos.mjs 幂等迁移；tests 368/368、smoke 226/226；人工验收通过；issues/13 + docs/adr/0006） |
+| 14 | icptWhy 防泄底修复：拦截文案绝不点名空格词性 | ✅ 已完成（71 题问而不答改写 + b12-pos1 错因标签勘误，qdb-fix-icptwhy.mjs 复扫归零；人工验收通过；issues/14） |
+| 15 | b6-acp1 叶子归属勘误（副词比较级叶 → 比较级叶，29 叶集合不变、配额不破） | 🕐 搁置（needs-triage；2026-12-16 用户裁决现在不做，待叶子配额调整一并处理；issues/15） |
+| 16 | 泄底句式复扫工具化（qdb:lint CLI，警告级不阻断；人工审校仍是主防线） | 🕐 搁置（needs-triage；下次扩批产题前再评估；issues/16） |
