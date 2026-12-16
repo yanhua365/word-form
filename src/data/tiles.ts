@@ -230,6 +230,10 @@ const NOUN_TILES: readonly BuildTile[] = [
   // 01 票把这对后缀挂在形容词组，但派生题按所给词词性出块、given 是名词，须在本集合）
   { kind: 'suffix', text: '-ous', ops: ['drop-e', 'append'] },
   { kind: 'suffix', text: '-ful', ops: ['append'] },
+  // 名→形派生后缀 -ly（question-db 10 票：friend→friendly、love→lovely 类题——
+  // -ly 原只在形容词/副词集合，但派生题按所给词词性出块、given 是名词，须在本集合；
+  // 直加通路：friend/love/month/week 等，无 y-to-i / drop-e 变体）
+  { kind: 'suffix', text: '-ly', ops: ['append'] },
   { kind: 'func', text: 'of' },
   { kind: 'word', text: 'men' },
   { kind: 'word', text: 'women' },
