@@ -49,8 +49,8 @@ describe('导出题库 JSON：结构完整', () => {
     // 副考点字段（01 票 schema；ADR-0003 起标注可省略、标了必合法）：原样携带
     const withSub = doc.data.questions.find((q) => q.id === 'b1-s2')!
     expect(withSub.subPoints).toEqual(BUILT_IN_BANK.questions.find((q) => q.id === 'b1-s2')!.subPoints)
-    // question-db 二期终库的双考点题共 16 道
-    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(16)
+    // question-db 17 票「构成依赖」判据落地的双考点题共 88 道（二期 16 + 四族 72）
+    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(88)
   })
 
   it('文件名含日期、沿备份命名习惯；题库不属档案，无档案名段', () => {

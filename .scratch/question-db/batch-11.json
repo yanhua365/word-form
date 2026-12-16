@@ -1878,6 +1878,7 @@
     "given": "wide",
     "pos": "形容词",
     "point": "形容词变副词",
+    "subPoints": ["修饰实义动词"],
     "pointOptions": [
      "形容词变副词",
      "修饰实义动词",
@@ -1943,6 +1944,7 @@
     "given": "clear",
     "pos": "形容词",
     "point": "形容词变副词",
+    "subPoints": ["修饰实义动词"],
     "pointOptions": [
      "形容词变副词",
      "修饰实义动词",

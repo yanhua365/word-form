@@ -14,6 +14,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "speak",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -1999,6 +2002,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "polite",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -3152,7 +3158,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "hard": false,
     "difficulty": "基础",
-    "variantGroup": 116,
+    "variantGroup": 9001,
     "source": {
       "kind": "AI 生成"
     },
@@ -3165,6 +3171,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quick",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -3235,6 +3244,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "careful",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -3914,6 +3926,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "careful",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -3979,6 +3994,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "heavy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -4049,6 +4067,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "bad",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -4178,7 +4199,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "why": "空格在句首、后面接完整句子，修饰整个命题；lucky 要变成副词 luckily。"
     },
     "difficulty": "中考",
-    "variantGroup": 203,
+    "variantGroup": 9002,
     "source": {
       "kind": "AI 生成"
     },
@@ -4191,6 +4212,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "slow",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -4935,6 +4959,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "brush",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -5000,6 +5027,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "know",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -5065,6 +5095,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "swim",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -6498,6 +6531,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "happy",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -7121,6 +7157,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quiet",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -7186,6 +7225,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "careful",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -7393,6 +7435,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "beautiful",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -8118,6 +8163,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "watch",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -8183,6 +8231,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "like",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -10613,6 +10664,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quick",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -10683,6 +10737,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "polite",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -10823,6 +10880,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "angry",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -11498,6 +11558,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "read",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -11563,6 +11626,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "go",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -12970,6 +13036,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "appear",
     "pos": "动词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "三单（主谓一致）"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -16459,6 +16528,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "heavy",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -16532,6 +16604,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "happy",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -16602,6 +16677,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quiet",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -16673,6 +16751,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "possible",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -16746,6 +16827,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "healthy",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -16816,6 +16900,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "polite",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -17025,6 +17112,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "sound",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -17092,6 +17182,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "be",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -17531,6 +17624,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "hard",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -17603,6 +17699,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "heavy",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -17669,6 +17768,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quick",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -17740,6 +17842,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quiet",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -17810,6 +17915,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "happy",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -17934,7 +18042,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "why": "something 后的形容词要后置；只收到一张卡片，与\"想来做点特别的\"相反——usual 前加否定前缀 un-：unusual。"
     },
     "difficulty": "中考",
-    "variantGroup": 607,
+    "variantGroup": 9003,
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·台湾省，5）；单选改编（原答案 special 无词形变化，改写为 usual→unusual 考否定前缀）"
@@ -18000,7 +18108,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "hard": false,
     "difficulty": "中考",
-    "variantGroup": 607,
+    "variantGroup": 9003,
     "source": {
       "kind": "AI 生成"
     },
@@ -18013,6 +18121,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "possible",
     "pos": "形容词",
     "point": "un- / in- / dis-",
+    "subPoints": [
+      "系动词后接形容词"
+    ],
     "pointOptions": [
       "un- / in- / dis-",
       "派生（名词↔动词↔形容词）",
@@ -18137,7 +18248,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "hard": false,
     "difficulty": "中考",
-    "variantGroup": 607,
+    "variantGroup": 9003,
     "source": {
       "kind": "AI 生成"
     },
@@ -18630,6 +18741,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "heavy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -18701,6 +18815,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "easy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -18767,6 +18884,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "careful",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -18833,6 +18953,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "slow",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -18904,6 +19027,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "angry",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -18969,6 +19095,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "happy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -20267,6 +20396,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "go",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -20333,6 +20465,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "have",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -20399,6 +20534,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "do",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -22288,6 +22426,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "get",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -22358,6 +22499,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "help",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -22429,6 +22573,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "do",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -22500,6 +22647,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "last",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -22576,6 +22726,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "hate",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -23920,6 +24073,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "careful",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -23985,6 +24141,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "polite",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -26607,6 +26766,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quick",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "派生（名词↔动词↔形容词）",
@@ -26674,6 +26836,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "quick",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "派生（名词↔动词↔形容词）",
@@ -26741,6 +26906,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "work",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -26808,6 +26976,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "start",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -26874,6 +27045,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "ask",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -26942,6 +27116,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "go",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -27010,6 +27187,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "look",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -29318,6 +29498,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "polite",
     "pos": "副词",
     "point": "修饰实义动词",
+    "subPoints": [
+      "形容词变副词"
+    ],
     "pointOptions": [
       "修饰实义动词",
       "形容词变副词",
@@ -29979,6 +30162,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "go",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -32735,6 +32921,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "bad",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -32801,6 +32990,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "bright",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -32867,6 +33059,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "sudden",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -33329,6 +33524,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "watch",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",
@@ -35878,6 +36076,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "wide",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -35944,6 +36145,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "clear",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -39037,6 +39241,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "easy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -39103,6 +39310,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "happy",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -39169,6 +39379,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "slow",
     "pos": "副词",
     "point": "形容词变副词",
+    "subPoints": [
+      "修饰实义动词"
+    ],
     "pointOptions": [
       "形容词变副词",
       "修饰实义动词",
@@ -39833,6 +40046,9 @@ export const QUESTIONS: QuestionRecord[] = [
     "given": "finish",
     "pos": "动词",
     "point": "三单（主谓一致）",
+    "subPoints": [
+      "一般现在时"
+    ],
     "pointOptions": [
       "三单（主谓一致）",
       "一般现在时",

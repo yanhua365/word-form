@@ -426,10 +426,20 @@ describe('题库内容承诺（question-db 12 票 ADR-0005：600 题终库 / 29 
     expect(leafMinIssues(BUILT_IN_BANK, BUILT_IN_MIN_PER_LEAF)).toEqual([])
   })
 
-  it('副考点标注共 16 题、每题至少一叶副考点（question-db 二期双考点题）', () => {
+  it('副考点标注共 88 题、每题至少一叶副考点（17 票「构成依赖」判据全库落地；二期 16 题 + T/A/B/C 四族 72 题）', () => {
     const annotated = BUILT_IN_BANK.questions.filter((q) => q.subPoints !== undefined)
-    expect(annotated).toHaveLength(16)
+    expect(annotated).toHaveLength(88)
     for (const q of annotated) expect(q.subPoints!.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('构成依赖判据锚（17 票 ADR-0007）：三单题全带一般现在时副考点；b2-s3 判分集 = 三单 + 一般现在时', () => {
+    const san = BUILT_IN_BANK.questions.filter((q) => q.point === '三单（主谓一致）')
+    expect(san.length).toBe(27)
+    for (const q of san) expect(q.subPoints).toContain('一般现在时')
+    const s3 = BUILT_IN_BANK.questions.find((q) => q.id === 'b2-s3')!
+    expect(s3.subPoints).toEqual(['一般现在时'])
+    const adv1 = BUILT_IN_BANK.questions.find((q) => q.id === 'b3-adv1')!
+    expect(adv1.subPoints).toEqual(['形容词变副词'])
   })
 
   it('pos 语义 = 空格处需要的词性（13 票 ADR-0006）：跨词性题恰 90 道、词性分布锚定', () => {

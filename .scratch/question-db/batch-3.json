@@ -212,6 +212,7 @@
         "given": "quiet",
         "pos": "形容词",
         "point": "形容词变副词",
+        "subPoints": ["修饰实义动词"],
         "pointOptions": [
           "形容词变副词",
           "修饰实义动词",
@@ -276,6 +277,7 @@
         "given": "careful",
         "pos": "形容词",
         "point": "形容词变副词",
+        "subPoints": ["修饰实义动词"],
         "pointOptions": [
           "形容词变副词",
           "修饰实义动词",
@@ -480,6 +482,7 @@
         "given": "beautiful",
         "pos": "形容词",
         "point": "修饰实义动词",
+        "subPoints": ["形容词变副词"],
         "pointOptions": [
           "修饰实义动词",
           "形容词变副词",
@@ -1194,6 +1197,7 @@
         "given": "watch",
         "pos": "动词",
         "point": "三单（主谓一致）",
+        "subPoints": ["一般现在时"],
         "pointOptions": [
           "三单（主谓一致）",
           "一般现在时",
@@ -1258,6 +1262,7 @@
         "given": "like",
         "pos": "动词",
         "point": "三单（主谓一致）",
+        "subPoints": ["一般现在时"],
         "pointOptions": [
           "三单（主谓一致）",
           "一般现在时",

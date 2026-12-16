@@ -277,6 +277,7 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     const q = BUILT_IN_BANK.questions.find((x) => x.pre === face.pre && x.given === face.given)!
     engine.pickPos(q.pos)
     engine.pickPoint(q.point)
+    for (const sp of q.subPoints ?? []) engine.pickPoint(sp) // 严格必选：双考点集齐才进第 3 步
     const done = engine.submitFill(q.answer)
     expect(done.ok).toBe(true)
     expect(done.practice!.question!.resolved).toBe(true)
