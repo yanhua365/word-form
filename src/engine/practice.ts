@@ -319,9 +319,9 @@ function pointLabel(q: QuestionRecord): string {
 /** chip 锁定档：'all' = done 重看全禁用；'missed' = 禁错选与已选对（第 1/2 步逐项即判，点过的不再可点） */
 type PickLock = 'all' | 'missed'
 
-/** 第 3 步拼装块表：原形块居首 + 所给词词性的固定全量集合（静态单源，不裁剪不排序） */
+/** 第 3 步拼装块表：原形块居首 + 所给词词性（givenPos，ADR-0006）的固定全量集合（静态单源，不裁剪不排序） */
 export function buildTilesOf(q: QuestionRecord): readonly BuildTile[] {
-  return [{ kind: 'word', text: canonicalForm(q.given) }, ...TILE_SETS[q.pos]]
+  return [{ kind: 'word', text: canonicalForm(q.given) }, ...TILE_SETS[q.givenPos]]
 }
 
 /** 把已拼块序列折算成串（点选时逐块校验过可接、追加/退格只动末尾，前缀不变性保证全程可折算） */

@@ -9,8 +9,8 @@
  * 建档后编辑器关闭、取消/Esc 关闭、进入档案显示欢迎语、chip 回选择页、重载仍从选择页开始；
  * 练习闭环靠「点到对为止」驱动（不预知题目——正确项的判定在引擎，壳不泄底）；
  * 设置页断言范围树组态（半选/全选/清空守卫）与档位按钮机制。
- * 全流程含拦截：第 1 步先点「副词」（题库最稀有的词性，7/600）再逐个点到推进——
- * 首点即正确的概率 ~1.2%，连败四题 < 0.00002%，未拦到就答下一题再试（最多四题）。
+ * 全流程含拦截：第 1 步先点「数词」（题库最稀有的词性，24/600，13 票翻转后口径）再逐个点到推进——
+ * 首点即正确的概率 4%，连败四题 < 0.00003%，未拦到就答下一题再试（最多四题）。
  * 断网终验（15 票）：file:// 直开 dist 单文件产物走核心全流程，全程追踪请求——
  * 不得出现任何非 file: 请求（等价于「断网双击走通全流程」的可自动判定）。
  */
@@ -58,7 +58,8 @@ async function launch() {
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })
 
-// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 29）
+// 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 29；
+// 学习数据与题库是两套独立 schema——这里的 schemaVersion 是学习文档的，不随题库升 2）
 const backupPath = join(tmpdir(), 'word-form-smoke-backup.json')
 await writeFile(
   backupPath,
@@ -80,7 +81,7 @@ await writeFile(
 const badBankPath = join(tmpdir(), 'word-form-smoke-bank-bad.json')
 await writeFile(
   badBankPath,
-  JSON.stringify({ schemaVersion: 1, data: { questions: [], cheat: [], scope: [] } }),
+  JSON.stringify({ schemaVersion: 2, data: { questions: [], cheat: [], scope: [] } }),
   'utf8',
 )
 const goodBankPath = join(tmpdir(), 'word-form-smoke-bank-good.json')
@@ -118,7 +119,7 @@ const smokeCheat = [
 await writeFile(
   goodBankPath,
   JSON.stringify({
-    schemaVersion: 1,
+    schemaVersion: 2,
     data: {
       scope: smokeScope,
       cheat: smokeCheat,
@@ -129,6 +130,7 @@ await writeFile(
           post: ' than Mike.',
           given: 'tall',
           pos: '形容词',
+          givenPos: '形容词',
           point: '比较级',
           pointOptions: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'],
           pointHint: '句里有 than，两个人比着说。',
@@ -153,6 +155,7 @@ await writeFile(
           post: ' birthday.',
           given: 'nine',
           pos: '数词',
+          givenPos: '数词',
           point: '基数词变序数词',
           pointOptions: ['基数词变序数词', 'the + 序数词表"第几"', '主格 / 宾格', '修饰实义动词'],
           pointHint: 'her 后面说的是第几个生日。',
@@ -180,7 +183,7 @@ await writeFile(
 await writeFile(
   singleBankPath,
   JSON.stringify({
-    schemaVersion: 1,
+    schemaVersion: 2,
     data: {
       scope: smokeScope,
       cheat: smokeCheat,
@@ -191,6 +194,7 @@ await writeFile(
           post: ' to school every day.',
           given: 'go',
           pos: '动词',
+          givenPos: '动词',
           point: '三单（主谓一致）',
           pointOptions: ['三单（主谓一致）', '一般现在时', '一般过去时', '情态动词后接原形'],
           pointHint: 'he 是第三人称单数，句子说的是现在的一般情况——动词要跟主语的"数"一致。',
@@ -273,13 +277,13 @@ async function completeStep2(target) {
 }
 
 /**
- * 第 1 步驱动（不预知题目）：先点「副词」——内置终库最稀有的词性（7/600，question-db
- * 12 票普查），首点即拦截概率 ~99%；未拦到（该题恰好考副词）就逐个点到推进。
+ * 第 1 步驱动（不预知题目）：先点「数词」——内置终库最稀有的词性（24/600，13 票
+ * 翻转后普查），首点即拦截概率 ~96%；未拦到（该题恰好考数词）就逐个点到推进。
  * 返回是否见过拦截卡。
  */
 async function completeStep1(target, seen) {
   let saw = false
-  await target.locator('#p-body .chip[data-pos="副词"]:not([disabled])').first().click()
+  await target.locator('#p-body .chip[data-pos="数词"]:not([disabled])').first().click()
   if (await noteIntercept(target, seen)) saw = true
   for (let i = 0; i < 6 && !(await target.isVisible('#p-body .optlist')); i++) {
     await target.locator('#p-body .chip[data-pos]:not([disabled])').first().click()

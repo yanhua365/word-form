@@ -226,15 +226,16 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
     at('question/field-empty', '解析线索清单（clues）为空或含空条目')
   }
 
-  // 词性 ∈ 六词性
+  // 词性 ∈ 六词性（pos = 空格处需要的词性、givenPos = 所给原形的词性，ADR-0006）
   if (!POS.includes(q.pos)) at('question/pos-invalid', `词性 "${q.pos}" 不在六词性（${POS.join(' / ')}）里`)
+  if (!POS.includes(q.givenPos)) at('question/pos-invalid', `所给词词性 "${q.givenPos}" 不在六词性（${POS.join(' / ')}）里`)
 
-  // 点选块「可拼出」断言（03 票）：答案必须能由所给词 + 所属词性集合的块拼出——
+  // 点选块「可拼出」断言（03 票）：答案必须能由所给词 + 其词性（givenPos，ADR-0006）集合的块拼出——
   // 新词形进了题却不在集合（如将来加 -ies 题）在这里被机械拦截，不等到拼装区当场翻车
-  if (POS.includes(q.pos) && q.given.trim() && q.answer.trim() && !assemblableByTiles(q.given, q.answer, q.pos)) {
+  if (POS.includes(q.givenPos) && q.given.trim() && q.answer.trim() && !assemblableByTiles(q.given, q.answer, q.givenPos)) {
     at(
       'question/answer-unbuildable',
-      `answer "${q.answer}" 无法由所给词 "${q.given}" + ${q.pos}词性的点选块集合拼出（块集合与题库演进脱节）`,
+      `answer "${q.answer}" 无法由所给词 "${q.given}" + ${q.givenPos}词性的点选块集合拼出（块集合与题库演进脱节）`,
     )
   }
 

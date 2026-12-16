@@ -249,6 +249,27 @@ describe('题库校验：parts 拼回 / 图解 / 词性 / 杂项', () => {
     expect(codes(report)).toContain('question/pos-invalid')
   })
 
+  it('所给词词性（givenPos，ADR-0006）不在六词性里 → question/pos-invalid', () => {
+    const report = validateSabotaged((b) => {
+      ;(byId(b, 'p2') as { givenPos: string }).givenPos = '介词'
+    })
+    expect(report.ok).toBe(false)
+    expect(codes(report)).toContain('question/pos-invalid')
+  })
+
+  it('「可拼出」断言按 givenPos 出块（ADR-0006）：heavily 只有形容词集合拼得出，标错词性即拦截', () => {
+    // 夹具 p2（heavy → heavily，givenPos 形容词）本就全绿；把 givenPos 改成名词集合即拼不出
+    const ok = validateSabotaged((b) => {
+      byId(b, 'p2').givenPos = '形容词'
+    })
+    expect(ok.ok).toBe(true)
+    const bad = validateSabotaged((b) => {
+      ;(byId(b, 'p2') as { givenPos: Pos }).givenPos = '名词'
+    })
+    expect(bad.ok).toBe(false)
+    expect(codes(bad)).toContain('question/answer-unbuildable')
+  })
+
   it('题目 id 重复 → question/dup-id（错题本/统计都以 id 记账）', () => {
     const report = validateSabotaged((b) => {
       byId(b, 'p2').id = byId(b, 'p1').id
@@ -409,6 +430,17 @@ describe('题库内容承诺（question-db 12 票 ADR-0005：600 题终库 / 29 
     const annotated = BUILT_IN_BANK.questions.filter((q) => q.subPoints !== undefined)
     expect(annotated).toHaveLength(16)
     for (const q of annotated) expect(q.subPoints!.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('pos 语义 = 空格处需要的词性（13 票 ADR-0006）：跨词性题恰 90 道、词性分布锚定', () => {
+    const cross = BUILT_IN_BANK.questions.filter((q) => q.pos !== q.givenPos)
+    expect(cross).toHaveLength(90)
+    // 旗舰样本：b5-adv1（—How ___ it rained…）given heavy → 填 heavily
+    const adv1 = BUILT_IN_BANK.questions.find((q) => q.id === 'b5-adv1')!
+    expect([adv1.pos, adv1.givenPos, adv1.answer]).toEqual(['副词', '形容词', 'heavily'])
+    const byPos = new Map<string, number>()
+    for (const q of BUILT_IN_BANK.questions) byPos.set(q.pos, (byPos.get(q.pos) ?? 0) + 1)
+    expect(Object.fromEntries(byPos)).toEqual({ 动词: 292, 形容词: 92, 名词: 85, 代词: 48, 数词: 24, 副词: 59 })
   })
 })
 

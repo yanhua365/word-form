@@ -42,7 +42,7 @@ describe('导出题库 JSON：结构完整', () => {
       schemaVersion: number
       data: { questions: QuestionRecord[]; cheat: Bank['cheat']; scope: Bank['scope'] }
     }
-    expect(doc.schemaVersion).toBe(1)
+    expect(doc.schemaVersion).toBe(2) // ADR-0006（13 票）起带 givenPos 字段，结构版本升 2
     // 题库本体三段原样导出：题目 / 速查表 / 范围树（与校验器一体校验的同一份）
     expect(doc.data).toEqual({ questions: BUILT_IN_BANK.questions, cheat: BUILT_IN_BANK.cheat, scope: BUILT_IN_BANK.scope })
     expect(doc.data.questions).toHaveLength(BUILT_IN_BANK.questions.length)
@@ -68,6 +68,7 @@ describe('导出题库 JSON：结构完整', () => {
           post: ' end.',
           given: 'xx',
           pos: '名词',
+          givenPos: '名词',
           point: '单复数（规则）',
           subPoints: ['比较级'],
           pointOptions: ['单复数（规则）', '比较级', '最高级', '不可数名词'],
@@ -98,6 +99,7 @@ const FIELDS = [
   'post',
   'given',
   'pos',
+  'givenPos',
   'point',
   'subPoints',
   'pointOptions',

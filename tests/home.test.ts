@@ -31,6 +31,7 @@ function q(id: string, point: string): QuestionRecord {
     post: ' end.',
     given: 'gg',
     pos: '副词',
+    givenPos: '副词',
     point,
     pointOptions: [point, '最高级', '形容词变副词', '单复数（规则）'],
     pointHint: 'HINT',

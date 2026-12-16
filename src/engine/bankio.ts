@@ -9,8 +9,8 @@ import type { StorageAdapter } from './types'
 import { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues, validateBank } from './validate'
 import { BANK_STORE_KEY } from './persistence'
 
-/** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝） */
-export const BANK_SCHEMA_VERSION = 1
+/** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝。2 = ADR-0006 givenPos 字段） */
+export const BANK_SCHEMA_VERSION = 2
 
 /**
  * 逐字段注释模板：一道编造的示例题（不进题库、不被校验、导入时忽略），
@@ -27,7 +27,9 @@ const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = 
   given: 'child',
   '//given': '所给的原形词：第 3 步要在空格里写出它的正确形式。',
   pos: '名词',
-  '//pos': '所给词的词性（第 1 步「判词性」的正确答案）：名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。',
+  '//pos': '空格处需要的词性 = 答案词在空格里的词性（第 1 步「判词性」的判分对象）：名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。跨词性派生题与所给词词性不同（如 given heavy → 填 heavily，pos = 副词）。',
+  givenPos: '名词',
+  '//givenPos': '所给原形词（given）的词性（ADR-0006）：第 3 步拼装块的出块依据，名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。',
   point: "所有格 · 's/of",
   '//point': '主考点 = 范围树（data.scope）的叶子名；错题本、学情报告、组卷都按主考点归因。',
   subPoints: ['单复数（不规则）'],
@@ -89,7 +91,7 @@ export function buildBankExport(bank: Bank): string {
     {
       '//': '「适当形式填空」题库导出——改题就在 data.questions 里增、删、改；带 // 前缀的键是注释，应用不读，留着删了都行。',
       schemaVersion: BANK_SCHEMA_VERSION,
-      '//schemaVersion': '题库结构版本（目前 1）。用本文件改题不用动它；版本对不上时应用会拒绝导入。',
+      '//schemaVersion': '题库结构版本（目前 2）。用本文件改题不用动它；版本对不上时应用会拒绝导入。',
       template: BANK_TEMPLATE,
       '//template':
         '上面是一道逐字段注释的示例题（编的，仅供查阅、应用不读它）——写新题或拿不准字段含义时先看它；改题请在 data.questions 里改。',
@@ -117,6 +119,7 @@ const Q_STR_FIELDS = [
   'post',
   'given',
   'pos',
+  'givenPos',
   'point',
   'pointHint',
   'icptWhy',
@@ -156,6 +159,7 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
     post: str('post'),
     given: str('given'),
     pos: str('pos') as QuestionRecord['pos'],
+    givenPos: str('givenPos') as QuestionRecord['givenPos'],
     point: str('point'),
     pointOptions: x.pointOptions,
     pointHint: str('pointHint'),

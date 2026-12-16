@@ -71,7 +71,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·湖北省武汉市，26）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-s2",
@@ -151,7 +152,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·山东省莱芜市，26）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-p1",
@@ -221,7 +223,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·河北省卷，39）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-p2",
@@ -287,7 +290,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·江苏省盐城市，5）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-n1",
@@ -361,7 +365,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·青海省、宁夏，32）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-n2",
@@ -431,7 +436,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·上海市，39）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pa1",
@@ -502,7 +508,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·北京市，33）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pa2",
@@ -572,7 +579,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·河北省卷，44）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pa3",
@@ -642,7 +650,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 过去进行时专练·用动词的适当形式填空（二）第 1 题"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-fut1",
@@ -713,7 +722,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 用所给动词的一般将来时填空 第 4 题"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-fut2",
@@ -783,7 +793,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 单项选择 第 12 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-fut3",
@@ -853,7 +864,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 用所给动词的一般将来时填空 第 10 题"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-fut4",
@@ -932,7 +944,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 131,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pp1",
@@ -997,7 +1010,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 大题一 第 2 题"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pp2",
@@ -1062,7 +1076,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的语态（2010·北京市，34）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pp3",
@@ -1137,7 +1152,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·北京市，32）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pp4",
@@ -1209,7 +1225,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·天津市，43）；单选改编（Avatar→the film）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-mod1",
@@ -1278,7 +1295,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·上海市，45）；单选改编（security check/Expo→gate/park）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-mod2",
@@ -1348,7 +1366,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语情态动词详解练习题.doc · 巩固练习一 第 1 句"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-inf1",
@@ -1413,7 +1432,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 108,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-inf2",
@@ -1475,7 +1495,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·四川省眉山市，33）；单选改编（去 suddenly）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-inf3",
@@ -1541,7 +1562,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·湖北省黄石市，26）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-g1",
@@ -1603,7 +1625,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 固定搭配和主谓一致（2010·四川达州，24）；单选改编（双空只挖 speaking）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-i1",
@@ -1679,7 +1702,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·广西定西市，四.3）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-pur1",
@@ -1744,14 +1768,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 不定式作目的状语例句（They will come to the city to look for a job）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-der1",
     "pre": "It was a ",
     "post": " day yesterday, so we went to the park.",
     "given": "sun",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -1813,14 +1838,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 112,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-der2",
     "pre": "You need more ",
     "post": " if you want to play for the school team.",
     "given": "train",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -1882,14 +1908,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 112,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b1-der3",
     "pre": "His ",
     "post": " kept him in hospital for two weeks.",
     "given": "ill",
-    "pos": "形容词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -1962,7 +1989,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 112,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-neg1",
@@ -2028,7 +2056,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 113,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-plu1",
@@ -2096,7 +2125,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 名词（2010·浙江东阳，17）；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-plu2",
@@ -2162,7 +2192,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 名词（2010·天津，31）；单选改编（标点规范化）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-irp1",
@@ -2227,7 +2258,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 名词（2010·黑龙江鸡西，21）；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-irp2",
@@ -2291,7 +2323,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 名词（2010·四川巴中，36）；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-pos1",
@@ -2357,7 +2390,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 122,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b1-pro1",
@@ -2424,7 +2458,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北荆州，16）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b1-pro2",
@@ -2494,7 +2529,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·陕西，21）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b1-pro3",
@@ -2560,7 +2596,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·贵州铜仁，22）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b1-pro4",
@@ -2625,7 +2662,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·江苏盐城，2）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b1-num1",
@@ -2697,7 +2735,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 数词（2010·四川眉山，22）；单选改编"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b1-num2",
@@ -2763,7 +2802,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 128,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b1-cmp1",
@@ -2839,7 +2879,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北宜昌，31）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-cmp2",
@@ -2855,7 +2896,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）"
     ],
     "pointHint": "than 引出比较对象——\"（比家门口那家的）更好\"，good 的比较级是不规则的 better。",
-    "icptWhy": "空格在 <b>are</b> 后面充当<b>表语</b>，后面跟着 than 引出的比较对象——句子里两处的蔬菜在作比较。想想：两者相比，形容词用什么形式？",
+    "icptWhy": "空格在 <b>are</b> 后面充当<b>表语</b>，后面跟着 than 引出的比较对象——句子里两处的蔬菜在作比较。想想：两者相比，表示\"更……\"的，是什么词性的词？",
     "answer": "better",
     "wrong": {
       "good": {
@@ -2905,7 +2946,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·山东泰安，29）；单选改编（channel/programs 超纲 → vegetables/market 改写）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-sup1",
@@ -2981,7 +3023,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·江苏盐城，4）；单选改编（sporty/runner 超纲 → sports/boy 改写）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-lv1",
@@ -3046,14 +3089,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 117,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-fua1",
     "pre": "Her mother was ",
     "post": " happy when she heard the good news.",
     "given": "real",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -3111,14 +3155,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 116,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-fua2",
     "pre": "He ran to the bus stop ",
     "post": " because the last bus was coming.",
     "given": "quick",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -3180,14 +3225,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 116,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-adv1",
     "pre": "We should listen to our teachers ",
     "post": ".",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -3245,14 +3291,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 四、副词例句（We should listen to our teachers carefully.）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-acp1",
     "pre": "China is developing ",
     "post": " of all the countries in the world.",
     "given": "fast",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -3311,7 +3358,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·山东潍坊，25）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b1-acp2",
@@ -3327,7 +3375,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级"
     ],
     "pointHint": "迟到了，请对方\"开得再快一点\"——副词 quickly 的比较级用 more quickly。",
-    "icptWhy": "空格修饰谓语动词 <b>drive</b>（开车的动作），句意是要比现在\"更快一点\"。想想：副词表示\"更……\"时，用什么形式？",
+    "icptWhy": "空格修饰谓语动词 <b>drive</b>（开车的动作），句意是要比现在\"更快一点\"。想想：表示\"更……\"地修饰动作的，是什么词性的词？",
     "answer": "more quickly",
     "wrong": {
       "quickly": {
@@ -3380,14 +3428,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·福建三明，24）；单选改编（Nick/quickly 超纲豁免）"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b1-der4",
     "pre": "My grandpa is over seventy, but he is still very ",
     "post": ".",
     "given": "health",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -3457,7 +3506,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 112,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-cmp1",
@@ -3473,7 +3523,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "than 前后两样东西在比，形容词用比较级；hot 重读闭音节，双写 t 再加 -er。",
-    "icptWhy": "than 把今天和昨天放在两边比，空格站在表语位置、被 than 引出。想想：两者相比，形容词该变什么形？hot 的比较级怎么拼？",
+    "icptWhy": "than 把今天和昨天放在两边比，空格站在表语位置、被 than 引出。想想：两者相比，表示\"更……\"的，是什么词性的词？hot 的比较级怎么拼？",
     "answer": "hotter",
     "wrong": {
       "hot": {
@@ -3521,7 +3571,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 201,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-cmp2",
@@ -3585,7 +3636,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 201,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-cmp3",
@@ -3655,7 +3707,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 201,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-sup1",
@@ -3671,7 +3724,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "空格前有 the、后面有 of the year 的范围——一年四季里比出最冷的，用最高级。",
-    "icptWhy": "the 已站在空格前、of the year 圈出比较范围——一年四季里比出最冷的一季。想想：三者以上相比，形容词该变什么形？",
+    "icptWhy": "the 已站在空格前、of the year 圈出比较范围——一年四季里比出最冷的一季。想想：三者以上相比，表示\"最……\"的，是什么词性的词？",
     "answer": "coldest",
     "wrong": {
       "colder": {
@@ -3719,7 +3772,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 202,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-sup2",
@@ -3735,7 +3789,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "careful 是多音节词，最高级加 most；the + most careful 表\"三人中最仔细的\"。",
-    "icptWhy": "the 已站在空格前、of the three 圈出三人——比出三人之中最仔细的一个。想想：多音节形容词的最高级，靠哪条路变出来？",
+    "icptWhy": "the 已站在空格前、of the three 圈出三人——比出三人之中最仔细的一个。想想：三人之中比出\"最……\"的那个，该是什么词性的词？多音节的词，最高级靠哪条路变出来？",
     "answer": "most careful",
     "wrong": {
       "carefulest": {
@@ -3784,7 +3838,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 202,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-sup3",
@@ -3849,14 +3904,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 202,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-fua1",
     "pre": "Please write ",
     "post": " in the exam, or you will lose marks.",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -3913,14 +3969,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 203,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-fua2",
     "pre": "It rained ",
     "post": " last night, and the streets are still wet this morning.",
     "given": "heavy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -3982,14 +4039,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 203,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-fua3",
     "pre": "Our team played ",
     "post": " in the match and lost it at last.",
     "given": "bad",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -4051,14 +4109,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 203,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-fua4",
     "pre": "He worked hard all month. ",
     "post": ", he passed the exam at last.",
     "given": "lucky",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -4122,14 +4181,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 203,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-adv1",
     "pre": "Grandpa takes a walk ",
     "post": " after dinner every day.",
     "given": "slow",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -4191,14 +4251,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 204,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-acp1",
     "pre": "Mike jumps ",
     "post": " than any other boy in his class.",
     "given": "high",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -4261,7 +4322,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 205,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-plu1",
@@ -4330,7 +4392,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 206,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-plu2",
@@ -4395,7 +4458,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 206,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-plu3",
@@ -4464,7 +4528,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 206,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-irp1",
@@ -4528,7 +4593,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 207,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-irp2",
@@ -4592,7 +4658,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 207,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-pos1",
@@ -4608,7 +4675,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主"
     ],
     "pointHint": "表示某某的：单数名词加 's 构成所有格。",
-    "icptWhy": "空格后面跟着名词 bag——它说明 bag 属于谁。想想：表示某某的，名词该变成什么形？",
+    "icptWhy": "空格后面跟着名词 bag——它说明 bag 属于谁。想想：表示\"某某的\"这个所属的意思，空格里的词该变成什么形？",
     "answer": "girl's",
     "wrong": {
       "girls": {
@@ -4656,7 +4723,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 208,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b2-t1",
@@ -4672,7 +4740,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "usually 表平日的习惯，用一般现在时；parents 是复数，动词用原形。",
-    "icptWhy": "usually 说的是平日习惯，主语 parents 又是复数，空格站在谓语位置。想想：这时动词要变形吗？",
+    "icptWhy": "usually 说的是平日习惯，主语 parents 又是复数，空格站在谓语位置。想想：这时站在谓语位置的词要变形吗？",
     "answer": "watch",
     "wrong": {
       "watches": {
@@ -4725,7 +4793,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 209,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-t2",
@@ -4790,7 +4859,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 209,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-t3",
@@ -4855,7 +4925,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 209,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-s1",
@@ -4871,7 +4942,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语 the little girl 是第三人称单数，一般现在时动词加 -es。",
-    "icptWhy": "主语是第三人称单数、句子说的是天天如此的习惯，空格站在谓语位置。想想：这时候动词的尾巴该怎么变？brush 以什么音结尾？",
+    "icptWhy": "主语是第三人称单数、句子说的是天天如此的习惯，空格站在谓语位置。想想：这时候谓语位置的词，尾巴该怎么变？brush 以什么音结尾？",
     "answer": "brushes",
     "wrong": {
       "brush": {
@@ -4919,7 +4990,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 210,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-s2",
@@ -4935,7 +5007,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "nobody 这类不定代词作主语按第三人称单数对待，动词加 -s。",
-    "icptWhy": "主语 nobody 指的是一个人都不，它按第几人称对待？句子说的又是现在的一般情况——动词的尾巴该怎么变？",
+    "icptWhy": "主语 nobody 指的是一个人都不，它按第几人称对待？句子说的又是现在的一般情况——谓语位置的词，尾巴该怎么变？",
     "answer": "knows",
     "wrong": {
       "know": {
@@ -4983,7 +5055,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 210,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-s3",
@@ -5053,7 +5126,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 210,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-p1",
@@ -5069,7 +5143,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时"
     ],
     "pointHint": "last Sunday 是过去的时间，动词用过去式：visit 加 -ed。",
-    "icptWhy": "last Sunday 把参观钉在过去，空格是这句话的谓语。想想：动作发生在过去，动词该用什么形式？",
+    "icptWhy": "last Sunday 把参观钉在过去，空格是这句话的谓语。想想：动作发生在过去，站在谓语位置的词该用什么形式？",
     "answer": "visited",
     "wrong": {
       "visit": {
@@ -5117,7 +5191,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 211,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-p2",
@@ -5181,7 +5256,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 211,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-p3",
@@ -5251,7 +5327,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 211,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-n1",
@@ -5267,7 +5344,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "Listen! 提示动作此刻正在进行：is + singing。",
-    "icptWhy": "句首的 Listen! 是此刻正听着的信号，空格是这句话的谓语。想想：正在发生的动作，动词用什么形式？",
+    "icptWhy": "句首的 Listen! 是此刻正听着的信号，空格是这句话的谓语。想想：正在发生的动作，谓语位置的词用什么形式？",
     "answer": "is singing",
     "wrong": {
       "sings": {
@@ -5315,7 +5392,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 212,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-n2",
@@ -5379,7 +5457,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 212,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-n3",
@@ -5443,7 +5522,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 212,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-fut1",
@@ -5508,7 +5588,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 213,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-fut2",
@@ -5572,7 +5653,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 213,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-fut3",
@@ -5651,7 +5733,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 214,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pa1",
@@ -5720,7 +5803,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 215,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pp1",
@@ -5736,7 +5820,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般现在时"
     ],
     "pointHint": "纸是被制造出来的：is + 过去分词 made 构成被动。",
-    "icptWhy": "paper 自己不会动手做东西——它是被造出来的，空格在谓语位置。想想：被怎么样，动词该站成什么形？",
+    "icptWhy": "paper 自己不会动手做东西——它是被造出来的，空格在谓语位置。想想：被怎么样，谓语位置的词该站成什么形？",
     "answer": "is made",
     "wrong": {
       "makes": {
@@ -5784,7 +5868,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 216,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pp2",
@@ -5852,7 +5937,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 217,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pp3",
@@ -5922,7 +6008,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 216,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-mod1",
@@ -5986,7 +6073,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 218,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pro1",
@@ -6056,7 +6144,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 219,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b2-pw1",
@@ -6125,7 +6214,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 220,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b2-nw1",
@@ -6189,7 +6279,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 221,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b2-rf1",
@@ -6258,7 +6349,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 222,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b2-num1",
@@ -6329,7 +6421,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 223,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b2-nx1",
@@ -6395,7 +6488,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 224,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b2-neg1",
@@ -6464,7 +6558,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 225,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b2-g1",
@@ -6534,7 +6629,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 226,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-pur1",
@@ -6603,7 +6699,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 227,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-i1",
@@ -6668,7 +6765,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 228,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-inf1",
@@ -6684,7 +6782,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "hope 之后接 to do：to travel。",
-    "icptWhy": "hope 已站在空格前面——盼望的就是后面这件事。想想：hope 后面的动词该以什么形式出现？",
+    "icptWhy": "hope 已站在空格前面——盼望的就是后面这件事。想想：hope 后面安排的这个动作，该以什么形式出现？",
     "answer": "to travel",
     "wrong": {
       "travel": {
@@ -6737,14 +6835,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 229,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b2-der1",
     "pre": "The monkeys in the zoo are so ",
     "post": " that everyone laughs.",
     "given": "fun",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -6807,7 +6906,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 230,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-cmp1",
@@ -6873,7 +6973,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 301,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-cmp3",
@@ -6889,7 +6990,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "than 前后两种交通方式在比，long 加 -er。",
-    "icptWhy": "than 把走路和坐车放两边比——比的是花的时间，空格在被比较的位置。想想：两者相比，形容词该变什么形？",
+    "icptWhy": "than 把走路和坐车放两边比——比的是花的时间，空格在被比较的位置。想想：两者相比，表示\"更……\"的，是什么词性的词？",
     "answer": "longer",
     "wrong": {
       "long": {
@@ -6944,7 +7045,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 301,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-sup1",
@@ -7009,14 +7111,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 302,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-fua1",
     "pre": "Please speak ",
     "post": " in the library. Others are reading.",
     "given": "quiet",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -7073,14 +7176,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 303,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-fua2",
     "pre": "He did his homework ",
     "post": " , so he made few mistakes.",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -7143,7 +7247,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 303,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-lv1",
@@ -7207,7 +7312,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 304,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-lv3",
@@ -7277,14 +7383,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 304,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-adv1",
     "pre": "My grandmother is seventy, but she still dances ",
     "post": " at the party.",
     "given": "beautiful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -7341,14 +7448,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 305,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-acp1",
     "pre": "—Who runs ",
     "post": " , Mike or Jim?—Mike. He is stronger than Jim.",
     "given": "fast",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -7406,7 +7514,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 306,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-plu1",
@@ -7470,7 +7579,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 307,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-plu2",
@@ -7535,7 +7645,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 307,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-irp1",
@@ -7599,7 +7710,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 308,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-irp2",
@@ -7663,7 +7775,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 308,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-irp3",
@@ -7728,7 +7841,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 308,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-pos1",
@@ -7744,7 +7858,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主"
     ],
     "pointHint": "表示某某的：单数名词加 's。",
-    "icptWhy": "空格后面跟着名词 school bag——它说明书包属于谁，后文的 he 也提示是一个人。想想：表示某某的，名词该变成什么形？",
+    "icptWhy": "空格后面跟着名词 school bag——它说明书包属于谁，后文的 he 也提示是一个人。想想：表示\"某某的\"这个所属的意思，空格里的词该变成什么形？",
     "answer": "brother's",
     "wrong": {
       "brother": {
@@ -7792,7 +7906,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 309,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-t1",
@@ -7808,7 +7923,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "问的是平日的活动，用一般现在时；we 是复数，动词用原形。",
-    "icptWhy": "What do you do 问的是平日习惯，主语 we 又是复数，空格站在谓语位置。想想：这时动词要变形吗？",
+    "icptWhy": "What do you do 问的是平日习惯，主语 we 又是复数，空格站在谓语位置。想想：这时站在谓语位置的词要变形吗？",
     "answer": "play",
     "wrong": {
       "plays": {
@@ -7856,7 +7971,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 310,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-t2",
@@ -7921,7 +8037,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 310,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-t3",
@@ -7937,7 +8054,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "从句 when I have 是一般现在时，主句也是一般现在时；classmates 是复数，动词用原形。",
-    "icptWhy": "when 从句用的是一般现在时、主语 classmates 是复数，空格是主句的谓语。想想：这时动词要变形吗？",
+    "icptWhy": "when 从句用的是一般现在时、主语 classmates 是复数，空格是主句的谓语。想想：这时站在谓语位置的词要变形吗？",
     "answer": "help",
     "wrong": {
       "helps": {
@@ -7991,7 +8108,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 310,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-s1",
@@ -8007,7 +8125,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语 Ben 是第三人称单数，every evening 定了一般现在时，watch 加 -es。",
-    "icptWhy": "主语是第三人称单数、every evening 说的是天天如此的习惯。想想：这时候动词的尾巴该怎么变？watch 以什么音结尾？",
+    "icptWhy": "主语是第三人称单数、every evening 说的是天天如此的习惯。想想：这时候谓语位置的词，尾巴该怎么变？watch 以什么音结尾？",
     "answer": "watches",
     "wrong": {
       "watch": {
@@ -8055,7 +8173,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 311,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-s2",
@@ -8071,7 +8190,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "everyone 这类不定代词作主语按第三人称单数对待，动词加 -s。",
-    "icptWhy": "主语 everyone 说的是每一个人——它按第几人称对待？句子说的又是现在的一般喜好，动词的尾巴该怎么变？",
+    "icptWhy": "主语 everyone 说的是每一个人——它按第几人称对待？句子说的又是现在的一般喜好，谓语位置的词，尾巴该怎么变？",
     "answer": "likes",
     "wrong": {
       "like": {
@@ -8119,7 +8238,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 311,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-p1",
@@ -8135,7 +8255,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时"
     ],
     "pointHint": "last night 是过去的时间，动词用过去式：stay 加 -ed。",
-    "icptWhy": "last night 把待在家钉在过去，后半句 watched 也是过去式。想想：空格里的动词该用什么形式？",
+    "icptWhy": "last night 把待在家钉在过去，后半句 watched 也是过去式。想想：空格里的词该用什么形式？",
     "answer": "stayed",
     "wrong": {
       "stay": {
@@ -8183,7 +8303,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 312,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-p2",
@@ -8199,7 +8320,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时"
     ],
     "pointHint": "an hour ago 表过去；finish 加 -ed。",
-    "icptWhy": "an hour ago 把写作业钉在过去、后半句 went out 也是过去的事。想想：空格里的动词该用什么形式？",
+    "icptWhy": "an hour ago 把写作业钉在过去、后半句 went out 也是过去的事。想想：空格里的词该用什么形式？",
     "answer": "finished",
     "wrong": {
       "finish": {
@@ -8247,7 +8368,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 312,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-p3",
@@ -8263,7 +8385,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "yesterday evening 表过去；watch 加 -ed。",
-    "icptWhy": "yesterday evening 把看电影钉在过去，空格是这句话的谓语。想想：动作发生在过去，动词该用什么形式？",
+    "icptWhy": "yesterday evening 把看电影钉在过去，空格是这句话的谓语。想想：动作发生在过去，站在谓语位置的词该用什么形式？",
     "answer": "watched",
     "wrong": {
       "watch": {
@@ -8311,7 +8433,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 312,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-p4",
@@ -8381,7 +8504,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 312,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-n1",
@@ -8445,7 +8569,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 313,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-n2",
@@ -8509,7 +8634,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 313,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-n3",
@@ -8525,7 +8651,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "情态动词后接原形"
     ],
     "pointHint": "问的是此刻正发生的事：are + crying。",
-    "icptWhy": "are you 后面跟着的词正在描述此刻的样子——哭这件事正在进行。想想：进行时 be 之后动词该长什么样？",
+    "icptWhy": "are you 后面跟着的词正在描述此刻的样子——哭这件事正在进行。想想：进行时 be 之后，那个词该长什么样？",
     "answer": "crying",
     "wrong": {
       "cry": {
@@ -8573,7 +8699,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 313,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-fut1",
@@ -8637,7 +8764,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 314,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-fut3",
@@ -8716,7 +8844,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 315,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pa1",
@@ -8780,7 +8909,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 316,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pp1",
@@ -8844,7 +8974,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 317,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pp2",
@@ -8909,7 +9040,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 317,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pp3",
@@ -8982,7 +9114,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 318,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pp4",
@@ -8998,7 +9131,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "地面是被雪盖住的：is + 过去分词 covered 构成被动。",
-    "icptWhy": "地面自己不会盖雪——它被雪盖住，Look! 又把镜头对准此刻。想想：被怎么样，动词该站成什么形？",
+    "icptWhy": "地面自己不会盖雪——它被雪盖住，Look! 又把镜头对准此刻。想想：被怎么样，谓语位置的词该站成什么形？",
     "answer": "is covered",
     "wrong": {
       "is cover": {
@@ -9046,7 +9179,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 317,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-mod1",
@@ -9110,7 +9244,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 319,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pro1",
@@ -9180,7 +9315,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 320,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b3-pw1",
@@ -9245,7 +9381,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 321,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b3-nw1",
@@ -9309,7 +9446,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 322,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b3-rf1",
@@ -9373,7 +9511,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 323,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b3-num1",
@@ -9444,7 +9583,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 324,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b3-nx1",
@@ -9510,7 +9650,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 325,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b3-neg1",
@@ -9574,7 +9715,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 326,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-g1",
@@ -9639,7 +9781,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 327,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-pur1",
@@ -9708,7 +9851,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 328,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-i1",
@@ -9773,7 +9917,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 329,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-inf1",
@@ -9789,7 +9934,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "decide 之后接 to do：to drive。",
-    "icptWhy": "decide 已站在空格前面——决定的就是后面这件事。想想：decide 后面的动词该以什么形式出现？",
+    "icptWhy": "decide 已站在空格前面——决定的就是后面这件事。想想：decide 后面安排的这个动作，该以什么形式出现？",
     "answer": "to drive",
     "wrong": {
       "drive": {
@@ -9842,14 +9987,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 330,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-der1",
     "pre": "Be ",
     "post": " , or you'll make the same mistake again.",
     "given": "care",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -9858,7 +10004,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "un- / in- / dis-"
     ],
     "pointHint": "Be 后面的表语用形容词：care 加 -ful 变 careful。",
-    "icptWhy": "Be 开头的祈使句把空格放在表语位置、叮嘱对方的样子。想想：care 这个名词要变成描述人的形容词，该加什么？",
+    "icptWhy": "Be 开头的祈使句把空格放在表语位置、叮嘱对方的样子。想想：care 要变成描述人\"样子\"的词，该加什么？",
     "answer": "careful",
     "wrong": {
       "care": {
@@ -9906,14 +10052,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 331,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b3-der2",
     "pre": "With the ",
     "post": " of science, our life is getting better and better.",
     "given": "develop",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -9971,14 +10118,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 331,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b3-der3",
     "pre": "Money can buy medicine, but it can't buy ",
     "post": ".",
     "given": "happy",
-    "pos": "形容词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -10035,14 +10183,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 331,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b3-der4",
     "pre": "It's ",
     "post": " to swim in the river alone.",
     "given": "danger",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -10051,7 +10200,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "un- / in- / dis-"
     ],
     "pointHint": "It's 后面的表语用形容词：danger 加 -ous 变 dangerous。",
-    "icptWhy": "It's 后面站着表语、后面还接了 to swim 说明所指的事。想想：danger 要变成描述事物的形容词，该加什么？",
+    "icptWhy": "It's 后面站着表语、后面还接了 to swim 说明所指的事。想想：danger 要变成描述事物\"性质\"的词，该加什么？",
     "answer": "dangerous",
     "wrong": {
       "danger": {
@@ -10100,7 +10249,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 331,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-cmp1",
@@ -10165,7 +10315,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 401,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-cmp2",
@@ -10241,7 +10392,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 401,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-cmp4",
@@ -10313,7 +10465,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 401,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-sup2",
@@ -10378,7 +10531,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 402,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-sup4",
@@ -10449,14 +10603,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 402,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-fua1",
     "pre": "He finished the work ",
     "post": " and went out to play.",
     "given": "quick",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -10518,14 +10673,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 403,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-fua2",
     "pre": "—What do you think of the food in this restaurant?—Delicious! And the waiters treat us ",
     "post": ".",
     "given": "polite",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -10587,7 +10743,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 403,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-lv1",
@@ -10656,14 +10813,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 404,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-adv1",
     "pre": "He shouted ",
     "post": " at his son because he told a lie.",
     "given": "angry",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -10726,14 +10884,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 405,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-acp1",
     "pre": "—Who draws ",
     "post": " , Tom or Jim?—Jim. He practises every day.",
     "given": "good",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -10791,14 +10950,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 406,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-acp2",
     "pre": "He did his homework ",
     "post": " than before, so the teacher praised him.",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -10807,7 +10967,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "修饰实义动词"
     ],
     "pointHint": "修饰 did his homework、又有 than：more carefully。",
-    "icptWhy": "空格说明做作业做得怎么样、than 又拿他和以前比。想想：多音节副词的比较级，靠哪条路变出来？",
+    "icptWhy": "空格说明做作业做得怎么样、than 又拿他和以前比。想想：修饰动作表示\"更……\"的，是什么词性的词？多音节的词，比较级靠哪条路变出来？",
     "answer": "more carefully",
     "wrong": {
       "carefuller": {
@@ -10861,7 +11021,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 406,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-plu1",
@@ -10925,7 +11086,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 407,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-plu2",
@@ -10989,7 +11151,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 407,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-irp1",
@@ -11054,7 +11217,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 408,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-irp2",
@@ -11124,7 +11288,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 408,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-pos1",
@@ -11193,7 +11358,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 409,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-t1",
@@ -11209,7 +11375,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "every day 表平日的习惯，用一般现在时；we 是复数，动词用原形。",
-    "icptWhy": "every day 说的是天天如此的习惯，主语 we 又是复数，空格站在谓语位置。想想：这时动词要变形吗？",
+    "icptWhy": "every day 说的是天天如此的习惯，主语 we 又是复数，空格站在谓语位置。想想：这时站在谓语位置的词要变形吗？",
     "answer": "have",
     "wrong": {
       "has": {
@@ -11257,7 +11423,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 410,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-t2",
@@ -11321,7 +11488,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 410,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-s1",
@@ -11337,7 +11505,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语 Tom's father 是第三人称单数，every day 定了一般现在时，read 加 -s。",
-    "icptWhy": "主语是第三人称单数、every day 说的是天天如此的习惯。想想：这时候动词的尾巴该怎么变？",
+    "icptWhy": "主语是第三人称单数、every day 说的是天天如此的习惯。想想：这时候谓语位置的词，尾巴该怎么变？",
     "answer": "reads",
     "wrong": {
       "read": {
@@ -11385,7 +11553,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 411,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-s2",
@@ -11401,7 +11570,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语 my cousin 是第三人称单数，go 以 o 结尾加 -es。",
-    "icptWhy": "主语是第三人称单数、句子说的是每天上学的常态。想想：这时候动词的尾巴该怎么变？go 以什么字母结尾？",
+    "icptWhy": "主语是第三人称单数、句子说的是每天上学的常态。想想：这时候谓语位置的词，尾巴该怎么变？go 以什么字母结尾？",
     "answer": "goes",
     "wrong": {
       "go": {
@@ -11450,7 +11619,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 411,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-p2",
@@ -11466,7 +11636,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时"
     ],
     "pointHint": "yesterday afternoon 是过去的时间，动词用过去式：clean 加 -ed。",
-    "icptWhy": "yesterday afternoon 把打扫钉在过去，后半句 washed 也是过去式。想想：空格里的动词该用什么形式？",
+    "icptWhy": "yesterday afternoon 把打扫钉在过去，后半句 washed 也是过去式。想想：空格里的词该用什么形式？",
     "answer": "cleaned",
     "wrong": {
       "clean": {
@@ -11514,7 +11684,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 412,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-p5",
@@ -11584,7 +11755,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 412,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-n2",
@@ -11648,7 +11820,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 413,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-n1",
@@ -11712,7 +11885,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 413,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-fut1",
@@ -11777,7 +11951,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 414,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-fut2",
@@ -11842,7 +12017,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 414,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-fut4",
@@ -11916,7 +12092,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 415,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pa1",
@@ -11981,7 +12158,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 416,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pa2",
@@ -12046,7 +12224,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 416,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pp1",
@@ -12062,7 +12241,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "大门是被锁的：is + locked 构成被动。",
-    "icptWhy": "大门自己不会上锁——它被人锁上，every evening 说的是天天如此的常态。想想：被怎么样，动词该站成什么形？",
+    "icptWhy": "大门自己不会上锁——它被人锁上，every evening 说的是天天如此的常态。想想：被怎么样，谓语位置的词该站成什么形？",
     "answer": "is locked",
     "wrong": {
       "locks": {
@@ -12110,7 +12289,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 417,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pp2",
@@ -12175,7 +12355,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 417,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pp3",
@@ -12239,7 +12420,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 417,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pp5",
@@ -12313,7 +12495,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 418,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-mod1",
@@ -12377,7 +12560,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 419,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pro1",
@@ -12442,7 +12626,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 420,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b4-pw1",
@@ -12507,7 +12692,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 421,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b4-nw1",
@@ -12571,7 +12757,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 422,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b4-rf1",
@@ -12635,7 +12822,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 423,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b4-num1",
@@ -12705,7 +12893,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 424,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b4-nx1",
@@ -12771,7 +12960,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 425,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b4-neg1",
@@ -12835,7 +13025,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 426,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-g1",
@@ -12900,7 +13091,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 427,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-pur1",
@@ -12969,7 +13161,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 428,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-i1",
@@ -13034,7 +13227,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 429,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-inf1",
@@ -13050,7 +13244,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "want 之后接 to do：to study。",
-    "icptWhy": "want 已站在空格前面——想的就是后面这件事。想想：want 后面的动词该以什么形式出现？",
+    "icptWhy": "want 已站在空格前面——想的就是后面这件事。想想：want 后面安排的这个动作，该以什么形式出现？",
     "answer": "to study",
     "wrong": {
       "study": {
@@ -13103,7 +13297,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 430,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-inf2",
@@ -13119,7 +13314,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "情态动词后接原形"
     ],
     "pointHint": "agree 之后接 to do：to do。",
-    "icptWhy": "agree 已站在空格前面——商量的结果就是一起做这件事。想想：agree 后面的动词该以什么形式出现？",
+    "icptWhy": "agree 已站在空格前面——商量的结果就是一起做这件事。想想：agree 后面商量的这件事，该以什么形式出现？",
     "answer": "to do",
     "wrong": {
       "do": {
@@ -13172,14 +13367,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 430,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-der1",
     "pre": "It's a ",
     "post": " day today. Let's go for a picnic.",
     "given": "rain",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -13188,7 +13384,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "un- / in- / dis-"
     ],
     "pointHint": "a 后面修饰 day 要形容词：rain 加 -y 变 rainy。",
-    "icptWhy": "a 圈住了空格、后面还跟着名词 day——它在定语位置描述这天的样子。想想：rain 要变成描述天气的形容词，该加什么？",
+    "icptWhy": "a 圈住了空格、后面还跟着名词 day——它在定语位置描述这天的样子。想想：rain 要变成描述天气\"样子\"的词，该加什么？",
     "answer": "rainy",
     "wrong": {
       "rain": {
@@ -13237,14 +13433,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 431,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b4-der2",
     "pre": "The ",
     "post": " of the computer has changed the world a lot.",
     "given": "invent",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -13302,14 +13499,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 431,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b4-der3",
     "pre": "He misses his hometown, and the ",
     "post": " in his eyes tells us everything.",
     "given": "sad",
-    "pos": "形容词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -13372,14 +13570,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 431,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b4-der4",
     "pre": "This dictionary is ",
     "post": " to middle school students.",
     "given": "help",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -13388,7 +13587,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "un- / in- / dis-"
     ],
     "pointHint": "is 后面的表语用形容词：help 加 -ful 变 helpful。",
-    "icptWhy": "is 圈住了空格、后面还接了 to 短语——它在表语位置描述词典的用处。想想：help 要变成描述事物的形容词，该加什么？",
+    "icptWhy": "is 圈住了空格、后面还接了 to 短语——它在表语位置描述词典的用处。想想：help 要变成描述事物\"用处\"的词，该加什么？",
     "answer": "helpful",
     "wrong": {
       "help": {
@@ -13441,7 +13640,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 431,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b5-pro1",
@@ -13507,7 +13707,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·吉林省通化市，37）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pro2",
@@ -13574,7 +13775,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·河北省卷，32）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pro3",
@@ -13640,7 +13842,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·四川省卷，21）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pro4",
@@ -13707,7 +13910,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·北京市，21）；单选改编（原句 help each others 笔误 → each other 规范化）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pro5",
@@ -13773,7 +13977,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北省黄冈市，31）；单选改编（原题双空 this;him——取宾格空、指示词 that 留句面）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pw1",
@@ -13839,7 +14044,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·广西省梧州市，32）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pw2",
@@ -13905,7 +14111,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·广西省定西市，3）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pw3",
@@ -13976,7 +14183,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·上海市，32）；单选改编（原句 the volunteers...in the west of China——volunteer/west 词表外，改写 teachers/mountains）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-pw4",
@@ -14042,7 +14250,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·四川省内江市，25）；单选改编（原题双空 our;us——取第一空、第二空 us 留句面）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-nw1",
@@ -14107,7 +14316,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·山东省聊城市，29）；单选改编（purse 词表外 → bag 改写）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-nw2",
@@ -14173,7 +14383,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·山东省莱芜市，18）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-nw3",
@@ -14238,7 +14449,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖南省娄底市，8）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-nw4",
@@ -14303,7 +14515,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北省咸宁市，23）；单选改编（原句 My father bought me last week 语病 → bought it for me last week 改写）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-nw5",
@@ -14368,7 +14581,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·黑龙江省鸡西市，22）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-rf1",
@@ -14433,7 +14647,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·江苏省南京市，4）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-rf2",
@@ -14504,7 +14719,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · make + 宾语 + 过去分词宾补例句（The teacher raised her voice to make herself heard.）；例句空格化改编（句尾补 by all the class）"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-rf3",
@@ -14569,7 +14785,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·福建省福州市，32）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-rf4",
@@ -14635,7 +14852,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·青海省、宁夏，21）；单选改编"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b5-num1",
@@ -14712,7 +14930,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 16 题；单选改编"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b5-num2",
@@ -14783,7 +15002,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 505,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b5-nx1",
@@ -14850,7 +15070,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 2 题；单选改编"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b5-nx2",
@@ -14917,7 +15138,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 5 题；单选改编"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b5-nx3",
@@ -14984,7 +15206,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 29 题；单选改编（原题 September ____ is Teachers' Day 答案 the tenth——改写为 the ____ day of September，空格只考序数词）"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b5-g1",
@@ -15055,7 +15278,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·山东省莱芜市，24）；单选改编（Jay Chou 人名豁免）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-g2",
@@ -15126,7 +15350,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 动名词作宾语例句（The children enjoyed playing games together.）；例句改编（句尾补 in the park）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-g3",
@@ -15203,7 +15428,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · can't help doing 例句（They couldn't help laughing when they saw him.）；例句改编（saw him 指代不明 → saw the funny monkey）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-g4",
@@ -15274,7 +15500,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 动名词作宾语例句（He is considering changing a job.）；例句改编（主语改 Mr. Li、句尾补 in another city）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-pur1",
@@ -15345,7 +15572,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 目的状语 so as to 例句（He went there quickly so as to meet her.）；例句改编（空格化 + 句尾补 before the train left）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-pur2",
@@ -15436,7 +15664,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·湖北省荆门市，35）；单选改编（原题双空 to make, safer——campus attacks 超纲改写为 rain/playground，取第一空）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-pur3",
@@ -15505,7 +15734,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 508,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-i1",
@@ -15576,7 +15806,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 介词后 doing 例句（She is good at swimming.）；例句改编（句首补 Lily、句尾补 swimming 分句）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-i2",
@@ -15652,7 +15883,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · be used to doing 例句（He is used to walking to his office every day.）；例句空格化改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-i3",
@@ -15728,7 +15960,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·湖北省黄冈市，43）；单选改编（原空 to driving——stick to 的介词留句面、travel 细节改写为 bus/work）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-inf1",
@@ -15794,7 +16027,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·陕西省，25）；单选改编（原题双空 to take;with——取不定式空、with you 留句面）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-inf2",
@@ -15810,7 +16044,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "want 之后接 to do：to get。",
-    "icptWhy": "wanted 已站在空格前面——想的就是早点到家这件事。想想：want 后面的动词该以什么形式出现？",
+    "icptWhy": "wanted 已站在空格前面——想的就是早点到家这件事。想想：want 后面安排的这个动作，该以什么形式出现？",
     "answer": "to get",
     "wrong": {
       "get": {
@@ -15864,7 +16098,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 不定式作宾语例句（She wanted to get home earlier that day.）；例句空格化改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-mod1",
@@ -15934,7 +16169,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·广西省梧州市，43）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-mod2",
@@ -16004,7 +16240,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语情态动词详解练习题.doc · 巩固练习一 第 5 句；例句改编（两分句并句、空格取 stay）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-lv1",
@@ -16069,7 +16306,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·湖南省娄底市，7）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-lv2",
@@ -16134,7 +16372,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·上海市，36）；单选改编（原题 danguter 为提取噪声 → daughter 规范化）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-lv3",
@@ -16210,14 +16449,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·江苏省无锡市，9）；单选改编（原题双空 alone;lonely——取第二空、alone 留句面；句尾补 Her children often call her）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-adv1",
     "pre": "—How ",
     "post": " it rained this early morning!—Yes. But none of the students in our class was late for school.",
     "given": "heavy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -16282,14 +16522,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖南省娄底市，2）；单选改编（原句 How heavily it rained this early morning.——副词空格化）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-adv2",
     "pre": "The children are playing ",
     "post": " on the playground after class.",
     "given": "happy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -16351,14 +16592,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 511,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-adv3",
     "pre": "Please close the door ",
     "post": " . The baby is sleeping in the next room.",
     "given": "quiet",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -16421,7 +16663,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 511,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-neg1",
@@ -16493,7 +16736,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · It is+形容词+for sb.+to do 例句（It was impossible for him to get there on time.）；例句改编（空格化 + 补 because of the heavy rain 原因）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-neg2",
@@ -16562,7 +16806,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 512,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-neg3",
@@ -16628,14 +16873,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 512,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-acp1",
     "pre": "You should get up ",
     "post": " tomorrow morning, or you won't catch the first train.",
     "given": "early",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -16698,14 +16944,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 515,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-acp2",
     "pre": "Could you please speak ",
     "post": " ? We can't follow you.",
     "given": "slow",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -16768,7 +17015,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 515,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b5-s1",
@@ -16784,7 +17032,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语中心词 piece 是第三人称单数，sound 加 -s。",
-    "icptWhy": "主语中心词是 piece（单数）、句子说的是这首曲子听起来的感受。想想：主语是三单时动词的尾巴该怎么变？",
+    "icptWhy": "主语中心词是 piece（单数）、句子说的是这首曲子听起来的感受。想想：主语是三单时，谓语位置的词尾巴该怎么变？",
     "answer": "sounds",
     "wrong": {
       "sound": {
@@ -16834,7 +17082,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·江苏省宿迁市，9）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b5-s2",
@@ -16906,7 +17155,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 数词（2010·江苏省无锡市，1）；单选改编（原题双空 three fourths;is——取 be 空、分数短语留句面）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-lv1",
@@ -16977,7 +17227,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·浙江省湖州市，20）；单选改编（her takes→he takes 笔误订正）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-lv2",
@@ -16996,7 +17247,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "taste 是系动词，表语用形容词；加了牛奶比现在更好——good 的比较级是 better（不规则，不加 more）。",
-    "icptWhy": "空格站在 <b>taste</b> 后面的表语位置，前半句已承认咖啡现在不错。想想：加了牛奶以后跟现在比，形容词该变什么形？good 的比较级怎么拼？",
+    "icptWhy": "空格站在 <b>taste</b> 后面的表语位置，前半句已承认咖啡现在不错。想想：加了牛奶以后跟现在比，味道表示\"更好\"的，是什么词性的词？good 的比较级怎么拼？",
     "answer": "better",
     "wrong": {
       "good": {
@@ -17052,7 +17303,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省扬州市，8）；单选改编（去语气词 Yummy）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-lv3",
@@ -17117,7 +17369,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·山东省莱芜市，19）；单选改编（cola 超纲改写为 water）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-lv4",
@@ -17187,7 +17440,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·4 感官系动词例句（This flower smells sweet.）；改编（补 I'll put it in my bedroom 延展语境）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-lv5",
@@ -17267,14 +17521,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省连云港市，10）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-adv1",
     "pre": "—Do you think yesterday's math problem was difficult?—Yes. I could ",
     "post": " work it out.",
     "given": "hard",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -17338,14 +17593,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·湖北省荆州市，17）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-adv2",
     "pre": "Look, your clothes are wet through. It must be raining ",
     "post": ".",
     "given": "heavy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -17403,14 +17659,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·湖北省黄石市，36）；单选改编（原选项 heavity 为 heavily 笔误订正）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-adv3",
     "pre": "The little monkey climbed up the tree ",
     "post": ". We all watched it from the window.",
     "given": "quick",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -17473,14 +17730,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·up; down 例句（The little monkey climbed up the tree quickly.）；改编（补 We all watched it from the window 延展语境）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-adv4",
     "pre": "Grandma is sleeping, so Mary walks into the room ",
     "post": ".",
     "given": "quiet",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -17542,7 +17800,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 605,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-neg1",
@@ -17607,7 +17866,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·湖北省襄樊市，31）；单选改编（原题 unhappy 在问句句面，移作空格并还原为 happy）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-neg2",
@@ -17678,7 +17938,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·台湾省，5）；单选改编（原答案 special 无词形变化，改写为 usual→unusual 考否定前缀）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-neg3",
@@ -17742,7 +18003,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 607,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-neg4",
@@ -17813,7 +18075,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 607,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-neg5",
@@ -17877,7 +18140,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 607,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp1",
@@ -17942,7 +18206,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·福建省晋江市，39）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp2",
@@ -18007,7 +18272,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·四川省成都市，34）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp3",
@@ -18072,7 +18338,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·河南省，23）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp4",
@@ -18088,7 +18355,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "than her 把班上其他人跟 Julia 放在两边比——high 用比较级 higher。",
-    "icptWhy": "空格在名词 IQ 前面作定语，<b>than her</b> 引出了比较的另一方。想想：than 一出现，形容词该变什么形？high 的比较级怎么拼？",
+    "icptWhy": "空格在名词 IQ 前面作定语，<b>than her</b> 引出了比较的另一方。想想：than 一出现，表示\"更……\"的，是什么词性的词？high 的比较级怎么拼？",
     "answer": "higher",
     "wrong": {
       "high": {
@@ -18144,7 +18411,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省苏州市，15）；单选改编（doubt whether anyone 结构改写为 nobody…than her，whether 超词表）；IQ 为缩写豁免"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp5",
@@ -18211,7 +18479,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·吉林省通化市，40）；单选改编（原空含 much，前移句面；Beijing 地名豁免）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp6",
@@ -18278,7 +18547,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·河北省卷，34）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-cmp7",
@@ -18294,7 +18564,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "亲手做和买来比——interesting 是多音节词，比较级在前面加 more；much 只加强语气。",
-    "icptWhy": "空格被 <b>much</b> 加强——亲手做的卡片和买的卡片在比。想想：多音节形容词的比较级走加 -er 那条路吗？much 能加在原级前吗？",
+    "icptWhy": "空格被 <b>much</b> 加强——亲手做的卡片和买的卡片在比。想想：多音节的词要表示\"更……\"，走加 -er 那条路吗？much 能加在原级前吗？",
     "answer": "more interesting",
     "wrong": {
       "interesting": {
@@ -18350,14 +18620,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·福建省福州市，39）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua1",
     "pre": "Sometimes it rains ",
     "post": " in Xi'an in summer.",
     "given": "heavy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18420,14 +18691,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·陕西省，23）；单选改编（Xi'an 地名豁免）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua2",
     "pre": "The Internet is very useful for us. We can ",
     "post": " find information on it.",
     "given": "easy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18485,14 +18757,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·河北省卷，29）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua3",
     "pre": "—Don't worry. My mother will look after your baby ",
     "post": ".—Thanks a lot.",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18550,14 +18823,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·福建省晋江市，37）；单选改编（原空 carefully enough，脱 enough）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua4",
     "pre": "The old woman runs very ",
     "post": " along the river at 6:00 every morning.",
     "given": "slow",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18620,14 +18894,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 四、副词·位置的排列顺序例句（The old woman runs very slowly along the river at 6:00 every morning.）；改编（挖空还原）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua5",
     "pre": "The boy lost the football game again, so he left the playground ",
     "post": " and didn't say a word.",
     "given": "angry",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18684,14 +18959,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 603,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-fua6",
     "pre": "The children are singing and dancing ",
     "post": " at the birthday party.",
     "given": "happy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -18753,7 +19029,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 603,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-sup1",
@@ -18769,7 +19046,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "the 后面、在全国诸多城市里比出最暖和的——warm 用最高级 warmest。",
-    "icptWhy": "the 已站在空格前，问句把多个城市放进冬天里比。想想：三者以上相比，形容词该变什么形？warm 的最高级怎么拼？",
+    "icptWhy": "the 已站在空格前，问句把多个城市放进冬天里比。想想：三者以上相比，表示\"最……\"的，是什么词性的词？warm 的最高级怎么拼？",
     "answer": "warmest",
     "wrong": {
       "warmer": {
@@ -18818,7 +19095,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·湖北省荆州市，18）；单选改编（province→city、Hainan Province→Guangzhou 改写，地名豁免）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-sup2",
@@ -18834,7 +19112,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "the 后面、of all 圈出所有运动——interesting 是多音节词，最高级在前面加 most。",
-    "icptWhy": "the 已站在空格前、<b>of all</b> 圈出了比较范围——所有运动里比出最有趣的。想想：多音节形容词的最高级怎么构成？",
+    "icptWhy": "the 已站在空格前、<b>of all</b> 圈出了比较范围——所有运动里比出最有趣的。想想：所有运动里比出\"最……\"的那个，该是什么词性的词？多音节的词，最高级怎么构成？",
     "answer": "most interesting",
     "wrong": {
       "more interesting": {
@@ -18884,7 +19162,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·广西省桂林市，35）；单选改编（原空含 the，前移句面）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-sup3",
@@ -18949,7 +19228,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·辽宁省沈阳市，1）；单选改编（原选项 the best 的 the 前移句面）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-sup4",
@@ -19014,7 +19294,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 三、形容词·5（3）最高级例句（He is the busiest boy in our class.）；改编（补 so 分句延展语境）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-acp1",
@@ -19085,7 +19366,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·山东省聊城市，30）；单选改编（原题 books 为 looks 之误，订正）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-acp2",
@@ -19162,7 +19444,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·江苏省南京市，5）；单选改编（roller coaster 超纲改写为 the songs）"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b6-acp3",
@@ -19228,14 +19511,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·青海省、宁夏，24）；单选改编（原空 as well as，as…as 框架留句面）"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b6-acp4",
     "pre": "—Which color do you like ",
     "post": " , blue or green?—Blue.",
     "given": "good",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -19294,14 +19578,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·北京市，25）；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-der1",
     "pre": "Thank you for helping me with my math. Your ",
     "post": " makes me feel warm.",
     "given": "kind",
-    "pos": "形容词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19364,14 +19649,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 608,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b6-der2",
     "pre": "Be ",
     "post": " when you walk across the bridge.",
     "given": "care",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19430,14 +19716,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·across; through; along 例句（Be careful when you walk across the bridge.）；改编（挖空还原）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b6-der3",
     "pre": "It's ",
     "post": " to swim in the river alone, so don't do that.",
     "given": "danger",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19495,14 +19782,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 608,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b6-der4",
     "pre": "Doing morning exercises every day can keep you ",
     "post": ".",
     "given": "health",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19569,14 +19857,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 608,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b6-der5",
     "pre": "This English book is very ",
     "post": " for us, and we all like it.",
     "given": "use",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19638,14 +19927,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 608,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b6-der6",
     "pre": "What a ",
     "post": " day! Let's go to the park for a picnic.",
     "given": "sun",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -19702,7 +19992,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 608,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b6-mod1",
@@ -19768,7 +20059,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 must 例句（You must stay here until I come back.）；改编（挖空还原）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-mod2",
@@ -19784,7 +20076,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语"
     ],
     "pointHint": "mustn't 之后动词一律用原形：play 照抄。",
-    "icptWhy": "mustn't 已站在空格前面——它表示「千万别」。想想：情态动词后面的动词要变形吗？",
+    "icptWhy": "mustn't 已站在空格前面——它表示「千万别」。想想：情态动词后面的那个词要变形吗？",
     "answer": "play",
     "wrong": {
       "plays": {
@@ -19833,7 +20125,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 mustn't 例句（You mustn't play football in the street.）；改编（补 It's not safe 延展语境）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-mod3",
@@ -19849,7 +20142,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语"
     ],
     "pointHint": "May 之后动词一律用原形：borrow 照抄。",
-    "icptWhy": "<b>May</b> 已站在空格前面，它引出的是请求。想想：May I 后面的动词要变形吗？",
+    "icptWhy": "<b>May</b> 已站在空格前面，它引出的是请求。想想：May I 后面的那个词要变形吗？",
     "answer": "borrow",
     "wrong": {
       "borrows": {
@@ -19898,7 +20191,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 may 例句（Can / May I borrow your bike?）；改编（补 Mine is broken / Sure. Here you are 对话延展）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-mod4",
@@ -19914,7 +20208,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语"
     ],
     "pointHint": "needn't 之后动词一律用原形：worry 照抄。",
-    "icptWhy": "needn't 已站在空格前面——\"不必\"。后文\"她好多了\"交代了原因。想想：情态动词后面的动词要变形吗？",
+    "icptWhy": "needn't 已站在空格前面——\"不必\"。后文\"她好多了\"交代了原因。想想：情态动词后面的那个词要变形吗？",
     "answer": "worry",
     "wrong": {
       "worries": {
@@ -19963,7 +20257,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·need 情态动词例句（You needn't worry.）；改编（补 about your mother 分句延展语境）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-s1",
@@ -19979,7 +20274,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "主语 my brother 是第三人称单数，一般现在时动词加 -es：go 以 o 结尾，加 -es。",
-    "icptWhy": "主语 <b>my brother</b> 是三单，on Sundays 说的是每周都如此的习惯，空格站在谓语位置。想想：这时候动词的尾巴该怎么变？go 以什么音结尾？",
+    "icptWhy": "主语 <b>my brother</b> 是三单，on Sundays 说的是每周都如此的习惯，空格站在谓语位置。想想：这时候谓语位置的词，尾巴该怎么变？go 以什么音结尾？",
     "answer": "goes",
     "wrong": {
       "go": {
@@ -20028,7 +20323,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 九、连词·例题引路 单项选择 第 8 题（My brother goes to work on Sundays____I don't.）；单选改编（挖空谓语还原 go，考点改三单）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-s2",
@@ -20093,7 +20389,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 七、冠词·零冠词例句（Liu Tao has lunch at school.）；改编（补 every day 强化一般现在时，挖空谓语还原 have）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-s3",
@@ -20158,7 +20455,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·衔接训练 第 2 题（Mike does his exercises at seven in the evening.）；单选改编（原题考介词，挖空谓语还原 do，考点改三单）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-inf1",
@@ -20174,7 +20472,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "begin 之后接 to do：to cry。",
-    "icptWhy": "begin 已站在空格前面——\"开始\"的就是后面这件事。想想：begin 后面的动词该以什么形式出现？",
+    "icptWhy": "begin 已站在空格前面——\"开始\"的就是后面这件事。想想：begin 后面开始的这个动作，该以什么形式出现？",
     "answer": "to cry",
     "wrong": {
       "cry": {
@@ -20229,7 +20527,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·实义动词 begin 例句（She begins to cry when she heard the news.）；改编（begins→began 与 heard 时态一致化，挖空 to cry）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b6-inf2",
@@ -20245,7 +20544,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing"
     ],
     "pointHint": "learn 之后接 to do：to eat。",
-    "icptWhy": "learn 已站在空格前面——正在学的就是后面这件事。想想：learn 后面的动词该以什么形式出现？",
+    "icptWhy": "learn 已站在空格前面——正在学的就是后面这件事。想想：learn 后面要学的这个动作，该以什么形式出现？",
     "answer": "to eat",
     "wrong": {
       "eat": {
@@ -20299,7 +20598,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·with 例句（My American friend is learning to eat with chopsticks.）；改编（挖空还原）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp1",
@@ -20364,7 +20664,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 大题十二 第 1 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp2",
@@ -20380,7 +20681,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般现在时"
     ],
     "pointHint": "电脑是被人使用的——are + used 构成一般现在时的被动。",
-    "icptWhy": "computers 自己不会使用东西——它们是被使用的对象，空格在谓语位置。想想：主语是动作的承受者时，动词该站成什么形？",
+    "icptWhy": "computers 自己不会使用东西——它们是被使用的对象，空格在谓语位置。想想：主语是动作的承受者时，谓语位置的词该站成什么形？",
     "answer": "are used",
     "wrong": {
       "use": {
@@ -20429,7 +20730,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 大题一 第 5 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp3",
@@ -20494,7 +20796,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的语态（2010·广西省梧州市，38）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp4",
@@ -20569,7 +20872,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 选择题 第 5 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp5",
@@ -20634,7 +20938,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 选择题 第 20 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp6",
@@ -20699,7 +21004,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 选择题 第 26 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp7",
@@ -20768,7 +21074,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的语态（2010·湖北省襄樊市，39）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-pp8",
@@ -20833,7 +21140,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 现在完成时练习 I. 第 11 题；原样保留挖空"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p1",
@@ -20849,7 +21157,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时"
     ],
     "pointHint": "问句的 was 已把对话放在过去——visit 加 -ed。",
-    "icptWhy": "上句 How was... 已把休假放在过去，空格是答句的谓语。想想：已发生的参观，动词该用什么形式？",
+    "icptWhy": "上句 How was... 已把休假放在过去，空格是答句的谓语。想想：已发生的参观，谓语位置的词该用什么形式？",
     "answer": "visited",
     "wrong": {
       "visit": {
@@ -20902,7 +21210,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·浙江省衢州市，20）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p2",
@@ -20967,7 +21276,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般过去时专练 第 13 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p3",
@@ -21036,7 +21346,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般过去时专练 第 14 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p4",
@@ -21116,7 +21427,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·黑龙江省哈尔滨市，26）；单选改编（E-Times → the computer age 改写）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p5",
@@ -21185,7 +21497,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习一 第 1 题；单选改编（两句合一、脱选项挖 made）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-p6",
@@ -21260,7 +21573,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语主谓一致.doc · 主谓一致专项练习题 第 20 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut1",
@@ -21329,7 +21643,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·广西省梧州市，36）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut2",
@@ -21394,7 +21709,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·河北省卷，38）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut3",
@@ -21463,7 +21779,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 用所给动词的一般将来时填空 第 3 题"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut4",
@@ -21528,7 +21845,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 单项选择 第 13 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut5",
@@ -21607,7 +21925,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·贵州省铜仁市，32）；单选改编（脱 luggage、并对话首句改写）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-fut6",
@@ -21687,7 +22006,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中一般将来时讲解练习及答案.doc · 单项选择 第 10 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-n1",
@@ -21752,7 +22072,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 4 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-n2",
@@ -21821,7 +22142,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 3 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-n3",
@@ -21886,7 +22208,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 8 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-n4",
@@ -21955,7 +22278,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 37 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-s1",
@@ -21971,7 +22295,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "every morning 说天天如此的习惯，主语 she 是三单：gets。",
-    "icptWhy": "every morning 说的是每天的习惯，主语 she 是第三人称单数，空格在谓语位置。想想：这时动词的尾巴该怎么变？",
+    "icptWhy": "every morning 说的是每天的习惯，主语 she 是第三人称单数，空格在谓语位置。想想：这时谓语位置的词，尾巴该怎么变？",
     "answer": "gets",
     "wrong": {
       "get": {
@@ -22024,7 +22348,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·广西省梧州市，34）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-s2",
@@ -22040,7 +22365,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "often / on Sundays 说的是惯常的事，Bob 是三单：helps。",
-    "icptWhy": "often 说的是平日习惯，主语 Bob 是第三人称单数。想想：这时动词的尾巴该怎么变？",
+    "icptWhy": "often 说的是平日习惯，主语 Bob 是第三人称单数。想想：这时谓语位置的词，尾巴该怎么变？",
     "answer": "helps",
     "wrong": {
       "help": {
@@ -22094,7 +22419,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 27 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-s3",
@@ -22164,7 +22490,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 5 题；单选改编（原题双空 gets/does，取第二空）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-s4",
@@ -22239,7 +22566,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语主谓一致.doc · 主谓一致专项练习题 第 3 题；单选改编（原题 haver/then 为提取笔误，正文按修正后引句）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-s5",
@@ -22308,7 +22636,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 动词的时态（2010·江苏省苏州市，4）；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-t1",
@@ -22324,7 +22653,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "often / on Saturdays 说的是惯常的事；The Blacks（布莱克一家）是复数，动词用原形。",
-    "icptWhy": "often 说的是平日习惯，主语 The Blacks 指一家人（复数），空格在谓语位置。想想：复数主语的动词要变形吗？",
+    "icptWhy": "often 说的是平日习惯，主语 The Blacks 指一家人（复数），空格在谓语位置。想想：主语是复数时，谓语位置的词要变形吗？",
     "answer": "go",
     "wrong": {
       "goes": {
@@ -22378,7 +22707,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 2 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-t2",
@@ -22394,7 +22724,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时"
     ],
     "pointHint": "every morning 说天天如此；waiters 是复数，动词用原形。",
-    "icptWhy": "every morning 说的是每天固定的时间，主语 the waiters 是复数。想想：复数主语的动词要变形吗？",
+    "icptWhy": "every morning 说的是每天固定的时间，主语 the waiters 是复数。想想：主语是复数时，谓语位置的词要变形吗？",
     "answer": "start",
     "wrong": {
       "starts": {
@@ -22443,7 +22773,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 7 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-t3",
@@ -22521,7 +22852,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 33 题；单选改编"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-plu1",
@@ -22586,7 +22918,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十九 第 16 题；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-plu2",
@@ -22650,7 +22983,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十八 第 3 题；单选改编（脱多余 to）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-plu3",
@@ -22714,7 +23048,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 名词（2010·山东省滨州市，29）；单选改编（脱 twin daughters 简化）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-irp1",
@@ -22778,7 +23113,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十九 第 15 题；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-irp2",
@@ -22843,7 +23179,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十九 第 13 题；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-irp3",
@@ -22906,7 +23243,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 713,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-pos1",
@@ -22970,7 +23308,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十三 第 1 题；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-pos2",
@@ -23034,7 +23373,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十一 第 1 题；单选改编"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-pos3",
@@ -23098,7 +23438,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 讲解·名词所有格例句（Whose pen is this? It's Tom's.）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-pos4",
@@ -23162,14 +23503,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 讲解·双重所有格例句（a friend of my father's）；改写扩句"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-der1",
     "pre": "Mr. Green is a ",
     "post": " driver. He never drives too fast.",
     "given": "care",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -23226,14 +23568,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 715,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b7-der2",
     "pre": "The ",
     "post": " of the computer has changed our life.",
     "given": "invent",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -23289,7 +23632,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 715,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b7-cmp1",
@@ -23359,7 +23703,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语语法名词篇(附习题和答案).doc · 名词专项练习十八 第 17 题；单选改编"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b7-cmp2",
@@ -23429,7 +23774,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语现在完成时.doc · 阅读理解（I）；改写句（Peter's cousin says the modern clothes are better）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b7-sup1",
@@ -23445,7 +23791,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "the + of all the books（范围）——所有书里比出最薄的：thin 双写 n 加 -est。",
-    "icptWhy": "the 已站在空格前、of all the books 圈出比较范围——所有书里比。想想：三者以上相比，形容词该变什么形？thin 的最高级怎么拼？",
+    "icptWhy": "the 已站在空格前、of all the books 圈出比较范围——所有书里比。想想：三者以上相比，表示\"最……\"的，是什么词性的词？thin 的最高级怎么拼？",
     "answer": "thinnest",
     "wrong": {
       "thin": {
@@ -23499,7 +23845,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语现在完成时.doc · 词汇运用（III）第 5 题；原题即本题型"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b7-sup2",
@@ -23563,14 +23910,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语现在完成时.doc · 讲解·标志词例句（This is the best film I have ever seen.）；脱词改空"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b7-fua1",
     "pre": "The boy is too young. Please look after him ",
     "post": ".",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -23627,14 +23975,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语8种时态分类练习及答案.doc · 一般现在时与现在进行时专练 第 24 题；单选改编（选项 A 短语 look after him carefully，挖出副词）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b7-fua2",
     "pre": "Old people must be spoken to ",
     "post": ".",
     "given": "polite",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -23703,7 +24052,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "专项",
       "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 大题九 第 3 题；单选改编（原挖 spoken to，改挖 politely、spoken to 留句面）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b8-pp1",
@@ -23719,7 +24069,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "运动队是被人们叫做竞技体育的——are + 过去分词 called 构成被动。",
-    "icptWhy": "体育项目自己不会叫自己——它是被叫做 competitive sports 的对象，空格在谓语位置。想想：主语是动作的承受者时，动词该站成什么形？",
+    "icptWhy": "体育项目自己不会叫自己——它是被叫做 competitive sports 的对象，空格在谓语位置。想想：主语是动作的承受者时，谓语位置的词该站成什么形？",
     "answer": "called",
     "wrong": {
       "call": {
@@ -23768,7 +24118,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 综合填空 第 84 空；语篇抽空改编（脱首字母提示，原句自足）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-pp2",
@@ -23834,7 +24185,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；glide out of the kitchen to serve you → bring it to your table 降超纲词）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-pp3",
@@ -23905,7 +24257,8 @@ export const QUESTIONS: QuestionRecord[] = [
       "blank": "made",
       "blankLabel": "谓语位置（并列被动）",
       "why": "主语 robots 是被做出来的对象，were designed 已把被动骨架搭好——并列空格也用过去分词：make → made。"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-pp4",
@@ -23976,7 +24329,8 @@ export const QUESTIONS: QuestionRecord[] = [
       "blank": "taken",
       "blankLabel": "谓语位置（完成时）",
       "why": "since 2010 与 have 把完成时骨架搭好——have 之后站过去分词：take → taken，再与 place 组成固定短语 take place。"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-der1",
@@ -24042,14 +24396,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；原句 individual 超纲改写为 Sports such as … are good for health，并列结构保留）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-der2",
     "pre": "There should be more safety ",
     "post": " at schools in our country.",
     "given": "train",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -24108,14 +24463,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 综合填空 第 90 空；语篇抽空改编（脱首字母提示；said Xu Jiannong 引语截去）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-der3",
     "pre": "Antonin knocked on the door of a restaurant where the ",
     "post": " needed a helper.",
     "given": "own",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -24180,7 +24536,8 @@ export const QUESTIONS: QuestionRecord[] = [
       "blank": "owner",
       "blankLabel": "从句主语位置（派生名词）",
       "why": "空格站在 the 后面作从句主语——动词 own 加 -er 变出\"拥有的人\"：owner。"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p1",
@@ -24196,7 +24553,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）"
     ],
     "pointHint": "caught 把叙述定在过去——eat 的过去式是 ate。",
-    "icptWhy": "空格与 caught 并列作谓语，说的是那五十天里天天发生的事。想想：与过去式并列的动词该站成什么形？",
+    "icptWhy": "空格与 caught 并列作谓语，说的是那五十天里天天发生的事。想想：与过去式并列的那个词该站成什么形？",
     "answer": "ate",
     "wrong": {
       "eat": {
@@ -24245,7 +24602,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；they 补出 Bill and Simon；源文首字母排印作 a，以答案键 ate 为准）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p2",
@@ -24310,7 +24668,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 综合填空 第 57 空；语篇抽空改编（脱首字母提示，原句自足）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p3",
@@ -24375,7 +24734,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；手段状语 by using pieces of wood 截去，原句自足）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p4",
@@ -24441,7 +24801,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 62 空；语篇抽空改编（脱首字母提示；主语 They 补出 Early people；seeds of wild plants / in the forests 超纲改写为 the plants / in the mountains）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p5",
@@ -24506,7 +24867,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2025年天津市中考英语真题（空白卷）.doc · 综合填空 第 59 空；语篇抽空改编（脱首字母提示；补时间状语 Last winter 锚定过去时——原句靠全篇历史叙述语境定态）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p6",
@@ -24571,7 +24933,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2010年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键 belonged to 的 to 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p7",
@@ -24637,7 +25000,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2010年天津市中考英语真题及答案.doc · 完成句子 第 68 题；完成句子改编（脱中文提示；答案键 asked for 的 for 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p8",
@@ -24703,7 +25067,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键 woke up 的 up 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p9",
@@ -24768,7 +25133,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 完成句子 第 73 题；完成句子改编（脱中文提示；答案键 closed down 的 down 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p10",
@@ -24834,7 +25200,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 完成句子 第 71 题；完成句子改编（脱中文提示；答案键 went home 的 home 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p11",
@@ -24899,7 +25266,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 完成句子 第 47 题；完成句子改编（脱中文提示；答案键 came round 的 round 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p12",
@@ -24964,7 +25332,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2020年天津市中考英语真题（空白卷）.doc · 完成句子 第 47 题；完成句子改编（脱中文提示；答案键 looked at 的 at 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p13",
@@ -25029,7 +25398,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2022年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 made friends 的 friends 留在句面，空格只考变形；语义自足已复核）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p14",
@@ -25094,7 +25464,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 picked up 的 up 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-p15",
@@ -25159,7 +25530,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 完成句子 第 50 题；完成句子改编（脱中文提示；答案键 turned on 的 on 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-plu1",
@@ -25224,7 +25596,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 86 空；语篇抽空改编（脱首字母提示；they 补出 Bill and Simon；Luckily 为 lucky 派生，注明豁免）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu2",
@@ -25290,7 +25663,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；Howland Island → the island 降专名密度）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu3",
@@ -25356,7 +25730,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 90 空；语篇抽空改编（脱首字母提示；Till → Until、后句截去）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu4",
@@ -25421,7 +25796,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 81 空；语篇抽空改编（脱首字母提示；主语 They 补出 The elephants in the band、破折号列举截去）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu5",
@@ -25487,7 +25863,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；原句 performance 超纲改写为 the show、木琴改为钢琴与小提琴降超纲词）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu6",
@@ -25552,7 +25929,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 综合填空 第 56 空；语篇抽空改编（脱首字母提示，原句自足）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu7",
@@ -25618,7 +25996,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2020年天津市中考英语真题（空白卷）.doc · 综合填空 第 61 空；语篇抽空改编（脱首字母提示；悬空主语 It's → Dinner is a good time 补出自足语境）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu8",
@@ -25683,7 +26062,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2022年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；补复数信号 all the——原句单复数不定；librarian 为 library 派生，注明豁免）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu9",
@@ -25749,7 +26129,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 综合填空 第 57 空；语篇抽空改编（脱首字母提示；承接词 other → many 脱语篇依赖）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu10",
@@ -25815,7 +26196,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 63 空；语篇抽空改编（脱首字母提示；主语 They also 补出 Farmers、去承接词 also）；句含 1600 词表外词 skins（2024 真题原词，原句忠实保留）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu11",
@@ -25881,7 +26263,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 64 空；语篇抽空改编（脱首字母提示；主语 They 补出 Early people）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu12",
@@ -25946,7 +26329,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 完成句子 第 46 题；完成句子改编（脱中文提示；答案键 take photos 的 take 留在句面，空格只考 photos；语义自足已复核）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-plu13",
@@ -26012,7 +26396,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 综合填空 第 64 空；语篇抽空改编（脱首字母提示；主语 They 补出 The children、承接语 Besides this 截去；difficulty 为 difficult 派生，注明豁免）"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b8-pa1",
@@ -26028,7 +26413,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）"
     ],
     "pointHint": "was + doing 构成过去进行时——爸爸发现那一刻，女儿正在糟蹋包装纸，waste 用 -ing 形式。",
-    "icptWhy": "空格站在 was 后面，说的是爸爸发现的那一刻女儿正做着的事。想想：was 后面的动词该站成什么样？",
+    "icptWhy": "空格站在 was 后面，说的是爸爸发现的那一刻女儿正做着的事。想想：was 后面的词该站成什么样？",
     "answer": "wasting",
     "wrong": {
       "wasted": {
@@ -26078,7 +26463,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2012年天津市中考英语真题及答案.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；He / she / her 补出 David / his daughter）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-pa2",
@@ -26144,7 +26530,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 完成句子 第 74 题；完成句子改编（脱中文提示；答案键 paying attention 的 attention 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-pa3",
@@ -26210,14 +26597,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；Howland → the island；盘点注记原标现在进行时，句面 was 实为过去进行，按语法改挂过去进行时）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-fua1",
     "pre": "Bill and Simon ",
     "post": " jumped into the small boat before it went under.",
     "given": "quick",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -26276,14 +26664,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；lifeboat 超纲改写为 the small boat、sink 超纲改写为 go under；原文 before the sank 排印缺词一并订正）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b8-fua2",
     "pre": "Soldiers and doctors ",
     "post": " arrived in the area, saving people and rebuilding homes.",
     "given": "quick",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -26342,7 +26731,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示，原句自足）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b8-s1",
@@ -26408,7 +26798,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；专有缩写 TECC → an elephant center 降专名密度）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-s2",
@@ -26473,7 +26864,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；悬空主语 The wonder → The fun、restaurant → shop 降超纲密度）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-s3",
@@ -26540,7 +26932,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2021年天津市中考英语真题（空白卷）.doc · 完成句子 第 50 题；完成句子改编（脱中文提示；答案键 asks for 的 for 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-s4",
@@ -26607,7 +27000,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2025年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 goes out 的 out 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-s5",
@@ -26674,7 +27068,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键印作 look through 漏三单 s，以语法为准空格考 looks，through 留在句面）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-n1",
@@ -26740,7 +27135,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2021年天津市中考英语真题（空白卷）.doc · 综合填空 第 65 空；语篇抽空改编（脱首字母提示，原句自足）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-n2",
@@ -26806,7 +27202,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 counting down 的 down 留在句面，空格只考变形）"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b8-cmp1",
@@ -26872,7 +27269,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；去语篇承接词 First，原句自足）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b8-cmp2",
@@ -26937,7 +27335,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "source": {
       "kind": "真题",
       "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 65 空；语篇抽空改编（脱首字母提示；主语 Their groups → The towns 补出自足指代、as 从句截去）"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b8-i1",
@@ -26953,7 +27352,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "情态动词后接原形"
     ],
     "pointHint": "about 是介词，后面接 doing——与并列的 getting 同构，do 变 -ing。",
-    "icptWhy": "空格站在介词 about 后面，说的是懒人不在乎做好的那些事，后面还并列着一个 getting。想想：介词后面的动词该站成什么样？",
+    "icptWhy": "空格站在介词 about 后面，说的是懒人不在乎做好的那些事，后面还并列着一个 getting。想想：介词后面的动作，该站成什么样？",
     "answer": "doing",
     "wrong": {
       "do": {
@@ -27009,7 +27408,8 @@ export const QUESTIONS: QuestionRecord[] = [
       "blank": "doing",
       "blankLabel": "介词宾语位置（about + doing）",
       "why": "空格站在介词 about 后面作它的宾语——动词站 -ing 形式，与并列的 getting 同构互证：do → doing。"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pp1",
@@ -27075,7 +27475,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 901,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pp2",
@@ -27140,7 +27541,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 902,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pp3",
@@ -27204,7 +27606,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 903,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pp4",
@@ -27268,7 +27671,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 904,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-fut1",
@@ -27332,7 +27736,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 905,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-fut2",
@@ -27396,7 +27801,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 906,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-fut3",
@@ -27460,7 +27866,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 907,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-fut4",
@@ -27524,14 +27931,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 908,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-der1",
     "pre": "Mo Yan is a famous ",
     "post": ". He has written many good books.",
     "given": "write",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -27589,14 +27997,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 909,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-der2",
     "pre": "Reading is good for the healthy ",
     "post": " of children.",
     "given": "develop",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -27653,14 +28062,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 910,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-der3",
     "pre": "We are proud of the ",
     "post": " of our country in recent years.",
     "given": "develop",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -27718,14 +28128,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 911,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-der4",
     "pre": "It is ",
     "post": " to swim in the river alone.",
     "given": "danger",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -27783,7 +28194,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 912,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-irp1",
@@ -27848,7 +28260,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 913,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-irp2",
@@ -27913,7 +28326,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 914,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-irp3",
@@ -27974,7 +28388,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 915,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-pre1",
@@ -28038,7 +28453,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 916,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pre2",
@@ -28102,7 +28518,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 917,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pre3",
@@ -28166,7 +28583,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 918,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-sim1",
@@ -28182,7 +28600,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "every morning 是平日的习惯——一般现在时；we 是复数，动词用原形。",
-    "icptWhy": "空格在主语 <b>We</b> 后面充当<b>谓语</b>，every morning 说的是每日的常规。想想：习惯性的动作、主语又是复数，动词要变形吗？",
+    "icptWhy": "空格在主语 <b>We</b> 后面充当<b>谓语</b>，every morning 说的是每日的常规。想想：习惯性的动作、主语又是复数，谓语位置的词要变形吗？",
     "answer": "have",
     "wrong": {
       "has": {
@@ -28230,7 +28648,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 919,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-sim2",
@@ -28294,7 +28713,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 920,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-sim3",
@@ -28310,7 +28730,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "from Monday to Friday 说的是每周的常规——一般现在时；I 后面动词用原形。",
-    "icptWhy": "空格在主语 <b>I</b> 后面充当<b>谓语</b>，from Monday to Friday 说的是每周的固定安排。想想：主语是 I 时，一般现在时的动词要变形吗？",
+    "icptWhy": "空格在主语 <b>I</b> 后面充当<b>谓语</b>，from Monday to Friday 说的是每周的固定安排。想想：主语是 I 时，一般现在时里谓语位置的词要变形吗？",
     "answer": "have",
     "wrong": {
       "has": {
@@ -28358,7 +28778,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 919,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pa1",
@@ -28423,7 +28844,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 921,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pa2",
@@ -28488,7 +28910,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 922,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pa3",
@@ -28552,7 +28975,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 923,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-inf1",
@@ -28617,7 +29041,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 924,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-inf2",
@@ -28681,7 +29106,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 925,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-inf3",
@@ -28745,14 +29171,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 926,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-adv1",
     "pre": "It is ",
     "post": " impossible to finish so much work in one day.",
     "given": "near",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -28815,14 +29242,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 927,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-adv2",
     "pre": "He fell off the bike, but ",
     "post": ", he was not badly hurt.",
     "given": "lucky",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -28880,14 +29308,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 928,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-man1",
     "pre": "Our new classmate always speaks ",
     "post": " to both teachers and students.",
     "given": "polite",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "修饰实义动词",
     "pointOptions": [
       "修饰实义动词",
@@ -28945,7 +29374,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 929,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-cmp1",
@@ -29011,7 +29441,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 930,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-cmp2",
@@ -29076,7 +29507,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 931,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-sup1",
@@ -29140,7 +29572,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 932,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-sup2",
@@ -29204,7 +29637,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 933,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b9-acp1",
@@ -29269,7 +29703,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 934,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b9-acp2",
@@ -29334,7 +29769,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 935,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b9-num1",
@@ -29400,7 +29836,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 936,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b9-num2",
@@ -29466,7 +29903,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 937,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b9-ord1",
@@ -29531,7 +29969,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 938,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b9-tri1",
@@ -29596,7 +30035,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 939,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-plu1",
@@ -29660,7 +30100,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 940,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-pos1",
@@ -29725,7 +30166,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 941,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b9-pr11",
@@ -29790,7 +30232,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 942,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b9-pr21",
@@ -29855,7 +30298,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 943,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b9-pr31",
@@ -29919,7 +30363,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 944,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b9-pr41",
@@ -29983,7 +30428,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 945,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b9-mod1",
@@ -30047,7 +30493,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 946,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-ger1",
@@ -30112,7 +30559,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 947,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-pur1",
@@ -30177,7 +30625,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 948,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b9-i1",
@@ -30242,7 +30691,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 949,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pp1",
@@ -30307,7 +30757,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1001,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pp2",
@@ -30371,7 +30822,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1002,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pp3",
@@ -30436,7 +30888,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1003,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pp4",
@@ -30500,7 +30953,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1004,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pp5",
@@ -30564,7 +31018,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1005,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-fut1",
@@ -30628,7 +31083,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1006,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-fut2",
@@ -30692,7 +31148,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1007,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-fut3",
@@ -30756,7 +31213,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1008,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-fut4",
@@ -30821,7 +31279,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1009,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-fut5",
@@ -30885,14 +31344,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1010,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-der1",
     "pre": "Be ",
     "post": " with the glass, or you may cut yourself.",
     "given": "care",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -30949,14 +31409,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1011,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-der2",
     "pre": "What a ",
     "post": " day! Let's stay at home and read.",
     "given": "rain",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -31014,14 +31475,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1012,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-der3",
     "pre": "Too much work and too little rest may lead to ",
     "post": ".",
     "given": "ill",
-    "pos": "形容词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -31078,14 +31540,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1013,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-der4",
     "pre": "The ",
     "post": " of the bookshop is a friend of mine.",
     "given": "own",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -31148,7 +31611,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1014,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-irp1",
@@ -31212,7 +31676,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1015,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-irp2",
@@ -31276,7 +31741,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1016,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-irp3",
@@ -31342,7 +31808,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1017,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-irp4",
@@ -31407,7 +31874,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1018,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-pre1",
@@ -31471,7 +31939,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1019,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pre2",
@@ -31535,7 +32004,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1020,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pre3",
@@ -31599,7 +32069,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1021,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pre4",
@@ -31663,7 +32134,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1022,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-sim1",
@@ -31729,7 +32201,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1023,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-sim2",
@@ -31745,7 +32218,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "every day 是平日的习惯——一般现在时；parents 是复数，动词用原形。",
-    "icptWhy": "空格在主语 <b>My parents</b> 后面充当<b>谓语</b>，every day 说的是每日的常规。想想：习惯性的动作、主语又是复数，动词要变形吗？",
+    "icptWhy": "空格在主语 <b>My parents</b> 后面充当<b>谓语</b>，every day 说的是每日的常规。想想：习惯性的动作、主语又是复数，谓语位置的词要变形吗？",
     "answer": "take",
     "wrong": {
       "takes": {
@@ -31793,7 +32266,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1024,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-sim3",
@@ -31858,7 +32332,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1025,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pa1",
@@ -31923,7 +32398,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1026,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pa2",
@@ -31988,7 +32464,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1027,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pa3",
@@ -32052,7 +32529,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1028,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-inf1",
@@ -32117,7 +32595,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1029,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-inf2",
@@ -32181,7 +32660,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1030,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-inf3",
@@ -32245,14 +32725,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1031,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-adv1",
     "pre": "He was hurt ",
     "post": " in the football match yesterday.",
     "given": "bad",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -32310,14 +32791,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1032,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-adv2",
     "pre": "The moon is shining ",
     "post": " in the sky tonight.",
     "given": "bright",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -32375,14 +32857,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1033,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-adv3",
     "pre": "The lights went out ",
     "post": ", and the room became dark.",
     "given": "sudden",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -32440,7 +32923,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1034,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-cmp1",
@@ -32504,7 +32988,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1035,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-cmp2",
@@ -32569,7 +33054,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1036,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-sup1",
@@ -32634,7 +33120,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1037,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-sup2",
@@ -32698,7 +33185,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1038,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b10-num1",
@@ -32764,7 +33252,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1039,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b10-ord1",
@@ -32830,7 +33319,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1040,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b10-tri1",
@@ -32895,7 +33385,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1041,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pt1",
@@ -32959,7 +33450,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1042,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pos1",
@@ -33024,7 +33516,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1043,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b10-pr21",
@@ -33084,7 +33577,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1044,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b10-pr41",
@@ -33149,7 +33643,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1045,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b10-pr11",
@@ -33214,7 +33709,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1046,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b10-mod1",
@@ -33278,7 +33774,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1047,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-ger1",
@@ -33343,7 +33840,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1048,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-pur1",
@@ -33407,7 +33905,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1049,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b10-i1",
@@ -33472,7 +33971,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1050,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pp1",
@@ -33537,7 +34037,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1101,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pp2",
@@ -33601,7 +34102,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1102,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pp3",
@@ -33665,7 +34167,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1103,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pp4",
@@ -33729,7 +34232,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1104,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pp5",
@@ -33794,7 +34298,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1105,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-fut1",
@@ -33858,7 +34363,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1106,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-fut2",
@@ -33922,7 +34428,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1107,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-fut3",
@@ -33986,7 +34493,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1108,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-fut4",
@@ -34050,14 +34558,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1109,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-der1",
     "pre": "Li Ming is one of the best ",
     "post": " in our school. He runs fastest.",
     "given": "run",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -34115,14 +34624,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1110,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-der2",
     "pre": "The story sounds ",
     "post": ", and we all like it.",
     "given": "interest",
-    "pos": "动词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -34179,14 +34689,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1111,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-der3",
     "pre": "Our teacher gave us a ",
     "post": " talk about future plans.",
     "given": "friend",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -34244,14 +34755,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1112,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-der4",
     "pre": "Mr Wang is a good ",
     "post": ". He teaches us maths.",
     "given": "teach",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -34260,7 +34772,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词"
     ],
     "pointHint": "指\"教书的人\"——teach 加 -er 变名词 teacher。",
-    "icptWhy": "空格跟在 <b>a good</b> 后面，后面还说他教书——空格指\"教书的人\"。想想：动词 teach 变成指\"人\"的名词，该怎么变？",
+    "icptWhy": "空格跟在 <b>a good</b> 后面，后面还说他教书——空格指\"教书的人\"。想想：teach 要变成指\"教书的人\"的那个词，该怎么变？",
     "answer": "teacher",
     "wrong": {
       "teach": {
@@ -34309,7 +34821,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1113,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-irp1",
@@ -34374,7 +34887,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1114,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-irp2",
@@ -34438,7 +34952,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1115,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-irp3",
@@ -34504,7 +35019,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1116,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-irp4",
@@ -34569,7 +35085,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1117,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-pre1",
@@ -34633,7 +35150,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1118,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pre2",
@@ -34697,7 +35215,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1119,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pre3",
@@ -34761,7 +35280,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1120,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pre4",
@@ -34825,7 +35345,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1121,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-sim1",
@@ -34890,7 +35411,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1122,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-sim2",
@@ -34906,7 +35428,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "every morning 是平日的习惯——一般现在时；parents 是复数，动词用原形。",
-    "icptWhy": "空格在主语 <b>My parents</b> 后面充当<b>谓语</b>，every morning 说的是每日的常规。想想：习惯性的动作、主语又是复数，动词要变形吗？",
+    "icptWhy": "空格在主语 <b>My parents</b> 后面充当<b>谓语</b>，every morning 说的是每日的常规。想想：习惯性的动作、主语又是复数，谓语位置的词要变形吗？",
     "answer": "have",
     "wrong": {
       "has": {
@@ -34954,7 +35476,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1123,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-sim3",
@@ -35019,7 +35542,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1122,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-sim4",
@@ -35035,7 +35559,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "every month 是平日的惯例——一般现在时；we 是复数，动词用原形。",
-    "icptWhy": "空格在主语 <b>We</b> 后面充当<b>谓语</b>，every month 说的是每月的惯例。想想：主语是 we 时，一般现在时的动词要变形吗？",
+    "icptWhy": "空格在主语 <b>We</b> 后面充当<b>谓语</b>，every month 说的是每月的惯例。想想：主语是 we 时，一般现在时里谓语位置的词要变形吗？",
     "answer": "watch",
     "wrong": {
       "watches": {
@@ -35083,7 +35607,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1124,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pa1",
@@ -35148,7 +35673,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1125,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pa2",
@@ -35212,7 +35738,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1126,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-inf1",
@@ -35276,7 +35803,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1127,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-inf2",
@@ -35340,14 +35868,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1128,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-adv1",
     "pre": "English is ",
     "post": " used around the world.",
     "given": "wide",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -35405,14 +35934,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1129,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-adv2",
     "pre": "Our teacher explains the rules ",
     "post": ", so everyone understands them.",
     "given": "clear",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -35470,7 +36000,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1130,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-cmp1",
@@ -35535,7 +36066,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1131,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-cmp2",
@@ -35600,7 +36132,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1132,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-sup1",
@@ -35664,7 +36197,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1133,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-sup2",
@@ -35728,14 +36262,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1134,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-acp1",
     "pre": "You should do everything ",
     "post": " than before.",
     "given": "careful",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -35744,7 +36279,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "修饰动作 do、又有 than——carefully 的比较级用 more 构成：more carefully。",
-    "icptWhy": "空格说明 <b>do</b> 做得怎么样——修饰动作，than 又点出比较对象。想想：多音节副词的比较级怎么搭？",
+    "icptWhy": "空格说明 <b>do</b> 做得怎么样——修饰动作，than 又点出比较对象。想想：修饰动作表示\"更……\"的，是什么词性的词？多音节的词，比较级怎么搭？",
     "answer": "more carefully",
     "wrong": {
       "careful": {
@@ -35793,7 +36328,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1135,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b11-acp2",
@@ -35859,7 +36395,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1136,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b11-num1",
@@ -35925,7 +36462,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1137,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b11-num2",
@@ -35991,7 +36529,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1138,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b11-ord1",
@@ -36057,7 +36596,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1139,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b11-ord2",
@@ -36123,7 +36663,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1140,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b11-pos1",
@@ -36188,7 +36729,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1141,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b11-pr21",
@@ -36253,7 +36795,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1142,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b11-pr31",
@@ -36317,7 +36860,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1143,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b11-pr41",
@@ -36381,7 +36925,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1144,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b11-pr11",
@@ -36446,7 +36991,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1145,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b11-mod1",
@@ -36510,7 +37056,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1146,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-ger1",
@@ -36575,7 +37122,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1147,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-pur1",
@@ -36640,7 +37188,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1148,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b11-i1",
@@ -36705,7 +37254,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1149,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pp1",
@@ -36770,7 +37320,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1201,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pp2",
@@ -36835,7 +37386,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1202,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pp3",
@@ -36899,7 +37451,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1203,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pp4",
@@ -36963,7 +37516,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1204,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-fut1",
@@ -37028,7 +37582,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1205,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-fut2",
@@ -37092,7 +37647,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1206,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-fut3",
@@ -37156,7 +37712,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1207,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-fut4",
@@ -37221,7 +37778,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1208,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-fut5",
@@ -37285,14 +37843,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1209,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-der1",
     "pre": "Zhang Guimei is a great ",
     "post": ". She helps many girls go to school.",
     "given": "teach",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -37301,7 +37860,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词"
     ],
     "pointHint": "指\"教书的人\"——teach 加 -er 变名词 teacher。",
-    "icptWhy": "空格跟在 <b>a great</b> 后面，后面还说她帮助学生上学——空格指\"教书的人\"。想想：动词 teach 变成指\"人\"的名词，该怎么变？",
+    "icptWhy": "空格跟在 <b>a great</b> 后面，后面还说她帮助学生上学——空格指\"教书的人\"。想想：teach 要变成指\"教书的人\"的那个词，该怎么变？",
     "answer": "teacher",
     "wrong": {
       "teach": {
@@ -37350,14 +37909,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1210,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-der2",
     "pre": "Reading in the sun is ",
     "post": " to your eyes.",
     "given": "harm",
-    "pos": "名词",
+    "pos": "形容词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -37414,14 +37974,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1211,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-der3",
     "pre": "His father is a taxi ",
     "post": ". He drives for ten hours a day.",
     "given": "drive",
-    "pos": "动词",
+    "pos": "名词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
       "派生（名词↔动词↔形容词）",
@@ -37430,7 +37991,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词"
     ],
     "pointHint": "指\"开车的人\"——drive 去 e 加 -er 变名词 driver。",
-    "icptWhy": "空格跟在 <b>a taxi</b> 后面，后面还说他一天开十小时车——空格指\"开车的人\"。想想：动词 drive 变成指\"人\"的名词，该怎么变？",
+    "icptWhy": "空格跟在 <b>a taxi</b> 后面，后面还说他一天开十小时车——空格指\"开车的人\"。想想：drive 要变成指\"开车的人\"的那个词，该怎么变？",
     "answer": "driver",
     "wrong": {
       "drive": {
@@ -37479,7 +38040,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1212,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-irp1",
@@ -37545,7 +38107,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1213,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-irp2",
@@ -37610,7 +38173,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1214,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-irp3",
@@ -37675,7 +38239,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1215,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-irp4",
@@ -37740,7 +38305,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1216,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-pre1",
@@ -37804,7 +38370,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1217,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pre2",
@@ -37868,7 +38435,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1218,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pre3",
@@ -37932,7 +38500,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1219,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-sim1",
@@ -37998,7 +38567,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1220,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-sim2",
@@ -38063,7 +38633,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1221,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-sim3",
@@ -38079,7 +38650,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时"
     ],
     "pointHint": "说的是现在的工作情况——一般现在时；parents 是复数，动词用原形。",
-    "icptWhy": "空格在主语 <b>Both of my parents</b> 后面充当<b>谓语</b>——both 点明是两个人。想想：主语是复数时，一般现在时的动词要变形吗？",
+    "icptWhy": "空格在主语 <b>Both of my parents</b> 后面充当<b>谓语</b>——both 点明是两个人。想想：主语是复数时，一般现在时里谓语位置的词要变形吗？",
     "answer": "work",
     "wrong": {
       "works": {
@@ -38127,7 +38698,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1222,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pa1",
@@ -38192,7 +38764,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1223,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pa2",
@@ -38256,7 +38829,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1224,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pa3",
@@ -38321,7 +38895,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1225,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-inf1",
@@ -38386,7 +38961,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1226,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-inf2",
@@ -38451,14 +39027,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1227,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-adv1",
     "pre": "He could ",
     "post": " speak French when he was five.",
     "given": "easy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -38516,14 +39093,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1228,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-adv2",
     "pre": "The old man lives ",
     "post": " in the countryside, but he never feels lonely.",
     "given": "happy",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -38581,14 +39159,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1229,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-adv3",
     "pre": "The door opened ",
     "post": ", and everyone looked at it.",
     "given": "slow",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "形容词变副词",
     "pointOptions": [
       "形容词变副词",
@@ -38646,7 +39225,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1230,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-cmp1",
@@ -38712,7 +39292,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1231,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-cmp2",
@@ -38777,7 +39358,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1232,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-cmp3",
@@ -38842,7 +39424,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1233,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-sup1",
@@ -38907,7 +39490,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1234,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-sup2",
@@ -38972,7 +39556,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1235,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-acp1",
@@ -39037,14 +39622,15 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1236,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "副词"
   },
   {
     "id": "b12-acp2",
     "pre": "Who runs ",
     "post": ", Tom or Jack?",
     "given": "fast",
-    "pos": "形容词",
+    "pos": "副词",
     "point": "副词比较级 / 最高级",
     "pointOptions": [
       "副词比较级 / 最高级",
@@ -39103,7 +39689,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1237,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "形容词"
   },
   {
     "id": "b12-num1",
@@ -39169,7 +39756,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1238,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b12-ord1",
@@ -39235,7 +39823,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1239,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "数词"
   },
   {
     "id": "b12-tri1",
@@ -39300,7 +39889,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1240,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-plu1",
@@ -39365,7 +39955,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1241,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-pos1",
@@ -39393,7 +39984,7 @@ export const QUESTIONS: QuestionRecord[] = [
         "rule": "这里不是复数问题，是所属关系：brother 加 's"
       },
       "brothers'": {
-        "type": "拼写错",
+        "type": "形式错",
         "rule": "brother 是单数，所有格直接加 's：brother's"
       }
     },
@@ -39429,7 +40020,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1242,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "名词"
   },
   {
     "id": "b12-pr21",
@@ -39494,7 +40086,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1243,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b12-pr31",
@@ -39558,7 +40151,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1244,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b12-pr41",
@@ -39622,7 +40216,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1245,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "代词"
   },
   {
     "id": "b12-mod1",
@@ -39686,7 +40281,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1246,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-ger1",
@@ -39751,7 +40347,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1247,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pur1",
@@ -39816,7 +40413,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1248,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-pur2",
@@ -39881,7 +40479,8 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1249,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   },
   {
     "id": "b12-i1",
@@ -39946,6 +40545,7 @@ export const QUESTIONS: QuestionRecord[] = [
     "variantGroup": 1250,
     "source": {
       "kind": "AI 生成"
-    }
+    },
+    "givenPos": "动词"
   }
 ]

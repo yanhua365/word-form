@@ -94,6 +94,24 @@ describe('题库导入：不过不落库（专测）', () => {
     expect(vm.bankImport!.blockers[0]).toContain('answer')
   })
 
+  it('缺 givenPos（ADR-0006 新必填字段）→ 形状拒绝点名字段；schemaVersion 1（13 票前旧文件）→ 版本不匹配拒绝', () => {
+    const { engine } = entered()
+    const noGivenPos = mutatedExport(engine, (b) => {
+      const q = b.questions.find((x) => x.id === 'b1-s2')! as unknown as Record<string, unknown>
+      delete q.givenPos
+    })
+    const vm = engine.importBank(noGivenPos)
+    expect(vm.ok).toBe(false)
+    expect(vm.bankImport!.blockers[0]).toContain('givenPos')
+
+    const v1Text = engine
+      .exportBank()
+      .file!.content.replace('"schemaVersion": 2', '"schemaVersion": 1') // 形状齐全，只降版本
+    const vm2 = engine.importBank(v1Text)
+    expect(vm2.ok).toBe(false)
+    expect(vm2.bankImport!.blockers.join('\n')).toContain('schemaVersion')
+  })
+
   it('被拦下（含坏 JSON）→ 早前暂存的待确认导入一并作废（评审修复：不过不落库不留尾巴）', () => {
     const { engine, storage } = entered()
     const good = engine.exportBank().file!.content

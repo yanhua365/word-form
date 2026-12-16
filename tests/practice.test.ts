@@ -22,6 +22,7 @@ const T1: QuestionRecord = {
   post: ' than Lily.',
   given: 'carefully',
   pos: '副词',
+  givenPos: '副词',
   point: '比较级',
   pointOptions: ['比较级', '最高级', '形容词变副词', '单复数（规则）'],
   pointHint: 'HINT-POINT',
@@ -54,6 +55,7 @@ const T3: QuestionRecord = {
   post: ' Day.',
   given: 'child',
   pos: '名词',
+  givenPos: '名词',
   point: "所有格 · 's/of",
   subPoints: ['单复数（不规则）'],
   pointOptions: ["所有格 · 's/of", '单复数（规则）', '单复数（不规则）', '不可数名词'],
@@ -72,6 +74,7 @@ const T2: QuestionRecord = {
   post: ' in our class.',
   given: 'student',
   pos: '名词',
+  givenPos: '名词',
   point: '单复数（规则）',
   pointOptions: ['单复数（规则）', '不可数名词', '比较级', '最高级'],
   answer: 'students',
@@ -144,6 +147,7 @@ const T4: QuestionRecord = {
   post: ' football now.',
   given: 'play',
   pos: '动词',
+  givenPos: '动词',
   point: '现在进行时',
   pointOptions: ['现在进行时', '一般过去时', '动词不定式', '情态动词后接原形'],
   answer: 'are playing',
@@ -157,6 +161,38 @@ const SOLO_VERB_BANK: Bank = {
   questions: [T4],
   cheat: [],
   scope: [{ g: '动词', leaves: ['现在进行时'] }],
+}
+
+/**
+ * 手工题五（13 票 ADR-0006）：跨词性派生题——given heavy（形容词）→ 填 heavily，
+ * pos = 空格处需要的词性（副词，第 1 步判分对象）、givenPos = 所给词词性（形容词，出块依据）。
+ */
+const T5: QuestionRecord = {
+  ...T1,
+  id: 't5',
+  pre: '—How ',
+  post: ' it rained this early morning!',
+  given: 'heavy',
+  pos: '副词',
+  givenPos: '形容词',
+  point: '修饰实义动词',
+  pointOptions: ['修饰实义动词', '形容词变副词', '系动词后接形容词', '比较级'],
+  answer: 'heavily',
+  wrong: {},
+  clues: ['CLUE-5-1'],
+  cheatRefs: [{ g: '副词', rows: [0] }],
+  parts: [
+    { t: '—How', c: 'pred', label: '感叹句引导词' },
+    { t: '', blank: true, label: '状语位置' },
+    { t: 'it rained this early morning!', c: 'pred', label: '感叹句余部' },
+  ],
+}
+
+/** 单题库（跨词性派生题）：当前题恒为 T5 */
+const SOLO_DERIV_BANK: Bank = {
+  questions: [T5],
+  cheat: [],
+  scope: [{ g: '词性转换', leaves: ['修饰实义动词'] }],
 }
 
 function newEngine(storage: MemoryStorage, bank: Bank = TEST_BANK): Engine {
@@ -1552,5 +1588,44 @@ describe('考点显示序（开题洗牌，防「选第一个」猜对）', () =
       positions.add(picks.findIndex((p) => p.label === rec.point))
     }
     expect(positions.size).toBeGreaterThan(1)
+  })
+})
+
+describe('第 1 步判分口径 = 空格处需要的词性（13 票 ADR-0006）', () => {
+  it('跨词性派生题：选「副词」（空格词性）进第 2 步，原形词性「形容词」反而记错选', () => {
+    const { engine } = entered(SOLO_DERIV_BANK) // T5：given heavy → 填 heavily
+    const rec = currentRecord(engine.startPractice(), SOLO_DERIV_BANK)
+    expect(rec.pos).toBe('副词') // 判分对象 = 空格词性，≠ 原形词性
+    expect(rec.givenPos).toBe('形容词')
+
+    // 照句子成分推理出的「副词」是正确项：直接进第 2 步，小结点名空格词性
+    const vm = engine.pickPos('副词')
+    expect(vm.ok).toBe(true)
+    expect(vm.practice!.question!.stage).toBe(2)
+    expect(vm.practice!.question!.steps[0].summary).toEqual({ ok: true, text: '词性：副词' })
+
+    // 换新引擎：选原形词性「形容词」是错选——记档 + 出拦截，不推进
+    const { engine: e2 } = entered(SOLO_DERIV_BANK)
+    e2.startPractice()
+    const vm2 = e2.pickPos('形容词')
+    expect(vm2.practice!.question!.stage).toBe(1)
+    expect(vm2.practice!.question!.intercepts).toBe(1)
+    expect(vm2.practice!.question!.steps[0].picks!.find((p) => p.label === '形容词')!.state).toBe('missed')
+  })
+
+  it('拼装区按 givenPos（原形词性）出块：heavy 题出形容词集合，-ly 块可拼出 heavily', () => {
+    const { engine } = entered(SOLO_DERIV_BANK)
+    const rec = currentRecord(engine.startPractice(), SOLO_DERIV_BANK)
+    engine.pickPos(rec.pos)
+    engine.pickPoint(rec.point)
+    const tiles = engine.toggleMark().practice!.question!.steps[2].build!.tiles
+    expect(tiles[0]).toEqual({ kind: 'word', text: 'heavy', disabled: false })
+    expect(tiles.slice(1).map(({ kind, text }) => ({ kind, text }))).toEqual(
+      TILE_SETS['形容词'].map(({ kind, text }) => ({ kind, text })), // 出块依据 = givenPos，与 pos 无关
+    )
+    const ly = tiles.findIndex((t) => t.text === '-ly')
+    engine.tapBuildTile(0) // 原形块挂词干
+    const vm = engine.tapBuildTile(ly)
+    expect(vm.practice!.question!.steps[2].build!.built).toBe('heavily')
   })
 })

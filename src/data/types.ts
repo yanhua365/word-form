@@ -80,7 +80,13 @@ export interface QuestionRecord {
   pre: string
   post: string
   given: string
+  /**
+   * 空格处需要的词性（ADR-0006）：答案词在空格里的词性——第 1 步「判词性」的判分对象
+   * 与小结显示值。与所给词词性在跨词性派生题上不同（如 given heavy → 填 heavily，pos=副词）。
+   */
   pos: Pos
+  /** 所给原形（given）的词性（ADR-0006）：第 3 步拼装块 TILE_SETS 的出块依据、校验器「可拼出」断言依据 */
+  givenPos: Pos
   /** 考点 = 范围树叶子名 */
   point: string
   /**
