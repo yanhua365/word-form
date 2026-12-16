@@ -23700,6 +23700,3312 @@
      "kind": "专项",
      "ref": "raw/天津中考真题/赠品/初中英语资料/初中被动语态练习题.doc · 大题九 第 3 题；单选改编（原挖 spoken to，改挖 politely、spoken to 留句面）"
     }
+   },
+   {
+    "id": "b8-pp1",
+    "pre": "Team sports are sometimes ",
+    "post": " competitive sports.",
+    "given": "call",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时"
+    ],
+    "pointHint": "运动队是被人们叫做竞技体育的——are + 过去分词 called 构成被动。",
+    "icptWhy": "体育项目自己不会叫自己——它是被叫做 competitive sports 的对象，空格在谓语位置。想想：主语是动作的承受者时，动词该站成什么形？",
+    "answer": "called",
+    "wrong": {
+     "call": {
+      "type": "形式错",
+      "rule": "sports 与 call 是被动关系，用 are + 过去分词：are called"
+     },
+     "calling": {
+      "type": "形式错",
+      "rule": "这是被动关系，不是正在进行的动作"
+     },
+     "are call": {
+      "type": "形式错",
+      "rule": "被动 be 之后接过去分词 called，不是原形"
+     }
+    },
+    "clues": [
+     "team sports 与 call 是被动关系 → are + done",
+     "call → called（直接加 -ed）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Team sports are sometimes",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "competitive sports.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 801,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 综合填空 第 84 空；语篇抽空改编（脱首字母提示，原句自足）"
+    }
+   },
+   {
+    "id": "b8-pp2",
+    "pre": "After the food is ",
+    "post": ", a robot waiter will bring it to your table.",
+    "given": "prepare",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时"
+    ],
+    "pointHint": "食物是被准备好的——is + 过去分词 prepared 构成被动。",
+    "icptWhy": "食物自己不会准备自己——它是被做好端上桌的对象，空格站在 is 后面。想想：be 后面该接动词的什么形？",
+    "answer": "prepared",
+    "wrong": {
+     "prepare": {
+      "type": "形式错",
+      "rule": "the food 与 prepare 是被动关系，is 之后接过去分词 prepared"
+     },
+     "preparing": {
+      "type": "形式错",
+      "rule": "这是被动关系，不是正在进行的动作"
+     },
+     "prepares": {
+      "type": "形式错",
+      "rule": "the food 是被准备的一方，这里不用三单"
+     }
+    },
+    "clues": [
+     "the food 与 prepare 是被动关系 → is prepared",
+     "prepare → prepared（去 e 加 -ed）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "After the food is",
+      "c": "adv",
+      "label": "时间状语从句"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": ", a robot waiter will bring it to your table.",
+      "c": "pred",
+      "label": "主句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 801,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；glide out of the kitchen to serve you → bring it to your table 降超纲词）"
+    }
+   },
+   {
+    "id": "b8-pp3",
+    "pre": "The robots were designed and ",
+    "post": " by a robot company in Harbin.",
+    "given": "make",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时"
+    ],
+    "pointHint": "机器人是被设计和制造的——were + made（make 的过去分词）构成被动，与 designed 并列。",
+    "icptWhy": "机器人自己不会设计、制造自己——它们被人做出来，were 已经把被动骨架搭好，空格与 designed 并列。想想：be 后面该站 make 的哪一形？",
+    "answer": "made",
+    "wrong": {
+     "make": {
+      "type": "形式错",
+      "rule": "robots 与 make 是被动关系，be 之后接过去分词 made"
+     },
+     "making": {
+      "type": "形式错",
+      "rule": "这是被动关系，不是正在进行的动作"
+     },
+     "maked": {
+      "type": "拼写错",
+      "rule": "make 的过去分词是不规则 made"
+     }
+    },
+    "clues": [
+     "robots 与 make 是被动关系 → were made（不规则分词）",
+     "与 designed 并列，同走一套被动骨架"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The robots were designed and",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置（并列被动）"
+     },
+     {
+      "t": "by a robot company in Harbin.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "difficulty": "中考",
+    "variantGroup": 801,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 综合填空 第 87 空；语篇抽空改编（脱首字母提示；主语 they 补出 the robots）"
+    },
+    "diagram": {
+     "subj": "the robots",
+     "blank": "made",
+     "blankLabel": "谓语位置（并列被动）",
+     "why": "主语 robots 是被做出来的对象，were designed 已把被动骨架搭好——并列空格也用过去分词：make → made。"
+    }
+   },
+   {
+    "id": "b8-pp4",
+    "pre": "Great changes have ",
+    "post": " place in this area since 2010.",
+    "given": "take",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时"
+    ],
+    "pointHint": "have + 过去分词构成完成时——take 的过去分词是 taken，take place 是固定短语。",
+    "icptWhy": "have 已经站出完成时的骨架，空格站在 have 后面、与后面的 place 搭成固定短语。想想：have 后面该接动词的哪一形？",
+    "answer": "taken",
+    "wrong": {
+     "took": {
+      "type": "形式错",
+      "rule": "完成时 have 之后接过去分词 taken，不是过去式"
+     },
+     "take": {
+      "type": "形式错",
+      "rule": "have 后面要用过去分词 taken"
+     },
+     "taked": {
+      "type": "拼写错",
+      "rule": "take 的过去分词是不规则 taken"
+     }
+    },
+    "clues": [
+     "since 2010 + have → 完成时",
+     "take → taken（不规则分词）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Great changes have",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置（完成时）"
+     },
+     {
+      "t": "place in this area since 2010.",
+      "c": "pred"
+     }
+    ],
+    "hard": true,
+    "difficulty": "中考",
+    "variantGroup": 801,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2012年天津市中考英语真题及答案.doc · 完成句子 第 67 题；完成句子改编（脱中文提示；答案键 taken place 的 place 留在句面，空格只考变形）"
+    },
+    "diagram": {
+     "subj": "great changes",
+     "blank": "taken",
+     "blankLabel": "谓语位置（完成时）",
+     "why": "since 2010 与 have 把完成时骨架搭好——have 之后站过去分词：take → taken，再与 place 组成固定短语 take place。"
+    }
+   },
+   {
+    "id": "b8-der1",
+    "pre": "Sports such as swimming, skiing and ",
+    "post": " are good for health.",
+    "given": "run",
+    "pos": "动词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "比较级"
+    ],
+    "pointHint": "与 swimming、skiing 并列的都是运动名——run 变 -ing 作名词用。",
+    "icptWhy": "空格与 swimming、skiing 并列站在一起，都是运动项目的名字。想想：run 要变成什么样才能站进这个并列队伍？",
+    "answer": "running",
+    "wrong": {
+     "run": {
+      "type": "形式错",
+      "rule": "与 swimming / skiing 并列的是运动名，run 要变 -ing"
+     },
+     "runs": {
+      "type": "形式错",
+      "rule": "并列的三项是运动名，不是三单谓语"
+     },
+     "runing": {
+      "type": "拼写错",
+      "rule": "run 结尾是重读闭音节，-ing 要双写 n：running"
+     }
+    },
+    "clues": [
+     "与 swimming / skiing 并列 → -ing 运动名",
+     "run → running（双写 n）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Sports such as swimming, skiing and",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "并列主语之一"
+     },
+     {
+      "t": "are good for health.",
+      "c": "pred",
+      "label": "谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 802,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；原句 individual 超纲改写为 Sports such as … are good for health，并列结构保留）"
+    }
+   },
+   {
+    "id": "b8-der2",
+    "pre": "There should be more safety ",
+    "post": " at schools in our country.",
+    "given": "train",
+    "pos": "动词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "比较级"
+    ],
+    "pointHint": "more 修饰的是名词——train 加 -ing 变成名词 training（安全培训）。",
+    "icptWhy": "空格站在 more 后面被它修饰，说的是学校里该再多一些的那种东西。想想：train 变成什么样才能作名词站在这里？",
+    "answer": "training",
+    "wrong": {
+     "train": {
+      "type": "形式错",
+      "rule": "more 后面要名词，train 变 -ing 作名词"
+     },
+     "trains": {
+      "type": "形式错",
+      "rule": "这里是名词化的 training，不是三单谓语"
+     },
+     "trainning": {
+      "type": "拼写错",
+      "rule": "train 以元音组合结尾，直接加 -ing"
+     }
+    },
+    "clues": [
+     "more + 名词 → train → training",
+     "-ing 名词化（同 develop→development 族速查）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "There should be more safety",
+      "c": "pred",
+      "label": "there be 句型"
+     },
+     {
+      "blank": true,
+      "label": "主语位置"
+     },
+     {
+      "t": "at schools in our country.",
+      "c": "adv",
+      "label": "地点状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 802,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 综合填空 第 90 空；语篇抽空改编（脱首字母提示；said Xu Jiannong 引语截去）"
+    }
+   },
+   {
+    "id": "b8-der3",
+    "pre": "Antonin knocked on the door of a restaurant where the ",
+    "post": " needed a helper.",
+    "given": "own",
+    "pos": "动词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "比较级"
+    ],
+    "pointHint": "餐馆里\"需要帮手的那个人\"就是拥有它的人——own 加 -er 变名词 owner（店主）。",
+    "icptWhy": "空格站在 the 后面、needed 前面，是从句里\"需要帮手\"的那个人。想想：own 变成什么样才能指\"拥有餐馆的人\"？",
+    "answer": "owner",
+    "wrong": {
+     "own": {
+      "type": "形式错",
+      "rule": "the 后面要名词——own 加 -er 指\"店主\""
+     },
+     "owning": {
+      "type": "形式错",
+      "rule": "这里要的是\"拥有者\"这个人的称呼，不是 -ing 形式"
+     },
+     "owned": {
+      "type": "形式错",
+      "rule": "needed 前面要名词作主语，owned 是动词形式"
+     }
+    },
+    "clues": [
+     "the + ___ + needed → 名词主语",
+     "own → owner（-er 表\"……的人\"）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Antonin knocked on the door of a restaurant where the",
+      "c": "pred",
+      "label": "主句 + 从句引导"
+     },
+     {
+      "blank": true,
+      "label": "从句主语位置"
+     },
+     {
+      "t": "needed a helper.",
+      "c": "pred",
+      "label": "从句谓语"
+     }
+    ],
+    "hard": true,
+    "difficulty": "中考",
+    "variantGroup": 802,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2009年天津市中考英语真题及答案.doc · 综合填空 第 86 空；语篇抽空改编（脱首字母提示；主语 He 补出 Antonin；happened to need an assistant → needed a helper 降超纲词）"
+    },
+    "diagram": {
+     "subj": "the owner (of a restaurant)",
+     "blank": "owner",
+     "blankLabel": "从句主语位置（派生名词）",
+     "why": "空格站在 the 后面作从句主语——动词 own 加 -er 变出\"拥有的人\"：owner。"
+    }
+   },
+   {
+    "id": "b8-p1",
+    "pre": "For the next fifty days, Bill and Simon caught about ten fish a day and ",
+    "post": " them.",
+    "given": "eat",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "caught 把叙述定在过去——eat 的过去式是 ate。",
+    "icptWhy": "空格与 caught 并列作谓语，说的是那五十天里天天发生的事。想想：与过去式并列的动词该站成什么形？",
+    "answer": "ate",
+    "wrong": {
+     "eat": {
+      "type": "形式错",
+      "rule": "与 caught 并列，要用过去式 ate"
+     },
+     "eaten": {
+      "type": "形式错",
+      "rule": "句中没有 have / had，不用过去分词"
+     },
+     "eated": {
+      "type": "拼写错",
+      "rule": "eat 的过去式是不规则 ate"
+     }
+    },
+    "clues": [
+     "与 caught 并列 → 一般过去时",
+     "eat → ate（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "For the next fifty days, Bill and Simon caught about ten fish a day and",
+      "c": "subj",
+      "label": "时间状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "them.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；they 补出 Bill and Simon；源文首字母排印作 a，以答案键 ate 为准）"
+    }
+   },
+   {
+    "id": "b8-p2",
+    "pre": "About 5,500 years ago, the Egyptians ",
+    "post": " the sun clock.",
+    "given": "invent",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "About 5,500 years ago 把动作定在过去——invent 加 -ed。",
+    "icptWhy": "空格是句子的谓语，About 5,500 years ago 站在句首报了时间。想想：发生在 5,500 年前的事，这个动作该站哪一形？",
+    "answer": "invented",
+    "wrong": {
+     "invent": {
+      "type": "形式错",
+      "rule": "About 5,500 years ago 定了过去，用过去式 invented"
+     },
+     "invents": {
+      "type": "形式错",
+      "rule": "说的是过去的一次发明，不用三单"
+     },
+     "inventing": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "About … ago → 一般过去时",
+     "invent → invented"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "About 5,500 years ago, the Egyptians",
+      "c": "subj",
+      "label": "时间状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "the sun clock.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 综合填空 第 57 空；语篇抽空改编（脱首字母提示，原句自足）"
+    }
+   },
+   {
+    "id": "b8-p3",
+    "pre": "Some villagers ",
+    "post": " the house into three classrooms.",
+    "given": "divide",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "把房子隔成教室的动作发生在建校当时——divide 去 e 加 -ed。",
+    "icptWhy": "空格是句子的谓语，说的是村民当时做下的动作。想想：叙述已发生的事，动词站什么形？",
+    "answer": "divided",
+    "wrong": {
+     "divide": {
+      "type": "形式错",
+      "rule": "叙述建校时已发生的动作，用过去式 divided"
+     },
+     "divides": {
+      "type": "形式错",
+      "rule": "说的是过去的一次分隔，不用三单"
+     },
+     "dividing": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "叙述已发生的动作 → 一般过去时",
+     "divide → divided（去 e 加 -ed）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Some villagers",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "the house into three classrooms.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；手段状语 by using pieces of wood 截去，原句自足）"
+    }
+   },
+   {
+    "id": "b8-p4",
+    "pre": "Early people collected the plants that ",
+    "post": " in the mountains.",
+    "given": "grow",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "collected 定了过去——grow 的过去式是 grew。",
+    "icptWhy": "空格站在 that 引出的从句里作谓语，说的是野生植物当时的样子。想想：主句已站过去式，从句的动词该跟着站什么形？",
+    "answer": "grew",
+    "wrong": {
+     "grow": {
+      "type": "形式错",
+      "rule": "主句 collected 定了过去，从句动词也用过去式 grew"
+     },
+     "grown": {
+      "type": "形式错",
+      "rule": "句中没有 have，不是完成分词"
+     },
+     "growed": {
+      "type": "拼写错",
+      "rule": "grow 的过去式是不规则 grew"
+     }
+    },
+    "clues": [
+     "collected 锚定过去 → 从句跟着用过去时",
+     "grow → grew（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Early people collected the plants that",
+      "c": "pred",
+      "label": "主句 + 定语从句引导"
+     },
+     {
+      "blank": true,
+      "label": "从句谓语位置"
+     },
+     {
+      "t": "in the mountains.",
+      "c": "adv",
+      "label": "地点状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 62 空；语篇抽空改编（脱首字母提示；主语 They 补出 Early people；seeds of wild plants / in the forests 超纲改写为 the plants / in the mountains）"
+    }
+   },
+   {
+    "id": "b8-p5",
+    "pre": "Last winter, the cold weather ",
+    "post": " many problems.",
+    "given": "bring",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "Last winter 定了过去——bring 的过去式是 brought。",
+    "icptWhy": "空格是句子的谓语，Last winter 站在句首报了时间。想想：过去发生的\"带来\"该站什么形？",
+    "answer": "brought",
+    "wrong": {
+     "bring": {
+      "type": "形式错",
+      "rule": "Last winter 定了过去，用过去式 brought"
+     },
+     "bringed": {
+      "type": "拼写错",
+      "rule": "bring 的过去式是不规则 brought"
+     },
+     "has brought": {
+      "type": "形式错",
+      "rule": "句中没有 have，不用完成时"
+     }
+    },
+    "clues": [
+     "Last winter → 一般过去时",
+     "bring → brought（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Last winter, the cold weather",
+      "c": "subj",
+      "label": "时间状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "many problems.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2025年天津市中考英语真题（空白卷）.doc · 综合填空 第 59 空；语篇抽空改编（脱首字母提示；补时间状语 Last winter 锚定过去时——原句靠全篇历史叙述语境定态）"
+    }
+   },
+   {
+    "id": "b8-p6",
+    "pre": "This house ",
+    "post": " to my aunt two years ago.",
+    "given": "belong",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "two years ago 定了过去——belong 加 -ed，belong to 是固定搭配。",
+    "icptWhy": "空格是句子的谓语，two years ago 把时间定在过去，to 已站在空格后面。想想：过去\"属于\"的动词该站什么形？",
+    "answer": "belonged",
+    "wrong": {
+     "belong": {
+      "type": "形式错",
+      "rule": "two years ago 定了过去，用过去式 belonged"
+     },
+     "belongs": {
+      "type": "形式错",
+      "rule": "说的是过去两年的事，不用三单"
+     },
+     "is belonging": {
+      "type": "形式错",
+      "rule": "belong 表所属关系，不用进行时"
+     }
+    },
+    "clues": [
+     "two years ago → 一般过去时",
+     "belong → belonged"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This house",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "to my aunt two years ago.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2010年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键 belonged to 的 to 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p7",
+    "pre": "I ",
+    "post": " for a job at small stations at the age of nine.",
+    "given": "ask",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "at the age of nine 定了过去——ask 加 -ed，ask for 是固定搭配。",
+    "icptWhy": "空格是句子的谓语，at the age of nine 把时间定在九岁那年，for 已站在空格后面。想想：过去求职的\"求\"该站什么形？",
+    "answer": "asked",
+    "wrong": {
+     "ask": {
+      "type": "形式错",
+      "rule": "at the age of nine 定了过去，用过去式 asked"
+     },
+     "asks": {
+      "type": "形式错",
+      "rule": "说的是九岁那年的一次经历，不用三单"
+     },
+     "asking": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "at the age of nine → 一般过去时",
+     "ask → asked"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "for a job at small stations at the age of nine.",
+      "c": "obj",
+      "label": "宾语 + 时间状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2010年天津市中考英语真题及答案.doc · 完成句子 第 68 题；完成句子改编（脱中文提示；答案键 asked for 的 for 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p8",
+    "pre": "I ",
+    "post": " up Daming and asked him to get up early.",
+    "given": "wake",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "asked 定了过去——wake 的过去式是 woke，wake up 是固定短语。",
+    "icptWhy": "空格与 asked 并列作谓语，两件事都发生在过去，up 已站在空格后面。想想：wake 的过去式怎么站？",
+    "answer": "woke",
+    "wrong": {
+     "waked": {
+      "type": "拼写错",
+      "rule": "wake 的过去式是不规则 woke"
+     },
+     "wake": {
+      "type": "形式错",
+      "rule": "与 asked 并列，要用过去式 woke"
+     },
+     "woken": {
+      "type": "形式错",
+      "rule": "句中没有 have，不用过去分词"
+     }
+    },
+    "clues": [
+     "与 asked 并列 → 一般过去时",
+     "wake → woke（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "up Daming and asked him to get up early.",
+      "c": "obj",
+      "label": "宾语 + 并列谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键 woke up 的 up 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p9",
+    "pre": "That factory ",
+    "post": " down five years ago.",
+    "given": "close",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "five years ago 定了过去——close 去 e 加 -ed，close down 是固定短语。",
+    "icptWhy": "空格是句子的谓语，five years ago 报了关停的时间，down 已站在空格后面。想想：过去关停的厂子，close 该站什么形？",
+    "answer": "closed",
+    "wrong": {
+     "close": {
+      "type": "形式错",
+      "rule": "five years ago 定了过去，用过去式 closed（去 e 加 -ed）"
+     },
+     "closes": {
+      "type": "形式错",
+      "rule": "说的是五年前的一次关停，不用三单"
+     },
+     "closing": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "five years ago → 一般过去时",
+     "close → closed（去 e 加 -ed）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "That factory",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "down five years ago.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 完成句子 第 73 题；完成句子改编（脱中文提示；答案键 closed down 的 down 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p10",
+    "pre": "We ",
+    "post": " home at half past four yesterday.",
+    "given": "go",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "yesterday 定了过去——go 的过去式是 went。",
+    "icptWhy": "空格是句子的谓语，yesterday 把时间定在昨天，home 已站在空格后面。想想：go 的过去式怎么站？",
+    "answer": "went",
+    "wrong": {
+     "goed": {
+      "type": "拼写错",
+      "rule": "go 的过去式是不规则 went"
+     },
+     "go": {
+      "type": "形式错",
+      "rule": "yesterday 定了过去，用过去式 went"
+     },
+     "gone": {
+      "type": "形式错",
+      "rule": "句中没有 have，不用过去分词"
+     }
+    },
+    "clues": [
+     "yesterday → 一般过去时",
+     "go → went（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "We",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "home at half past four yesterday.",
+      "c": "adv",
+      "label": "地点 + 时间状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 完成句子 第 71 题；完成句子改编（脱中文提示；答案键 went home 的 home 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p11",
+    "pre": "Last week, my friend David ",
+    "post": " round with a new book.",
+    "given": "come",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "Last week 定了过去——come 的过去式是 came，come round 是固定短语。",
+    "icptWhy": "空格是句子的谓语，Last week 报了时间，round 已站在空格后面。想想：come 的过去式怎么站？",
+    "answer": "came",
+    "wrong": {
+     "comed": {
+      "type": "拼写错",
+      "rule": "come 的过去式是不规则 came"
+     },
+     "come": {
+      "type": "形式错",
+      "rule": "Last week 定了过去，用过去式 came"
+     },
+     "coming": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "Last week → 一般过去时",
+     "come → came（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Last week, my friend David",
+      "c": "subj",
+      "label": "时间状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "round with a new book.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 完成句子 第 47 题；完成句子改编（脱中文提示；答案键 came round 的 round 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p12",
+    "pre": "The teacher ",
+    "post": " at me and smiled without a word.",
+    "given": "look",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "smiled 定了过去——look 加 -ed，look at 是固定搭配。",
+    "icptWhy": "空格与 smiled 并列作谓语，两件事同时发生在过去，at 已站在空格后面。想想：look 该站什么形？",
+    "answer": "looked",
+    "wrong": {
+     "look": {
+      "type": "形式错",
+      "rule": "与 smiled 并列，要用过去式 looked"
+     },
+     "looks": {
+      "type": "形式错",
+      "rule": "说的是过去的一次注视，不用三单"
+     },
+     "looking": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "与 smiled 并列 → 一般过去时",
+     "look → looked"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The teacher",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "at me and smiled without a word.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2020年天津市中考英语真题（空白卷）.doc · 完成句子 第 47 题；完成句子改编（脱中文提示；答案键 looked at 的 at 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p13",
+    "pre": "Peter ",
+    "post": " friends with many people on his journey last year.",
+    "given": "make",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "last year 定了过去——make 的过去式是 made，make friends 是固定短语。",
+    "icptWhy": "空格是句子的谓语，last year 报了时间，friends 已站在空格后面。想想：make 的过去式怎么站？",
+    "answer": "made",
+    "wrong": {
+     "maked": {
+      "type": "拼写错",
+      "rule": "make 的过去式是不规则 made"
+     },
+     "make": {
+      "type": "形式错",
+      "rule": "last year 定了过去，用过去式 made"
+     },
+     "has made": {
+      "type": "形式错",
+      "rule": "句中没有 have，不用完成时"
+     }
+    },
+    "clues": [
+     "last year → 一般过去时",
+     "make → made（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Peter",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "friends with many people on his journey last year.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2022年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 made friends 的 friends 留在句面，空格只考变形；语义自足已复核）"
+    }
+   },
+   {
+    "id": "b8-p14",
+    "pre": "Helen ",
+    "post": " up a magazine and began to read.",
+    "given": "pick",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "began 定了过去——pick 加 -ed，pick up 是固定短语。",
+    "icptWhy": "空格与 began 并列作谓语，拿起杂志和开始读都发生在过去，up 已站在空格后面。想想：pick 该站什么形？",
+    "answer": "picked",
+    "wrong": {
+     "pick": {
+      "type": "形式错",
+      "rule": "与 began 并列，要用过去式 picked"
+     },
+     "picks": {
+      "type": "形式错",
+      "rule": "说的是过去的一次拿起，不用三单"
+     },
+     "picking": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "与 began 并列 → 一般过去时",
+     "pick → picked"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Helen",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "up a magazine and began to read.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 picked up 的 up 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-p15",
+    "pre": "Harry ",
+    "post": " on his computer and checked his email.",
+    "given": "turn",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "checked 定了过去——turn 加 -ed，turn on 是固定短语。",
+    "icptWhy": "空格与 checked 并列作谓语，开机和查邮件都发生在过去，on 已站在空格后面。想想：turn 该站什么形？",
+    "answer": "turned",
+    "wrong": {
+     "turn": {
+      "type": "形式错",
+      "rule": "与 checked 并列，要用过去式 turned"
+     },
+     "turns": {
+      "type": "形式错",
+      "rule": "说的是过去的一次开机，不用三单"
+     },
+     "turning": {
+      "type": "形式错",
+      "rule": "谓语不能站 -ing 形式"
+     }
+    },
+    "clues": [
+     "与 checked 并列 → 一般过去时",
+     "turn → turned"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Harry",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "on his computer and checked his email.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 803,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 完成句子 第 50 题；完成句子改编（脱中文提示；答案键 turned on 的 on 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-plu1",
+    "pre": "Luckily, Bill and Simon had enough food and water for about twenty ",
+    "post": ".",
+    "given": "day",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "twenty 是大于一的数词——day 变复数 days。",
+    "icptWhy": "空格站在 twenty 后面，数的是可数的\"天\"。想想：数词大于一时名词该怎么站？",
+    "answer": "days",
+    "wrong": {
+     "day": {
+      "type": "形式错",
+      "rule": "twenty 大于一，day 用复数 days"
+     },
+     "dayes": {
+      "type": "拼写错",
+      "rule": "day 以元音 + y 结尾，直接加 s"
+     },
+     "day's": {
+      "type": "形式错",
+      "rule": "这里数的是天数，不是所有格"
+     }
+    },
+    "clues": [
+     "twenty + 可数名词 → 复数",
+     "day → days"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Luckily, Bill and Simon had enough food and water for about twenty",
+      "c": "pred",
+      "label": "主句"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 86 空；语篇抽空改编（脱首字母提示；they 补出 Bill and Simon；Luckily 为 lucky 派生，注明豁免）"
+    }
+   },
+   {
+    "id": "b8-plu2",
+    "pre": "After about 20 ",
+    "post": ", Amelia Earhart and Fred Noonan got close to the island.",
+    "given": "hour",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "20 是大于一的数词——hour 加 s 变 hours。",
+    "icptWhy": "空格站在 20 后面，数的是飞行用过的小时数。想想：数词大于一时名词怎么站？",
+    "answer": "hours",
+    "wrong": {
+     "hour": {
+      "type": "形式错",
+      "rule": "20 大于一，hour 用复数 hours"
+     },
+     "hour's": {
+      "type": "形式错",
+      "rule": "这里数的是小时数，不是所有格"
+     },
+     "houses": {
+      "type": "拼写错",
+      "rule": "hour 直接加 s，别写混成 houses"
+     }
+    },
+    "clues": [
+     "20 + 可数名词 → 复数",
+     "hour → hours"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "After about 20",
+      "c": "adv",
+      "label": "时间状语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ", Amelia Earhart and Fred Noonan got close to the island.",
+      "c": "pred",
+      "label": "主句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；Howland Island → the island 降专名密度）"
+    }
+   },
+   {
+    "id": "b8-plu3",
+    "pre": "Until now, none of these ",
+    "post": " has been proved.",
+    "given": "idea",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "these 点明不止一个——idea 变复数 ideas；none of these ideas has 是原卷搭配。",
+    "icptWhy": "空格站在 these 后面，这些想法至今一个都没被证明。想想：these 后面的名词该站什么形？",
+    "answer": "ideas",
+    "wrong": {
+     "idea": {
+      "type": "形式错",
+      "rule": "these 后面用复数 ideas"
+     },
+     "ideaes": {
+      "type": "拼写错",
+      "rule": "idea 直接加 s"
+     },
+     "idea's": {
+      "type": "形式错",
+      "rule": "这里说的是那些想法，不是所有格"
+     }
+    },
+    "clues": [
+     "these + 名词 → 复数",
+     "idea → ideas"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Until now, none of these",
+      "c": "subj",
+      "label": "主语部分"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词位置"
+     },
+     {
+      "t": "has been proved.",
+      "c": "pred",
+      "label": "谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 90 空；语篇抽空改编（脱首字母提示；Till → Until、后句截去）"
+    }
+   },
+   {
+    "id": "b8-plu4",
+    "pre": "The elephants in the band play many different ",
+    "post": " of music.",
+    "given": "kind",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "many different 点明不止一种——kind 变复数 kinds。",
+    "icptWhy": "空格站在 many different 后面，说的是乐队演奏的好多种音乐。想想：many 后面的名词怎么站？",
+    "answer": "kinds",
+    "wrong": {
+     "kind": {
+      "type": "形式错",
+      "rule": "many different 后面用复数 kinds"
+     },
+     "kindes": {
+      "type": "拼写错",
+      "rule": "kind 直接加 s"
+     },
+     "kind's": {
+      "type": "形式错",
+      "rule": "这里说的是多种音乐，不是所有格"
+     }
+    },
+    "clues": [
+     "many different + 名词 → 复数",
+     "kind → kinds"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The elephants in the band play many different",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "of music.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 81 空；语篇抽空改编（脱首字母提示；主语 They 补出 The elephants in the band、破折号列举截去）"
+    }
+   },
+   {
+    "id": "b8-plu5",
+    "pre": "The elephants in the show play a number of ",
+    "post": ", such as the piano and the violin.",
+    "given": "instrument",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "a number of 点明\"好些件\"——instrument 变复数 instruments。",
+    "icptWhy": "空格站在 a number of 后面，大象乐队演奏的是好几件东西。想想：a number of 后面的名词怎么站？",
+    "answer": "instruments",
+    "wrong": {
+     "instrument": {
+      "type": "形式错",
+      "rule": "a number of 后面用复数 instruments"
+     },
+     "instrumentes": {
+      "type": "拼写错",
+      "rule": "instrument 直接加 s"
+     },
+     "instrument's": {
+      "type": "形式错",
+      "rule": "这里说的是多件乐器，不是所有格"
+     }
+    },
+    "clues": [
+     "a number of + 名词 → 复数",
+     "instrument → instruments"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The elephants in the show play a number of",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": ", such as the piano and the violin.",
+      "c": "obj",
+      "label": "同位举例"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；原句 performance 超纲改写为 the show、木琴改为钢琴与小提琴降超纲词）"
+    }
+   },
+   {
+    "id": "b8-plu6",
+    "pre": "Over the centuries, people have developed different ",
+    "post": " of telling the time.",
+    "given": "way",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "different 点明不止一种——way 变复数 ways。",
+    "icptWhy": "空格站在 different 后面，说的是人们发展出的好些种计时办法。想想：different 后面的名词怎么站？",
+    "answer": "ways",
+    "wrong": {
+     "way": {
+      "type": "形式错",
+      "rule": "different 后面用复数 ways"
+     },
+     "waies": {
+      "type": "拼写错",
+      "rule": "way 以元音 + y 结尾，直接加 s"
+     },
+     "way's": {
+      "type": "形式错",
+      "rule": "这里说的是多种办法，不是所有格"
+     }
+    },
+    "clues": [
+     "different + 名词 → 复数",
+     "way → ways"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Over the centuries, people have developed different",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "of telling the time.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 综合填空 第 56 空；语篇抽空改编（脱首字母提示，原句自足）"
+    }
+   },
+   {
+    "id": "b8-plu7",
+    "pre": "Dinner is a good time to share interesting ",
+    "post": " about your day.",
+    "given": "story",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "一天里的趣事不止一件——story 辅音字母 + y 结尾，变 y 为 i 加 -es。",
+    "icptWhy": "空格站在 interesting 后面被它修饰，说的是饭桌上分享的那些趣事。想想：一天里的趣事不止一件，story 怎么变？",
+    "answer": "stories",
+    "wrong": {
+     "storys": {
+      "type": "拼写错",
+      "rule": "story 辅音字母 + y 结尾，要变 y 为 i 加 -es"
+     },
+     "story": {
+      "type": "形式错",
+      "rule": "趣事不止一件，用复数 stories"
+     },
+     "story's": {
+      "type": "形式错",
+      "rule": "这里说的是那些趣事，不是所有格"
+     }
+    },
+    "clues": [
+     "不止一件趣事 → 复数",
+     "story → stories（变 y 为 i）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Dinner is a good time to share interesting",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "about your day.",
+      "c": "adv",
+      "label": "范围状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2020年天津市中考英语真题（空白卷）.doc · 综合填空 第 61 空；语篇抽空改编（脱首字母提示；悬空主语 It's → Dinner is a good time 补出自足语境）"
+    }
+   },
+   {
+    "id": "b8-plu8",
+    "pre": "At each village, the librarian shows all the ",
+    "post": " to the children inside.",
+    "given": "book",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "all the books——帐篷里带来的是一批书，book 用复数。",
+    "icptWhy": "空格站在 all the 后面，被 shows 摆给孩子们看的是带来的那一批书。想想：一批书不止一本，book 怎么站？",
+    "answer": "books",
+    "wrong": {
+     "book": {
+      "type": "形式错",
+      "rule": "all the 后面用复数 books"
+     },
+     "bookes": {
+      "type": "拼写错",
+      "rule": "book 直接加 s"
+     },
+     "book's": {
+      "type": "形式错",
+      "rule": "这里说的是一批书，不是所有格"
+     }
+    },
+    "clues": [
+     "all the + 名词 → 复数",
+     "book → books"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "At each village, the librarian shows all the",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "to the children inside.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2022年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；补复数信号 all the——原句单复数不定；librarian 为 library 派生，注明豁免）"
+    }
+   },
+   {
+    "id": "b8-plu9",
+    "pre": "There are many good ",
+    "post": " to smile often.",
+    "given": "reason",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "many 点明不止一个——reason 变复数 reasons。",
+    "icptWhy": "空格站在 many good 后面，there are 也把句子架成了\"存在多个\"。想想：many 后面的名词怎么站？",
+    "answer": "reasons",
+    "wrong": {
+     "reason": {
+      "type": "形式错",
+      "rule": "many 后面用复数 reasons"
+     },
+     "reasones": {
+      "type": "拼写错",
+      "rule": "reason 直接加 s"
+     },
+     "reason's": {
+      "type": "形式错",
+      "rule": "这里说的是多条理由，不是所有格"
+     }
+    },
+    "clues": [
+     "many + 可数名词 → 复数",
+     "reason → reasons"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "There are many good",
+      "c": "pred",
+      "label": "there be 句型"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词位置"
+     },
+     {
+      "t": "to smile often.",
+      "c": "adv",
+      "label": "后置定语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 综合填空 第 57 空；语篇抽空改编（脱首字母提示；承接词 other → many 脱语篇依赖）"
+    }
+   },
+   {
+    "id": "b8-plu10",
+    "pre": "Farmers keep cows, sheep and other kinds of farm ",
+    "post": " for milk, meat and skins.",
+    "given": "animal",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "other kinds of 后面接名词复数——animal 加 s。",
+    "icptWhy": "空格站在 other kinds of 后面，与 cows、sheep 并列同属农场动物。想想：不止一种动物，animal 怎么站？",
+    "answer": "animals",
+    "wrong": {
+     "animal": {
+      "type": "形式错",
+      "rule": "other kinds of 后面用复数 animals"
+     },
+     "animales": {
+      "type": "拼写错",
+      "rule": "animal 直接加 s"
+     },
+     "animal's": {
+      "type": "形式错",
+      "rule": "这里说的是多种动物，不是所有格"
+     }
+    },
+    "clues": [
+     "other kinds of + 名词 → 复数",
+     "animal → animals"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Farmers keep cows, sheep and other kinds of farm",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "for milk, meat and skins.",
+      "c": "obj",
+      "label": "目的状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 63 空；语篇抽空改编（脱首字母提示；主语 They also 补出 Farmers、去承接词 also）"
+    }
+   },
+   {
+    "id": "b8-plu11",
+    "pre": "Early people became ",
+    "post": " and lived in only one place.",
+    "given": "farmer",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "不再迁移、定居一地的人们成了农人——farmer 用复数 farmers。",
+    "icptWhy": "空格站在 became 后面说明 Early people 变成的身份，说的是一群人。想想：一群人集体变成的身份，farmer 用单数还是复数？",
+    "answer": "farmers",
+    "wrong": {
+     "farmer": {
+      "type": "形式错",
+      "rule": "说的是一群人，用复数 farmers"
+     },
+     "farmeres": {
+      "type": "拼写错",
+      "rule": "farmer 直接加 s"
+     },
+     "farmer's": {
+      "type": "形式错",
+      "rule": "这里说的是人群身份，不是所有格"
+     }
+    },
+    "clues": [
+     "Early people 一群人 → 复数",
+     "farmer → farmers"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Early people became",
+      "c": "pred",
+      "label": "主语 + 系动词"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "and lived in only one place.",
+      "c": "pred",
+      "label": "并列谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 64 空；语篇抽空改编（脱首字母提示；主语 They 补出 Early people）"
+    }
+   },
+   {
+    "id": "b8-plu12",
+    "pre": "He took out his camera and started to take ",
+    "post": ".",
+    "given": "photo",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "take photos 是习惯搭配——拍照总是一拍好几张，photo 变复数 photos。",
+    "icptWhy": "空格站在 take 后面，说的是拿出相机要拍的那些照片。想想：take photos 这个搭配里 photo 该站什么形？",
+    "answer": "photos",
+    "wrong": {
+     "photo": {
+      "type": "形式错",
+      "rule": "take photos 搭配里用复数 photos"
+     },
+     "photoes": {
+      "type": "拼写错",
+      "rule": "photo 直接加 s"
+     },
+     "photo's": {
+      "type": "形式错",
+      "rule": "这里说的是多张照片，不是所有格"
+     }
+    },
+    "clues": [
+     "take photos 搭配 → 复数",
+     "photo → photos"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He took out his camera and started to take",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 完成句子 第 46 题；完成句子改编（脱中文提示；答案键 take photos 的 take 留在句面，空格只考 photos；语义自足已复核）"
+    }
+   },
+   {
+    "id": "b8-plu13",
+    "pre": "The children also faced many ",
+    "post": " in the new school.",
+    "given": "difficulty",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "派生（名词↔动词↔形容词）",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "many 点明不止一桩——difficulty 由 difficult 派生、辅音字母 + y 结尾，变 y 为 i 加 -es。",
+    "icptWhy": "空格站在 many 后面，说的是孩子们在新学校碰到的那些难处。想想：difficulty 怎么变复数？",
+    "answer": "difficulties",
+    "wrong": {
+     "difficultys": {
+      "type": "拼写错",
+      "rule": "difficulty 辅音字母 + y 结尾，要变 y 为 i 加 -es"
+     },
+     "difficulty": {
+      "type": "形式错",
+      "rule": "many 后面用复数 difficulties"
+     },
+     "difficult": {
+      "type": "形式错",
+      "rule": "difficult 是形容词，这里要名词 difficulty 的复数"
+     }
+    },
+    "clues": [
+     "many + 名词 → 复数",
+     "difficulty → difficulties（变 y 为 i）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The children also faced many",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词位置"
+     },
+     {
+      "t": "in the new school.",
+      "c": "adv",
+      "label": "地点状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 804,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津市中考英语真题（空白卷）.doc · 综合填空 第 64 空；语篇抽空改编（脱首字母提示；主语 They 补出 The children、承接语 Besides this 截去；difficulty 为 difficult 派生，注明豁免）"
+    }
+   },
+   {
+    "id": "b8-pa1",
+    "pre": "David thought his daughter was ",
+    "post": " money and became angry with her.",
+    "given": "waste",
+    "pos": "动词",
+    "point": "过去进行时",
+    "pointOptions": [
+     "过去进行时",
+     "一般过去时",
+     "现在进行时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "was + doing 构成过去进行时——爸爸发现那一刻，女儿正在糟蹋包装纸，waste 用 -ing 形式。",
+    "icptWhy": "空格站在 was 后面，说的是爸爸发现的那一刻女儿正做着的事。想想：was 后面的动词该站成什么样？",
+    "answer": "wasting",
+    "wrong": {
+     "wasted": {
+      "type": "形式错",
+      "rule": "was 后面站 -ing：was wasting 过去进行"
+     },
+     "waste": {
+      "type": "形式错",
+      "rule": "was 后面动词加 -ing"
+     },
+     "wasteing": {
+      "type": "拼写错",
+      "rule": "waste 去 e 加 -ing"
+     }
+    },
+    "clues": [
+     "was + doing → 过去进行时",
+     "waste → wasting（去 e 加 -ing）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       5
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "David thought his daughter was",
+      "c": "pred",
+      "label": "主句 + 从句主语"
+     },
+     {
+      "blank": true,
+      "label": "从句谓语位置"
+     },
+     {
+      "t": "money and became angry with her.",
+      "c": "obj",
+      "label": "宾语 + 主句谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 805,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2012年天津市中考英语真题及答案.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；He / she / her 补出 David / his daughter）"
+    }
+   },
+   {
+    "id": "b8-pa2",
+    "pre": "The TV was on, but Mary wasn't ",
+    "post": " attention to it.",
+    "given": "pay",
+    "pos": "动词",
+    "point": "过去进行时",
+    "pointOptions": [
+     "过去进行时",
+     "一般过去时",
+     "现在进行时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "wasn't + doing 过去进行时的否定——pay 变 -ing，pay attention to 是固定搭配。",
+    "icptWhy": "空格站在 wasn't 后面，说的是电视开着的那一刻玛丽没在做的事，attention 已站在空格后面。想想：wasn't 后面的动词站成什么样？",
+    "answer": "paying",
+    "wrong": {
+     "pay": {
+      "type": "形式错",
+      "rule": "wasn't 后面动词加 -ing"
+     },
+     "payed": {
+      "type": "拼写错",
+      "rule": "pay 变 -ing 直接加 -ing：paying"
+     },
+     "paid": {
+      "type": "形式错",
+      "rule": "这里不是过去式——wasn't 后面站 -ing"
+     }
+    },
+    "clues": [
+     "wasn't + doing → 过去进行时否定",
+     "pay → paying（直接加 -ing）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       5
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The TV was on, but Mary wasn't",
+      "c": "pred",
+      "label": "并列分句"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "attention to it.",
+      "c": "obj",
+      "label": "宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 805,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 完成句子 第 74 题；完成句子改编（脱中文提示；答案键 paying attention 的 attention 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-pa3",
+    "pre": "Near the island, a ship was ",
+    "post": " for the plane.",
+    "given": "wait",
+    "pos": "动词",
+    "point": "过去进行时",
+    "pointOptions": [
+     "过去进行时",
+     "一般过去时",
+     "现在进行时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "was + waiting——飞机快到时，船当时正在海上等着，过去进行时。",
+    "icptWhy": "空格站在 was 后面，说的是那架飞机抵达前船正做着的事，for 已站在空格后面。想想：was 后面的动词站成什么样？",
+    "answer": "waiting",
+    "wrong": {
+     "wait": {
+      "type": "形式错",
+      "rule": "was 后面动词加 -ing"
+     },
+     "waited": {
+      "type": "形式错",
+      "rule": "was + waited 不成立——这里不是被动，进行体站 -ing"
+     },
+     "waits": {
+      "type": "形式错",
+      "rule": "主语虽是单数，was 后面站 -ing"
+     }
+    },
+    "clues": [
+     "was + doing → 过去进行时",
+     "wait → waiting"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       5
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Near the island, a ship was",
+      "c": "subj",
+      "label": "地点状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "for the plane.",
+      "c": "obj",
+      "label": "宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 805,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2014年天津市中考英语真题及答案.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；Howland → the island；盘点注记原标现在进行时，句面 was 实为过去进行，按语法改挂过去进行时）"
+    }
+   },
+   {
+    "id": "b8-fua1",
+    "pre": "Bill and Simon ",
+    "post": " jumped into the small boat before it went under.",
+    "given": "quick",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "派生（名词↔动词↔形容词）",
+     "修饰实义动词",
+     "系动词后接形容词"
+    ],
+    "pointHint": "修饰\"跳\"这个动作——quick 变副词 quickly。",
+    "icptWhy": "空格站在 jumped 前面，说明两人跳进小船这一动作的样子。想想：说明动作做得怎么样，该用 quick 的哪一形？",
+    "answer": "quickly",
+    "wrong": {
+     "quick": {
+      "type": "形式错",
+      "rule": "修饰动作 jumped，用副词 quickly"
+     },
+     "quicker": {
+      "type": "形式错",
+      "rule": "这里没有比较，不用比较级"
+     },
+     "quickest": {
+      "type": "形式错",
+      "rule": "这里没有比较范围，不用最高级"
+     }
+    },
+    "clues": [
+     "修饰实义动词 jumped → 副词",
+     "quick → quickly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Bill and Simon",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "jumped into the small boat before it went under.",
+      "c": "pred",
+      "label": "谓语 + 时间从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 806,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2011年天津市中考英语真题及答案.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；lifeboat 超纲改写为 the small boat、sink 超纲改写为 go under；原文 before the sank 排印缺词一并订正）"
+    }
+   },
+   {
+    "id": "b8-fua2",
+    "pre": "Soldiers and doctors ",
+    "post": " arrived in the area, saving people and rebuilding homes.",
+    "given": "quick",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "派生（名词↔动词↔形容词）",
+     "修饰实义动词",
+     "系动词后接形容词"
+    ],
+    "pointHint": "修饰\"赶到\"这个动作——quick 变副词 quickly。",
+    "icptWhy": "空格站在 arrived 前面，说明军医赶到灾区这一动作的样子。想想：修饰动作该用 quick 的哪一形？",
+    "answer": "quickly",
+    "wrong": {
+     "quick": {
+      "type": "形式错",
+      "rule": "修饰动作 arrived，用副词 quickly"
+     },
+     "quicker": {
+      "type": "形式错",
+      "rule": "这里没有比较，不用比较级"
+     },
+     "quickness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，这里缺修饰动作的副词"
+     }
+    },
+    "clues": [
+     "修饰实义动词 arrived → 副词",
+     "quick → quickly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Soldiers and doctors",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "arrived in the area, saving people and rebuilding homes.",
+      "c": "pred",
+      "label": "谓语 + 伴随状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 806,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2017年天津市中考英语真题（空白卷）.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示，原句自足）"
+    }
+   },
+   {
+    "id": "b8-s1",
+    "pre": "Richard ",
+    "post": " for an elephant center in the north of Thailand.",
+    "given": "work",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "Richard 是三单主语，说他的职业用一般现在时——work 加 s。",
+    "icptWhy": "空格是句子的谓语，主语 Richard 是一个人，句子说的是他平时的工作。想想：单个人的现在时谓语该怎么搭？",
+    "answer": "works",
+    "wrong": {
+     "work": {
+      "type": "形式错",
+      "rule": "主语 Richard 是三单，work 加 s"
+     },
+     "worked": {
+      "type": "形式错",
+      "rule": "说的是平时的职业，不用过去式"
+     },
+     "is working": {
+      "type": "形式错",
+      "rule": "说职业习惯用一般现在时即可"
+     }
+    },
+    "clues": [
+     "三单主语 + 一般现在时 → work + s",
+     "work → works"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Richard",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "for an elephant center in the north of Thailand.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 807,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2015年天津市中考英语真题（空白卷）.doc · 综合填空 第 85 空；语篇抽空改编（脱首字母提示；专有缩写 TECC → an elephant center 降专名密度）"
+    }
+   },
+   {
+    "id": "b8-s2",
+    "pre": "The fun ",
+    "post": " when you walk into the shop.",
+    "given": "start",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "The fun 是三单主语——start 加 s。",
+    "icptWhy": "空格是主句的谓语，主语 The fun 是单数，when 从句说的是每次走进店里都会发生的事。想想：单数主语的现在时谓语怎么搭？",
+    "answer": "starts",
+    "wrong": {
+     "start": {
+      "type": "形式错",
+      "rule": "主语 The fun 是三单，start 加 s"
+     },
+     "started": {
+      "type": "形式错",
+      "rule": "when 从句站一般现在时，主句说常例也用现在时"
+     },
+     "starting": {
+      "type": "形式错",
+      "rule": "谓语不能光站 -ing 形式"
+     }
+    },
+    "clues": [
+     "三单主语 → start + s",
+     "start → starts"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The fun",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "when you walk into the shop.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 807,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2016年天津市中考英语真题（空白卷）.doc · 综合填空 第 83 空；语篇抽空改编（脱首字母提示；悬空主语 The wonder → The fun、restaurant → shop 降超纲密度）"
+    }
+   },
+   {
+    "id": "b8-s3",
+    "pre": "Alan often ",
+    "post": " for help when he is in trouble.",
+    "given": "ask",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "Alan 是三单主语、often 表习惯——ask 加 s，ask for 是固定搭配。",
+    "icptWhy": "空格是句子的谓语，often 说的是艾伦遇麻烦时的一贯做法，for 已站在空格后面。想想：三单主语的习惯动作怎么搭？",
+    "answer": "asks",
+    "wrong": {
+     "ask": {
+      "type": "形式错",
+      "rule": "主语 Alan 是三单，ask 加 s"
+     },
+     "asked": {
+      "type": "形式错",
+      "rule": "often 表习惯，用一般现在时"
+     },
+     "asking": {
+      "type": "形式错",
+      "rule": "谓语不能光站 -ing 形式"
+     }
+    },
+    "clues": [
+     "三单主语 + often → ask + s",
+     "ask → asks"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Alan often",
+      "c": "subj",
+      "label": "主语 + 频度副词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "for help when he is in trouble.",
+      "c": "obj",
+      "label": "宾语 + 时间从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 807,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2021年天津市中考英语真题（空白卷）.doc · 完成句子 第 50 题；完成句子改编（脱中文提示；答案键 asks for 的 for 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-s4",
+    "pre": "Martin often ",
+    "post": " out to relax himself during holidays.",
+    "given": "go",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "Martin 是三单主语、often 表习惯——go 加 es。",
+    "icptWhy": "空格是句子的谓语，often 说的是马丁假期的一贯做法，out 已站在空格后面。想想：go 结尾是 o，三单怎么加？",
+    "answer": "goes",
+    "wrong": {
+     "go": {
+      "type": "形式错",
+      "rule": "主语 Martin 是三单，go 加 es"
+     },
+     "gos": {
+      "type": "拼写错",
+      "rule": "go 以 o 结尾，三单加 -es：goes"
+     },
+     "going": {
+      "type": "形式错",
+      "rule": "谓语不能光站 -ing 形式"
+     }
+    },
+    "clues": [
+     "三单主语 + often → go + es",
+     "go → goes"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Martin often",
+      "c": "subj",
+      "label": "主语 + 频度副词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "out to relax himself during holidays.",
+      "c": "adv",
+      "label": "状语 + 目的"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 807,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2025年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 goes out 的 out 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-s5",
+    "pre": "Every evening my grandma ",
+    "post": " through magazines at home.",
+    "given": "look",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "my grandma 是三单主语、every evening 表习惯——look 加 s。",
+    "icptWhy": "空格是句子的谓语，every evening 说的是奶奶每天傍晚的老习惯，through 已站在空格后面。想想：三单主语的习惯动作怎么搭？",
+    "answer": "looks",
+    "wrong": {
+     "look": {
+      "type": "形式错",
+      "rule": "主语 grandma 是三单，look 加 s"
+     },
+     "looked": {
+      "type": "形式错",
+      "rule": "every evening 表习惯，用一般现在时"
+     },
+     "looking": {
+      "type": "形式错",
+      "rule": "谓语不能光站 -ing 形式"
+     }
+    },
+    "clues": [
+     "三单主语 + every evening → look + s",
+     "look → looks"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Every evening my grandma",
+      "c": "subj",
+      "label": "时间状语 + 主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "through magazines at home.",
+      "c": "adv",
+      "label": "介词短语 + 地点"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 807,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2008年天津市中考英语真题及答案.doc · 完成句子 第 66 题；完成句子改编（脱中文提示；答案键印作 look through 漏三单 s，以语法为准空格考 looks，through 留在句面）"
+    }
+   },
+   {
+    "id": "b8-n1",
+    "pre": "The government and car makers are ",
+    "post": " together to develop safe, cheap and useful electric cars.",
+    "given": "work",
+    "pos": "动词",
+    "point": "现在进行时",
+    "pointOptions": [
+     "现在进行时",
+     "一般现在时",
+     "一般过去时",
+     "过去进行时"
+    ],
+    "pointHint": "are + doing 构成现在进行时——work 用 -ing 形式。",
+    "icptWhy": "空格站在 are 后面，说的是政府和车厂眼下正一起做的事。想想：are 后面的动词站成什么样？",
+    "answer": "working",
+    "wrong": {
+     "work": {
+      "type": "形式错",
+      "rule": "are 后面动词加 -ing"
+     },
+     "works": {
+      "type": "形式错",
+      "rule": "are 后面不用三单，站 -ing"
+     },
+     "worked": {
+      "type": "形式错",
+      "rule": "说的是眼下的合作，不是过去"
+     }
+    },
+    "clues": [
+     "are + doing → 现在进行时",
+     "work → working"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The government and car makers are",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "together to develop safe, cheap and useful electric cars.",
+      "c": "adv",
+      "label": "状语 + 目的"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 808,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2021年天津市中考英语真题（空白卷）.doc · 综合填空 第 65 空；语篇抽空改编（脱首字母提示，原句自足）"
+    }
+   },
+   {
+    "id": "b8-n2",
+    "pre": "We are ",
+    "post": " down the days to the end of this tour.",
+    "given": "count",
+    "pos": "动词",
+    "point": "现在进行时",
+    "pointOptions": [
+     "现在进行时",
+     "一般现在时",
+     "一般过去时",
+     "过去进行时"
+    ],
+    "pointHint": "are + doing 现在进行时——count 变 -ing，count down 是固定短语。",
+    "icptWhy": "空格站在 are 后面，说的是我们此刻正在做的事，down 已站在空格后面。想想：are 后面的动词站成什么样？",
+    "answer": "counting",
+    "wrong": {
+     "count": {
+      "type": "形式错",
+      "rule": "are 后面动词加 -ing"
+     },
+     "counts": {
+      "type": "形式错",
+      "rule": "are 后面不用三单"
+     },
+     "counted": {
+      "type": "形式错",
+      "rule": "are + counted 不成立，进行体站 -ing"
+     }
+    },
+    "clues": [
+     "are + doing → 现在进行时",
+     "count → counting"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "We are",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "down the days to the end of this tour.",
+      "c": "obj",
+      "label": "宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 808,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2018年天津市中考英语真题（空白卷）.doc · 完成句子 第 48 题；完成句子改编（脱中文提示；答案键 counting down 的 down 留在句面，空格只考变形）"
+    }
+   },
+   {
+    "id": "b8-cmp1",
+    "pre": "It is ",
+    "post": " to smile than to show unhappiness.",
+    "given": "easy",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "形容词变副词",
+     "系动词后接形容词"
+    ],
+    "pointHint": "than 把微笑和不开心放两边比——easy 变比较级 easier。",
+    "icptWhy": "空格站在 is 后面说明微笑这件事，than 又把两个动作放了左右两边。想想：两边相比时 easy 该站哪一形？",
+    "answer": "easier",
+    "wrong": {
+     "easy": {
+      "type": "形式错",
+      "rule": "than 两边相比，用比较级 easier"
+     },
+     "easiest": {
+      "type": "形式错",
+      "rule": "两者相比用比较级，不用最高级"
+     },
+     "more easy": {
+      "type": "拼写错",
+      "rule": "easy 是单音节词，比较级变 y 为 i 加 -er"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "easy → easier（变 y 为 i）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It is",
+      "c": "pred",
+      "label": "形式主语句型"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "to smile than to show unhappiness.",
+      "c": "obj",
+      "label": "比较的两端"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 809,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2023年天津市中考英语真题（空白卷）.doc · 综合填空 第 58 空；语篇抽空改编（脱首字母提示；去语篇承接词 First，原句自足）"
+    }
+   },
+   {
+    "id": "b8-cmp2",
+    "pre": "The towns became ",
+    "post": " than before.",
+    "given": "large",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "形容词变副词",
+     "系动词后接形容词"
+    ],
+    "pointHint": "than before 把现在和过去比——large 去 e 加 r 变比较级 larger。",
+    "icptWhy": "空格站在 became 后面说明城镇的变化，than before 又把今昔放在两边。想想：今昔相比时 large 该站哪一形？",
+    "answer": "larger",
+    "wrong": {
+     "large": {
+      "type": "形式错",
+      "rule": "than before 今昔相比，用比较级 larger"
+     },
+     "largest": {
+      "type": "形式错",
+      "rule": "两者相比用比较级，不用最高级"
+     },
+     "more large": {
+      "type": "拼写错",
+      "rule": "large 是单音节词，比较级去 e 加 -r"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "large → larger"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The towns became",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "than before.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 809,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2024年天津市中考英语真题（空白卷）.doc · 综合填空 第 65 空；语篇抽空改编（脱首字母提示；主语 Their groups → The towns 补出自足指代、as 从句截去）"
+    }
+   },
+   {
+    "id": "b8-i1",
+    "pre": "Some lazy people don't care about ",
+    "post": " things right or getting things done on time.",
+    "given": "do",
+    "pos": "动词",
+    "point": "介词后 doing",
+    "pointOptions": [
+     "介词后 doing",
+     "不定式作宾语",
+     "动名词作宾语",
+     "情态动词后接原形"
+    ],
+    "pointHint": "about 是介词，后面接 doing——与并列的 getting 同构，do 变 -ing。",
+    "icptWhy": "空格站在介词 about 后面，说的是懒人不在乎做好的那些事，后面还并列着一个 getting。想想：介词后面的动词该站成什么样？",
+    "answer": "doing",
+    "wrong": {
+     "do": {
+      "type": "形式错",
+      "rule": "介词 about 后面接 doing"
+     },
+     "did": {
+      "type": "形式错",
+      "rule": "介词后面不接过去式，站 -ing"
+     },
+     "to do": {
+      "type": "形式错",
+      "rule": "about 是介词不是不定式标志，后面站 -ing"
+     }
+    },
+    "clues": [
+     "介词 about + doing（与 getting 并列同构）",
+     "do → doing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Some lazy people don't care about",
+      "c": "pred",
+      "label": "主语 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": "things right or getting things done on time.",
+      "c": "obj",
+      "label": "宾语 + 并列成分"
+     }
+    ],
+    "hard": true,
+    "difficulty": "中考",
+    "variantGroup": 810,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2010年天津市中考英语真题及答案.doc · 综合填空 第 88 空；语篇抽空改编（脱首字母提示；主语 They 补出 Some lazy people，原句自足）"
+    },
+    "diagram": {
+     "subj": "some lazy people",
+     "blank": "doing",
+     "blankLabel": "介词宾语位置（about + doing）",
+     "why": "空格站在介词 about 后面作它的宾语——动词站 -ing 形式，与并列的 getting 同构互证：do → doing。"
+    }
    }
   ],
   "cheat": [
