@@ -13,8 +13,9 @@ import {
 } from '../scripts/qdb-validate'
 
 /**
- * question-db 03 票：CLI 校验脚本的脚本级断言（每叶 ≥ 4 / source 齐全 / 超纲警告）与
- * 200 题库契约的接线。被测接缝 = scripts/qdb-validate.ts 的导出纯函数——
+ * question-db 03 票：CLI 校验脚本的脚本级断言（每叶下限 / source 齐全 / 超纲警告）与
+ * 题库契约的接线（07 票二期扩容：契约目标 600 题、每叶 ≥ 12——本文件只测接线与机制，
+ * 下限数值传参注入，用例仍用小数值驱动）。被测接缝 = scripts/qdb-validate.ts 的导出纯函数——
  * CLI 薄文件（argv / 打印 / 退出码）不在此测。
  */
 
@@ -146,11 +147,11 @@ describe('超纲检查（qdb/out-of-vocab，警告级）', () => {
   })
 })
 
-describe('200 题库契约接线（qdbBankContract → bankContentIssues）', () => {
-  it('契约目标 200 题：非 200 记 bank/size、文案带 200', () => {
+describe('600 题库契约接线（qdbBankContract → bankContentIssues，07 票二期扩容）', () => {
+  it('契约目标 600 题：非 600 记 bank/size、文案带 600', () => {
     const issues = bankContentIssues(miniBank([]), qdbBankContract(miniBank([])))
     const size = issues.find((i) => i.code === 'bank/size')!
-    expect(size.message).toContain('200')
+    expect(size.message).toContain('600')
   })
 
   it('requiredLeaves 从题库自己的 scope 导出：缺叶即 bank/coverage', () => {
@@ -167,17 +168,17 @@ describe('checkQdbBank 组装（引擎断言与脚本断言进阻断、超纲进
     const { blockers, warnings } = checkQdbBank(bank, { vocab: buildVocabSet({ words: [] }), minPerLeaf: 4 })
     const codes = blockers.map((i) => i.code)
     expect(codes).toContain('scope/leaf-count') // 引擎结构断言（scope 应为 10 组 29 叶）
-    expect(codes).toContain('bank/size') // 200 题库契约（bankContentIssues 按脚本契约跑，进阻断）
+    expect(codes).toContain('bank/size') // 600 题库契约（bankContentIssues 按脚本契约跑，进阻断）
     expect(codes).toContain('qdb/source-missing')
     expect(codes).toContain('qdb/leaf-min')
     expect(warnings.map((i) => i.code)).toContain('qdb/out-of-vocab')
   })
 
   it('内置库契约（BANK_CONTENT_CONTRACT）不参与：50 题/23 叶的承诺是 bankio 导入路径的事', () => {
-    const bank = miniBank([]) // 既非 50 也非 200：只要 bankContentIssues 没被内置契约跑就只有 200 的 size
+    const bank = miniBank([]) // 既非 50 也非 600：只要 bankContentIssues 没被内置契约跑就只有 600 的 size
     const { blockers } = checkQdbBank(bank, { vocab: new Set(), minPerLeaf: 4 })
     expect(blockers.filter((i) => i.code === 'bank/size')).toHaveLength(1)
-    expect(blockers.find((i) => i.code === 'bank/size')!.message).toContain('200')
+    expect(blockers.find((i) => i.code === 'bank/size')!.message).toContain('600')
   })
 })
 

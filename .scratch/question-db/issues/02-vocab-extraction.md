@@ -44,3 +44,5 @@ Type: task
 ## Comments
 
 - 2026-12-16（05 票）：批量出题实测暴露 vision 转录漏行，已对照 raw/ 本地两份 1600 词表逐词核实后给 vocab-1600.json/.txt 补录：`wet`、`yourself/yourselves`（04 票遗留）、`lucky`、`mistake`（含 vars mistook/mistaken、pl mistakes）、`while`、`button`，共 6 轮 9 个词条；meta.extracted 已注明补录记录。其余 out-of-vocab 警告经核对全部落入屈折派生/缩写/所有格/人名地名/复合词豁免类，无新增转录缺漏。
+
+- 2026-12-16（06 票）：终检再补录 1 词条 `wait`（vi. 等，等候）——04 票批 1 题面 `gets` 警告外，批 4 `waiters` 暴露；三份 raw/ 本地 1600 词表均收，确认系 vision 转录漏行，已补入 vocab-1600.json/.txt（字母序 walk–want 之间）。同轮核对 `harvest`：三份本地词表均不收，判定确属词表外词，不出现在题面（b3-irp1 题干已改写，见 issues/06）。

@@ -1,28 +1,30 @@
 /**
  * question-db 题库校验（03 票）：对 .scratch/question-db/ 下的独立 JSON 题库跑两级校验。
  * 程序本身零改动、不参数化（Q8）：守门员复用引擎的 parseBankImport / validateBank /
- * bankContentIssues；200 题库的库级承诺（题数 / 全叶覆盖 / 3:7）以**本文件的契约**传给
- * 同一纯函数断言，另加本库特有断言（每叶 ≥ 4、source 齐全、超纲警告）。
- * 批级模式（04 票 options.batch）：生产批次（如首批 50 题）未满 200 题——题数契约换
- * batchBankContract（恒过 + 批内配比）、每叶 ≥ 4 从阻断降为提示，其余照跑。
+ * bankContentIssues；题库的库级承诺（题数 / 全叶覆盖 / 3:7）以**本文件的契约**传给
+ * 同一纯函数断言，另加本库特有断言（每叶下限、source 齐全、超纲警告）。
+ * 二期（07 票）契约扩至 600 题（plan §10.3）：一期 200 题已达成留档（plan §8），
+ * 本契约直接改常量——600 就是这版的目标库；每叶 ≥ 4 抬到 ≥ 12。
+ * 批级模式（04 票 options.batch）：生产批次（如单批 50 题）未满 600 题——题数契约换
+ * batchBankContract（恒过 + 批内配比）、每叶下限从阻断降为提示，其余照跑。
  * 本文件只含纯逻辑（可被 tests/ 直接 import）；argv / 打印 / 退出码在 qdb-validate-cli.ts。
  */
 import type { Bank } from '../src/data/types'
 import { bankContentIssues, validateBank, type BankContentContract, type BankIssue } from '../src/engine/validate'
 
-/** 200 题库的内容契约（plan §6/§7）：200 题、基础:中考 ≈ 3:7（±0.06 = ±12 题）。
+/** 600 题库的内容契约（二期 plan §10.3）：600 题、基础:中考 ≈ 3:7（±0.06 = ±36 题）。
  * requiredLeaves 由题库自己的 scope 导出（validateBank 已把 scope 形状锁死在 10 组 29 叶），
  * 叶名不在此复制——内置库契约的 LEGACY_LEAVES 写法只服务 50 题那份承诺。 */
 export function qdbBankContract(bank: Bank): BankContentContract {
   return {
-    size: 200,
+    size: 600,
     requiredLeaves: bank.scope.flatMap((g) => g.leaves),
     ratioTarget: 0.3,
     ratioTolerance: 0.06,
   }
 }
 
-/** 批级契约（04 票 --batch）：单批不承诺 200 题数与全叶覆盖（那是最终 200 题契约的事），
+/** 批级契约（04 票 --batch）：单批不承诺 600 题数与全叶覆盖（那是最终 600 题契约的事），
  * 只承诺自身规模（恒过，用于打印）与批内配比。 */
 export function batchBankContract(bank: Bank): BankContentContract {
   return {
@@ -33,7 +35,8 @@ export function batchBankContract(bank: Bank): BankContentContract {
   }
 }
 
-/** 每叶（主考点）≥ minPerLeaf 题（plan §7：约 30 叶全覆盖、每叶 ≥ 4） */
+/** 每叶（主考点）≥ minPerLeaf 题（一期 plan §7 每叶 ≥ 4 已达成；二期 plan §10.3 抬到 ≥ 12：
+ * 600/29 ≈ 20.7，下限按比例抬高） */
 export function leafMinIssues(bank: Bank, minPerLeaf: number): BankIssue[] {
   const counts = new Map<string, number>()
   for (const q of bank.questions) counts.set(q.point, (counts.get(q.point) ?? 0) + 1)
@@ -145,8 +148,8 @@ export function checkQdbBank(
     if (issue.code.startsWith('bank/')) warnings.push(issue)
     else blockers.push(issue)
   }
-  // 200 题库的库级承诺走脚本自己的契约（与 bankio.checkImportable 的内置契约同函数、不同参数）；
-  // 批级（--batch）换批契约——单批只有部分题，全叶覆盖与 200 题数不适用于单批（04 票）
+  // 题库的库级承诺走脚本自己的契约（与 bankio.checkImportable 的内置契约同函数、不同参数）；
+  // 批级（--batch）换批契约——单批只有部分题，全叶覆盖与 600 题数不适用于单批（04 票）
   blockers.push(...bankContentIssues(bank, options.batch ? batchBankContract(bank) : qdbBankContract(bank)))
   // 每叶 ≥ minPerLeaf：终库是阻断；单批只覆盖部分叶 → 降为提示（覆盖进度逐条过目）
   const leafMin = leafMinIssues(bank, options.minPerLeaf)

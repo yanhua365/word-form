@@ -1,0 +1,3696 @@
+{
+ "//": "question-db 批次 6（08 票批 5–7 改编）——「用所给单词的适当形式填空」量产题库批次 6，50 题。scope/cheat 与内置题库同源复制；带 // 前缀的键是注释，校验器忽略。",
+ "schemaVersion": 1,
+ "data": {
+  "questions": [
+   {
+    "id": "b6-lv1",
+    "pre": "Tom is not good at math. He always feels ",
+    "post": " before he takes a math test.",
+    "given": "nervous",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "比较级"
+    ],
+    "pointHint": "feel 是系动词，后面的表语要用形容词：nervous 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 <b>feels</b> 后面的表语位置、说明汤姆考试前的状态，后文点明是数学考试。想想：be / feel 这类系动词后面该站什么词性的词？",
+    "answer": "nervous",
+    "wrong": {
+     "nervously": {
+      "type": "形式错",
+      "rule": "feel 是系动词，表语要用形容词，不用副词"
+     },
+     "nervousness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，这里缺的是形容词"
+     },
+     "more nervous": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "feel + 形容词",
+     "nervous 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Tom",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is not good at math. He always feels",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "before he takes a math test.",
+      "c": "adv",
+      "label": "时间状语从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 604,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·浙江省湖州市，20）；单选改编（her takes→he takes 笔误订正）"
+    }
+   },
+   {
+    "id": "b6-lv2",
+    "pre": "—The coffee is good. —That's right. It will taste ",
+    "post": " with some milk.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "subPoints": [
+     "比较级"
+    ],
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "taste 是系动词，表语用形容词；加了牛奶比现在更好——good 的比较级是 better（不规则，不加 more）。",
+    "icptWhy": "空格站在 <b>taste</b> 后面的表语位置，前半句已承认咖啡现在不错。想想：加了牛奶以后跟现在比，形容词该变什么形？good 的比较级怎么拼？",
+    "answer": "better",
+    "wrong": {
+     "good": {
+      "type": "形式错",
+      "rule": "加了牛奶比现在更好，两者比要用比较级 better"
+     },
+     "more good": {
+      "type": "拼写错",
+      "rule": "good 的比较级是 better，不能加 more"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "这里是加了牛奶与不加比，两者比较不用最高级"
+     }
+    },
+    "clues": [
+     "taste 系动词 → 表语用形容词",
+     "两者比 → good 变 better（不规则比较级）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—The coffee is good. —That's right. It will taste",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "with some milk.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "It",
+     "blank": "better",
+     "blankLabel": "表语位置（系动词 taste + 比较级）",
+     "why": "taste 是系动词，空格在表语位置；加了牛奶比现在更好，good 要用不规则比较级 better，不加 more。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 612,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省扬州市，8）；单选改编（去语气词 Yummy）"
+    }
+   },
+   {
+    "id": "b6-lv3",
+    "pre": "—I'm ",
+    "post": ", mum. Can I have something to drink?—OK. Here's some water.",
+    "given": "thirsty",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "比较级"
+    ],
+    "pointHint": "am 后面的表语用形容词：thirsty 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 <b>I'm</b> 后面的表语位置，后文\"要喝的\"点明了状态。想想：be 后面该站形容词还是别的词性？",
+    "answer": "thirsty",
+    "wrong": {
+     "thirst": {
+      "type": "形式错",
+      "rule": "渴的用形容词 thirsty，thirst 是名词"
+     },
+     "thirstily": {
+      "type": "形式错",
+      "rule": "be 后面的表语要用形容词，不用副词"
+     },
+     "hungry": {
+      "type": "形式错",
+      "rule": "后文说的是要喝的东西，是渴不是饿"
+     }
+    },
+    "clues": [
+     "be + 形容词",
+     "thirsty 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—I'm",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ", mum. Can I have something to drink?—OK. Here's some water.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 604,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·山东省莱芜市，19）；单选改编（cola 超纲改写为 water）"
+    }
+   },
+   {
+    "id": "b6-lv4",
+    "pre": "This flower smells ",
+    "post": ". I'll put it in my bedroom.",
+    "given": "sweet",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "比较级"
+    ],
+    "pointHint": "smell 是感官系动词，后面的表语用形容词：sweet 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 <b>smells</b> 后面的表语位置、说明花的气味。想想：smell 后面接形容词还是副词？",
+    "answer": "sweet",
+    "wrong": {
+     "sweetly": {
+      "type": "形式错",
+      "rule": "smell 在这里是系动词，表语要用形容词"
+     },
+     "sweets": {
+      "type": "形式错",
+      "rule": "sweets 是名词（糖果），这里缺形容词"
+     },
+     "sweeter": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "smell + 形容词",
+     "sweet 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This flower",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "smells",
+      "c": "pred",
+      "label": "系动词"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ". I'll put it in my bedroom.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 604,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·4 感官系动词例句（This flower smells sweet.）；改编（补 I'll put it in my bedroom 延展语境）"
+    }
+   },
+   {
+    "id": "b6-lv5",
+    "pre": "—Mum, I'm really ",
+    "post": " about the result of the exam.—Cheer up. I believe you can be successful.",
+    "given": "happy",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "subPoints": [
+     "un- / in- / dis-"
+    ],
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "am 后面的表语用形容词；对考试结果没底、心情好不起来——happy 前加否定前缀 un-。",
+    "icptWhy": "空格站在 <b>I'm</b> 后面的表语位置，后文 Cheer up 的安慰点明了心情。想想：跟 happy 意思相反，前面该添什么前缀？",
+    "answer": "unhappy",
+    "wrong": {
+     "happy": {
+      "type": "形式错",
+      "rule": "与要人安慰的语境相反，要加否定前缀 un-"
+     },
+     "unhappily": {
+      "type": "形式错",
+      "rule": "be 后面的表语要用形容词"
+     },
+     "inhappy": {
+      "type": "拼写错",
+      "rule": "happy 的否定前缀是 un-：unhappy"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀 un-",
+     "happy → unhappy"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     },
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Mum, I'm really",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " about the result of the exam.—Cheer up. I believe you can be successful.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "I",
+     "blank": "unhappy",
+     "blankLabel": "表语位置（be + 否定前缀形容词）",
+     "why": "空格在 be 后的表语位置；对考试结果没底、心情好不起来，happy 前加否定前缀 un-：unhappy。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 613,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省连云港市，10）；单选改编"
+    }
+   },
+   {
+    "id": "b6-adv1",
+    "pre": "—Do you think yesterday's math problem was difficult?—Yes. I could ",
+    "post": " work it out.",
+    "given": "hard",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰 work it out 这个动作，要用副词；hard 加 -ly 变 hardly——但它意为\"几乎不\"，词义大变。",
+    "icptWhy": "空格跟在 <b>could</b> 后、说明\"做出来\"这件事做得怎么样——修饰的是动作。想想：上句说题目难，这句话想表达\"做得出\"还是\"几乎做不出\"？",
+    "answer": "hardly",
+    "wrong": {
+     "hard": {
+      "type": "形式错",
+      "rule": "修饰 work 这个动作用副词；hardly 意为\"几乎不\"，hard 作副词意为\"努力地\"，不合语境"
+     },
+     "harder": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "easily": {
+      "type": "形式错",
+      "rule": "easily 意为\"容易地\"，与上句 difficult 矛盾"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "hard → hardly（几乎不）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Do you think yesterday's math problem was difficult?—Yes. I could",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " work it out.",
+      "c": "obj"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "I",
+     "blank": "hardly",
+     "blankLabel": "状语位置（hard→hardly 词义反转）",
+     "why": "空格修饰 work it out 这个动作；上句说题目难，本句说\"几乎做不出来\"——hard 加 -ly 是 hardly（几乎不），词义大变，不是\"努力地\"。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 605,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·湖北省荆州市，17）；单选改编"
+    }
+   },
+   {
+    "id": "b6-adv2",
+    "pre": "Look, your clothes are wet through. It must be raining ",
+    "post": ".",
+    "given": "heavy",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰 raining 这个动作，形容词 heavy 要变成副词：辅音字母 + y 结尾，变 y 为 i 加 -ly。",
+    "icptWhy": "空格跟在 <b>raining</b> 后面，说的是雨下得怎么样。想想：修饰实义动词该用什么词性的词？heavy 又怎么变？",
+    "answer": "heavily",
+    "wrong": {
+     "heavy": {
+      "type": "形式错",
+      "rule": "修饰 raining 这个动作用副词 heavily"
+     },
+     "heavly": {
+      "type": "拼写错",
+      "rule": "辅音字母 + y 结尾要先变 y 为 i 再加 -ly：heavily"
+     },
+     "heavier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "heavy → heavily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Look, your clothes are wet through. It must be raining",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ".",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 605,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·湖北省黄石市，36）；单选改编（原选项 heavity 为 heavily 笔误订正）"
+    }
+   },
+   {
+    "id": "b6-adv3",
+    "pre": "The little monkey climbed up the tree ",
+    "post": ". We all watched it from the window.",
+    "given": "quick",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰 climbed 这个动作，形容词 quick 要变成副词 quickly。",
+    "icptWhy": "空格跟在 <b>climbed up the tree</b> 后面，说的是爬得怎么样。想想：修饰爬这个动作，该用什么词性的词？",
+    "answer": "quickly",
+    "wrong": {
+     "quick": {
+      "type": "形式错",
+      "rule": "修饰 climbed 这个动作用副词 quickly"
+     },
+     "quicker": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "quickness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "quick → quickly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The little monkey",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "climbed up the tree",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ". We all watched it from the window.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 605,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·up; down 例句（The little monkey climbed up the tree quickly.）；改编（补 We all watched it from the window 延展语境）"
+    }
+   },
+   {
+    "id": "b6-adv4",
+    "pre": "Grandma is sleeping, so Mary walks into the room ",
+    "post": ".",
+    "given": "quiet",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰 walks 这个动作，形容词 quiet 要变成副词 quietly。",
+    "icptWhy": "空格跟在 <b>walks</b> 后面，说的是走路的样子——奶奶在睡觉，所以动作要轻。想想：修饰动作用什么词性的词？",
+    "answer": "quietly",
+    "wrong": {
+     "quiet": {
+      "type": "形式错",
+      "rule": "修饰 walks 这个动作用副词 quietly"
+     },
+     "quite": {
+      "type": "拼写错",
+      "rule": "quite 意为\"相当\"，\"安静地\"是 quietly"
+     },
+     "quieter": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "quiet → quietly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Grandma is sleeping, so Mary",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "walks into the room",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 605,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-neg1",
+    "pre": "—Why are you ",
+    "post": ", Ben?—I was late for class again. I'm afraid Miss Li will be angry with me.",
+    "given": "happy",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "迟到又怕挨批评，心情好不起来：happy 前加否定前缀 un-。",
+    "icptWhy": "空格站在 <b>are</b> 后面的表语位置，后文\"又迟到了、怕老师生气\"交代了原因。想想：高兴不起来，happy 前面该添什么？",
+    "answer": "unhappy",
+    "wrong": {
+     "happy": {
+      "type": "形式错",
+      "rule": "与迟到怕挨批评的语境相反，要加否定前缀"
+     },
+     "unhappily": {
+      "type": "形式错",
+      "rule": "be 后面的表语要用形容词"
+     },
+     "dishappy": {
+      "type": "拼写错",
+      "rule": "happy 的否定前缀是 un-：unhappy"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀 un-",
+     "happy → unhappy"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Why are you",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ", Ben?—I was late for class again. I'm afraid Miss Li will be angry with me.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 607,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·湖北省襄樊市，31）；单选改编（原题 unhappy 在问句句面，移作空格并还原为 happy）"
+    }
+   },
+   {
+    "id": "b6-neg2",
+    "pre": "Marsha thought her friends would do something ",
+    "post": " to celebrate her birthday, but they just gave her a birthday card.",
+    "given": "usual",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "只收到一张卡片，跟\"想来做点不一样的\"相反——usual 前加否定前缀 un-。",
+    "icptWhy": "空格跟在 <b>something</b> 后面作后置定语，but 后的\"只收到一张卡片\"点明了转折。想想：跟平常不一样，usual 前面该添什么？",
+    "answer": "unusual",
+    "wrong": {
+     "usual": {
+      "type": "形式错",
+      "rule": "与\"只收到一张卡片\"的失望语境相反，要加否定前缀"
+     },
+     "unusually": {
+      "type": "形式错",
+      "rule": "something 后的定语要用形容词"
+     },
+     "inusual": {
+      "type": "拼写错",
+      "rule": "usual 的否定前缀是 un-：unusual"
+     }
+    },
+    "clues": [
+     "something + 形容词后置",
+     "语境反义 → usual 变 unusual"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Marsha thought her friends would do something",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "后置定语"
+     },
+     {
+      "t": " to celebrate her birthday, but they just gave her a birthday card.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "her friends",
+     "blank": "unusual",
+     "blankLabel": "something 后置定语（否定前缀）",
+     "why": "something 后的形容词要后置；只收到一张卡片，与\"想来做点特别的\"相反——usual 前加否定前缀 un-：unusual。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 607,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·台湾省，5）；单选改编（原答案 special 无词形变化，改写为 usual→unusual 考否定前缀）"
+    }
+   },
+   {
+    "id": "b6-neg3",
+    "pre": "—I think math is more interesting than English.—I ",
+    "post": " with you. I like English better.",
+    "given": "agree",
+    "pos": "动词",
+    "point": "un- / in- / dis-",
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "后文\"我更喜欢英语\"与对方观点相反——agree 前加否定前缀 dis-。",
+    "icptWhy": "空格是这句话的<b>谓语</b>，后文\"我更喜欢英语\"表明立场与对方相反。想想：不同意，agree 前面该添什么？",
+    "answer": "disagree",
+    "wrong": {
+     "agree": {
+      "type": "形式错",
+      "rule": "后文观点与对方相反，要加否定前缀 dis-"
+     },
+     "disagrees": {
+      "type": "形式错",
+      "rule": "主语是 I，动词不加 -s"
+     },
+     "disagreement": {
+      "type": "形式错",
+      "rule": "这里缺的是谓语动词，不是名词"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀 dis-",
+     "agree → disagree"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—I think math is more interesting than English.—I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " with you. I like English better.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 607,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-neg4",
+    "pre": "It's ",
+    "post": " for him to finish so much work in ten minutes.",
+    "given": "possible",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "十分钟做不完那么多活——possible 前加否定前缀；p 开头的词根用 im-。",
+    "icptWhy": "空格站在 <b>It's</b> 后面的表语位置，to finish 短语交代了\"做不完\"的内容。想想：p 开头的词，否定前缀用哪个？",
+    "answer": "impossible",
+    "wrong": {
+     "possible": {
+      "type": "形式错",
+      "rule": "与\"十分钟做不完\"的语境相反，要加否定前缀"
+     },
+     "unpossible": {
+      "type": "拼写错",
+      "rule": "p / b / m 开头的词根用 im-：impossible"
+     },
+     "possibly": {
+      "type": "形式错",
+      "rule": "It's 后面的表语要用形容词"
+     }
+    },
+    "clues": [
+     "It's + 形容词 + to do",
+     "p 开头词根 → im-：impossible"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It's",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " for him to finish so much work in ten minutes.",
+      "c": "adv",
+      "label": "不定式短语"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "It",
+     "blank": "impossible",
+     "blankLabel": "表语位置（im- 否定前缀）",
+     "why": "It's 后面的表语用形容词；possible 以 p 开头，否定前缀要用 im-：impossible（un- / in- 都不对）。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 607,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-neg5",
+    "pre": "Jim fell off his bike and lost his new pen this morning. What an ",
+    "post": " day!",
+    "given": "lucky",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "摔了车又丢了钢笔——lucky 前加否定前缀 un-。",
+    "icptWhy": "空格站在 <b>What an</b> 后面修饰 day，前文的倒霉事交代了原因。想想：不幸运，lucky 前面该添什么？",
+    "answer": "unlucky",
+    "wrong": {
+     "lucky": {
+      "type": "形式错",
+      "rule": "与摔车丢笔的倒霉语境相反，要加否定前缀"
+     },
+     "unluckily": {
+      "type": "形式错",
+      "rule": "What a / an 后面修饰名词要用形容词"
+     },
+     "luck": {
+      "type": "形式错",
+      "rule": "luck 是名词，\"幸运的\"是形容词 lucky"
+     }
+    },
+    "clues": [
+     "What a / an + 形容词",
+     "语境反义 → lucky 变 unlucky"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Jim fell off his bike and lost his new pen this morning. What an",
+      "c": "pred",
+      "label": "感叹结构"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " day!",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 607,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-cmp1",
+    "pre": "—The cake is too expensive. Would you like to show me a ",
+    "post": " one?—Sure. Here you are.",
+    "given": "cheap",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "太贵了想换便宜点的——这支和那支比，形容词 cheap 用比较级 cheaper。",
+    "icptWhy": "前句说蛋糕太贵，后句想看另一支——空格在名词 one 前面作定语，两支蛋糕在暗暗相比。想想：这比的是两支还是三支以上？cheap 怎么变？",
+    "answer": "cheaper",
+    "wrong": {
+     "cheap": {
+      "type": "形式错",
+      "rule": "太贵想换便宜的，两支相比要用比较级 cheaper"
+     },
+     "cheapest": {
+      "type": "形式错",
+      "rule": "这里是两支蛋糕相比，不是三者以上"
+     },
+     "more cheaper": {
+      "type": "拼写错",
+      "rule": "cheap 是单音节词，比较级加 -er，不加 more"
+     }
+    },
+    "clues": [
+     "语境比较 → 比较级",
+     "cheap → cheaper"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—The cake is too expensive. Would you like to show me a",
+      "c": "pred",
+      "label": "问句"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " one?—Sure. Here you are.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·福建省晋江市，39）；单选改编"
+    }
+   },
+   {
+    "id": "b6-cmp2",
+    "pre": "What a nice picture of a house. It would be ",
+    "post": " with some green trees around it.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "有绿树围着会比现在更好——good 的比较级是 better（不规则，不加 more）。",
+    "icptWhy": "空格站在 <b>would be</b> 后面的表语位置，with 短语给出的新情况和现状在比。想想：和现在比会更好，good 该变什么形？",
+    "answer": "better",
+    "wrong": {
+     "good": {
+      "type": "形式错",
+      "rule": "与现在的情况比要更好，用比较级 better"
+     },
+     "gooder": {
+      "type": "拼写错",
+      "rule": "good 的比较级是 better"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "这里是和现在比，不是三者以上"
+     }
+    },
+    "clues": [
+     "语境比较 → 比较级",
+     "good → better（不规则比较级）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "What a nice picture of a house. It would be",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " with some green trees around it.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·四川省成都市，34）；单选改编"
+    }
+   },
+   {
+    "id": "b6-cmp3",
+    "pre": "—Excuse me, sir. The shoes are a bit small for me.—Don't worry. I'll change them for a ",
+    "post": " size.",
+    "given": "large",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "鞋小了要换大一号的——large 以 e 结尾，比较级直接加 -r：larger。",
+    "icptWhy": "前句说鞋小，后句要换一双——空格在名词 size 前面作定语，这双和那双在比。想想：比的是两双还是三双以上？large 怎么拼比较级？",
+    "answer": "larger",
+    "wrong": {
+     "large": {
+      "type": "形式错",
+      "rule": "鞋小了换大一号的，两双相比要用比较级"
+     },
+     "largest": {
+      "type": "形式错",
+      "rule": "这里是两双鞋相比，不是三者以上"
+     },
+     "more large": {
+      "type": "拼写错",
+      "rule": "large 是单音节词，比较级加 -r：larger，不加 more"
+     }
+    },
+    "clues": [
+     "语境比较 → 比较级",
+     "large → larger（去 e 加 -r）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Excuse me, sir. The shoes are a bit small for me.—Don't worry. I'll change them for a",
+      "c": "pred",
+      "label": "答句"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " size.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·河南省，23）；单选改编"
+    }
+   },
+   {
+    "id": "b6-cmp4",
+    "pre": "Julia is very clever. In fact, nobody in the class has a ",
+    "post": " IQ than her.",
+    "given": "high",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "than her 把班上其他人跟 Julia 放在两边比——high 用比较级 higher。",
+    "icptWhy": "空格在名词 IQ 前面作定语，<b>than her</b> 引出了比较的另一方。想想：than 一出现，形容词该变什么形？high 的比较级怎么拼？",
+    "answer": "higher",
+    "wrong": {
+     "high": {
+      "type": "形式错",
+      "rule": "than 表比较，要用比较级 higher"
+     },
+     "highest": {
+      "type": "形式错",
+      "rule": "than 引出的是两方比较，不用最高级"
+     },
+     "more high": {
+      "type": "拼写错",
+      "rule": "high 是单音节词，比较级加 -er"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "high → higher"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Julia is very clever. In fact, nobody in the class has a",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " IQ than her.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "nobody",
+     "blank": "higher",
+     "blankLabel": "定语（比较级 + than）",
+     "why": "than her 把班上其他人跟 Julia 放两边比，high 要用比较级 higher；nobody 与 than 搭配说明全班没人比得过她。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·江苏省苏州市，15）；单选改编（doubt whether anyone 结构改写为 nobody…than her，whether 超词表）；IQ 为缩写豁免"
+    }
+   },
+   {
+    "id": "b6-cmp5",
+    "pre": "Taking buses in Beijing is much ",
+    "post": " than taking a taxi.",
+    "given": "cheap",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "than 表比较，cheap 用比较级 cheaper；much 放在比较级前面加强语气，不能加在原级前。",
+    "icptWhy": "空格被 <b>much</b> 加强、又被 <b>than</b> 引出比较——坐公交和打车在比。想想：much 能加在原级前吗？cheap 的比较级怎么拼？",
+    "answer": "cheaper",
+    "wrong": {
+     "cheap": {
+      "type": "形式错",
+      "rule": "than 表比较，要用比较级 cheaper"
+     },
+     "more cheaper": {
+      "type": "拼写错",
+      "rule": "cheap 是单音节词，比较级加 -er，不加 more"
+     },
+     "cheapest": {
+      "type": "形式错",
+      "rule": "这里是两种出行方式相比，不用最高级"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "much + 比较级（加强语气）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Taking buses in Beijing is much",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " than taking a taxi.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·吉林省通化市，40）；单选改编（原空含 much，前移句面；Beijing 地名豁免）"
+    }
+   },
+   {
+    "id": "b6-cmp6",
+    "pre": "Sometimes walking is even ",
+    "post": " than driving during the busy traffic time.",
+    "given": "fast",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "than 表比较，fast 用比较级 faster；even 放在比较级前面加强语气。",
+    "icptWhy": "空格被 <b>even</b> 加强、又被 <b>than</b> 引出比较——走路和开车在比。想想：even 后面该跟原级还是比较级？",
+    "answer": "faster",
+    "wrong": {
+     "fast": {
+      "type": "形式错",
+      "rule": "than 表比较，要用比较级 faster"
+     },
+     "fastest": {
+      "type": "形式错",
+      "rule": "走路和开车两方相比，不用最高级"
+     },
+     "more fast": {
+      "type": "拼写错",
+      "rule": "fast 是单音节词，比较级加 -er"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "even + 比较级（加强语气）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Sometimes walking is even",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " than driving during the busy traffic time.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·河北省卷，34）；单选改编"
+    }
+   },
+   {
+    "id": "b6-cmp7",
+    "pre": "—Let's buy some cards for our teachers on Teachers' Day.—Why not make some by hand? It's much ",
+    "post": ".",
+    "given": "interesting",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "亲手做和买来比——interesting 是多音节词，比较级在前面加 more；much 只加强语气。",
+    "icptWhy": "空格被 <b>much</b> 加强——亲手做的卡片和买的卡片在比。想想：多音节形容词的比较级走加 -er 那条路吗？much 能加在原级前吗？",
+    "answer": "more interesting",
+    "wrong": {
+     "interesting": {
+      "type": "形式错",
+      "rule": "much 加强的是比较级；多音节词比较级要加 more"
+     },
+     "interestinger": {
+      "type": "拼写错",
+      "rule": "interesting 是多音节词，比较级前加 more，不加 -er"
+     },
+     "most interesting": {
+      "type": "形式错",
+      "rule": "这里是做与买两方相比，不用最高级"
+     }
+    },
+    "clues": [
+     "much + 比较级",
+     "多音节词 → more interesting"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Let's buy some cards for our teachers on Teachers' Day.—Why not make some by hand? It's much",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "It",
+     "blank": "more interesting",
+     "blankLabel": "表语位置（多音节比较级）",
+     "why": "亲手做和买来比，是两样东西在比；interesting 是多音节词，比较级在前加 more，much 只加强语气。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 601,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·福建省福州市，39）；单选改编"
+    }
+   },
+   {
+    "id": "b6-fua1",
+    "pre": "Sometimes it rains ",
+    "post": " in Xi'an in summer.",
+    "given": "heavy",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 rains，heavy 要变成副词：辅音字母 + y 结尾，变 y 为 i 加 -ly。",
+    "icptWhy": "空格跟在 <b>rains</b> 后面，说的是雨下得怎么样。想想：修饰实义动词的词是什么词性的词？heavy 又怎么变？",
+    "answer": "heavily",
+    "wrong": {
+     "heavy": {
+      "type": "形式错",
+      "rule": "修饰 rains 要用副词 heavily"
+     },
+     "heavly": {
+      "type": "拼写错",
+      "rule": "辅音字母 + y 结尾要先变 y 为 i 再加 -ly：heavily"
+     },
+     "heavier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动词 rains → 副词",
+     "heavy → heavily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Sometimes it",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "rains",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " in Xi'an in summer.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 603,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·陕西省，23）；单选改编（Xi'an 地名豁免）"
+    }
+   },
+   {
+    "id": "b6-fua2",
+    "pre": "The Internet is very useful for us. We can ",
+    "post": " find information on it.",
+    "given": "easy",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 find，形容词 easy 要变成副词 easily：变 y 为 i 加 -ly。",
+    "icptWhy": "空格夹在 <b>can</b> 和 <b>find</b> 之间，说明\"找到信息\"这件事做得怎么样。想想：修饰 find 这个动作，该用什么词性的词？",
+    "answer": "easily",
+    "wrong": {
+     "easy": {
+      "type": "形式错",
+      "rule": "修饰 find 要用副词 easily"
+     },
+     "easly": {
+      "type": "拼写错",
+      "rule": "easy 变 y 为 i 再加 -ly：easily"
+     },
+     "easier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动词 find → 副词",
+     "easy → easily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The Internet is very useful for us. We can",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " find information on it.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 603,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·河北省卷，29）；单选改编"
+    }
+   },
+   {
+    "id": "b6-fua3",
+    "pre": "—Don't worry. My mother will look after your baby ",
+    "post": ".—Thanks a lot.",
+    "given": "careful",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词短语 look after，形容词 careful 要变成副词 carefully。",
+    "icptWhy": "空格跟在 <b>look after your baby</b> 后面，说的是照看得怎么样。想想：修饰照看这个动作，该用什么词性的词？",
+    "answer": "carefully",
+    "wrong": {
+     "careful": {
+      "type": "形式错",
+      "rule": "修饰 look after 要用副词 carefully"
+     },
+     "careless": {
+      "type": "形式错",
+      "rule": "意为\"粗心的\"，词义相反且这里缺副词"
+     },
+     "carelessness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰动词 look after → 副词",
+     "careful → carefully"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Don't worry. My mother will look after your baby",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ".—Thanks a lot.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 603,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·福建省晋江市，37）；单选改编（原空 carefully enough，脱 enough）"
+    }
+   },
+   {
+    "id": "b6-fua4",
+    "pre": "The old woman runs very ",
+    "post": " along the river at 6:00 every morning.",
+    "given": "slow",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 runs，形容词 slow 要变成副词 slowly。",
+    "icptWhy": "空格跟在 <b>runs very</b> 后面，说的是跑得怎么样。想想：修饰实义动词，该站形容词还是副词？",
+    "answer": "slowly",
+    "wrong": {
+     "slow": {
+      "type": "形式错",
+      "rule": "修饰 runs 要用副词 slowly"
+     },
+     "slowlly": {
+      "type": "拼写错",
+      "rule": "slow 直接加 -ly：slowly"
+     },
+     "slower": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动词 runs → 副词",
+     "slow → slowly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The old woman",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "runs very",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "along the river at 6:00 every morning.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 603,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 四、副词·位置的排列顺序例句（The old woman runs very slowly along the river at 6:00 every morning.）；改编（挖空还原）"
+    }
+   },
+   {
+    "id": "b6-fua5",
+    "pre": "The boy lost the football game again, so he left the playground ",
+    "post": " and didn't say a word.",
+    "given": "angry",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 left，形容词 angry 要变成副词：辅音字母 + y 结尾，变 y 为 i 加 -ly。",
+    "icptWhy": "空格跟在 <b>left the playground</b> 后面，说的是离开时的心情样子。想想：修饰 left 这个动作，该用什么词性的词？angry 又怎么变？",
+    "answer": "angrily",
+    "wrong": {
+     "angry": {
+      "type": "形式错",
+      "rule": "修饰 left 要用副词 angrily"
+     },
+     "angryly": {
+      "type": "拼写错",
+      "rule": "辅音字母 + y 结尾要先变 y 为 i 再加 -ly：angrily"
+     },
+     "angrier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动词 left → 副词",
+     "angry → angrily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The boy lost the football game again, so he left the playground",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " and didn't say a word.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 603,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-fua6",
+    "pre": "The children are singing and dancing ",
+    "post": " at the birthday party.",
+    "given": "happy",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰 singing and dancing，形容词 happy 要变成副词：变 y 为 i 加 -ly。",
+    "icptWhy": "空格跟在 <b>singing and dancing</b> 后面，说的是玩得怎么样。想想：修饰动作该用什么词性的词？happy 又怎么变？",
+    "answer": "happily",
+    "wrong": {
+     "happy": {
+      "type": "形式错",
+      "rule": "修饰 singing and dancing 要用副词 happily"
+     },
+     "happly": {
+      "type": "拼写错",
+      "rule": "辅音字母 + y 结尾要先变 y 为 i 再加 -ly：happily"
+     },
+     "happier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "happy → happily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The children",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "are singing and dancing",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " at the birthday party.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 603,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-sup1",
+    "pre": "—Which city is the ",
+    "post": " one in winter?—It should be Guangzhou, I think.",
+    "given": "warm",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "the 后面、在全国诸多城市里比出最暖和的——warm 用最高级 warmest。",
+    "icptWhy": "the 已站在空格前，问句把多个城市放进冬天里比。想想：三者以上相比，形容词该变什么形？warm 的最高级怎么拼？",
+    "answer": "warmest",
+    "wrong": {
+     "warmer": {
+      "type": "形式错",
+      "rule": "诸多城市一起比，用最高级 warmest"
+     },
+     "most warm": {
+      "type": "拼写错",
+      "rule": "warm 是单音节词，最高级加 -est"
+     },
+     "warm": {
+      "type": "形式错",
+      "rule": "有比较范围，要用最高级"
+     }
+    },
+    "clues": [
+     "the + 比较范围 → 最高级",
+     "warm → warmest"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Which city is the",
+      "c": "pred",
+      "label": "问句"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " one in winter?—It should be Guangzhou, I think.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 602,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·湖北省荆州市，18）；单选改编（province→city、Hainan Province→Guangzhou 改写，地名豁免）"
+    }
+   },
+   {
+    "id": "b6-sup2",
+    "pre": "—What is your favourite sport?—Swimming, I think. It's the ",
+    "post": " of all.",
+    "given": "interesting",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "the 后面、of all 圈出所有运动——interesting 是多音节词，最高级在前面加 most。",
+    "icptWhy": "the 已站在空格前、<b>of all</b> 圈出了比较范围——所有运动里比出最有趣的。想想：多音节形容词的最高级怎么构成？",
+    "answer": "most interesting",
+    "wrong": {
+     "more interesting": {
+      "type": "形式错",
+      "rule": "of all 圈出全部运动，三者以上用最高级"
+     },
+     "interestinger": {
+      "type": "拼写错",
+      "rule": "多音节词最高级前加 most，不加 -est"
+     },
+     "interesting": {
+      "type": "形式错",
+      "rule": "有比较范围 of all，要用最高级"
+     }
+    },
+    "clues": [
+     "the + of all → 最高级",
+     "多音节词 → most interesting"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What is your favourite sport?—Swimming, I think. It's the",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " of all.",
+      "c": "adv",
+      "label": "比较范围"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 602,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·广西省桂林市，35）；单选改编（原空含 the，前移句面）"
+    }
+   },
+   {
+    "id": "b6-sup3",
+    "pre": "—Who has the ",
+    "post": " marks in English, Wang Lin, Zhang Fang or Li Hong?—Li Hong.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "the 后面、三个人里比出最高的——good 的最高级是 best（不规则，不加 most）。",
+    "icptWhy": "the 已站在空格前，问句把三个人放进比较里。想想：三者以上相比，good 的最高级怎么拼？",
+    "answer": "best",
+    "wrong": {
+     "better": {
+      "type": "形式错",
+      "rule": "三个人相比，用最高级 best"
+     },
+     "goodest": {
+      "type": "拼写错",
+      "rule": "good 的最高级是 best"
+     },
+     "more good": {
+      "type": "拼写错",
+      "rule": "good 的最高级是 best，不能加 more"
+     }
+    },
+    "clues": [
+     "the + 三者比较 → 最高级",
+     "good → best（不规则最高级）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Who has the",
+      "c": "pred",
+      "label": "问句"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " marks in English, Wang Lin, Zhang Fang or Li Hong?—Li Hong.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 602,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·辽宁省沈阳市，1）；单选改编（原选项 the best 的 the 前移句面）"
+    }
+   },
+   {
+    "id": "b6-sup4",
+    "pre": "He is the ",
+    "post": " boy in our class, so he has little time to play.",
+    "given": "busy",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "the 后面、in our class 圈出范围——busy 以\"辅音字母 + y\"结尾，变 y 为 i 加 -est：busiest。",
+    "icptWhy": "the 已站在空格前、<b>in our class</b> 圈出了范围——全班男生里比出最忙的。想想：busy 的最高级怎么拼？",
+    "answer": "busiest",
+    "wrong": {
+     "busier": {
+      "type": "形式错",
+      "rule": "全班范围里比，用最高级 busiest"
+     },
+     "busyest": {
+      "type": "拼写错",
+      "rule": "辅音字母 + y 结尾要先变 y 为 i：busiest"
+     },
+     "most busy": {
+      "type": "拼写错",
+      "rule": "busy 以辅音字母 + y 结尾，加 -est：busiest"
+     }
+    },
+    "clues": [
+     "the + in our class → 最高级",
+     "busy → busiest（变 y 为 i 加 -est）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He is the",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " boy in our class, so he has little time to play.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 602,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 三、形容词·5（3）最高级例句（He is the busiest boy in our class.）；改编（补 so 分句延展语境）"
+    }
+   },
+   {
+    "id": "b6-acp1",
+    "pre": "I think the blue shirt looks much ",
+    "post": " on you than the red one.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "空格修饰实义动词 looks、又有 than——good / well 的副词比较级是 better。",
+    "icptWhy": "空格说明 <b>looks</b>（穿起来好看）这个动作的样子，than 又把蓝衬衫和红衬衫放两边比。想想：修饰动作的词作比较时该用什么形？",
+    "answer": "better",
+    "wrong": {
+     "good": {
+      "type": "形式错",
+      "rule": "looks 是实义动词，修饰动作用副词比较级 better"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "两者比较用比较级，不用最高级"
+     },
+     "weller": {
+      "type": "拼写错",
+      "rule": "well 的比较级是 better"
+     }
+    },
+    "clues": [
+     "修饰动作 + than → 副词比较级",
+     "good → better"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "I think the blue shirt",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "looks much",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "on you than the red one.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 606,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·山东省聊城市，30）；单选改编（原题 books 为 looks 之误，订正）"
+    }
+   },
+   {
+    "id": "b6-acp2",
+    "pre": "—Did you love your day trip?—Yes, we enjoyed the songs ",
+    "post": " of all.",
+    "given": "much",
+    "pos": "副词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "空格修饰动词 enjoyed、of all 圈出范围——much 的最高级是 most（不规则）。",
+    "icptWhy": "空格说明 <b>enjoyed</b> 这个动作的程度，<b>of all</b> 圈出了所有节目。想想：三者以上比动作，much 该变什么形？",
+    "answer": "most",
+    "wrong": {
+     "much": {
+      "type": "形式错",
+      "rule": "of all 圈出范围，要用最高级 most"
+     },
+     "more": {
+      "type": "形式错",
+      "rule": "more 是比较级，of all 要用最高级"
+     },
+     "very much": {
+      "type": "形式错",
+      "rule": "very much 表程度，没有比较范围时才用"
+     }
+    },
+    "clues": [
+     "修饰动作 + of all → 副词最高级",
+     "much → most（不规则最高级）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Did you love your day trip?—Yes, we",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "enjoyed the songs",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "of all.",
+      "c": "obj",
+      "label": "比较范围"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "we",
+     "blank": "most",
+     "blankLabel": "状语位置（副词最高级）",
+     "why": "空格修饰 enjoyed 这个动作，of all 圈出全部节目——三者以上比动作，much 的最高级是 most。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 606,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·江苏省南京市，5）；单选改编（roller coaster 超纲改写为 the songs）"
+    }
+   },
+   {
+    "id": "b6-acp3",
+    "pre": "She is very good at painting. She can paint as ",
+    "post": " as her teacher.",
+    "given": "well",
+    "pos": "副词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "as…as 之间用原级：well 本身就是副词，不再变形。",
+    "icptWhy": "空格夹在 <b>as…as</b> 中间、修饰 paint 这个动作。想想：as…as 之间该用原级、比较级还是最高级？修饰 paint 该用什么词性的词？",
+    "answer": "well",
+    "wrong": {
+     "good": {
+      "type": "形式错",
+      "rule": "as…as 之间用原级，且修饰 paint 要用副词 well"
+     },
+     "better": {
+      "type": "形式错",
+      "rule": "as…as 之间不用比较级"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "as…as 之间不用最高级"
+     }
+    },
+    "clues": [
+     "as…as → 原级",
+     "well 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "She is very good at painting. She can paint as",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " as her teacher.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 606,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 副词（2010·青海省、宁夏，24）；单选改编（原空 as well as，as…as 框架留句面）"
+    }
+   },
+   {
+    "id": "b6-acp4",
+    "pre": "—Which color do you like ",
+    "post": " , blue or green?—Blue.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "空格修饰实义动词 like、blue or green 是两方比——good / well 的副词比较级是 better。",
+    "icptWhy": "空格说明 <b>like</b> 这个动作，问句把蓝色和绿色放两边比。想想：修饰动作的词作两方比较时该用什么形？",
+    "answer": "better",
+    "wrong": {
+     "good": {
+      "type": "形式错",
+      "rule": "like 是实义动词，修饰动作用副词比较级 better"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "蓝和绿两方相比，不用最高级"
+     },
+     "well": {
+      "type": "形式错",
+      "rule": "两方相比要用比较级 better"
+     }
+    },
+    "clues": [
+     "修饰动作 + 两方比 → 副词比较级",
+     "good → better"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Which color do you like",
+      "c": "pred",
+      "label": "问句"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " , blue or green?—Blue.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 606,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 形容词（2010·北京市，25）；单选改编"
+    }
+   },
+   {
+    "id": "b6-der1",
+    "pre": "Thank you for helping me with my math. Your ",
+    "post": " makes me feel warm.",
+    "given": "kind",
+    "pos": "形容词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "空格作主语、谓语是 makes——需要名词：形容词 kind 加 -ness 变名词 kindness。",
+    "icptWhy": "空格站在 <b>Your</b> 后面充当主语，谓语 makes 说明它是个名词性的词。想想：kind 是形容词，要变成名词该加什么后缀？",
+    "answer": "kindness",
+    "wrong": {
+     "kind": {
+      "type": "形式错",
+      "rule": "空格作主语，要用名词；kind 是形容词"
+     },
+     "kindly": {
+      "type": "形式错",
+      "rule": "-ly 构成副词，这里缺名词"
+     },
+     "unkind": {
+      "type": "形式错",
+      "rule": "语境是感谢帮助，不加否定前缀"
+     }
+    },
+    "clues": [
+     "作主语 → 名词",
+     "kind → kindness（加 -ness）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Thank you for helping me with my math. Your",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "主语位置"
+     },
+     {
+      "t": " makes me feel warm.",
+      "c": "pred"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "Your kindness",
+     "blank": "kindness",
+     "blankLabel": "主语位置（形→名派生）",
+     "why": "空格作主语、谓语是 makes——需要名词；kind 是形容词，加 -ness 变名词 kindness。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 608,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-der2",
+    "pre": "Be ",
+    "post": " when you walk across the bridge.",
+    "given": "care",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "Be 后面的表语用形容词：名词 care 加 -ful 变形容词 careful。",
+    "icptWhy": "空格站在 <b>Be</b> 后面的表语位置，修饰的是过桥时的状态。想想：care 是名词，要变成\"小心的\"该加什么后缀？",
+    "answer": "careful",
+    "wrong": {
+     "carefully": {
+      "type": "形式错",
+      "rule": "Be 后面的表语要用形容词"
+     },
+     "carelessness": {
+      "type": "形式错",
+      "rule": "这里缺形容词，不缺名词"
+     },
+     "careless": {
+      "type": "形式错",
+      "rule": "意为\"粗心的\"，与过桥要小心的语境相反"
+     }
+    },
+    "clues": [
+     "Be + 形容词",
+     "care → careful（加 -ful）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Be",
+      "c": "pred",
+      "label": "祈使主句"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " when you walk across the bridge.",
+      "c": "adv",
+      "label": "时间状语从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 608,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·across; through; along 例句（Be careful when you walk across the bridge.）；改编（挖空还原）"
+    }
+   },
+   {
+    "id": "b6-der3",
+    "pre": "It's ",
+    "post": " to swim in the river alone, so don't do that.",
+    "given": "danger",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "It's 后面的表语用形容词：名词 danger 加 -ous 变形容词 dangerous。",
+    "icptWhy": "空格站在 <b>It's</b> 后面的表语位置，to swim 短语交代了内容。想想：danger 是名词，\"危险的\"该是什么词？",
+    "answer": "dangerous",
+    "wrong": {
+     "danger": {
+      "type": "形式错",
+      "rule": "It's 后面的表语要用形容词，danger 是名词"
+     },
+     "endanger": {
+      "type": "形式错",
+      "rule": "endanger 是动词\"危害\"，这里缺形容词"
+     },
+     "dangerously": {
+      "type": "形式错",
+      "rule": "It's 后面的表语要用形容词，不用副词"
+     }
+    },
+    "clues": [
+     "It's + 形容词 + to do",
+     "danger → dangerous（加 -ous）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It's",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " to swim in the river alone, so don't do that.",
+      "c": "adv",
+      "label": "不定式短语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 608,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-der4",
+    "pre": "Doing morning exercises every day can keep you ",
+    "post": ".",
+    "given": "health",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "keep 后面的宾语补足语用形容词：名词 health 加 -y 变形容词 healthy。",
+    "icptWhy": "空格跟在 <b>keep you</b> 后面，说明\"让你保持\"的状态。想想：health 是名词，\"健康的\"该是什么词？",
+    "answer": "healthy",
+    "wrong": {
+     "health": {
+      "type": "形式错",
+      "rule": "keep 后面的宾语补足语要用形容词，health 是名词"
+     },
+     "healthily": {
+      "type": "形式错",
+      "rule": "这里缺形容词，不用副词"
+     },
+     "healthier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "keep + 宾语 + 形容词",
+     "health → healthy（加 -y）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Doing morning exercises every day",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "can keep",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "t": "you",
+      "c": "obj",
+      "label": "宾语"
+     },
+     {
+      "blank": true,
+      "label": "宾语补足语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 608,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-der5",
+    "pre": "This English book is very ",
+    "post": " for us, and we all like it.",
+    "given": "use",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "very 后面的表语用形容词：use 加 -ful 变形容词 useful。",
+    "icptWhy": "空格站在 <b>is very</b> 后面的表语位置、说明这本书的性质。想想：use 是名词/动词，\"有用的\"该是什么词？",
+    "answer": "useful",
+    "wrong": {
+     "use": {
+      "type": "形式错",
+      "rule": "very 后面要用形容词，use 是名词/动词"
+     },
+     "usefully": {
+      "type": "形式错",
+      "rule": "is 后面的表语要用形容词，不用副词"
+     },
+     "useless": {
+      "type": "形式错",
+      "rule": "意为\"无用的\"，与\"我们都喜欢\"的语境相反"
+     }
+    },
+    "clues": [
+     "very + 形容词",
+     "use → useful（加 -ful）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This English book",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is very",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " for us, and we all like it.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 608,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-der6",
+    "pre": "What a ",
+    "post": " day! Let's go to the park for a picnic.",
+    "given": "sun",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "What a 后面修饰名词 day 要用形容词：名词 sun 加 -y 变形容词 sunny（双写 n）。",
+    "icptWhy": "空格站在 <b>What a</b> 后面修饰 day，后文的野餐计划点明了好天气。想想：sun 是名词，\"晴朗的\"该是什么词？怎么拼？",
+    "answer": "sunny",
+    "wrong": {
+     "sun": {
+      "type": "形式错",
+      "rule": "What a 后面修饰 day 要用形容词，sun 是名词"
+     },
+     "sunnier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "sunly": {
+      "type": "拼写错",
+      "rule": "sun 双写末辅音再加 -y：sunny"
+     }
+    },
+    "clues": [
+     "What a + 形容词",
+     "sun → sunny（双写 n 加 y）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "What a",
+      "c": "pred",
+      "label": "感叹结构"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": " day! Let's go to the park for a picnic.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 608,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b6-mod1",
+    "pre": "You must ",
+    "post": " here until I come back.",
+    "given": "stay",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "must 之后动词一律用原形：stay 照抄。",
+    "icptWhy": "<b>must</b> 已站在空格前面，until 从句交代了要等到什么时候。想想：情态动词后面的动词要变尾巴吗？",
+    "answer": "stay",
+    "wrong": {
+     "stays": {
+      "type": "形式错",
+      "rule": "must 后接动词原形"
+     },
+     "stayed": {
+      "type": "形式错",
+      "rule": "must 后接动词原形，不加 -ed"
+     },
+     "staying": {
+      "type": "形式错",
+      "rule": "must 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "must + 原形",
+     "stay 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "You must",
+      "c": "pred",
+      "label": "情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " here until I come back.",
+      "c": "adv",
+      "label": "时间状语从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 609,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 must 例句（You must stay here until I come back.）；改编（挖空还原）"
+    }
+   },
+   {
+    "id": "b6-mod2",
+    "pre": "You mustn't ",
+    "post": " football in the street. It's not safe.",
+    "given": "play",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "mustn't 之后动词一律用原形：play 照抄。",
+    "icptWhy": "mustn't 已站在空格前面——它表示「千万别」。想想：情态动词后面的动词要变形吗？",
+    "answer": "play",
+    "wrong": {
+     "plays": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形"
+     },
+     "played": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形，不加 -ed"
+     },
+     "playing": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "mustn't + 原形",
+     "play 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "You mustn't",
+      "c": "pred",
+      "label": "情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " football in the street. It's not safe.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 609,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 mustn't 例句（You mustn't play football in the street.）；改编（补 It's not safe 延展语境）"
+    }
+   },
+   {
+    "id": "b6-mod3",
+    "pre": "—May I ",
+    "post": " your bike? Mine is broken.—Sure. Here you are.",
+    "given": "borrow",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "May 之后动词一律用原形：borrow 照抄。",
+    "icptWhy": "<b>May</b> 已站在空格前面，它引出的是请求。想想：May I 后面的动词要变形吗？",
+    "answer": "borrow",
+    "wrong": {
+     "borrows": {
+      "type": "形式错",
+      "rule": "May 后接动词原形"
+     },
+     "borrowed": {
+      "type": "形式错",
+      "rule": "May 后接动词原形，不加 -ed"
+     },
+     "borrowing": {
+      "type": "形式错",
+      "rule": "May 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "May + 原形",
+     "borrow 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—May I",
+      "c": "pred",
+      "label": "情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " your bike? Mine is broken.—Sure. Here you are.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 609,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·情态动词 may 例句（Can / May I borrow your bike?）；改编（补 Mine is broken / Sure. Here you are 对话延展）"
+    }
+   },
+   {
+    "id": "b6-mod4",
+    "pre": "You needn't ",
+    "post": " about your mother. She is much better now.",
+    "given": "worry",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "needn't 之后动词一律用原形：worry 照抄。",
+    "icptWhy": "needn't 已站在空格前面——\"不必\"。后文\"她好多了\"交代了原因。想想：情态动词后面的动词要变形吗？",
+    "answer": "worry",
+    "wrong": {
+     "worries": {
+      "type": "形式错",
+      "rule": "needn't 后接动词原形"
+     },
+     "worried": {
+      "type": "形式错",
+      "rule": "needn't 后接动词原形，不加 -ed"
+     },
+     "worrying": {
+      "type": "形式错",
+      "rule": "needn't 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "needn't + 原形",
+     "worry 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "You needn't",
+      "c": "pred",
+      "label": "情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " about your mother. She is much better now.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 609,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·need 情态动词例句（You needn't worry.）；改编（补 about your mother 分句延展语境）"
+    }
+   },
+   {
+    "id": "b6-s1",
+    "pre": "My brother ",
+    "post": " to work on Sundays, but I don't.",
+    "given": "go",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语 my brother 是第三人称单数，一般现在时动词加 -es：go 以 o 结尾，加 -es。",
+    "icptWhy": "主语 <b>my brother</b> 是三单，on Sundays 说的是每周都如此的习惯，空格站在谓语位置。想想：这时候动词的尾巴该怎么变？go 以什么音结尾？",
+    "answer": "goes",
+    "wrong": {
+     "go": {
+      "type": "形式错",
+      "rule": "主语三单，动词要加 -es"
+     },
+     "gos": {
+      "type": "拼写错",
+      "rule": "go 以 o 结尾，加 -es：goes"
+     },
+     "going": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "主语三单 → 动词加 -es",
+     "go → goes"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My brother",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " to work on Sundays, but I don't.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 610,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 九、连词·例题引路 单项选择 第 8 题（My brother goes to work on Sundays____I don't.）；单选改编（挖空谓语还原 go，考点改三单）"
+    }
+   },
+   {
+    "id": "b6-s2",
+    "pre": "Liu Tao ",
+    "post": " lunch at school every day.",
+    "given": "have",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语 Liu Tao 是第三人称单数，一般现在时里 have 的三单形式是 has（不规则，不加 -s）。",
+    "icptWhy": "主语 <b>Liu Tao</b> 是三单，every day 说的是天天如此的习惯，空格站在谓语位置。想想：have 的三单形式是什么？",
+    "answer": "has",
+    "wrong": {
+     "have": {
+      "type": "形式错",
+      "rule": "主语三单，have 要变成 has"
+     },
+     "haves": {
+      "type": "拼写错",
+      "rule": "have 的三单形式是 has，不规则"
+     },
+     "having": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "主语三单 → have 变 has",
+     "have → has"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Liu Tao",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " lunch at school every day.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 610,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 七、冠词·零冠词例句（Liu Tao has lunch at school.）；改编（补 every day 强化一般现在时，挖空谓语还原 have）"
+    }
+   },
+   {
+    "id": "b6-s3",
+    "pre": "Mike ",
+    "post": " his exercises at seven in the evening.",
+    "given": "do",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语 Mike 是第三人称单数，一般现在时动词加 -es：do 以 o 结尾，加 -es。",
+    "icptWhy": "主语 <b>Mike</b> 是三单，in the evening 交代了习惯时间，空格站在谓语位置。想想：do 的三单形式怎么拼？",
+    "answer": "does",
+    "wrong": {
+     "do": {
+      "type": "形式错",
+      "rule": "主语三单，动词要加 -es"
+     },
+     "dos": {
+      "type": "拼写错",
+      "rule": "do 以 o 结尾，加 -es：does"
+     },
+     "doing": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "主语三单 → 动词加 -es",
+     "do → does"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Mike",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " his exercises at seven in the evening.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 610,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·衔接训练 第 2 题（Mike does his exercises at seven in the evening.）；单选改编（原题考介词，挖空谓语还原 do，考点改三单）"
+    }
+   },
+   {
+    "id": "b6-inf1",
+    "pre": "She began ",
+    "post": " when she heard the sad news.",
+    "given": "cry",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "begin 之后接 to do：to cry。",
+    "icptWhy": "begin 已站在空格前面——\"开始\"的就是后面这件事。想想：begin 后面的动词该以什么形式出现？",
+    "answer": "to cry",
+    "wrong": {
+     "cry": {
+      "type": "形式错",
+      "rule": "begin 后接 to do"
+     },
+     "crying": {
+      "type": "形式错",
+      "rule": "begin 后接 to do，不接 doing"
+     },
+     "cried": {
+      "type": "形式错",
+      "rule": "begin 后接 to do；过去式也不行"
+     }
+    },
+    "clues": [
+     "begin + to do",
+     "cry → to cry"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "She",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "began",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": " when she heard the sad news.",
+      "c": "adv",
+      "label": "时间状语从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 611,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 二、动词·实义动词 begin 例句（She begins to cry when she heard the news.）；改编（begins→began 与 heard 时态一致化，挖空 to cry）"
+    }
+   },
+   {
+    "id": "b6-inf2",
+    "pre": "My American friend is learning ",
+    "post": " with chopsticks.",
+    "given": "eat",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "learn 之后接 to do：to eat。",
+    "icptWhy": "learn 已站在空格前面——正在学的就是后面这件事。想想：learn 后面的动词该以什么形式出现？",
+    "answer": "to eat",
+    "wrong": {
+     "eat": {
+      "type": "形式错",
+      "rule": "learn 后接 to do"
+     },
+     "eating": {
+      "type": "形式错",
+      "rule": "learn 后接 to do，不接 doing"
+     },
+     "ate": {
+      "type": "形式错",
+      "rule": "learn 后接 to do；过去式也不行"
+     }
+    },
+    "clues": [
+     "learn + to do",
+     "eat → to eat"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My American friend",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is learning",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": " with chopsticks.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 611,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语十大词性详解和练习.doc · 八、介词·with 例句（My American friend is learning to eat with chopsticks.）；改编（挖空还原）"
+    }
+   }
+  ],
+  "cheat": [
+   {
+    "g": "形容词",
+    "rows": [
+     [
+      "be / look / sound / feel / smell / taste / get / become 后",
+      "表语用形容词"
+     ],
+     [
+      "名词前面",
+      "形容词修饰名词"
+     ],
+     [
+      "than",
+      "比较级"
+     ],
+     [
+      "much / even / a little",
+      "加强比较级"
+     ],
+     [
+      "the +（in / of…）范围",
+      "最高级"
+     ]
+    ]
+   },
+   {
+    "g": "副词",
+    "rows": [
+     [
+      "实义动词之后（修饰动作）",
+      "用副词"
+     ],
+     [
+      "修饰整句（句首 / 句尾）",
+      "用副词"
+     ],
+     [
+      "than 前后比动作（get up earlier）",
+      "副词比较级（y → i 加 -er）"
+     ],
+     [
+      "the +（in / of…）范围比动作",
+      "副词最高级"
+     ]
+    ]
+   },
+   {
+    "g": "名词",
+    "rows": [
+     [
+      "a / an / the 后",
+      "用名词"
+     ],
+     [
+      "介词后",
+      "用名词"
+     ],
+     [
+      "one of …",
+      "复数名词"
+     ],
+     [
+      "many / few 后",
+      "复数"
+     ],
+     [
+      "数词 > 1（two / three…）后",
+      "复数名词"
+     ],
+     [
+      "much / little 后",
+      "不可数"
+     ],
+     [
+      "every / each 后",
+      "单数"
+     ],
+     [
+      "man→men、child→children",
+      "不规则复数"
+     ],
+     [
+      "\"某某的\"（人 / 有生命）",
+      "名词加 's"
+     ],
+     [
+      "of + 名词（事物 / 无生命）",
+      "of 所有格"
+     ]
+    ]
+   },
+   {
+    "g": "动词",
+    "rows": [
+     [
+      "情态动词 / to 后",
+      "原形"
+     ],
+     [
+      "enjoy / finish / practise 后",
+      "doing"
+     ],
+     [
+      "主语三单 + 一般现在时",
+      "动词加 s / es"
+     ],
+     [
+      "yesterday / last… / now / Look!",
+      "先定时态再定形式"
+     ],
+     [
+      "tomorrow / next… / will 之后",
+      "一般将来时 will / be going to do"
+     ],
+     [
+      "当时正在进行（was / were + doing）",
+      "过去进行时"
+     ],
+     [
+      "have / has / had 之后；被动 be 之后",
+      "动词用过去分词（done）"
+     ]
+    ]
+   },
+   {
+    "g": "代词",
+    "rows": [
+     [
+      "作主语",
+      "主格（I / he / they）"
+     ],
+     [
+      "动词、介词后",
+      "宾格（me / him / them）"
+     ],
+     [
+      "名词前面",
+      "形容词性物主（my / his）"
+     ],
+     [
+      "后面无名词",
+      "名词性物主（mine / his）"
+     ],
+     [
+      "主语和宾语是同一人或物",
+      "反身代词（myself / themselves）"
+     ]
+    ]
+   },
+   {
+    "g": "数词",
+    "rows": [
+     [
+      "\"第几\" / the 后",
+      "序数词"
+     ],
+     [
+      "表数量",
+      "基数词"
+     ],
+     [
+      "nine→ninth、twelve→twelfth",
+      "不规则拼写"
+     ]
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "rows": [
+     [
+      "构成反义",
+      "un- / im- / in- / dis-"
+     ],
+     [
+      "p / b / m 开头的词根",
+      "用 im-（impolite）"
+     ]
+    ]
+   },
+   {
+    "g": "非谓语",
+    "rows": [
+     [
+      "作主语、宾语",
+      "doing"
+     ],
+     [
+      "表目的",
+      "to do"
+     ],
+     [
+      "介词后",
+      "doing"
+     ],
+     [
+      "want / decide / hope 之后",
+      "to do（不定式作宾语）"
+     ]
+    ]
+   },
+   {
+    "g": "词性转换",
+    "rows": [
+     [
+      "名词 → 形容词",
+      "加 -ous / -ful（danger→dangerous、care→careful）"
+     ],
+     [
+      "动词 → 名词",
+      "加 -ment / -tion / -ing（develop→development、educate→education、train→training）"
+     ],
+     [
+      "形容词 → 名词",
+      "加 -ness（happy→happiness、kind→kindness）"
+     ]
+    ]
+   }
+  ],
+  "scope": [
+   {
+    "g": "形容词",
+    "leaves": [
+     "比较级",
+     "最高级",
+     "形容词变副词",
+     "系动词后接形容词"
+    ]
+   },
+   {
+    "g": "副词",
+    "leaves": [
+     "修饰实义动词",
+     "副词比较级 / 最高级"
+    ]
+   },
+   {
+    "g": "名词",
+    "leaves": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "所有格 · 's/of"
+    ]
+   },
+   {
+    "g": "动词",
+    "leaves": [
+     "一般现在时",
+     "三单（主谓一致）",
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去进行时",
+     "过去分词（被动 / 完成）",
+     "情态动词后接原形"
+    ]
+   },
+   {
+    "g": "代词",
+    "leaves": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ]
+   },
+   {
+    "g": "数词",
+    "leaves": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\""
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "leaves": [
+     "un- / in- / dis-"
+    ]
+   },
+   {
+    "g": "非谓语",
+    "leaves": [
+     "动名词作宾语",
+     "表目的 to do",
+     "介词后 doing",
+     "不定式作宾语"
+    ]
+   },
+   {
+    "g": "词性转换",
+    "leaves": [
+     "派生（名词↔动词↔形容词）"
+    ]
+   }
+  ]
+ }
+}
