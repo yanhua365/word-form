@@ -263,9 +263,9 @@
    },
    {
     "id": "b12-fut1",
-    "pre": "Be careful! The ice ",
-    "post": " soon — it's too warm today.",
-    "given": "melt",
+    "pre": "Take an umbrella! It ",
+    "post": " soon.",
+    "given": "rain",
     "pos": "动词",
     "point": "一般将来时",
     "pointOptions": [
@@ -274,26 +274,26 @@
      "一般过去时",
      "情态动词后接原形"
     ],
-    "pointHint": "天太暖是迹象——眼看要化，用 be going to。",
-    "icptWhy": "空格在主语 <b>The ice</b> 后面充当<b>谓语</b>，\"太暖了\"是判断的依据。想想：有迹象表明马上要发生的事，常用什么结构来说？",
-    "answer": "is going to melt",
+    "pointHint": "要下雨是迹象（出门带伞）——眼看要发生，用 be going to。",
+    "icptWhy": "空格在主语 <b>It</b> 后面充当<b>谓语</b>，出门\"带伞\"是判断的依据。想想：有迹象表明马上要发生的事，常用什么结构来说？",
+    "answer": "is going to rain",
     "wrong": {
-     "melts": {
+     "rains": {
       "type": "形式错",
       "rule": "眼看就要发生，用 be going to"
      },
-     "is going to melting": {
+     "is going to raining": {
       "type": "拼写错",
-      "rule": "going to 后面接动词原形：going to melt"
+      "rule": "going to 后面接动词原形：going to rain"
      },
-     "will melting": {
+     "will raining": {
       "type": "拼写错",
-      "rule": "will 后面接动词原形：will melt"
+      "rule": "will 后面接动词原形：will rain"
      }
     },
     "clues": [
-     "有迹象（太暖）→ be going to do",
-     "The ice 三单 → is going to melt"
+     "有迹象（带伞）→ be going to do",
+     "It 三单 → is going to rain"
     ],
     "cheatRefs": [
      {
@@ -305,7 +305,7 @@
     ],
     "parts": [
      {
-      "t": "Be careful! The ice",
+      "t": "Take an umbrella! It",
       "c": "pred",
       "label": "祈使 + 主语"
      },
@@ -314,7 +314,7 @@
       "label": "谓语位置"
      },
      {
-      "t": "soon — it's too warm today.",
+      "t": "soon.",
       "c": "adv",
       "label": "原因说明"
      }

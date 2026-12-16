@@ -1040,7 +1040,7 @@
    {
     "id": "b10-irp3",
     "pre": "My uncle keeps twenty ",
-    "post": " on his farm, and he gets wool from them.",
+    "post": " on his farm.",
     "given": "sheep",
     "pos": "名词",
     "point": "单复数（不规则）",
@@ -1062,9 +1062,9 @@
       "type": "形式错",
       "rule": "twenty 后面直接接复数名词，不加冠词 a"
      },
-     "goat": {
+     "sheep's": {
       "type": "形式错",
-      "rule": "后面说 wool（羊毛），句中说的是绵羊"
+      "rule": "这里要填的是名词本身，不能变成所有格"
      }
     },
     "clues": [
@@ -1091,9 +1091,9 @@
       "label": "宾语中心词"
      },
      {
-      "t": "on his farm, and he gets wool from them.",
+      "t": "on his farm.",
       "c": "adv",
-      "label": "地点 + 补充"
+      "label": "地点"
      }
     ],
     "hard": false,

@@ -585,9 +585,9 @@
    },
    {
     "id": "b9-der2",
-    "pre": "Every child should get a good ",
-    "post": ".",
-    "given": "educate",
+    "pre": "Reading is good for the healthy ",
+    "post": " of children.",
+    "given": "develop",
     "pos": "动词",
     "point": "派生（名词↔动词↔形容词）",
     "pointOptions": [
@@ -596,26 +596,26 @@
      "单复数（不规则）",
      "系动词后接形容词"
     ],
-    "pointHint": "空格在形容词 good 后面站中心词——\"教育\"，educate 去e 加 -ion 变名词。",
-    "icptWhy": "空格跟在形容词 <b>good</b> 后面——形容词修饰的正是这个空格里的中心词。想想：形容词后面该站着什么词性的词？educate 变名词怎么拼？",
-    "answer": "education",
+    "pointHint": "空格在形容词 healthy 后面站中心词——\"发展\"，develop 加 -ment 变名词。",
+    "icptWhy": "空格跟在形容词 <b>healthy</b> 后面——形容词修饰的正是这个空格里的中心词。想想：形容词后面该站着什么词性的词？develop 变名词怎么拼？",
+    "answer": "development",
     "wrong": {
-     "educate": {
+     "develop": {
       "type": "形式错",
-      "rule": "good 后面要站名词，educate 要变成名词"
+      "rule": "healthy 后面要站名词，develop 要变成名词"
      },
-     "educating": {
+     "developing": {
       "type": "形式错",
-      "rule": "这里指\"教育\"这件事本身，用 -ion 名词"
+      "rule": "这里指\"发展\"这件事本身，用 -ment 名词"
      },
-     "educated": {
+     "developed": {
       "type": "形式错",
       "rule": "过去分词不作这句话的中心词"
      }
     },
     "clues": [
-     "good 后面接名词中心词",
-     "educate → education（去 e 加 -ion）"
+     "healthy 后面接名词中心词",
+     "develop → development（直接加 -ment）"
     ],
     "cheatRefs": [
      {
@@ -627,7 +627,7 @@
     ],
     "parts": [
      {
-      "t": "Every child should get a good",
+      "t": "Reading is good for the healthy",
       "c": "pred",
       "label": "谓语"
      },
@@ -636,7 +636,7 @@
       "label": "空格"
      },
      {
-      "t": ".",
+      "t": "of children.",
       "c": "adv"
      }
     ],

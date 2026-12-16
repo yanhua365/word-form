@@ -2,7 +2,7 @@
   "meta": {
     "title": "义务教育英语课程标准（2022年版）附录3 词汇表（三级，1600 词口径）",
     "source": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
-    "extracted": "2026-12-16 vision 转录（PDF 为扫描件，零文本层；附录3 = PDF p94-144，正文 p87-137）；2026-12-16 补录 wet/yourself/yourselves（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；2026-12-16 补录 lucky/mistake（05 票：vision 转录漏行，raw/ 本地 1600 词表均收）；2026-12-16 补录 while（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；补录 button（05 票：vision 转录漏行，raw/ 本地 1600 词表收）",
+    "extracted": "2026-12-16 vision 转录（PDF 为扫描件，零文本层；附录3 = PDF p94-144，正文 p87-137）；2026-12-16 补录 wet/yourself/yourselves（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；2026-12-16 补录 lucky/mistake（05 票：vision 转录漏行，raw/ 本地 1600 词表均收）；2026-12-16 补录 while（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；补录 button（05 票：vision 转录漏行，raw/ 本地 1600 词表收）；2026-12-16 补录 without/wide/supper/whether/twice/stairs/practise（11 票终检：vision 转录漏行，raw/ 本地三份 1600 词表均收，同 wait 先例）",
     "structure": "三级词汇表 1600 词（含二级 505，带 *；正文另单列：数词表/月份星期/地理名称/组织缩写/节日与中国文化专名/不规则动词表）",
     "fields": "words[].w 词头; vars 变体（AmE 拼写/=同义词/口语形，均视为表内词）; pl 不规则复数; lv2=true 二级(小学)词",
     "note": "words 区词头 1597 + 变体 ≈ 官方 1600 口径；差异±3 见 issues/02 交叉校验报告"
@@ -4404,6 +4404,9 @@
       "w": "practice"
     },
     {
+      "w": "practise"
+    },
+    {
       "w": "praise"
     },
     {
@@ -5002,6 +5005,9 @@
       "w": "stage"
     },
     {
+      "w": "stairs"
+    },
+    {
       "w": "stamp"
     },
     {
@@ -5084,6 +5090,9 @@
     },
     {
       "w": "suit"
+    },
+    {
+      "w": "supper"
     },
     {
       "w": "support"
@@ -5300,6 +5309,9 @@
       "w": "T-shirt"
     },
     {
+      "w": "twice"
+    },
+    {
       "w": "ugly"
     },
     {
@@ -5412,6 +5424,15 @@
     },
     {
       "w": "weight"
+    },
+    {
+      "w": "whether"
+    },
+    {
+      "w": "wide"
+    },
+    {
+      "w": "without"
     }
   ],
   "数词表（基数词）": [
