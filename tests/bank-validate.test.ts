@@ -464,6 +464,15 @@ describe('点选块集合（03 票：按词性分组的静态全量）', () => {
     expect(assemblableByTiles('go', 'goes', '动词')).toBe(true)
   })
 
+  it('question-db 05 票新块：-ous/-ful 进名词集合、-ment/-ion 进动词集合（派生题按所给词词性出块，04 票纪律）', () => {
+    expect(texts('名词')).toEqual(expect.arrayContaining(['-ous', '-ful']))
+    expect(texts('动词')).toEqual(expect.arrayContaining(['-ment', '-ion']))
+    expect(assemblableByTiles('care', 'careful', '名词')).toBe(true)
+    expect(assemblableByTiles('danger', 'dangerous', '名词')).toBe(true)
+    expect(assemblableByTiles('develop', 'development', '动词')).toBe(true)
+    expect(assemblableByTiles('educate', 'education', '动词')).toBe(true)
+  })
+
   it('代词集合是人称代词全表：题库全部代词答案都是集合里的整词块', () => {
     const answers = SEED_BANK.questions.filter((q) => q.pos === '代词').map((q) => q.answer)
     expect(answers.length).toBeGreaterThan(0)
@@ -510,5 +519,44 @@ describe('题库校验：点选块「可拼出」断言（03 票）', () => {
       byId(b, 'tri2').answer = 'studies'
     })
     expect(codes(report)).not.toContain('question/answer-unbuildable')
+  })
+})
+
+describe('题库校验：来源 source（question-db 03 票）', () => {
+  it('种子题库不带 source → 合法（内置 50 题不回填，Q15 新旧分离）', () => {
+    expect(codes(validateSabotaged(() => {}))).toEqual([])
+  })
+
+  it('素材三档带 raw/ 出处 → 合法', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '真题', ref: 'raw/天津中考真题/2019年天津中考英语.docx · 单项填空第 37 题' }
+      byId(b, 'p2').source = { kind: '专项', ref: 'raw/天津中考真题/赠品/初中英语资料/被动语态练习题.doc · 一、用所给词的适当形式填空 第 3 题' }
+    })
+    expect(codes(report)).toEqual([])
+  })
+
+  it('kind 不在四档 → question/source-kind-invalid', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '自编' } as never
+    })
+    expect(codes(report)).toContain('question/source-kind-invalid')
+  })
+
+  it('素材档缺 raw/ 出处（ref 空串）→ question/source-ref-missing', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '模拟' }
+    })
+    expect(codes(report)).toContain('question/source-ref-missing')
+  })
+
+  it('AI 生成不带 ref → 合法；带 ref → question/source-ref-foreign', () => {
+    const clean = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: 'AI 生成' }
+    })
+    expect(codes(clean)).toEqual([])
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: 'AI 生成', ref: 'raw/哪里来的' }
+    })
+    expect(codes(report)).toContain('question/source-ref-foreign')
   })
 })

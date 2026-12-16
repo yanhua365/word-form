@@ -1,4 +1,4 @@
-import type { Bank, QuestionRecord } from '../data/types'
+import type { Bank, QuestionRecord, SourceKind } from '../data/types'
 import { POS } from '../data/pos'
 import { canonicalForm } from './normalize'
 import { assemblableByTiles } from './tilebuild'
@@ -118,6 +118,9 @@ export function bankContentIssues(bank: Bank, contract: BankContentContract): Ba
  * 描述句中已有成分（系动词 / 谓语动词 / 数词 Two…）不算越界——它们说的是别的词。
  */
 const ICPT_CONCLUSION_RE = /(填|用|选)(形容词|副词|名词|动词|代词|数词)/
+
+/** 来源档全集（question-db 03 票；bankio 导入解析同用这一份，勿各自复制） */
+export const SOURCE_KINDS: readonly SourceKind[] = ['真题', '模拟', '专项', 'AI 生成']
 
 /**
  * 题库校验器（02 票）：后续扩题（12 号票）与一切抽题逻辑的守门员。
@@ -359,5 +362,23 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
   }
   if (q.icptWhy && !q.icptWhy.endsWith('？')) {
     at('question/icpt-form', 'icptWhy 应以问句收尾（把"该填什么词性"这一跳留给学生自己走）')
+  }
+
+  // 来源（question-db 03 票）：可省略（内置 50 题不回填）；填了则三态把关——
+  // kind ∈ 四档；素材三档须带 raw/ 出处；AI 生成不带出处（出处属于改编题）
+  const source = q.source
+  if (source !== undefined) {
+    if (!SOURCE_KINDS.includes(source.kind)) {
+      at(
+        'question/source-kind-invalid',
+        `来源档 "${source.kind}" 不在四档（${SOURCE_KINDS.join(' / ')}）里`,
+      )
+    } else if (source.kind === 'AI 生成') {
+      if (source.ref?.trim()) {
+        at('question/source-ref-foreign', 'AI 生成题不应带出处 ref（出处属于真题 / 模拟 / 专项改编题）')
+      }
+    } else if (!source.ref?.trim()) {
+      at('question/source-ref-missing', `来源档 "${source.kind}" 须附 raw/ 出处（文件 + 原题位置）`)
+    }
   }
 }

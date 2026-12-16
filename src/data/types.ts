@@ -63,6 +63,16 @@ export interface Diagram {
   why: string
 }
 
+/** 题目来源档（question-db 03 票）：素材三档改編自 raw/ 材料，AI 生成 = 按格式批量造题 */
+export type SourceKind = '真题' | '模拟' | '专项' | 'AI 生成'
+
+/** 来源出处：素材档须回溯到 raw/ 的文件与原题位置；AI 生成无出处 */
+export interface QuestionSource {
+  kind: SourceKind
+  /** raw/ 出处（文件 + 原题位置）；kind 为素材三档时必填，AI 生成不带 */
+  ref?: string
+}
+
 /** 题目记录（题库唯一形状；练习与测验共用同一题库） */
 export interface QuestionRecord {
   id: string
@@ -103,6 +113,8 @@ export interface QuestionRecord {
   difficulty: Difficulty
   /** 预留：同考点变式组号（变式题优先出在待重做；12 号票后启用） */
   variantGroup?: number
+  /** 来源（question-db 03 票）：可省略——内置 50 题不回填（Q15 新旧分离）；量产题库每题必标 */
+  source?: QuestionSource
 }
 
 /** 题库 = 题目 + 速查表 + 范围树（三者互相引用，校验器把它们当一体校验） */

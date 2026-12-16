@@ -39,6 +39,7 @@ export type BuildTile =
  */
 const VERB_TILES: readonly BuildTile[] = [
   { kind: 'func', text: 'to' },
+  { kind: 'func', text: 'be' },
   { kind: 'func', text: 'is' },
   { kind: 'func', text: 'am' },
   { kind: 'func', text: 'are' },
@@ -56,6 +57,11 @@ const VERB_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-ed', ops: ['drop-e', 'y-to-i', 'double', 'append'] },
   { kind: 'suffix', text: '-ing', ops: ['drop-e', 'double', 'append'] },
   { kind: 'prefix', text: 'dis-' },
+  // 动→名派生后缀（question-db 05 票：develop→development、educate→education 类题——
+  // 01 票把这对后缀挂在名词组，但派生题按所给词词性出块、given 是动词，须在本集合；
+  // -ing 的动→名通路（train→training）原本就有）
+  { kind: 'suffix', text: '-ment', ops: ['append'] },
+  { kind: 'suffix', text: '-ion', ops: ['drop-e', 'append'] },
   { kind: 'word', text: 'done' },
   { kind: 'word', text: 'made' },
   { kind: 'word', text: 'built' },
@@ -79,6 +85,7 @@ const VERB_TILES: readonly BuildTile[] = [
   { kind: 'word', text: 'kept' },
   { kind: 'word', text: 'found' },
   { kind: 'word', text: 'held' },
+  { kind: 'word', text: 'lent' },
 ]
 
 /** 形容词 / 副词共用同一份集合（单源：两键引用同一数组，壳与引擎只消费不复制）。
@@ -90,6 +97,14 @@ const ADJ_ADV_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-ly', ops: ['y-to-i', 'append'] },
   { kind: 'suffix', text: '-ous', ops: ['drop-e', 'append'] },
   { kind: 'suffix', text: '-ful', ops: ['append'] },
+  // 形→名派生后缀（question-db 04 票：ill→illness 类题；-ness 原只在名词集合、
+  // 但派生题按所给词词性出块——形容词集合也需要它）
+  { kind: 'suffix', text: '-ness', ops: ['y-to-i', 'append'] },
+  // 不规则比较级 / 最高级整词块（good/well、bad/badly 系——词干替换无法由 -er/-est 拼出）
+  { kind: 'word', text: 'better' },
+  { kind: 'word', text: 'best' },
+  { kind: 'word', text: 'worse' },
+  { kind: 'word', text: 'worst' },
   { kind: 'func', text: 'more' },
   { kind: 'func', text: 'most' },
   { kind: 'prefix', text: 'un-' },
@@ -117,6 +132,13 @@ const NOUN_TILES: readonly BuildTile[] = [
   { kind: 'suffix', text: '-ion', ops: ['drop-e', 'append'] },
   { kind: 'suffix', text: '-ness', ops: ['y-to-i', 'append'] },
   { kind: 'suffix', text: '-ing', ops: ['drop-e', 'double', 'append'] },
+  // 名→形派生后缀 -y（question-db 04 票：sun→sunny、health→healthy 类题；
+  // double 通路覆盖双写（sun→sunn+y），health 直加）
+  { kind: 'suffix', text: '-y', ops: ['double', 'append'] },
+  // 名→形派生后缀 -ous / -ful（question-db 05 票：danger→dangerous、care→careful 类题——
+  // 01 票把这对后缀挂在形容词组，但派生题按所给词词性出块、given 是名词，须在本集合）
+  { kind: 'suffix', text: '-ous', ops: ['drop-e', 'append'] },
+  { kind: 'suffix', text: '-ful', ops: ['append'] },
   { kind: 'func', text: 'of' },
   { kind: 'word', text: 'men' },
   { kind: 'word', text: 'women' },

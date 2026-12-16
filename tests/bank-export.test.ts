@@ -112,6 +112,7 @@ const FIELDS = [
   'hard',
   'difficulty',
   'variantGroup',
+  'source',
 ] as const
 
 describe('注释模板：在文件里改题的人无需读源码', () => {

@@ -3,6 +3,7 @@ import { memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine } from '../src/engine'
 import type { Engine } from '../src/engine'
 import { SEED_BANK } from '../src/data'
+import { parseBankImport } from '../src/engine/bankio'
 import type { Bank } from '../src/data'
 import type { Clock, Rng } from '../src/engine/types'
 import type { MemoryStorage } from './helpers/doubles'
@@ -281,5 +282,41 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     engine.pickPoint(q.point)
     engine.pickPoint(q.subPoints![0]!) // 严格必选：双考点集齐才进第 3 步
     expect(engine.submitFill(q.answer).practice!.question!.resolved).toBe(true)
+  })
+})
+
+describe('来源 source 的导入（question-db 03 票）', () => {
+  it('带 source 的题 roundtrip：解析保留 {kind, ref}、导入零阻断零提示', () => {
+    const { engine } = entered()
+    const ref = 'raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津中考英语.docx · 单项填空第 37 题'
+    const text = mutatedExport(engine, (b) => {
+      b.questions.find((x) => x.id === 'p1')!.source = { kind: '真题', ref }
+    })
+    const parsed = parseBankImport(text)
+    expect(typeof parsed).toBe('object')
+    expect((parsed as Bank).questions.find((q) => q.id === 'p1')!.source).toEqual({ kind: '真题', ref })
+    const vm = engine.importBank(text)
+    expect(vm.ok).toBe(true)
+    expect(vm.bankImport!.blockers).toEqual([])
+    expect(vm.bankImport!.warnings).toEqual([])
+  })
+
+  it('无 source 的题照常导入（内置题库不回填，schemaVersion 不升）', () => {
+    const { engine } = entered()
+    const parsed = parseBankImport(engine.exportBank().file!.content)
+    expect(typeof parsed).toBe('object')
+    expect((parsed as Bank).questions.every((q) => q.source === undefined)).toBe(true)
+  })
+
+  it('source 形状坏（kind 非文本）→ 解析拒绝点名字段、不落库', () => {
+    const { engine, storage } = entered()
+    const text = mutatedExport(engine, (b) => {
+      const q = b.questions.find((x) => x.id === 'p3')! as unknown as Record<string, unknown>
+      q.source = { kind: 3, ref: 'x' }
+    })
+    const vm = engine.importBank(text)
+    expect(vm.ok).toBe(false)
+    expect(vm.bankImport!.blockers[0]).toContain('source')
+    expect(storage.get('wt.bank')).toBeNull()
   })
 })

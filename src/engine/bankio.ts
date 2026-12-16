@@ -4,7 +4,7 @@
  * `//` 前缀的键是给人看的注释，消费侧（06 票导入）一律忽略、可删可留。
  * 题库结构版本与学习文档的 SCHEMA_VERSION（persistence）相互独立——两套 schema 各自演进、各自升版。
  */
-import type { Bank, CheatRef, QuestionRecord, SentencePart } from '../data/types'
+import type { Bank, CheatRef, QuestionRecord, SentencePart, SourceKind } from '../data/types'
 import type { StorageAdapter } from './types'
 import { bankContentIssues, BANK_CONTENT_CONTRACT, validateBank } from './validate'
 import { BANK_STORE_KEY } from './persistence'
@@ -14,7 +14,7 @@ export const BANK_SCHEMA_VERSION = 1
 
 /**
  * 逐字段注释模板：一道编造的示例题（不进题库、不被校验、导入时忽略），
- * 每个字段后跟一句 `//字段` 说明——可省略字段（subPoints / diagram / variantGroup）也示例在位。
+ * 每个字段后跟一句 `//字段` 说明——可省略字段（subPoints / diagram / variantGroup / source）也示例在位。
  * 类型钉死 Required<QuestionRecord>：schema 加字段时 typecheck 逼着本模板跟进，注释永不落后于字段。
  */
 const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = {
@@ -76,6 +76,11 @@ const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = 
   '//difficulty': '基础 / 中考 二值：只用于内部 基础:中考 ≈ 3:7 配比，任何学生可见界面不渲染。',
   variantGroup: 3,
   '//variantGroup': '同考点变式组号（可省略，整数）：组内题目互为变式——错题重做时优先出同组没做过的变式题。',
+  source: { kind: '真题', ref: 'raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津中考英语.docx · 单项填空第 37 题' },
+  '//source':
+    '来源（可省略；question-db 量产题库每题必标）：kind = 真题 / 模拟 / 专项 / AI 生成 四者之一；' +
+    'kind 为素材三档（真题 / 模拟 / 专项）时 ref 必填——raw/ 出处：文件路径 + 原题位置（如「单项填空第 37 题」）；' +
+    'kind 为 AI 生成时不带 ref。内置题库的题不填本字段。',
 }
 
 /** 题库导出 JSON 成文：完整题库（题目 / 速查表 / 范围树）+ 逐字段注释模板（壳消费 vm.file 落地为下载） */
@@ -143,6 +148,7 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
     return at('variantGroup（应为整数）')
   }
   if (x.diagram !== undefined && !isDiagram(x.diagram)) return at('diagram（图解形状不对）')
+  if (x.source !== undefined && !isSource(x.source)) return at('source（应为 {kind, ref?} 对象：kind 文本，ref 可省文本）')
 
   const q: QuestionRecord = {
     id: str('id'),
@@ -165,6 +171,12 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
   if (x.subPoints !== undefined) q.subPoints = x.subPoints
   if (x.variantGroup !== undefined) q.variantGroup = x.variantGroup
   if (x.diagram !== undefined) q.diagram = x.diagram
+  if (x.source !== undefined) {
+    const s = x.source as { kind: string; ref?: unknown }
+    const source: QuestionRecord['source'] = { kind: s.kind as SourceKind }
+    if (s.ref !== undefined) source.ref = s.ref as string
+    q.source = source
+  }
   return q
 }
 
@@ -190,6 +202,11 @@ function isDiagram(x: unknown): x is NonNullable<QuestionRecord['diagram']> {
     (x.link === undefined || isStr(x.link)) &&
     (x.obj === undefined || isStr(x.obj))
   )
+}
+
+/** source 形状（内容口径——kind ∈ 四档、素材档带 ref——在校验器）：kind 必填文本，ref 可省文本 */
+function isSource(x: unknown): x is { kind: string; ref?: string } {
+  return isObj(x) && isStr(x.kind) && (x.ref === undefined || isStr(x.ref))
 }
 
 /**
