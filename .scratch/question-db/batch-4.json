@@ -1,0 +1,3650 @@
+{
+ "//": "question-db 批次 4（05 票 AI 补产）——「用所给单词的适当形式填空」量产题库批次 4，50 题。scope/cheat 与内置题库同源复制；带 // 前缀的键是注释，校验器忽略。",
+ "schemaVersion": 1,
+ "data": {
+  "questions": [
+   {
+    "id": "b4-cmp1",
+    "pre": "My new school bag is ",
+    "post": " than the old one.",
+    "given": "nice",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "新旧两个书包相比，nice 去 e 加 -er。",
+    "icptWhy": "than 把新书包和旧书包放两边比，空格站在表语位置。想想：nice 以 e 结尾，比较级怎么拼？",
+    "answer": "nicer",
+    "wrong": {
+     "nice": {
+      "type": "形式错",
+      "rule": "than 表比较，要用比较级 nicer"
+     },
+     "nicest": {
+      "type": "形式错",
+      "rule": "两者比较用比较级，不用最高级"
+     },
+     "more nice": {
+      "type": "形式错",
+      "rule": "nice 单音节，比较级加 -er"
+     }
+    },
+    "clues": [
+     "than → 比较级",
+     "nice → nicer（去 e 加 -er）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My new school bag is",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "than the old one.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 401,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-cmp2",
+    "pre": "Doing morning exercises makes us ",
+    "post": " and healthier.",
+    "given": "strong",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "and 前后并列两个比较级：strong 加 -er。",
+    "icptWhy": "and 把空格和 healthier 并在一起、都跟在 make 的宾语后面——说明锻炼带来的变化。想想：与 healthier 并列，strong 该变成什么形？",
+    "answer": "stronger",
+    "wrong": {
+     "strong": {
+      "type": "形式错",
+      "rule": "与 healthier 并列，要用比较级 stronger"
+     },
+     "strongest": {
+      "type": "形式错",
+      "rule": "句中没有比较范围，不用最高级"
+     },
+     "more strong": {
+      "type": "形式错",
+      "rule": "strong 单音节，比较级加 -er"
+     }
+    },
+    "clues": [
+     "and + healthier → 比较级",
+     "strong → stronger"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       2,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Doing morning exercises",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "makes",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "t": "us",
+      "c": "obj",
+      "label": "宾语"
+     },
+     {
+      "blank": true,
+      "label": "宾语补足语位置"
+     },
+     {
+      "t": "and healthier.",
+      "c": "obj",
+      "label": "并列宾补"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 401,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-cmp4",
+    "pre": "The box is too heavy for me to carry. Please give me a ",
+    "post": " one.",
+    "given": "light",
+    "pos": "形容词",
+    "point": "比较级",
+    "pointOptions": [
+     "比较级",
+     "最高级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "盒子太重、要更轻的一个：light 加 -er。",
+    "icptWhy": "前句说盒子太重拿不动，空格在 a 后面修饰 one——拿的对象要和这个盒子比一比。想想：想换成更轻的，light 该变什么形？",
+    "answer": "lighter",
+    "wrong": {
+     "light": {
+      "type": "形式错",
+      "rule": "和太重的盒子相比，要用比较级 lighter"
+     },
+     "lightest": {
+      "type": "形式错",
+      "rule": "这里是和面前这个盒子比，不用最高级"
+     },
+     "lightly": {
+      "type": "形式错",
+      "rule": "one 前面的词修饰名词，要用形容词比较级"
+     }
+    },
+    "clues": [
+     "太重 → 换更轻的（比较级）",
+     "light → lighter"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       1,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The box is too heavy for me to carry. Please give me a",
+      "c": "pred",
+      "label": "前句 + 谓语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "one.",
+      "c": "obj",
+      "label": "宾语中心词"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "the box",
+     "blank": "lighter",
+     "blankLabel": "定语位置（比较级）",
+     "why": "前句说盒子太重，空格修饰 one、和它作比较；light 要变成比较级 lighter。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 401,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-sup2",
+    "pre": "He is the ",
+    "post": " boy in our class. Nobody is taller than him.",
+    "given": "tall",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "the + 最高级：全班里没人比他更高——tall 加 -est。",
+    "icptWhy": "the 已站在空格前、in our class 圈出全班，后半句又说没人更高。想想：全班几十人里比出最高的，tall 该变什么形？",
+    "answer": "tallest",
+    "wrong": {
+     "taller": {
+      "type": "形式错",
+      "rule": "全班范围内比较，用最高级 tallest"
+     },
+     "tall": {
+      "type": "形式错",
+      "rule": "有比较范围 in our class，要用最高级"
+     },
+     "most tall": {
+      "type": "形式错",
+      "rule": "tall 单音节，最高级加 -est"
+     }
+    },
+    "clues": [
+     "the + in our class → 最高级",
+     "tall → tallest"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He is the",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "boy in our class. Nobody is taller than him.",
+      "c": "obj",
+      "label": "表语中心词 + 范围"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 402,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-sup4",
+    "pre": "—Which is ",
+    "post": " , the sun, the moon or the earth?—The sun, of course.",
+    "given": "big",
+    "pos": "形容词",
+    "point": "最高级",
+    "pointOptions": [
+     "最高级",
+     "比较级",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "三者相比、前面有 the：big 双写 g 加 -est。",
+    "icptWhy": "the sun、the moon、the earth 摆出三个——比出其中最大的一个，the 已站在空格前。想想：big 的最高级怎么拼？",
+    "answer": "biggest",
+    "wrong": {
+     "bigger": {
+      "type": "形式错",
+      "rule": "三者比较用最高级 biggest"
+     },
+     "big": {
+      "type": "形式错",
+      "rule": "三者相比要用最高级"
+     },
+     "most big": {
+      "type": "形式错",
+      "rule": "big 单音节，最高级加 -est"
+     }
+    },
+    "clues": [
+     "三者 + the → 最高级",
+     "big → biggest（双写 g 加 -est）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Which is",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": " , the sun, the moon or the earth?—The sun, of course.",
+      "c": "adv",
+      "label": "比较范围"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "the sun",
+     "blank": "biggest",
+     "blankLabel": "表语位置（最高级）",
+     "why": "比较范围列出三个对象 the sun / the moon / the earth，the 已在空格前；big 重读闭音节，双写 g 加 -est：biggest。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 402,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-fua1",
+    "pre": "He finished the work ",
+    "post": " and went out to play.",
+    "given": "quick",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "subPoints": ["修饰实义动词"],
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "修饰动词 finished，quick 变副词 quickly。",
+    "icptWhy": "空格说明完成工作这件事完成得怎么样——修饰的是动作。想想：修饰实义动词的词该是什么词性的词？",
+    "answer": "quickly",
+    "wrong": {
+     "quick": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词 quickly"
+     },
+     "quicker": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "quickness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰 finished → 副词",
+     "quick → quickly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "finished the work",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "and went out to play.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 403,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-fua2",
+    "pre": "—What do you think of the food in this restaurant?—Delicious! And the waiters treat us ",
+    "post": ".",
+    "given": "polite",
+    "pos": "形容词",
+    "point": "形容词变副词",
+    "subPoints": ["修饰实义动词"],
+    "pointOptions": [
+     "形容词变副词",
+     "修饰实义动词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "修饰动词 treat，polite 变副词 politely。",
+    "icptWhy": "空格说明服务员招待客人招待得怎么样——修饰的是动作。想想：修饰实义动词，该站什么词性的词？",
+    "answer": "politely",
+    "wrong": {
+     "polite": {
+      "type": "形式错",
+      "rule": "修饰动词 treat 要用副词 politely"
+     },
+     "impolite": {
+      "type": "形式错",
+      "rule": "与夸奖服务员矛盾"
+     },
+     "more politely": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     }
+    },
+    "clues": [
+     "修饰 treat → 副词",
+     "polite → politely"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What do you think of the food in this restaurant?—Delicious! And the waiters",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "treat us",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 403,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-lv1",
+    "pre": "This coat looks ",
+    "post": " and the colour fits you well.",
+    "given": "nice",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "比较级"
+    ],
+    "pointHint": "look 在这里是系动词，后面接形容词：nice 不再变形。",
+    "icptWhy": "空格站在 looks 后面的表语位置、说明大衣穿上来的样子。想想：look 在这儿是动作还是系动词？它后面的词该是什么形？",
+    "answer": "nice",
+    "wrong": {
+     "nicely": {
+      "type": "形式错",
+      "rule": "look 是系动词，后面接形容词 nice"
+     },
+     "nicer": {
+      "type": "形式错",
+      "rule": "句中没有比较对象，不用比较级"
+     },
+     "well": {
+      "type": "形式错",
+      "rule": "look 后接形容词说明样子，不用副词 well"
+     }
+    },
+    "clues": [
+     "look 系动词 + 形容词",
+     "nice 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This coat",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "looks",
+      "c": "pred",
+      "label": "系动词"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "and the colour fits you well.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 404,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-adv1",
+    "pre": "He shouted ",
+    "post": " at his son because he told a lie.",
+    "given": "angry",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "subPoints": ["形容词变副词"],
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "修饰动词 shouted，angry 变 y 为 i 加 -ly。",
+    "icptWhy": "空格说明喊这件事喊得怎么样——修饰的是动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
+    "answer": "angrily",
+    "wrong": {
+     "angry": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词 angrily"
+     },
+     "angrier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "anger": {
+      "type": "形式错",
+      "rule": "anger 是名词，不能修饰动作"
+     }
+    },
+    "clues": [
+     "修饰 shouted → 副词",
+     "angry → angrily（变 y 为 i 加 -ly）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "shouted",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "at his son because he told a lie.",
+      "c": "adv",
+      "label": "对象 + 原因"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 405,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-acp1",
+    "pre": "—Who draws ",
+    "post": " , Tom or Jim?—Jim. He practises every day.",
+    "given": "good",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "修饰动词 draws、又有 than——good 要换成比较级 better。",
+    "icptWhy": "空格修饰画画这个动作，than 把汤姆和吉姆放两边比。想想：修饰动作的词作比较时，good 还拼成 gooder 吗？",
+    "answer": "better",
+    "wrong": {
+     "gooder": {
+      "type": "拼写错",
+      "rule": "good 的比较级是不规则的 better"
+     },
+     "good": {
+      "type": "形式错",
+      "rule": "than 表比较，要用比较级 better"
+     },
+     "best": {
+      "type": "形式错",
+      "rule": "两者比较用比较级，不用最高级"
+     }
+    },
+    "clues": [
+     "修饰 draws + than → 副词比较级",
+     "good → better（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Who draws",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": " , Tom or Jim?—Jim. He practises every day.",
+      "c": "adv",
+      "label": "比较对象"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 406,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-acp2",
+    "pre": "He did his homework ",
+    "post": " than before, so the teacher praised him.",
+    "given": "careful",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "形容词变副词",
+     "修饰实义动词"
+    ],
+    "pointHint": "修饰 did his homework、又有 than：more carefully。",
+    "icptWhy": "空格说明做作业做得怎么样、than 又拿他和以前比。想想：多音节副词的比较级，靠哪条路变出来？",
+    "answer": "more carefully",
+    "wrong": {
+     "carefuller": {
+      "type": "拼写错",
+      "rule": "carefully 的比较级在前面加 more"
+     },
+     "careful": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词，且要与以前比"
+     },
+     "most carefully": {
+      "type": "形式错",
+      "rule": "与以前两者比较，用比较级不用最高级"
+     }
+    },
+    "clues": [
+     "修饰 did + than → more carefully",
+     "careful → more carefully"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "did his homework",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "than before, so the teacher praised him.",
+      "c": "adv",
+      "label": "比较对象 + 结果"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 406,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-plu1",
+    "pre": "There are four ",
+    "post": " in a year.",
+    "given": "season",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "所有格 · 's/of",
+     "派生（名词↔动词↔形容词）"
+    ],
+    "pointHint": "数词 four > 1，后接复数名词：season 加 -s。",
+    "icptWhy": "four 说的是数量、一年有四个，空格站在主语中心词位置。想想：数词大于 1 时名词用什么数？",
+    "answer": "seasons",
+    "wrong": {
+     "season": {
+      "type": "形式错",
+      "rule": "four 后接复数名词"
+     },
+     "season's": {
+      "type": "拼写错",
+      "rule": "'s 是所有格，表复数只加 -s"
+     },
+     "seasons'": {
+      "type": "拼写错",
+      "rule": "复数名词不需要撇号"
+     }
+    },
+    "clues": [
+     "four → 复数名词",
+     "season → seasons"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "There are four",
+      "c": "pred",
+      "label": "There be 句型"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词"
+     },
+     {
+      "t": "in a year.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 407,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-plu2",
+    "pre": "There are many ",
+    "post": " near the hotel. Let's take one to the airport.",
+    "given": "taxi",
+    "pos": "名词",
+    "point": "单复数（规则）",
+    "pointOptions": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "所有格 · 's/of",
+     "派生（名词↔动词↔形容词）"
+    ],
+    "pointHint": "many 后接复数名词；taxi 以元音字母 + y 结尾，只加 -s。",
+    "icptWhy": "many 圈出数量不止一辆、后文还说要乘其中一辆。想想：many 后面名词用什么数？taxi 的复数怎么拼？",
+    "answer": "taxis",
+    "wrong": {
+     "taxies": {
+      "type": "拼写错",
+      "rule": "taxi 元音字母 + y 结尾，复数只加 -s：taxis"
+     },
+     "taxi": {
+      "type": "形式错",
+      "rule": "many 后接复数名词"
+     },
+     "taxi's": {
+      "type": "拼写错",
+      "rule": "'s 是所有格，表复数只加 -s"
+     }
+    },
+    "clues": [
+     "many → 复数名词",
+     "taxi → taxis（只加 -s）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "There are many",
+      "c": "pred",
+      "label": "There be 句型"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词"
+     },
+     {
+      "t": "near the hotel. Let's take one to the airport.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 407,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-irp1",
+    "pre": "Look! Two ",
+    "post": " are running across the kitchen floor.",
+    "given": "mouse",
+    "pos": "名词",
+    "point": "单复数（不规则）",
+    "pointOptions": [
+     "单复数（不规则）",
+     "单复数（规则）",
+     "主格 / 宾格",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "mouse 的复数是不规则的 mice，数词 two 和谓语 are 都说明复数。",
+    "icptWhy": "two 和谓语 are 都说明不止一只，空格站在主语中心词位置。想想：mouse 的复数是加 s 吗？",
+    "answer": "mice",
+    "wrong": {
+     "mouses": {
+      "type": "拼写错",
+      "rule": "mouse 的复数不规则：mice"
+     },
+     "mices": {
+      "type": "拼写错",
+      "rule": "mice 已是复数，不再加 s"
+     },
+     "mouse": {
+      "type": "形式错",
+      "rule": "two 和 are 说明主语是复数"
+     }
+    },
+    "clues": [
+     "two + are → 复数",
+     "mouse → mice（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       4,
+       7
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Look! Two",
+      "c": "attrib",
+      "label": "定语"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词"
+     },
+     {
+      "t": "are running across the kitchen floor.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 408,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-irp2",
+    "pre": "A dog has four ",
+    "post": " , but a duck has two.",
+    "given": "foot",
+    "pos": "名词",
+    "point": "单复数（不规则）",
+    "pointOptions": [
+     "单复数（不规则）",
+     "单复数（规则）",
+     "所有格 · 's/of",
+     "派生（名词↔动词↔形容词）"
+    ],
+    "pointHint": "foot 的复数是不规则的 feet，数词 four 说明复数。",
+    "icptWhy": "four 圈出数量、说的是狗的四只脚。想想：foot 的复数是加 s 吗？",
+    "answer": "feet",
+    "wrong": {
+     "foots": {
+      "type": "拼写错",
+      "rule": "foot 的复数不规则：feet"
+     },
+     "feets": {
+      "type": "拼写错",
+      "rule": "feet 已是复数，不再加 s"
+     },
+     "foot": {
+      "type": "形式错",
+      "rule": "four 后接复数名词"
+     }
+    },
+    "clues": [
+     "four → 复数",
+     "foot → feet（不规则）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       4,
+       7
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "A dog",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "has four",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语中心词"
+     },
+     {
+      "t": " , but a duck has two.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 408,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pos1",
+    "pre": "The teacher is checking the ",
+    "post": " homework in the office.",
+    "given": "students",
+    "pos": "名词",
+    "point": "所有格 · 's/of",
+    "pointOptions": [
+     "所有格 · 's/of",
+     "单复数（规则）",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "复数名词的所有格在 s 后面只加撇号：students'。",
+    "icptWhy": "空格后面跟着名词 homework——它说明作业属于谁，students 本身已是复数。想想：复数名词的某某的，撇号该加在哪儿？",
+    "answer": "students'",
+    "wrong": {
+     "students": {
+      "type": "形式错",
+      "rule": "撇号不能丢——homework 是学生们的"
+     },
+     "student's": {
+      "type": "形式错",
+      "rule": "students 是复数，所有格在 s 后加撇号"
+     },
+     "student": {
+      "type": "形式错",
+      "rule": "题面给的是复数 students，说明作业属于全班"
+     }
+    },
+    "clues": [
+     "复数名词 + ' → 所有格",
+     "students → students'"
+    ],
+    "cheatRefs": [
+     {
+      "g": "名词",
+      "rows": [
+       8
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The teacher",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is checking the",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "homework in the office.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 409,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-t1",
+    "pre": "We ",
+    "post": " a short rest after lunch every day.",
+    "given": "have",
+    "pos": "动词",
+    "point": "一般现在时",
+    "pointOptions": [
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时",
+     "一般过去时"
+    ],
+    "pointHint": "every day 表平日的习惯，用一般现在时；we 是复数，动词用原形。",
+    "icptWhy": "every day 说的是天天如此的习惯，主语 we 又是复数，空格站在谓语位置。想想：这时动词要变形吗？",
+    "answer": "have",
+    "wrong": {
+     "has": {
+      "type": "形式错",
+      "rule": "we 是复数，动词用原形"
+     },
+     "had": {
+      "type": "形式错",
+      "rule": "every day 表习惯，不用过去式"
+     },
+     "having": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "every day → 一般现在时",
+     "we 复数 → have 原形"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "We",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " a short rest after lunch every day.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 410,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-t2",
+    "pre": "—Where ",
+    "post": " your cousin study?—In a school near our home.",
+    "given": "do",
+    "pos": "动词",
+    "point": "一般现在时",
+    "pointOptions": [
+     "一般现在时",
+     "三单（主谓一致）",
+     "现在进行时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "主语 your cousin 是三单，特殊疑问句用 does + 动词原形。",
+    "icptWhy": "主语是第三人称单数、问的是平日上学的地方，where 后面的助动词站在空格上。想想：协助提问的这个词该用哪张脸？",
+    "answer": "does",
+    "wrong": {
+     "do": {
+      "type": "形式错",
+      "rule": "your cousin 是三单，助动词用 does"
+     },
+     "did": {
+      "type": "形式错",
+      "rule": "问的是现在的情况，不用过去式"
+     },
+     "doing": {
+      "type": "形式错",
+      "rule": "助动词不用 -ing 形式"
+     }
+    },
+    "clues": [
+     "特殊疑问句 + 三单主语 → does",
+     "study 原形照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Where",
+      "c": "pred",
+      "label": "疑问词"
+     },
+     {
+      "blank": true,
+      "label": "助动词位置"
+     },
+     {
+      "t": " your cousin study?—In a school near our home.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 410,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-s1",
+    "pre": "Tom's father ",
+    "post": " newspapers after dinner every day.",
+    "given": "read",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "subPoints": ["一般现在时"],
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语 Tom's father 是第三人称单数，every day 定了一般现在时，read 加 -s。",
+    "icptWhy": "主语是第三人称单数、every day 说的是天天如此的习惯。想想：这时候动词的尾巴该怎么变？",
+    "answer": "reads",
+    "wrong": {
+     "read": {
+      "type": "形式错",
+      "rule": "主语三单，动词要加 -s"
+     },
+     "readed": {
+      "type": "拼写错",
+      "rule": "read 的三单形式是 reads"
+     },
+     "reading": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "主语三单 → 动词加 -s",
+     "read → reads"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Tom's father",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " newspapers after dinner every day.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 411,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-s2",
+    "pre": "My cousin ",
+    "post": " to school by bike because her home is far away.",
+    "given": "go",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "subPoints": ["一般现在时"],
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语 my cousin 是第三人称单数，go 以 o 结尾加 -es。",
+    "icptWhy": "主语是第三人称单数、句子说的是每天上学的常态。想想：这时候动词的尾巴该怎么变？go 以什么字母结尾？",
+    "answer": "goes",
+    "wrong": {
+     "go": {
+      "type": "形式错",
+      "rule": "主语三单，动词要加 -es"
+     },
+     "gos": {
+      "type": "拼写错",
+      "rule": "go 以 o 结尾，加 -es：goes"
+     },
+     "going": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "主语三单 → 动词加 -es",
+     "go → goes"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My cousin",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " to school by bike because her home is far away.",
+      "c": "adv",
+      "label": "方式 + 原因"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 411,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-p2",
+    "pre": "I ",
+    "post": " my room and washed my clothes yesterday afternoon.",
+    "given": "clean",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "一般现在时",
+     "过去分词（被动 / 完成）",
+     "过去进行时"
+    ],
+    "pointHint": "yesterday afternoon 是过去的时间，动词用过去式：clean 加 -ed。",
+    "icptWhy": "yesterday afternoon 把打扫钉在过去，后半句 washed 也是过去式。想想：空格里的动词该用什么形式？",
+    "answer": "cleaned",
+    "wrong": {
+     "clean": {
+      "type": "形式错",
+      "rule": "yesterday afternoon 表过去，动词加 -ed"
+     },
+     "cleans": {
+      "type": "形式错",
+      "rule": "昨天下午的事不用一般现在时"
+     },
+     "cleaning": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "yesterday afternoon → 一般过去时",
+     "clean → cleaned"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " my room and washed my clothes yesterday afternoon.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 412,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-p5",
+    "pre": "We ",
+    "post": " a good time at my grandmother's home last summer.",
+    "given": "have",
+    "pos": "动词",
+    "point": "一般过去时",
+    "pointOptions": [
+     "一般过去时",
+     "一般现在时",
+     "过去分词（被动 / 完成）",
+     "过去进行时"
+    ],
+    "pointHint": "last summer 表过去；have 的过去式是不规则的 had。",
+    "icptWhy": "last summer 定了时间在过去、说的是那次玩得开心，空格是主句的谓语。想想：have 的过去式怎么拼？",
+    "answer": "had",
+    "wrong": {
+     "haved": {
+      "type": "拼写错",
+      "rule": "have 的过去式不规则：had"
+     },
+     "have": {
+      "type": "形式错",
+      "rule": "last summer 表过去，不用原形"
+     },
+     "has": {
+      "type": "形式错",
+      "rule": "过去的事不用一般现在时"
+     }
+    },
+    "clues": [
+     "last summer → 一般过去时",
+     "have → had"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "We",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " a good time at my grandmother's home last summer.",
+      "c": "obj"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "We",
+     "blank": "had",
+     "blankLabel": "谓语位置（不规则过去式）",
+     "why": "last summer 表明动作发生在过去，主句缺谓语；have 的过去式是不规则的 had。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 412,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-n2",
+    "pre": "Look! The boys ",
+    "post": " basketball on the playground.",
+    "given": "play",
+    "pos": "动词",
+    "point": "现在进行时",
+    "pointOptions": [
+     "现在进行时",
+     "一般现在时",
+     "过去进行时",
+     "一般过去时"
+    ],
+    "pointHint": "Look! 提示动作此刻正在进行：are + playing。",
+    "icptWhy": "句首的 Look! 是此刻正看着的信号，主语 the boys 又是复数。想想：be 该用哪个？play 的 -ing 怎么拼？",
+    "answer": "are playing",
+    "wrong": {
+     "play": {
+      "type": "形式错",
+      "rule": "缺了 are，表达不了进行"
+     },
+     "plays": {
+      "type": "形式错",
+      "rule": "Look! 提示动作正在进行，用现在进行时"
+     },
+     "are play": {
+      "type": "形式错",
+      "rule": "进行时 be 之后要用 -ing 形式"
+     }
+    },
+    "clues": [
+     "Look! → 现在进行时",
+     "play → are playing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Look! The boys",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " basketball on the playground.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 413,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-n1",
+    "pre": "—Where is your father, Linda?—He ",
+    "post": " the car in front of the house.",
+    "given": "wash",
+    "pos": "动词",
+    "point": "现在进行时",
+    "pointOptions": [
+     "现在进行时",
+     "一般现在时",
+     "过去进行时",
+     "一般过去时"
+    ],
+    "pointHint": "问句在找爸爸——他此刻正洗着车：is + washing。",
+    "icptWhy": "Where is 问的是此刻在哪、正在做什么，空格是答句的谓语。想想：进行时的两块积木是什么？",
+    "answer": "is washing",
+    "wrong": {
+     "washes": {
+      "type": "形式错",
+      "rule": "答句说的是此刻正在做的事，用现在进行时"
+     },
+     "washed": {
+      "type": "形式错",
+      "rule": "此刻正发生，不用过去式"
+     },
+     "is wash": {
+      "type": "形式错",
+      "rule": "进行时 be 之后要用 -ing 形式"
+     }
+    },
+    "clues": [
+     "此刻场景 → 现在进行时",
+     "wash → is washing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Where is your father, Linda?—He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " the car in front of the house.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 413,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-fut1",
+    "pre": "—What are you going to be when you grow up?—I ",
+    "post": " a doctor like my mother.",
+    "given": "be",
+    "pos": "动词",
+    "point": "一般将来时",
+    "pointOptions": [
+     "一般将来时",
+     "一般现在时",
+     "现在进行时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "谈长大后的打算：am going to + be。",
+    "icptWhy": "问句问的是长大以后的志向——将来的打算，主语又是 I。想想：打算做某事，将来时用哪副积木？",
+    "answer": "am going to be",
+    "wrong": {
+     "be": {
+      "type": "形式错",
+      "rule": "缺了 am going to，表达不了打算"
+     },
+     "will is": {
+      "type": "形式错",
+      "rule": "will 之后接动词原形 be"
+     },
+     "was": {
+      "type": "形式错",
+      "rule": "将来的志向不用过去式"
+     }
+    },
+    "clues": [
+     "长大后的打算 → am going to",
+     "be 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What are you going to be when you grow up?—I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " a doctor like my mother.",
+      "c": "obj",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 414,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-fut2",
+    "pre": "Don't worry about your son. I ",
+    "post": " after him while you're away.",
+    "given": "look",
+    "pos": "动词",
+    "point": "一般将来时",
+    "pointOptions": [
+     "一般将来时",
+     "一般现在时",
+     "现在进行时",
+     "情态动词后接原形"
+    ],
+    "pointHint": "答应别人的事还没发生：will + look。",
+    "icptWhy": "你不在的这段时间还没到——照顾孩子是将来的承诺，空格是主句的谓语。想想：将来的动作用什么形式？",
+    "answer": "will look",
+    "wrong": {
+     "look": {
+      "type": "形式错",
+      "rule": "承诺的是将来的事，缺 will"
+     },
+     "looked": {
+      "type": "形式错",
+      "rule": "还没发生，不用过去式"
+     },
+     "will looking": {
+      "type": "形式错",
+      "rule": "will 之后接动词原形"
+     }
+    },
+    "clues": [
+     "将来的承诺 → will look",
+     "look after 照顾"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Don't worry about your son. I",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " after him while you're away.",
+      "c": "adv",
+      "label": "时间从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 414,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-fut4",
+    "pre": "A new park ",
+    "post": " in our town next year.",
+    "given": "build",
+    "pos": "动词",
+    "point": "一般将来时",
+    "subPoints": [
+     "过去分词（被动 / 完成）"
+    ],
+    "pointOptions": [
+     "一般将来时",
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "现在进行时"
+    ],
+    "pointHint": "公园是被建的、时间是明年：will + be + built。",
+    "icptWhy": "公园自己不会盖自己——它被建起，next year 又把时间放到明年，空格是谓语。想想：被动的将来式该怎么拼？build 的分词怎么写？",
+    "answer": "will be built",
+    "wrong": {
+     "will builds": {
+      "type": "形式错",
+      "rule": "公园是被建的，要用被动"
+     },
+     "will be build": {
+      "type": "形式错",
+      "rule": "被动 be 之后要用过去分词 built"
+     },
+     "is built": {
+      "type": "形式错",
+      "rule": "next year 表将来，be 的将来式是 will be"
+     }
+    },
+    "clues": [
+     "next year → 将来",
+     "被动 → will be built（不规则分词）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       4,
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "A new park",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " in our town next year.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "a new park",
+     "blank": "will be built",
+     "blankLabel": "谓语位置（将来被动）",
+     "why": "主语 park 是被建的对象，next year 定了将来；被动的将来式 will + be + 过去分词：will be built。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 415,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pa1",
+    "pre": "My brother ",
+    "post": " games while I was doing my homework.",
+    "given": "play",
+    "pos": "动词",
+    "point": "过去进行时",
+    "pointOptions": [
+     "过去进行时",
+     "一般过去时",
+     "现在进行时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "while 引出两件同时进行的事：was + playing。",
+    "icptWhy": "while I was doing 把两件事放在同一个过去时刻——弟弟那时正玩着。想想：过去某刻正在进行的动作，用什么形式？",
+    "answer": "was playing",
+    "wrong": {
+     "played": {
+      "type": "形式错",
+      "rule": "while 强调当时正在进行，用过去进行时"
+     },
+     "is playing": {
+      "type": "形式错",
+      "rule": "事情发生在过去，be 用 was"
+     },
+     "was play": {
+      "type": "形式错",
+      "rule": "be 之后要用 -ing 形式"
+     }
+    },
+    "clues": [
+     "while + was doing → 过去进行时",
+     "play → was playing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       5
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My brother",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " games while I was doing my homework.",
+      "c": "obj",
+      "label": "宾语 + 时间从句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 416,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pa2",
+    "pre": "While we ",
+    "post": " about the trip, Mum came in with some tea.",
+    "given": "talk",
+    "pos": "动词",
+    "point": "过去进行时",
+    "pointOptions": [
+     "过去进行时",
+     "一般过去时",
+     "现在进行时",
+     "过去分词（被动 / 完成）"
+    ],
+    "pointHint": "was/were + doing 表示那时正谈着；主语 we 用 were。",
+    "icptWhy": "Mum came in 打断了另一件事——谈论在那会儿正进行着，主语又是 we。想想：be 该用哪个形式？",
+    "answer": "were talking",
+    "wrong": {
+     "talked": {
+      "type": "形式错",
+      "rule": "came in 打断的是正在进行的动作，用过去进行时"
+     },
+     "are talking": {
+      "type": "形式错",
+      "rule": "事情发生在过去，be 用 were"
+     },
+     "were talk": {
+      "type": "形式错",
+      "rule": "be 之后要用 -ing 形式"
+     }
+    },
+    "clues": [
+     "while + 过去动作 → 过去进行时",
+     "talk → were talking"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       5
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "While we",
+      "c": "subj",
+      "label": "从句主语"
+     },
+     {
+      "blank": true,
+      "label": "从句谓语位置"
+     },
+     {
+      "t": " about the trip, Mum came in with some tea.",
+      "c": "adv",
+      "label": "主句"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 416,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pp1",
+    "pre": "The school gate ",
+    "post": " at ten every evening.",
+    "given": "lock",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "大门是被锁的：is + locked 构成被动。",
+    "icptWhy": "大门自己不会上锁——它被人锁上，every evening 说的是天天如此的常态。想想：被怎么样，动词该站成什么形？",
+    "answer": "is locked",
+    "wrong": {
+     "locks": {
+      "type": "形式错",
+      "rule": "大门是被锁的，要用被动"
+     },
+     "locked": {
+      "type": "形式错",
+      "rule": "缺了 is，被动骨架不完整"
+     },
+     "is lock": {
+      "type": "形式错",
+      "rule": "被动 be 之后要用过去分词 locked"
+     }
+    },
+    "clues": [
+     "the gate 被 lock → 被动 is locked",
+     "lock → locked"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The school gate",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " at ten every evening.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 417,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pp2",
+    "pre": "My parents ",
+    "post": " each other for twenty years.",
+    "given": "know",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般过去时",
+     "现在进行时",
+     "一般现在时"
+    ],
+    "pointHint": "for twenty years 表从过去延续到现在，用完成时：have + known。",
+    "icptWhy": "for twenty years 说的是相识从二十年前一直延续到现在，空格是谓语。想想：表达延续到现在的事用什么时态？know 的分词怎么拼？",
+    "answer": "have known",
+    "wrong": {
+     "have knew": {
+      "type": "形式错",
+      "rule": "完成时 have 之后要用过去分词 known"
+     },
+     "knew": {
+      "type": "形式错",
+      "rule": "for twenty years 要用完成时"
+     },
+     "have know": {
+      "type": "形式错",
+      "rule": "完成时 have 之后要用过去分词"
+     }
+    },
+    "clues": [
+     "for + 时段 → 现在完成时",
+     "know → have known"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My parents",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " each other for twenty years.",
+      "c": "obj",
+      "label": "宾语 + 时间状语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 417,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pp3",
+    "pre": "The 2022 Winter Olympic Games ",
+    "post": " in Beijing.",
+    "given": "hold",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般过去时",
+     "现在进行时",
+     "一般现在时"
+    ],
+    "pointHint": "冬奥会是被举办的；主语复数、2022 是过去：were + held。",
+    "icptWhy": "冬奥会自己不会办自己——它被举办，2022 把时间定在过去、Games 是复数。想想：被动的 be 该用哪个形式？hold 的分词怎么拼？",
+    "answer": "were held",
+    "wrong": {
+     "were holded": {
+      "type": "拼写错",
+      "rule": "hold 的过去分词不规则：held"
+     },
+     "was held": {
+      "type": "形式错",
+      "rule": "Games 是复数，be 用 were"
+     },
+     "held": {
+      "type": "形式错",
+      "rule": "缺了 were，被动骨架不完整"
+     }
+    },
+    "clues": [
+     "2022 + 被动 → were held",
+     "hold → held"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The 2022 Winter Olympic Games",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " in Beijing.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 417,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pp5",
+    "pre": "The windows of our classroom ",
+    "post": " once a week, so they always look bright.",
+    "given": "clean",
+    "pos": "动词",
+    "point": "过去分词（被动 / 完成）",
+    "subPoints": [
+     "一般现在时"
+    ],
+    "pointOptions": [
+     "过去分词（被动 / 完成）",
+     "一般现在时",
+     "现在进行时",
+     "一般过去时"
+    ],
+    "pointHint": "窗户是被擦的，once a week 定了一般现在时：are + cleaned。",
+    "icptWhy": "窗户自己不会擦自己——它们被擦干净，once a week 又把时态定在现在，主语 windows 是复数。想想：被动加一般现在，谓语该怎么拼？",
+    "answer": "are cleaned",
+    "wrong": {
+     "are clean": {
+      "type": "形式错",
+      "rule": "被动 be 之后要用过去分词 cleaned"
+     },
+     "cleaned": {
+      "type": "形式错",
+      "rule": "缺了 are，被动骨架不完整"
+     },
+     "is cleaned": {
+      "type": "形式错",
+      "rule": "windows 是复数，be 用 are"
+     }
+    },
+    "clues": [
+     "once a week → 一般现在时",
+     "被动 → are + cleaned"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       6,
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The windows of our classroom",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " once a week, so they always look bright.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "the windows",
+     "blank": "are cleaned",
+     "blankLabel": "谓语位置（一般现在被动）",
+     "why": "主语 windows 是被擦的对象，once a week 定了一般现在、复数定 are；被动 be + 过去分词：are cleaned。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 418,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-mod1",
+    "pre": "—Must I ",
+    "post": " the work before Friday?—No, you needn't. You may hand it in next Monday.",
+    "given": "finish",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "must 之后动词一律用原形。",
+    "icptWhy": "must 已站在空格前面，后面跟着的动词是这句话真正的谓语。想想：情态动词后面的动词要变尾巴吗？",
+    "answer": "finish",
+    "wrong": {
+     "finishes": {
+      "type": "形式错",
+      "rule": "must 后接动词原形"
+     },
+     "finished": {
+      "type": "形式错",
+      "rule": "must 后接动词原形，不加 -ed"
+     },
+     "finishing": {
+      "type": "形式错",
+      "rule": "must 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "must + 原形",
+     "finish 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Must I",
+      "c": "pred",
+      "label": "情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " the work before Friday?—No, you needn't. You may hand it in next Monday.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 419,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pro1",
+    "pre": "Look at those monkeys in the mountain. Let's go and feed ",
+    "post": ".",
+    "given": "they",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "feed 是动词、后面的猴子是动作的对象——they 要变成宾格 them。",
+    "icptWhy": "空格站在动词 feed 后面、是被喂的对象。想想：动词后面的人称代词用主格还是宾格？",
+    "answer": "them",
+    "wrong": {
+     "they": {
+      "type": "形式错",
+      "rule": "动词后面要用宾格 them"
+     },
+     "their": {
+      "type": "形式错",
+      "rule": "their 是它们的，后面还得接名词"
+     },
+     "theirs": {
+      "type": "形式错",
+      "rule": "theirs 是名词性物主代词，此处是动作对象"
+     }
+    },
+    "clues": [
+     "动词 feed 后 → 宾格",
+     "they → them"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Look at those monkeys in the mountain. Let's go and feed",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 420,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pw1",
+    "pre": "My sister is a nurse, and ",
+    "post": " hospital is near our home.",
+    "given": "she",
+    "pos": "代词",
+    "point": "形容词性物主",
+    "pointOptions": [
+     "形容词性物主",
+     "名词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面跟着名词 hospital，她的要用形容词性物主代词 her。",
+    "icptWhy": "空格后面紧跟着名词 hospital——它说明医院归谁工作。想想：名词前面的物主代词用哪一种？",
+    "answer": "her",
+    "wrong": {
+     "she": {
+      "type": "形式错",
+      "rule": "主格 she 不能直接修饰名词"
+     },
+     "hers": {
+      "type": "形式错",
+      "rule": "hers 后面不接名词，这里后面有 hospital"
+     },
+     "herself": {
+      "type": "形式错",
+      "rule": "herself 是反身代词，此处是她的医院"
+     }
+    },
+    "clues": [
+     "名词 hospital 前 → 形容词性物主",
+     "she → her"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My sister is a nurse, and",
+      "c": "pred",
+      "label": "前句"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "hospital is near our home.",
+      "c": "obj",
+      "label": "主语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 421,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-nw1",
+    "pre": "This red skirt on the bed is ",
+    "post": ". She bought it yesterday.",
+    "given": "she",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词，她的裙子要说成名词性物主代词 hers。",
+    "icptWhy": "空格站在 is 后面收尾、后面不再跟名词。想想：后面没名词时，她的该用哪种物主代词？",
+    "answer": "hers",
+    "wrong": {
+     "her": {
+      "type": "形式错",
+      "rule": "her 后面必须跟名词，此处后面没有名词"
+     },
+     "she": {
+      "type": "形式错",
+      "rule": "此处说的是裙子的归属，要用物主代词"
+     },
+     "herself": {
+      "type": "形式错",
+      "rule": "herself 是反身代词，此处是物主"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "she → hers"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This red skirt on the bed is",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ". She bought it yesterday.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 422,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-rf1",
+    "pre": "Be careful with the knife, or you'll cut ",
+    "post": ".",
+    "given": "you",
+    "pos": "代词",
+    "point": "反身代词",
+    "pointOptions": [
+     "反身代词",
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "拿刀的和可能被划伤的是同一个人——you 要变成 yourself。",
+    "icptWhy": "拿着刀的是你、可能被划到的也是你——主语和空格指的是同一个人。想想：这时候宾语用什么代词？",
+    "answer": "yourself",
+    "wrong": {
+     "you": {
+      "type": "形式错",
+      "rule": "主语宾语同指一人，要用反身代词 yourself"
+     },
+     "your": {
+      "type": "形式错",
+      "rule": "your 是形容词性物主代词，此处是 cut 的宾语"
+     },
+     "yours": {
+      "type": "形式错",
+      "rule": "yours 是名词性物主代词，此处是被割到的对象"
+     }
+    },
+    "clues": [
+     "主语宾语同指一人 → 反身代词",
+     "you → yourself"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Be careful with the knife, or you'll cut",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 423,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-num1",
+    "pre": "Our country celebrated its ",
+    "post": " birthday in 2019.",
+    "given": "seventy",
+    "pos": "数词",
+    "point": "基数词变序数词",
+    "pointOptions": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\"",
+     "单复数（规则）",
+     "一般过去时"
+    ],
+    "pointHint": "第几十个生日用序数词；seventy 变 y 为 i 加 -eth。",
+    "icptWhy": "空格后面是 birthday——过的是第几十个生日。想想：seventy 的序数词怎么拼？",
+    "answer": "seventieth",
+    "wrong": {
+     "seventy": {
+      "type": "形式错",
+      "rule": "表第几十个要用序数词"
+     },
+     "seventyth": {
+      "type": "拼写错",
+      "rule": "变 y 为 i 加 -eth：seventieth"
+     },
+     "seventeen": {
+      "type": "形式错",
+      "rule": "seventeen 是十七，不是第七十"
+     }
+    },
+    "clues": [
+     "第几十个生日 → 序数词",
+     "seventy → seventieth"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Our country",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "celebrated its",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "birthday in 2019.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 424,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-nx1",
+    "pre": "My home is on the ",
+    "post": " floor, so I often take the lift.",
+    "given": "twelve",
+    "pos": "数词",
+    "point": "the + 序数词表\"第几\"",
+    "pointOptions": [
+     "the + 序数词表\"第几\"",
+     "基数词变序数词",
+     "比较级",
+     "单复数（规则）"
+    ],
+    "pointHint": "the + 序数词表第十二层：twelve 变 twelfth。",
+    "icptWhy": "the 已站在空格前、后面跟着单数 floor——楼层数排第几。想想：twelve 的序数词怎么拼？",
+    "answer": "twelfth",
+    "wrong": {
+     "twelve": {
+      "type": "形式错",
+      "rule": "the 后表第几要用序数词"
+     },
+     "twelveth": {
+      "type": "拼写错",
+      "rule": "twelve 的序数词是 twelfth，不是 twelveth"
+     },
+     "twentieth": {
+      "type": "形式错",
+      "rule": "twentieth 是第二十，不是第十二"
+     }
+    },
+    "clues": [
+     "the + 第几 → 序数词",
+     "twelve → twelfth"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My home is on the",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "floor, so I often take the lift.",
+      "c": "adv",
+      "label": "表语中心词 + 结果"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 425,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-neg1",
+    "pre": "Click this button, and the picture ",
+    "post": " at once.",
+    "given": "appear",
+    "pos": "动词",
+    "point": "un- / in- / dis-",
+    "subPoints": ["三单（主谓一致）"],
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "三单（主谓一致）",
+     "情态动词后接原形"
+    ],
+    "pointHint": "按了按钮图就不见了：appear 前加否定前缀 dis-，主语单数再加 -s。",
+    "icptWhy": "点按钮的效果是图从屏幕上不见——空格是主语 picture 的谓语。想想：不见了，appear 前面该添什么？主语是单数还是复数？",
+    "answer": "disappears",
+    "wrong": {
+     "appears": {
+      "type": "形式错",
+      "rule": "与图不见了矛盾，要加否定前缀 dis-"
+     },
+     "disappear": {
+      "type": "形式错",
+      "rule": "主语 picture 是单数，动词要加 -s"
+     },
+     "disappearing": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀",
+     "appear → disappears"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Click this button, and the picture",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": " at once.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 426,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-g1",
+    "pre": "Do you enjoy ",
+    "post": " novels in your free time?",
+    "given": "read",
+    "pos": "动词",
+    "point": "动名词作宾语",
+    "pointOptions": [
+     "动名词作宾语",
+     "介词后 doing",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "enjoy 之后接 doing：reading。",
+    "icptWhy": "enjoy 已站在空格前面——享受的就是后面这件事。想想：enjoy 后面的动词要以什么形式出现？",
+    "answer": "reading",
+    "wrong": {
+     "read": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing"
+     },
+     "to read": {
+      "type": "形式错",
+      "rule": "enjoy 不接 to do，接 doing"
+     },
+     "reads": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing"
+     }
+    },
+    "clues": [
+     "enjoy + doing",
+     "read → reading"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Do you enjoy",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": " novels in your free time?",
+      "c": "obj",
+      "label": "动名词的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 427,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-pur1",
+    "pre": "We got there early ",
+    "post": " the first show of the film.",
+    "given": "see",
+    "pos": "动词",
+    "point": "表目的 to do",
+    "pointOptions": [
+     "表目的 to do",
+     "不定式作宾语",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "早到是为了看第一场：表目的用 to do。",
+    "icptWhy": "早到和看第一场是两件事——前面一件是手段、后面一件是目的。想想：说明为了做什么，动词前该加什么？",
+    "answer": "to see",
+    "wrong": {
+     "see": {
+      "type": "形式错",
+      "rule": "表目的要用 to see"
+     },
+     "seeing": {
+      "type": "形式错",
+      "rule": "表目的不用 doing，用 to do"
+     },
+     "to seeing": {
+      "type": "形式错",
+      "rule": "to 之后接动词原形"
+     }
+    },
+    "clues": [
+     "表目的 → to do",
+     "see 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "We",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "got there early",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "目的状语位置"
+     },
+     {
+      "t": " the first show of the film.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 428,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-i1",
+    "pre": "—How do you learn English so well?—By ",
+    "post": " English songs and films.",
+    "given": "watch",
+    "pos": "动词",
+    "point": "介词后 doing",
+    "pointOptions": [
+     "介词后 doing",
+     "动名词作宾语",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "介词 by 之后动词用 doing：watching。",
+    "icptWhy": "by 是介词、后面跟着的方式是英语学得好的诀窍。想想：介词后面的动词要以什么形式出现？",
+    "answer": "watching",
+    "wrong": {
+     "watch": {
+      "type": "形式错",
+      "rule": "介词后接 doing"
+     },
+     "to watch": {
+      "type": "形式错",
+      "rule": "介词后不接 to do，接 doing"
+     },
+     "watched": {
+      "type": "形式错",
+      "rule": "介词后接 doing"
+     }
+    },
+    "clues": [
+     "介词 by + doing",
+     "watch → watching"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—How do you learn English so well?—By",
+      "c": "pred",
+      "label": "介词短语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": " English songs and films.",
+      "c": "obj",
+      "label": "动名词的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 429,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-inf1",
+    "pre": "The two friends want ",
+    "post": " in the same school next year.",
+    "given": "study",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "want 之后接 to do：to study。",
+    "icptWhy": "want 已站在空格前面——想的就是后面这件事。想想：want 后面的动词该以什么形式出现？",
+    "answer": "to study",
+    "wrong": {
+     "study": {
+      "type": "形式错",
+      "rule": "want 后接 to do"
+     },
+     "studying": {
+      "type": "形式错",
+      "rule": "want 后接 to do，不接 doing"
+     },
+     "to studying": {
+      "type": "形式错",
+      "rule": "to 之后接动词原形"
+     }
+    },
+    "clues": [
+     "want + to do",
+     "study 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The two friends",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "want",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": " in the same school next year.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 430,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-inf2",
+    "pre": "After a long talk, they agreed ",
+    "post": " the work together.",
+    "given": "do",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "情态动词后接原形"
+    ],
+    "pointHint": "agree 之后接 to do：to do。",
+    "icptWhy": "agree 已站在空格前面——商量的结果就是一起做这件事。想想：agree 后面的动词该以什么形式出现？",
+    "answer": "to do",
+    "wrong": {
+     "do": {
+      "type": "形式错",
+      "rule": "agree 后接 to do"
+     },
+     "doing": {
+      "type": "形式错",
+      "rule": "agree 后接 to do，不接 doing"
+     },
+     "did": {
+      "type": "形式错",
+      "rule": "agree 后接 to do；过去式也不行"
+     }
+    },
+    "clues": [
+     "agree + to do",
+     "do 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "After a long talk, they",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "agreed",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": " the work together.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 430,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-der1",
+    "pre": "It's a ",
+    "post": " day today. Let's go for a picnic.",
+    "given": "rain",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "a 后面修饰 day 要形容词：rain 加 -y 变 rainy。",
+    "icptWhy": "a 圈住了空格、后面还跟着名词 day——它在定语位置描述这天的样子。想想：rain 要变成描述天气的形容词，该加什么？",
+    "answer": "rainy",
+    "wrong": {
+     "rain": {
+      "type": "形式错",
+      "rule": "a 后面修饰 day 要形容词 rainy"
+     },
+     "raining": {
+      "type": "形式错",
+      "rule": "a 后面的定语要形容词，-ing 形式不行"
+     },
+     "rains": {
+      "type": "形式错",
+      "rule": "定语位置要形容词，不是动词三单"
+     }
+    },
+    "clues": [
+     "a + day → 形容词",
+     "rain → rainy（加 -y）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It's a",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "day today. Let's go for a picnic.",
+      "c": "obj",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 431,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-der2",
+    "pre": "The ",
+    "post": " of the computer has changed the world a lot.",
+    "given": "invent",
+    "pos": "动词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "过去分词（被动 / 完成）",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "the 后面接名词：invent 去 e 加 -ion 变 invention。",
+    "icptWhy": "the 已圈定了空格、后面又接了 of 短语——它站的是名词的位置。想想：invent 要变成名词，该加什么？",
+    "answer": "invention",
+    "wrong": {
+     "invent": {
+      "type": "形式错",
+      "rule": "the 后面要接名词，invent 去 e 加 -ion"
+     },
+     "invented": {
+      "type": "形式错",
+      "rule": "the 后面要接名词，过去分词不行"
+     },
+     "inventing": {
+      "type": "形式错",
+      "rule": "the 后面要接名词，-ing 形式不行"
+     }
+    },
+    "clues": [
+     "the + 名词",
+     "invent → invention（去 e 加 -ion）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The",
+      "c": "attrib",
+      "label": "定语"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词"
+     },
+     {
+      "t": "of the computer has changed the world a lot.",
+      "c": "pred",
+      "label": "of 短语 + 谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 431,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-der3",
+    "pre": "He misses his hometown, and the ",
+    "post": " in his eyes tells us everything.",
+    "given": "sad",
+    "pos": "形容词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "the 后面接名词：sad 加 -ness 变 sadness。",
+    "icptWhy": "the 已圈定了空格、后面又跟着 in his eyes——它站的是名词的位置。想想：sad 要变成名词，该加什么？",
+    "answer": "sadness",
+    "wrong": {
+     "sad": {
+      "type": "形式错",
+      "rule": "the 后面要接名词，sad 加 -ness"
+     },
+     "sadly": {
+      "type": "形式错",
+      "rule": "the 后面要接名词，副词不行"
+     },
+     "saddness": {
+      "type": "拼写错",
+      "rule": "sad 只有一个 d，加 -ness 是 sadness"
+     }
+    },
+    "clues": [
+     "the + 名词",
+     "sad → sadness（加 -ness）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "misses his hometown, and the",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "主语中心词"
+     },
+     {
+      "t": "in his eyes tells us everything.",
+      "c": "pred",
+      "label": "后置定语 + 谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 431,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b4-der4",
+    "pre": "This dictionary is ",
+    "post": " to middle school students.",
+    "given": "help",
+    "pos": "名词",
+    "point": "派生（名词↔动词↔形容词）",
+    "pointOptions": [
+     "派生（名词↔动词↔形容词）",
+     "形容词变副词",
+     "系动词后接形容词",
+     "un- / in- / dis-"
+    ],
+    "pointHint": "is 后面的表语用形容词：help 加 -ful 变 helpful。",
+    "icptWhy": "is 圈住了空格、后面还接了 to 短语——它在表语位置描述词典的用处。想想：help 要变成描述事物的形容词，该加什么？",
+    "answer": "helpful",
+    "wrong": {
+     "help": {
+      "type": "形式错",
+      "rule": "表语位置要形容词，help 加 -ful"
+     },
+     "helpfully": {
+      "type": "形式错",
+      "rule": "is 后面的表语要用形容词，不用副词"
+     },
+     "helps": {
+      "type": "形式错",
+      "rule": "表语位置要形容词，不是动词三单"
+     }
+    },
+    "clues": [
+     "is + 表语 → 形容词",
+     "help → helpful（加 -ful）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "词性转换",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This dictionary",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is",
+      "c": "pred",
+      "label": "系动词"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "to middle school students.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 431,
+    "source": {
+     "kind": "AI 生成"
+    }
+   }
+  ],
+  "cheat": [
+   {
+    "g": "形容词",
+    "rows": [
+     [
+      "be / look / sound / feel / smell / taste / get / become 后",
+      "表语用形容词"
+     ],
+     [
+      "名词前面",
+      "形容词修饰名词"
+     ],
+     [
+      "than",
+      "比较级"
+     ],
+     [
+      "much / even / a little",
+      "加强比较级"
+     ],
+     [
+      "the +（in / of…）范围",
+      "最高级"
+     ]
+    ]
+   },
+   {
+    "g": "副词",
+    "rows": [
+     [
+      "实义动词之后（修饰动作）",
+      "用副词"
+     ],
+     [
+      "修饰整句（句首 / 句尾）",
+      "用副词"
+     ],
+     [
+      "than 前后比动作（get up earlier）",
+      "副词比较级（y → i 加 -er）"
+     ],
+     [
+      "the +（in / of…）范围比动作",
+      "副词最高级"
+     ]
+    ]
+   },
+   {
+    "g": "名词",
+    "rows": [
+     [
+      "a / an / the 后",
+      "用名词"
+     ],
+     [
+      "介词后",
+      "用名词"
+     ],
+     [
+      "one of …",
+      "复数名词"
+     ],
+     [
+      "many / few 后",
+      "复数"
+     ],
+     [
+      "数词 > 1（two / three…）后",
+      "复数名词"
+     ],
+     [
+      "much / little 后",
+      "不可数"
+     ],
+     [
+      "every / each 后",
+      "单数"
+     ],
+     [
+      "man→men、child→children",
+      "不规则复数"
+     ],
+     [
+      "\"某某的\"（人 / 有生命）",
+      "名词加 's"
+     ],
+     [
+      "of + 名词（事物 / 无生命）",
+      "of 所有格"
+     ]
+    ]
+   },
+   {
+    "g": "动词",
+    "rows": [
+     [
+      "情态动词 / to 后",
+      "原形"
+     ],
+     [
+      "enjoy / finish / practise 后",
+      "doing"
+     ],
+     [
+      "主语三单 + 一般现在时",
+      "动词加 s / es"
+     ],
+     [
+      "yesterday / last… / now / Look!",
+      "先定时态再定形式"
+     ],
+     [
+      "tomorrow / next… / will 之后",
+      "一般将来时 will / be going to do"
+     ],
+     [
+      "当时正在进行（was / were + doing）",
+      "过去进行时"
+     ],
+     [
+      "have / has / had 之后；被动 be 之后",
+      "动词用过去分词（done）"
+     ]
+    ]
+   },
+   {
+    "g": "代词",
+    "rows": [
+     [
+      "作主语",
+      "主格（I / he / they）"
+     ],
+     [
+      "动词、介词后",
+      "宾格（me / him / them）"
+     ],
+     [
+      "名词前面",
+      "形容词性物主（my / his）"
+     ],
+     [
+      "后面无名词",
+      "名词性物主（mine / his）"
+     ],
+     [
+      "主语和宾语是同一人或物",
+      "反身代词（myself / themselves）"
+     ]
+    ]
+   },
+   {
+    "g": "数词",
+    "rows": [
+     [
+      "\"第几\" / the 后",
+      "序数词"
+     ],
+     [
+      "表数量",
+      "基数词"
+     ],
+     [
+      "nine→ninth、twelve→twelfth",
+      "不规则拼写"
+     ]
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "rows": [
+     [
+      "构成反义",
+      "un- / im- / in- / dis-"
+     ],
+     [
+      "p / b / m 开头的词根",
+      "用 im-（impolite）"
+     ]
+    ]
+   },
+   {
+    "g": "非谓语",
+    "rows": [
+     [
+      "作主语、宾语",
+      "doing"
+     ],
+     [
+      "表目的",
+      "to do"
+     ],
+     [
+      "介词后",
+      "doing"
+     ],
+     [
+      "want / decide / hope 之后",
+      "to do（不定式作宾语）"
+     ]
+    ]
+   },
+   {
+    "g": "词性转换",
+    "rows": [
+     [
+      "名词 → 形容词",
+      "加 -ous / -ful（danger→dangerous、care→careful）"
+     ],
+     [
+      "动词 → 名词",
+      "加 -ment / -tion / -ing（develop→development、educate→education、train→training）"
+     ],
+     [
+      "形容词 → 名词",
+      "加 -ness（happy→happiness、kind→kindness）"
+     ]
+    ]
+   }
+  ],
+  "scope": [
+   {
+    "g": "形容词",
+    "leaves": [
+     "比较级",
+     "最高级",
+     "形容词变副词",
+     "系动词后接形容词"
+    ]
+   },
+   {
+    "g": "副词",
+    "leaves": [
+     "修饰实义动词",
+     "副词比较级 / 最高级"
+    ]
+   },
+   {
+    "g": "名词",
+    "leaves": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "所有格 · 's/of"
+    ]
+   },
+   {
+    "g": "动词",
+    "leaves": [
+     "一般现在时",
+     "三单（主谓一致）",
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去进行时",
+     "过去分词（被动 / 完成）",
+     "情态动词后接原形"
+    ]
+   },
+   {
+    "g": "代词",
+    "leaves": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ]
+   },
+   {
+    "g": "数词",
+    "leaves": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\""
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "leaves": [
+     "un- / in- / dis-"
+    ]
+   },
+   {
+    "g": "非谓语",
+    "leaves": [
+     "动名词作宾语",
+     "表目的 to do",
+     "介词后 doing",
+     "不定式作宾语"
+    ]
+   },
+   {
+    "g": "词性转换",
+    "leaves": [
+     "派生（名词↔动词↔形容词）"
+    ]
+   }
+  ]
+ }
+}

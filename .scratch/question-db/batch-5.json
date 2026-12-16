@@ -1,0 +1,3776 @@
+{
+ "//": "question-db 批次 5（08 票批 5–7 改编）——「用所给单词的适当形式填空」量产题库批次 5，50 题。scope/cheat 与内置题库同源复制；带 // 前缀的键是注释，校验器忽略。",
+ "schemaVersion": 1,
+ "data": {
+  "questions": [
+   {
+    "id": "b5-pro1",
+    "pre": "—Look, that's Mike, your classmate.—Yes, let's go and say hello to ",
+    "post": ".",
+    "given": "he",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "say hello to 中的 to 是介词、后面的人是打招呼的对象——he 要变成宾格 him。",
+    "icptWhy": "空格站在介词 to 后面、是被打招呼的人。想想：介词后面的人称代词用主格还是宾格？",
+    "answer": "him",
+    "wrong": {
+     "he": {
+      "type": "形式错",
+      "rule": "介词 to 后要用宾格 him"
+     },
+     "his": {
+      "type": "形式错",
+      "rule": "his 是物主代词，此处是打招呼的对象"
+     },
+     "himself": {
+      "type": "形式错",
+      "rule": "himself 是反身代词，此处说的是 Mike"
+     }
+    },
+    "clues": [
+     "介词 to 后 → 宾格",
+     "he → him"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Look, that's Mike, your classmate.—Yes, let's go and say hello to",
+      "c": "pred",
+      "label": "介词短语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 501,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·吉林省通化市，37）；单选改编"
+    }
+   },
+   {
+    "id": "b5-pro2",
+    "pre": "Emma, can you introduce ",
+    "post": " to Alice? I want to meet her.",
+    "given": "I",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "introduce 是动词、后面的人是被介绍的对象——I 要变成宾格 me。",
+    "icptWhy": "空格站在动词 introduce 后面、是被引见给爱丽丝的人。想想：动词后面的人称代词用主格还是宾格？",
+    "answer": "me",
+    "wrong": {
+     "i": {
+      "type": "形式错",
+      "rule": "动词后要用宾格 me"
+     },
+     "my": {
+      "type": "形式错",
+      "rule": "my 是物主代词，后面还得接名词"
+     },
+     "mine": {
+      "type": "形式错",
+      "rule": "mine 是名词性物主代词，此处是被介绍的人"
+     }
+    },
+    "clues": [
+     "动词 introduce 后 → 宾格",
+     "I → me"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Emma, can you introduce",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "to Alice? I want to meet her.",
+      "c": "adv",
+      "label": "对象 + 意图"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 501,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·河北省卷，32）；单选改编"
+    }
+   },
+   {
+    "id": "b5-pro3",
+    "pre": "—Do you know everyone from Class One?—Well, I know some of ",
+    "post": ".",
+    "given": "they",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "some of 里的 of 是介词、后面的人代词用宾格：them。",
+    "icptWhy": "of 是介词、空格跟在它后面，说的是认识的那群人。想想：介词后面的人称代词该用哪种形式？",
+    "answer": "them",
+    "wrong": {
+     "they": {
+      "type": "形式错",
+      "rule": "介词 of 后要用宾格 them"
+     },
+     "their": {
+      "type": "形式错",
+      "rule": "their 是物主代词，后面还得接名词"
+     },
+     "theirs": {
+      "type": "形式错",
+      "rule": "theirs 是名词性物主代词，此处说的是认识的人"
+     }
+    },
+    "clues": [
+     "介词 of 后 → 宾格",
+     "they → them"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Do you know everyone from Class One?—Well, I know some of",
+      "c": "pred",
+      "label": "介词短语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 501,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·四川省卷，21）；单选改编"
+    }
+   },
+   {
+    "id": "b5-pro4",
+    "pre": "Tom and Mike are good friends. ",
+    "post": " often help each other.",
+    "given": "they",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "空格是后一句的主语、指 Tom 和 Mike 两个人——用主格 They。",
+    "icptWhy": "后一句缺主语，说的是这对好朋友常常互相帮助。想想：作主语的人称代词用主格还是宾格？",
+    "answer": "they",
+    "wrong": {
+     "them": {
+      "type": "形式错",
+      "rule": "作主语要用主格 They"
+     },
+     "their": {
+      "type": "形式错",
+      "rule": "their 是物主代词，不能作主语"
+     },
+     "themselves": {
+      "type": "形式错",
+      "rule": "themselves 是反身代词，此处是句子的主语"
+     }
+    },
+    "clues": [
+     "句首主语 → 主格",
+     "they → they（句首大写）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Tom and Mike are good friends.",
+      "c": "subj",
+      "label": "前句"
+     },
+     {
+      "blank": true,
+      "label": "主语位置"
+     },
+     {
+      "t": "often help each other.",
+      "c": "pred",
+      "label": "谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 501,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·北京市，21）；单选改编（原句 help each others 笔误 → each other 规范化）"
+    }
+   },
+   {
+    "id": "b5-pro5",
+    "pre": "—Do you know that man under the tree?—Sorry. It's too far to see ",
+    "post": " clearly.",
+    "given": "he",
+    "pos": "代词",
+    "point": "主格 / 宾格",
+    "pointOptions": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ],
+    "pointHint": "see 是动词、后面的人是看的对象——he 要变成宾格 him。",
+    "icptWhy": "距离太远看不清，空格是动词 see 后面被看的人。想想：动词后面的人称代词用主格还是宾格？",
+    "answer": "him",
+    "wrong": {
+     "he": {
+      "type": "形式错",
+      "rule": "动词 see 后要用宾格 him"
+     },
+     "his": {
+      "type": "形式错",
+      "rule": "his 是物主代词，此处是被看的人"
+     },
+     "himself": {
+      "type": "形式错",
+      "rule": "himself 是反身代词，此处说的是树下的男士"
+     }
+    },
+    "clues": [
+     "动词 see 后 → 宾格",
+     "he → him"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Do you know that man under the tree?—Sorry. It's too far to see",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "clearly.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 501,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北省黄冈市，31）；单选改编（原题双空 this;him——取宾格空、指示词 that 留句面）"
+    }
+   },
+   {
+    "id": "b5-pw1",
+    "pre": "I'm from England, and ",
+    "post": " name is Jacky.",
+    "given": "I",
+    "pos": "代词",
+    "point": "形容词性物主",
+    "pointOptions": [
+     "形容词性物主",
+     "名词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面跟着名词 name，我的要用形容词性物主代词 my。",
+    "icptWhy": "空格后面紧跟着名词 name——它说明 name 归谁。想想：名词前面的物主代词用哪一种？",
+    "answer": "my",
+    "wrong": {
+     "i": {
+      "type": "形式错",
+      "rule": "主格 I 不能直接修饰名词"
+     },
+     "me": {
+      "type": "形式错",
+      "rule": "me 是宾格，不能修饰名词"
+     },
+     "mine": {
+      "type": "形式错",
+      "rule": "mine 后面不接名词，这里后面有 name"
+     }
+    },
+    "clues": [
+     "名词 name 前 → 形容词性物主",
+     "I → my"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "I'm from England, and",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "name is Jacky.",
+      "c": "pred",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 502,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·广西省梧州市，32）；单选改编"
+    }
+   },
+   {
+    "id": "b5-pw2",
+    "pre": "—Tina, is this ",
+    "post": " schoolbag?—Yes, it's mine.",
+    "given": "you",
+    "pos": "代词",
+    "point": "形容词性物主",
+    "pointOptions": [
+     "形容词性物主",
+     "名词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面跟着名词 schoolbag，你的要用形容词性物主代词 your。",
+    "icptWhy": "空格后面紧跟着名词 schoolbag——它说明书包归谁。想想：名词前面的物主代词用哪一种？",
+    "answer": "your",
+    "wrong": {
+     "you": {
+      "type": "形式错",
+      "rule": "主格 you 不能直接修饰名词"
+     },
+     "yours": {
+      "type": "形式错",
+      "rule": "yours 后面不接名词，这里后面有 schoolbag"
+     },
+     "yourself": {
+      "type": "形式错",
+      "rule": "yourself 是反身代词，此处是你的书包"
+     }
+    },
+    "clues": [
+     "名词 schoolbag 前 → 形容词性物主",
+     "you → your"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Tina, is this",
+      "c": "pred",
+      "label": "疑问句"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "schoolbag?—Yes, it's mine.",
+      "c": "obj",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 502,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·广西省定西市，3）；单选改编"
+    }
+   },
+   {
+    "id": "b5-pw3",
+    "pre": "The teachers love ",
+    "post": " students in that small village in the mountains.",
+    "given": "they",
+    "pos": "代词",
+    "point": "形容词性物主",
+    "pointOptions": [
+     "形容词性物主",
+     "名词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面跟着名词 students，他们的要用形容词性物主代词 their。",
+    "icptWhy": "空格后面紧跟着名词 students——它说明学生是谁的学生。想想：名词前面的物主代词用哪一种？",
+    "answer": "their",
+    "wrong": {
+     "they": {
+      "type": "形式错",
+      "rule": "主格 they 不能直接修饰名词"
+     },
+     "them": {
+      "type": "形式错",
+      "rule": "them 是宾格，不能修饰名词"
+     },
+     "theirs": {
+      "type": "形式错",
+      "rule": "theirs 后面不接名词，这里后面有 students"
+     }
+    },
+    "clues": [
+     "名词 students 前 → 形容词性物主",
+     "they → their"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The teachers",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "love",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "students in that small village in the mountains.",
+      "c": "obj",
+      "label": "宾语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 502,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·上海市，32）；单选改编（原句 the volunteers...in the west of China——volunteer/west 词表外，改写 teachers/mountains）"
+    }
+   },
+   {
+    "id": "b5-pw4",
+    "pre": "—Who is Mr. Xu?—He is ",
+    "post": " teacher and he teaches us P.E.",
+    "given": "we",
+    "pos": "代词",
+    "point": "形容词性物主",
+    "pointOptions": [
+     "形容词性物主",
+     "名词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面跟着名词 teacher，我们的（老师）要用形容词性物主代词 our。",
+    "icptWhy": "空格后面紧跟着名词 teacher——它说明这位老师教的是我们。想想：名词前面的物主代词用哪一种？",
+    "answer": "our",
+    "wrong": {
+     "we": {
+      "type": "形式错",
+      "rule": "主格 we 不能直接修饰名词"
+     },
+     "ours": {
+      "type": "形式错",
+      "rule": "ours 后面不接名词，这里后面有 teacher"
+     },
+     "us": {
+      "type": "形式错",
+      "rule": "us 是宾格，此处说明老师归属"
+     }
+    },
+    "clues": [
+     "名词 teacher 前 → 形容词性物主",
+     "we → our"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Who is Mr. Xu?—He is",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "teacher and he teaches us P.E.",
+      "c": "obj",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 502,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·四川省内江市，25）；单选改编（原题双空 our;us——取第一空、第二空 us 留句面）"
+    }
+   },
+   {
+    "id": "b5-nw1",
+    "pre": "—Hi! A bag is on the ground. Whose is it?—There's a girl over there. Maybe it's ",
+    "post": ".",
+    "given": "she",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词，她的（包）要说成名词性物主代词 hers。",
+    "icptWhy": "空格站在 it's 后面收尾、后面不再跟名词——说的就是这只包属于谁。想想：后面没名词时，她的该用哪种物主代词？",
+    "answer": "hers",
+    "wrong": {
+     "her": {
+      "type": "形式错",
+      "rule": "her 后面必须跟名词，此处后面没有名词"
+     },
+     "she": {
+      "type": "形式错",
+      "rule": "主格 she 不能这样收尾表归属"
+     },
+     "herself": {
+      "type": "形式错",
+      "rule": "herself 是反身代词，此处说的是包的主人"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "she → hers"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Hi! A bag is on the ground. Whose is it?—There's a girl over there. Maybe it's",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 503,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·山东省聊城市，29）；单选改编（purse 词表外 → bag 改写）"
+    }
+   },
+   {
+    "id": "b5-nw2",
+    "pre": "—Whose shirt is this? Is it Tom's?—No, it isn't. ",
+    "post": " is white.",
+    "given": "he",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词、独自作主语——他的（衬衫）要说成名词性物主代词 His。",
+    "icptWhy": "空格是后一句的主语、后面不再跟名词——白衬衫是他的。想想：后面没名词时，他的该用哪种物主代词？",
+    "answer": "his",
+    "wrong": {
+     "he": {
+      "type": "形式错",
+      "rule": "he 指人，这里说的是衬衫归谁"
+     },
+     "him": {
+      "type": "形式错",
+      "rule": "him 是宾格，不能作主语"
+     },
+     "hers": {
+      "type": "形式错",
+      "rule": "hers 是“她的”，衬衫是汤姆的"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "he → his（句首大写）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Whose shirt is this? Is it Tom's?—No, it isn't.",
+      "c": "subj",
+      "label": "前句"
+     },
+     {
+      "blank": true,
+      "label": "主语位置"
+     },
+     {
+      "t": "is white.",
+      "c": "pred",
+      "label": "谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 503,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·山东省莱芜市，18）；单选改编"
+    }
+   },
+   {
+    "id": "b5-nw3",
+    "pre": "—Lucy's skirt is black. What about ",
+    "post": "?—Mine is white.",
+    "given": "you",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词，你的（裙子）要说成名词性物主代词 yours。",
+    "icptWhy": "空格接在 What about 后面、后面不再跟名词——问的是你的裙子。想想：后面没名词时，你的该用哪种物主代词？",
+    "answer": "yours",
+    "wrong": {
+     "you": {
+      "type": "形式错",
+      "rule": "you 指人，这里问的是裙子"
+     },
+     "your": {
+      "type": "形式错",
+      "rule": "your 后面必须跟名词，此处后面没有名词"
+     },
+     "yourself": {
+      "type": "形式错",
+      "rule": "yourself 是反身代词，此处说的是裙子归属"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "you → yours"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Lucy's skirt is black. What about",
+      "c": "pred",
+      "label": "介词短语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": "?—Mine is white.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 503,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖南省娄底市，8）；单选改编"
+    }
+   },
+   {
+    "id": "b5-nw4",
+    "pre": "—What a nice MP5! Whose is it?—It's ",
+    "post": ". My father bought it for me last week.",
+    "given": "I",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词，我的（MP5）要说成名词性物主代词 mine。",
+    "icptWhy": "空格站在 it's 后面收尾、后面不再跟名词——后文还交代了爸爸买给我的。想想：后面没名词时，我的该用哪种物主代词？",
+    "answer": "mine",
+    "wrong": {
+     "me": {
+      "type": "形式错",
+      "rule": "me 是宾格，此处说的是归属"
+     },
+     "my": {
+      "type": "形式错",
+      "rule": "my 后面必须跟名词，此处后面没有名词"
+     },
+     "myself": {
+      "type": "形式错",
+      "rule": "myself 是反身代词，此处说的是物主"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "I → mine"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What a nice MP5! Whose is it?—It's",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ". My father bought it for me last week.",
+      "c": "pred"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 503,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖北省咸宁市，23）；单选改编（原句 My father bought me last week 语病 → bought it for me last week 改写）"
+    }
+   },
+   {
+    "id": "b5-nw5",
+    "pre": "—What a nice MP4! Whose is it?—My aunt bought it for my brother and me. It's ",
+    "post": ".",
+    "given": "we",
+    "pos": "代词",
+    "point": "名词性物主",
+    "pointOptions": [
+     "名词性物主",
+     "形容词性物主",
+     "主格 / 宾格",
+     "反身代词"
+    ],
+    "pointHint": "后面没有名词——我和哥哥共有的，要说成名词性物主代词 ours。",
+    "icptWhy": "空格站在 It's 后面收尾、后面不再跟名词，说的正是这台 MP4 属于谁。想想：后面没名词时，我们的该用哪种物主代词？",
+    "answer": "ours",
+    "wrong": {
+     "we": {
+      "type": "形式错",
+      "rule": "we 作主语，此处说的是归属"
+     },
+     "our": {
+      "type": "形式错",
+      "rule": "our 后面必须跟名词，此处后面没有名词"
+     },
+     "us": {
+      "type": "形式错",
+      "rule": "us 是宾格，此处说的是物主"
+     }
+    },
+    "clues": [
+     "后面无名词 → 名词性物主",
+     "we → ours"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What a nice MP4! Whose is it?—My aunt bought it for my brother and me. It's",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 503,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·黑龙江省鸡西市，22）；单选改编"
+    }
+   },
+   {
+    "id": "b5-rf1",
+    "pre": "—Is this model plane yours, Susan?—Yes, it's mine. It's made by ",
+    "post": ".",
+    "given": "I",
+    "pos": "代词",
+    "point": "反身代词",
+    "pointOptions": [
+     "反身代词",
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "飞机模型是我亲手做的——主语和空格同指一人，用反身代词 myself。",
+    "icptWhy": "模型是 Susan 自己做的——by 后面指的还是做它的本人。想想：主语和空格同指一人时，宾语该用什么代词？",
+    "answer": "myself",
+    "wrong": {
+     "me": {
+      "type": "形式错",
+      "rule": "主语宾语同指一人，要用反身代词 myself"
+     },
+     "mine": {
+      "type": "形式错",
+      "rule": "mine 是物主代词，此处是亲手做的"
+     },
+     "she": {
+      "type": "形式错",
+      "rule": "动词/介词后不用主格"
+     }
+    },
+    "clues": [
+     "by + 反身代词（亲手）",
+     "I → myself"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Is this model plane yours, Susan?—Yes, it's mine. It's made by",
+      "c": "pred",
+      "label": "介词短语"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 504,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·江苏省南京市，4）；单选改编"
+    }
+   },
+   {
+    "id": "b5-rf2",
+    "pre": "The teacher raised her voice to make ",
+    "post": " heard by all the class.",
+    "given": "she",
+    "pos": "代词",
+    "point": "反身代词",
+    "pointOptions": [
+     "反身代词",
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "提高嗓门是为了让老师她自己讲的话被全班听见——make 后面的宾语和主语同指一人，用反身代词 herself。",
+    "icptWhy": "提高嗓门的目的是让自己说的话被听见——make 后面被\"听见\"的还是老师本人。想想：主语和宾语同指一人时，宾语该用什么代词？",
+    "answer": "herself",
+    "wrong": {
+     "her": {
+      "type": "形式错",
+      "rule": "主语宾语同指一人，要用反身代词 herself"
+     },
+     "hers": {
+      "type": "形式错",
+      "rule": "hers 是物主代词，此处是宾语位置"
+     },
+     "she": {
+      "type": "形式错",
+      "rule": "动词后不用主格"
+     }
+    },
+    "clues": [
+     "主语宾语同指一人 → 反身代词",
+     "she → herself"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The teacher",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "raised her voice to make",
+      "c": "pred",
+      "label": "谓语 + 宾补动词"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "heard by all the class.",
+      "c": "obj",
+      "label": "宾语补足语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 504,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · make + 宾语 + 过去分词宾补例句（The teacher raised her voice to make herself heard.）；例句空格化改编（句尾补 by all the class）"
+    }
+   },
+   {
+    "id": "b5-rf3",
+    "pre": "—Kate, I'm going on business. Please look after ",
+    "post": " well.—Don't worry, Mom, I will.",
+    "given": "you",
+    "pos": "代词",
+    "point": "反身代词",
+    "pointOptions": [
+     "反身代词",
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "妈妈出远门、叮嘱 Kate 照顾好她自己——主语和空格同指，you 要变成 yourself。",
+    "icptWhy": "要照顾好的对象就是 Kate 本人——妈妈走后家里只剩她。想想：主语和空格同指一人时，宾语该用什么代词？",
+    "answer": "yourself",
+    "wrong": {
+     "you": {
+      "type": "形式错",
+      "rule": "主语宾语同指一人，要用反身代词 yourself"
+     },
+     "your": {
+      "type": "形式错",
+      "rule": "your 是物主代词，此处是宾语位置"
+     },
+     "yours": {
+      "type": "形式错",
+      "rule": "yours 是物主代词，此处是照顾她本人"
+     }
+    },
+    "clues": [
+     "主语宾语同指一人 → 反身代词",
+     "you → yourself"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Kate, I'm going on business. Please look after",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "well.—Don't worry, Mom, I will.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 504,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·福建省福州市，32）；单选改编"
+    }
+   },
+   {
+    "id": "b5-rf4",
+    "pre": "—Help ",
+    "post": " to some cakes, Jim.—Thank you.",
+    "given": "you",
+    "pos": "代词",
+    "point": "反身代词",
+    "pointOptions": [
+     "反身代词",
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主"
+    ],
+    "pointHint": "Help yourself to... 是招待客人的固定说法——主语和空格同指一个人。",
+    "icptWhy": "主人让 Jim 随便吃蛋糕，吃的人就是 Jim 自己。想想：主语和空格同指一人时，宾语该用什么代词？",
+    "answer": "yourself",
+    "wrong": {
+     "you": {
+      "type": "形式错",
+      "rule": "主语宾语同指一人，要用反身代词 yourself"
+     },
+     "your": {
+      "type": "形式错",
+      "rule": "your 是物主代词，此处是宾语位置"
+     },
+     "yourselves": {
+      "type": "形式错",
+      "rule": "Jim 一个人，不用复数 yourselves"
+     }
+    },
+    "clues": [
+     "Help yourself to 招待用语",
+     "you → yourself"
+    ],
+    "cheatRefs": [
+     {
+      "g": "代词",
+      "rows": [
+       4
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—Help",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "to some cakes, Jim.—Thank you.",
+      "c": "obj",
+      "label": "招待用语 + 应答"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 504,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·青海省、宁夏，21）；单选改编"
+    }
+   },
+   {
+    "id": "b5-num1",
+    "pre": "Both of the two rulers are broken. I want to buy a ",
+    "post": " one.",
+    "given": "three",
+    "pos": "数词",
+    "point": "基数词变序数词",
+    "pointOptions": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\"",
+     "单复数（规则）",
+     "一般过去时"
+    ],
+    "pointHint": "前两把尺子都坏了，要再买一把——a + 序数词表“再一”，three 变 third。",
+    "icptWhy": "a 后面的空格说明“再来一把”，a third one 表“再一个”。想想：three 的序数词怎么拼？",
+    "answer": "third",
+    "wrong": {
+     "three": {
+      "type": "形式错",
+      "rule": "表“再一”用序数词 third"
+     },
+     "thirds": {
+      "type": "拼写错",
+      "rule": "序数词是 third，不加 s"
+     },
+     "thirteen": {
+      "type": "形式错",
+      "rule": "thirteen 是十三，不是第三"
+     }
+    },
+    "clues": [
+     "a + 序数词 = 再一",
+     "three → third"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Both of the two rulers are broken.",
+      "c": "subj",
+      "label": "前句"
+     },
+     {
+      "t": "I want to buy",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "t": "a",
+      "c": "attrib",
+      "label": "不定冠词"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "one.",
+      "c": "obj",
+      "label": "宾语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 505,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 16 题；单选改编"
+    }
+   },
+   {
+    "id": "b5-num2",
+    "pre": "Yesterday we had a party for my uncle's ",
+    "post": " birthday.",
+    "given": "thirty",
+    "pos": "数词",
+    "point": "基数词变序数词",
+    "pointOptions": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\"",
+     "单复数（规则）",
+     "一般过去时"
+    ],
+    "pointHint": "第几十个生日用序数词；thirty 变 y 为 i 加 -eth。",
+    "icptWhy": "空格后面是 birthday——过生日过的是第几个。想想：thirty 的序数词怎么拼？",
+    "answer": "thirtieth",
+    "wrong": {
+     "thirty": {
+      "type": "形式错",
+      "rule": "表第几十个要用序数词"
+     },
+     "thirtyth": {
+      "type": "拼写错",
+      "rule": "变 y 为 i 加 -eth：thirtieth"
+     },
+     "thirteenth": {
+      "type": "拼写错",
+      "rule": "thirteenth 是第十三，thirtieth 是第三十"
+     }
+    },
+    "clues": [
+     "第几个生日 → 序数词",
+     "thirty → thirtieth"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Yesterday we had a party for",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "t": "my uncle's",
+      "c": "attrib",
+      "label": "定语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "birthday.",
+      "c": "obj",
+      "label": "宾语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 505,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-nx1",
+    "pre": "The ",
+    "post": " month of the year is February.",
+    "given": "two",
+    "pos": "数词",
+    "point": "the + 序数词表\"第几\"",
+    "pointOptions": [
+     "the + 序数词表\"第几\"",
+     "基数词变序数词",
+     "比较级",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "the + 序数词表“第几个月”：two 的序数词是 second。",
+    "icptWhy": "the 已站在空格前、后面跟着单数 month——一年十二个月里排第几。想想：two 的序数词怎么拼？",
+    "answer": "second",
+    "wrong": {
+     "two": {
+      "type": "形式错",
+      "rule": "the 后表第几要用序数词"
+     },
+     "twelve": {
+      "type": "形式错",
+      "rule": "twelve 是十二，February 是第二个月"
+     },
+     "secondly": {
+      "type": "拼写错",
+      "rule": "secondly 是副词“其次”，此处要用序数词 second"
+     }
+    },
+    "clues": [
+     "the + 第几 → 序数词",
+     "two → second"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The",
+      "c": "pred",
+      "label": "主语限定词"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "month of the year is February.",
+      "c": "obj",
+      "label": "主语中心词 + 谓语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 506,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 2 题；单选改编"
+    }
+   },
+   {
+    "id": "b5-nx2",
+    "pre": "December is the ",
+    "post": " month of the year, and Christmas is in it.",
+    "given": "twelve",
+    "pos": "数词",
+    "point": "the + 序数词表\"第几\"",
+    "pointOptions": [
+     "the + 序数词表\"第几\"",
+     "基数词变序数词",
+     "比较级",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "the + 序数词表“第十二个月”：twelve 的序数词是 twelfth（ve 变 f 加 th）。",
+    "icptWhy": "the 已站在空格前、后面跟着单数 month——一年十二个月里排第几。想想：twelve 的序数词怎么拼？",
+    "answer": "twelfth",
+    "wrong": {
+     "twelve": {
+      "type": "形式错",
+      "rule": "the 后表第几要用序数词"
+     },
+     "twelveth": {
+      "type": "拼写错",
+      "rule": "twelve 去掉 ve 变 f 加 th：twelfth"
+     },
+     "twenty": {
+      "type": "形式错",
+      "rule": "twenty 是二十，December 是第十二个月"
+     }
+    },
+    "clues": [
+     "the + 第几 → 序数词",
+     "twelve → twelfth（ve 变 f）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "December is the",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "month of the year, and Christmas is in it.",
+      "c": "obj",
+      "label": "表语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 506,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 5 题；单选改编"
+    }
+   },
+   {
+    "id": "b5-nx3",
+    "pre": "Teachers' Day is on the ",
+    "post": " day of September.",
+    "given": "ten",
+    "pos": "数词",
+    "point": "the + 序数词表\"第几\"",
+    "pointOptions": [
+     "the + 序数词表\"第几\"",
+     "基数词变序数词",
+     "比较级",
+     "所有格 · 's/of"
+    ],
+    "pointHint": "the + 序数词表“第十天”：ten 的序数词是 tenth。",
+    "icptWhy": "the 已站在空格前、后面跟着单数 day——九月的第十天正是教师节。想想：ten 的序数词怎么拼？",
+    "answer": "tenth",
+    "wrong": {
+     "ten": {
+      "type": "形式错",
+      "rule": "the 后表第几要用序数词"
+     },
+     "ninety": {
+      "type": "形式错",
+      "rule": "ninety 是九十，不是第十"
+     },
+     "tenths": {
+      "type": "拼写错",
+      "rule": "序数词是 tenth，不加 s"
+     }
+    },
+    "clues": [
+     "the + 第几 → 序数词",
+     "ten → tenth"
+    ],
+    "cheatRefs": [
+     {
+      "g": "数词",
+      "rows": [
+       0,
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Teachers' Day is on the",
+      "c": "pred",
+      "label": "主语 + 介词短语"
+     },
+     {
+      "blank": true,
+      "label": "定语位置"
+     },
+     {
+      "t": "day of September.",
+      "c": "obj",
+      "label": "介词宾语中心词"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 506,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语数词用法及练习.doc · 巩固练习·选择填空 II 第 29 题；单选改编（原题 September ____ is Teachers' Day 答案 the tenth——改写为 the ____ day of September，空格只考序数词）"
+    }
+   },
+   {
+    "id": "b5-g1",
+    "pre": "Most of the young people enjoy ",
+    "post": " Jay Chou's songs.",
+    "given": "sing",
+    "pos": "动词",
+    "point": "动名词作宾语",
+    "pointOptions": [
+     "动名词作宾语",
+     "介词后 doing",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "enjoy 之后接 doing：singing。",
+    "icptWhy": "enjoy 已站在空格前面，后面跟着的动作是它享受的对象。想想：enjoy 后面的动词要以什么形式出现？",
+    "answer": "singing",
+    "wrong": {
+     "sing": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing"
+     },
+     "to sing": {
+      "type": "形式错",
+      "rule": "enjoy 不接 to do，接 doing"
+     },
+     "sang": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "enjoy + doing",
+     "sing → singing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Most of the young people",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "enjoy",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "Jay Chou's songs.",
+      "c": "obj",
+      "label": "动名词的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 507,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·山东省莱芜市，24）；单选改编（Jay Chou 人名豁免）"
+    }
+   },
+   {
+    "id": "b5-g2",
+    "pre": "The children enjoyed ",
+    "post": " games together in the park.",
+    "given": "play",
+    "pos": "动词",
+    "point": "动名词作宾语",
+    "pointOptions": [
+     "动名词作宾语",
+     "介词后 doing",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "enjoy 之后接 doing：playing。",
+    "icptWhy": "enjoyed 已站在空格前面，后面跟着的动作是孩子们玩得开心的对象。想想：enjoy 后面的动词要以什么形式出现？",
+    "answer": "playing",
+    "wrong": {
+     "play": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing"
+     },
+     "to play": {
+      "type": "形式错",
+      "rule": "enjoy 不接 to do，接 doing"
+     },
+     "played": {
+      "type": "形式错",
+      "rule": "enjoy 后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "enjoy + doing",
+     "play → playing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The children",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "enjoyed",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "games together in the park.",
+      "c": "obj",
+      "label": "动名词的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 507,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 动名词作宾语例句（The children enjoyed playing games together.）；例句改编（句尾补 in the park）"
+    }
+   },
+   {
+    "id": "b5-g3",
+    "pre": "They couldn't help ",
+    "post": " when they saw the funny monkey.",
+    "given": "laugh",
+    "pos": "动词",
+    "point": "动名词作宾语",
+    "pointOptions": [
+     "动名词作宾语",
+     "介词后 doing",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "can't help doing 是固定用法——禁不住做某事，help 后接 doing。",
+    "icptWhy": "couldn't help 是“禁不住”的意思，后面跟的不是帮助的对象、而是忍不住做出来的动作。想想：can't help 之后的动词以什么形式出现？",
+    "answer": "laughing",
+    "wrong": {
+     "laugh": {
+      "type": "形式错",
+      "rule": "can't help 后接 doing"
+     },
+     "to laugh": {
+      "type": "形式错",
+      "rule": "can't help 不接 to do"
+     },
+     "laughed": {
+      "type": "形式错",
+      "rule": "can't help 后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "can't help + doing",
+     "laugh → laughing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "They",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "couldn't help",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "when they saw the funny monkey.",
+      "c": "adv",
+      "label": "时间从句"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "They",
+     "blank": "laughing",
+     "blankLabel": "宾语位置（can't help + doing）",
+     "why": "couldn't help 表示“禁不住”，是固定接 doing 的短语，动词要用 laughing。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 507,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · can't help doing 例句（They couldn't help laughing when they saw him.）；例句改编（saw him 指代不明 → saw the funny monkey）"
+    }
+   },
+   {
+    "id": "b5-g4",
+    "pre": "Mr. Li is considering ",
+    "post": " a new job in another city.",
+    "given": "change",
+    "pos": "动词",
+    "point": "动名词作宾语",
+    "pointOptions": [
+     "动名词作宾语",
+     "介词后 doing",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "consider 之后接 doing：changing。",
+    "icptWhy": "consider 已站在空格前面，考虑的就是后面这件事。想想：consider 后面的动词要以什么形式出现？",
+    "answer": "changing",
+    "wrong": {
+     "change": {
+      "type": "形式错",
+      "rule": "consider 后接 doing"
+     },
+     "to change": {
+      "type": "形式错",
+      "rule": "consider 不接 to do，接 doing"
+     },
+     "changed": {
+      "type": "形式错",
+      "rule": "consider 后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "consider + doing",
+     "change → changing"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Mr. Li",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is considering",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "a new job in another city.",
+      "c": "obj",
+      "label": "动名词的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 507,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 动名词作宾语例句（He is considering changing a job.）；例句改编（主语改 Mr. Li、句尾补 in another city）"
+    }
+   },
+   {
+    "id": "b5-pur1",
+    "pre": "He went there quickly so as ",
+    "post": " her before the train left.",
+    "given": "meet",
+    "pos": "动词",
+    "point": "表目的 to do",
+    "pointOptions": [
+     "表目的 to do",
+     "不定式作宾语",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "so as to 表目的：赶紧去是为了在火车开前见到她。",
+    "icptWhy": "去得快和见她是一前一后两件事——前面是行动、后面是目的。想想：说明为了做什么，动词前该加什么？",
+    "answer": "to meet",
+    "wrong": {
+     "meet": {
+      "type": "形式错",
+      "rule": "表目的要用 to meet"
+     },
+     "meeting": {
+      "type": "形式错",
+      "rule": "表目的不用 doing，用 to do"
+     },
+     "to meeting": {
+      "type": "形式错",
+      "rule": "to 之后接动词原形"
+     }
+    },
+    "clues": [
+     "so as to 表目的",
+     "meet → to meet"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "went there quickly so as",
+      "c": "pred",
+      "label": "谓语 + 目的标记"
+     },
+     {
+      "blank": true,
+      "label": "目的状语位置"
+     },
+     {
+      "t": "her before the train left.",
+      "c": "obj",
+      "label": "不定式的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 508,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 目的状语 so as to 例句（He went there quickly so as to meet her.）；例句改编（空格化 + 句尾补 before the train left）"
+    }
+   },
+   {
+    "id": "b5-pur2",
+    "pre": "After the rain, the school took action ",
+    "post": " the playground safer for the students.",
+    "given": "make",
+    "pos": "动词",
+    "point": "表目的 to do",
+    "subPoints": [
+     "比较级"
+    ],
+    "pointOptions": [
+     "表目的 to do",
+     "比较级",
+     "不定式作宾语",
+     "动名词作宾语"
+    ],
+    "pointHint": "采取措施是为了让操场更安全：表目的用 to do。",
+    "icptWhy": "采取行动和让操场更安全是两件事——前面是手段、后面是目的。想想：说明为了做什么，动词前该加什么？",
+    "answer": "to make",
+    "wrong": {
+     "make": {
+      "type": "形式错",
+      "rule": "表目的要用 to make"
+     },
+     "making": {
+      "type": "形式错",
+      "rule": "took action 后不接 doing，表目的用 to do"
+     },
+     "to making": {
+      "type": "形式错",
+      "rule": "to 之后接动词原形"
+     }
+    },
+    "clues": [
+     "took action + to do（目的）",
+     "make 照抄；safer 是句面比较级"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       1
+      ]
+     },
+     {
+      "g": "形容词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "After the rain,",
+      "c": "adv",
+      "label": "时间状语"
+     },
+     {
+      "t": "the school",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "took action",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "目的状语位置"
+     },
+     {
+      "t": "the playground safer for the students.",
+      "c": "obj",
+      "label": "宾补结构"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "the school",
+     "blank": "to make",
+     "blankLabel": "目的状语位置（took action to do）",
+     "why": "采取行动的目的是让操场更安全，要用 to make；safer 是句面的比较级，不进空格。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 521,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·湖北省荆门市，35）；单选改编（原题双空 to make, safer——campus attacks 超纲改写为 rain/playground，取第一空）"
+    }
+   },
+   {
+    "id": "b5-pur3",
+    "pre": "My mother gets up early ",
+    "post": " breakfast for us every morning.",
+    "given": "cook",
+    "pos": "动词",
+    "point": "表目的 to do",
+    "pointOptions": [
+     "表目的 to do",
+     "不定式作宾语",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "早起是为了做早饭：表目的用 to do。",
+    "icptWhy": "早起和做早饭是两件事——前面一件是手段、后面一件是目的。想想：说明为了做什么，动词前该加什么？",
+    "answer": "to cook",
+    "wrong": {
+     "cook": {
+      "type": "形式错",
+      "rule": "表目的要用 to cook"
+     },
+     "cooking": {
+      "type": "形式错",
+      "rule": "表目的不用 doing，用 to do"
+     },
+     "to cooking": {
+      "type": "形式错",
+      "rule": "to 之后接动词原形"
+     }
+    },
+    "clues": [
+     "表目的 → to do",
+     "cook 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "My mother",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "gets up early",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "目的状语位置"
+     },
+     {
+      "t": "breakfast for us every morning.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 508,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-i1",
+    "pre": "Lily is good at ",
+    "post": ". She often swims in the river near her home.",
+    "given": "swim",
+    "pos": "动词",
+    "point": "介词后 doing",
+    "pointOptions": [
+     "介词后 doing",
+     "动名词作宾语",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "介词 at 之后动词用 doing：swimming。",
+    "icptWhy": "at 是介词、后面跟着的动作是她擅长的内容。想想：介词后面的动词要以什么形式出现？",
+    "answer": "swimming",
+    "wrong": {
+     "swim": {
+      "type": "形式错",
+      "rule": "介词后接 doing"
+     },
+     "to swim": {
+      "type": "形式错",
+      "rule": "介词后不接 to do，接 doing"
+     },
+     "swam": {
+      "type": "形式错",
+      "rule": "介词后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "介词 at + doing",
+     "swim → swimming"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Lily",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is good at",
+      "c": "pred",
+      "label": "系表 + 介词"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": ". She often swims in the river near her home.",
+      "c": "adv",
+      "label": "补充说明"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 509,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 介词后 doing 例句（She is good at swimming.）；例句改编（句首补 Lily、句尾补 swimming 分句）"
+    }
+   },
+   {
+    "id": "b5-i2",
+    "pre": "He is used to ",
+    "post": " to his office every day.",
+    "given": "walk",
+    "pos": "动词",
+    "point": "介词后 doing",
+    "pointOptions": [
+     "介词后 doing",
+     "动名词作宾语",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "be used to doing 表示“习惯于做某事”——to 在这里是介词，后面接 doing。",
+    "icptWhy": "be used to 里的 to 是介词、不是不定式的小品词——后面跟的是习惯的动作。想想：这里的 to 该按介词还是不定式处理？",
+    "answer": "walking",
+    "wrong": {
+     "walk": {
+      "type": "形式错",
+      "rule": "be used to 后接 doing"
+     },
+     "to walk": {
+      "type": "形式错",
+      "rule": "这里的 to 是介词，不接动词原形"
+     },
+     "walked": {
+      "type": "形式错",
+      "rule": "介词后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "be used to + doing",
+     "walk → walking"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "He",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "is used to",
+      "c": "pred",
+      "label": "谓语 + 介词"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": "to his office every day.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "He",
+     "blank": "walking",
+     "blankLabel": "介词宾语位置（be used to + doing）",
+     "why": "be used to 表示“习惯于”，to 是介词，后面的动词要用 walking。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 509,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · be used to doing 例句（He is used to walking to his office every day.）；例句空格化改编"
+    }
+   },
+   {
+    "id": "b5-i3",
+    "pre": "Mother prefers to travel by bus, but father always sticks to ",
+    "post": " to work every day.",
+    "given": "drive",
+    "pos": "动词",
+    "point": "介词后 doing",
+    "pointOptions": [
+     "介词后 doing",
+     "动名词作宾语",
+     "不定式作宾语",
+     "表目的 to do"
+    ],
+    "pointHint": "stick to 中的 to 是介词，后面接 doing：driving。",
+    "icptWhy": "sticks 后面的 to 是介词、坚持的就是开车上班这件事。想想：介词 to 后面的动词要以什么形式出现？",
+    "answer": "driving",
+    "wrong": {
+     "drive": {
+      "type": "形式错",
+      "rule": "stick to 后接 doing"
+     },
+     "to drive": {
+      "type": "形式错",
+      "rule": "这里的 to 是介词，不接动词原形"
+     },
+     "drove": {
+      "type": "形式错",
+      "rule": "介词后接 doing，不用过去式"
+     }
+    },
+    "clues": [
+     "stick to + doing",
+     "drive → driving"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Mother prefers to travel by bus,",
+      "c": "subj",
+      "label": "分句一"
+     },
+     {
+      "t": "but father always sticks to",
+      "c": "pred",
+      "label": "分句二谓语 + 介词"
+     },
+     {
+      "blank": true,
+      "label": "介词宾语位置"
+     },
+     {
+      "t": "to work every day.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "father",
+     "blank": "driving",
+     "blankLabel": "介词宾语位置（stick to + doing）",
+     "why": "stick to 表示“坚持”，to 是介词，后面的动词要用 driving。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 509,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·湖北省黄冈市，43）；单选改编（原空 to driving——stick to 的介词留句面、travel 细节改写为 bus/work）"
+    }
+   },
+   {
+    "id": "b5-inf1",
+    "pre": "Don't forget ",
+    "post": " an umbrella with you. It's going to rain.",
+    "given": "take",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "forget to do 表示“忘记要做某事”——雨要下了，别忘了带伞。",
+    "icptWhy": "伞还没带、是接下来要做的事——别忘了去做它。想想：要做而没做的事，forget 后面接什么形式？",
+    "answer": "to take",
+    "wrong": {
+     "take": {
+      "type": "形式错",
+      "rule": "forget to do 表忘记要做"
+     },
+     "taking": {
+      "type": "形式错",
+      "rule": "forget doing 表“忘了做过”，与语境不符"
+     },
+     "took": {
+      "type": "形式错",
+      "rule": "forget 后接 to do，不用过去式"
+     }
+    },
+    "clues": [
+     "forget + to do（要做的事）",
+     "take 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Don't forget",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "an umbrella with you. It's going to rain.",
+      "c": "obj",
+      "label": "不定式的宾语"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 513,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 非谓语动词（2010·陕西省，25）；单选改编（原题双空 to take;with——取不定式空、with you 留句面）"
+    }
+   },
+   {
+    "id": "b5-inf2",
+    "pre": "She wanted ",
+    "post": " home earlier that day.",
+    "given": "get",
+    "pos": "动词",
+    "point": "不定式作宾语",
+    "pointOptions": [
+     "不定式作宾语",
+     "表目的 to do",
+     "动名词作宾语",
+     "介词后 doing"
+    ],
+    "pointHint": "want 之后接 to do：to get。",
+    "icptWhy": "wanted 已站在空格前面——想的就是早点到家这件事。想想：want 后面的动词该以什么形式出现？",
+    "answer": "to get",
+    "wrong": {
+     "get": {
+      "type": "形式错",
+      "rule": "want 后接 to do"
+     },
+     "getting": {
+      "type": "形式错",
+      "rule": "want 后接 to do，不接 doing"
+     },
+     "got": {
+      "type": "形式错",
+      "rule": "want 后接 to do；过去式也不行"
+     }
+    },
+    "clues": [
+     "want + to do",
+     "get 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "非谓语",
+      "rows": [
+       3
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "She",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "wanted",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "宾语位置"
+     },
+     {
+      "t": "home earlier that day.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 513,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · 不定式作宾语例句（She wanted to get home earlier that day.）；例句空格化改编"
+    }
+   },
+   {
+    "id": "b5-mod1",
+    "pre": "This is a secret between you and me. You mustn't ",
+    "post": " it to others.",
+    "given": "tell",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "mustn't 之后动词一律用原形。",
+    "icptWhy": "mustn't 已站在空格前面，它后面跟着的动词是这句话真正的谓语。想想：情态动词后面的动词要变尾巴吗？",
+    "answer": "tell",
+    "wrong": {
+     "tells": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形"
+     },
+     "told": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形，不加 -ed"
+     },
+     "telling": {
+      "type": "形式错",
+      "rule": "mustn't 后接动词原形，不用 -ing"
+     }
+    },
+    "clues": [
+     "mustn't + 原形",
+     "tell 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This is a secret between you and me.",
+      "c": "subj",
+      "label": "前句"
+     },
+     {
+      "t": "You mustn't",
+      "c": "pred",
+      "label": "主语 + 情态动词"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "it to others.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 514,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·广西省梧州市，43）；单选改编"
+    }
+   },
+   {
+    "id": "b5-mod2",
+    "pre": "Her mother was ill, so she had to ",
+    "post": " at home and look after her.",
+    "given": "stay",
+    "pos": "动词",
+    "point": "情态动词后接原形",
+    "pointOptions": [
+     "情态动词后接原形",
+     "三单（主谓一致）",
+     "动名词作宾语",
+     "不定式作宾语"
+    ],
+    "pointHint": "had to 中的 to 是不定式符号，之后接动词原形：stay。",
+    "icptWhy": "had to 表达“不得不”，to 后面跟着的动词是真正谓语。想想：to 后面的动词要变尾巴吗？",
+    "answer": "stay",
+    "wrong": {
+     "stayed": {
+      "type": "形式错",
+      "rule": "had to 后接原形 stay"
+     },
+     "staying": {
+      "type": "形式错",
+      "rule": "to 后接动词原形，不用 -ing"
+     },
+     "stays": {
+      "type": "形式错",
+      "rule": "to 后接动词原形，不加 -s"
+     }
+    },
+    "clues": [
+     "had to + 原形",
+     "stay 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Her mother was ill,",
+      "c": "adv",
+      "label": "原因分句"
+     },
+     {
+      "t": "so she had to",
+      "c": "pred",
+      "label": "主句主语 + had to"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "at home and look after her.",
+      "c": "obj"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 514,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/初中英语情态动词详解练习题.doc · 巩固练习一 第 5 句；例句改编（两分句并句、空格取 stay）"
+    }
+   },
+   {
+    "id": "b5-lv1",
+    "pre": "—What do you think of the cake?—I like it very much. It tastes ",
+    "post": ".",
+    "given": "good",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "最高级"
+    ],
+    "pointHint": "taste 在这里是系动词，后面接形容词；good 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 tastes 后面的表语位置、说明蛋糕的味道。想想：系动词后面的词该是形容词还是副词？",
+    "answer": "good",
+    "wrong": {
+     "well": {
+      "type": "形式错",
+      "rule": "taste 是系动词，后面接形容词 good；well 是副词"
+     },
+     "goodly": {
+      "type": "拼写错",
+      "rule": "没有这个词，此处就用 good"
+     },
+     "badly": {
+      "type": "形式错",
+      "rule": "与后文我很喜欢矛盾"
+     }
+    },
+    "clues": [
+     "taste 系动词 + 形容词",
+     "good 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—What do you think of the cake?—I like it very much. It tastes",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ".",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 510,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·湖南省娄底市，7）；单选改编"
+    }
+   },
+   {
+    "id": "b5-lv2",
+    "pre": "Is this a photo of your daughter? She looks ",
+    "post": " in the pink dress!",
+    "given": "lovely",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "最高级"
+    ],
+    "pointHint": "look 在这里是系动词，后面接形容词；lovely 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 looks 后面的表语位置、说明她穿这条裙子的样子。想想：look 后面该接形容词还是副词？",
+    "answer": "lovely",
+    "wrong": {
+     "lovelily": {
+      "type": "拼写错",
+      "rule": "没有这个词，lovely 本身就是形容词"
+     },
+     "love": {
+      "type": "形式错",
+      "rule": "love 是动词/名词，此处要用形容词 lovely"
+     },
+     "politely": {
+      "type": "形式错",
+      "rule": "politely 是副词，系动词后要用形容词"
+     }
+    },
+    "clues": [
+     "look 系动词 + 形容词",
+     "lovely 照抄"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Is this a photo of your daughter? She looks",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "in the pink dress!",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 510,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·上海市，36）；单选改编（原题 danguter 为提取噪声 → daughter 规范化）"
+    }
+   },
+   {
+    "id": "b5-lv3",
+    "pre": "Though his grandmother lives alone, she never feels ",
+    "post": ". Her children often call her.",
+    "given": "lonely",
+    "pos": "形容词",
+    "point": "系动词后接形容词",
+    "pointOptions": [
+     "系动词后接形容词",
+     "形容词变副词",
+     "修饰实义动词",
+     "最高级"
+    ],
+    "pointHint": "feel 在这里是系动词，后面接形容词；never feels lonely 不觉得孤独——lonely 本身就是形容词，不再变形。",
+    "icptWhy": "空格站在 feels 后面的表语位置、说明祖母的心情；句首的 alone 只说她独居。想想：feels 后面该接形容词还是副词？alone 和 lonely 说的各是什么？",
+    "answer": "lonely",
+    "wrong": {
+     "alone": {
+      "type": "形式错",
+      "rule": "alone 表“独自一人”的客观状态，说心里孤独要用 lonely"
+     },
+     "lonelily": {
+      "type": "拼写错",
+      "rule": "没有这个词，此处就用 lonely"
+     },
+     "well": {
+      "type": "形式错",
+      "rule": "feel well 表身体好，此处说的是心情"
+     }
+    },
+    "clues": [
+     "feel 系动词 + 形容词（心情）",
+     "lonely 照抄（alone 独居 / lonely 孤独）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "形容词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Though his grandmother lives alone,",
+      "c": "adv",
+      "label": "让步从句"
+     },
+     {
+      "t": "she never feels",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": ". Her children often call her.",
+      "c": "adv"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "she",
+     "blank": "lonely",
+     "blankLabel": "表语位置（feel + 形容词）",
+     "why": "feels 是系动词，后面接说明心情的形容词；句首 lives alone 说的是独居状态，心情不孤独用 lonely。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 510,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·江苏省无锡市，9）；单选改编（原题双空 alone;lonely——取第二空、alone 留句面；句尾补 Her children often call her）"
+    }
+   },
+   {
+    "id": "b5-adv1",
+    "pre": "—How ",
+    "post": " it rained this early morning!—Yes. But none of the students in our class was late for school.",
+    "given": "heavy",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "subPoints": ["形容词变副词"],
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 rained——雨下得怎么样，形容词 heavy 要变成副词 heavily。",
+    "icptWhy": "空格说明雨下得大不大——修饰的是下雨这个动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
+    "answer": "heavily",
+    "wrong": {
+     "heavy": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词 heavily"
+     },
+     "heavier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "heaviness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "heavy → heavily"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "—How",
+      "c": "pred",
+      "label": "感叹句引导词"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "it rained this early morning!—Yes. But none of the students in our class was late for school.",
+      "c": "pred",
+      "label": "感叹句余部 + 应答"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "it",
+     "blank": "heavily",
+     "blankLabel": "状语位置（修饰实义动词）",
+     "why": "How 引出的感叹句里，空格修饰动词 rained，要用副词 heavily。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 511,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 代词（2010·湖南省娄底市，2）；单选改编（原句 How heavily it rained this early morning.——副词空格化）"
+    }
+   },
+   {
+    "id": "b5-adv2",
+    "pre": "The children are playing ",
+    "post": " on the playground after class.",
+    "given": "happy",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "subPoints": ["形容词变副词"],
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 are playing——玩得怎么样，形容词 happy 要变成副词 happily（y 变 i 加 -ly）。",
+    "icptWhy": "空格说明孩子们玩得开不开心——修饰的是玩耍这个动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
+    "answer": "happily",
+    "wrong": {
+     "happy": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词 happily"
+     },
+     "happier": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "happiness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "happy → happily（y 变 i）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "The children",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "are playing",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "on the playground after class.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "基础",
+    "variantGroup": 511,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-adv3",
+    "pre": "Please close the door ",
+    "post": " . The baby is sleeping in the next room.",
+    "given": "quiet",
+    "pos": "形容词",
+    "point": "修饰实义动词",
+    "subPoints": ["形容词变副词"],
+    "pointOptions": [
+     "修饰实义动词",
+     "形容词变副词",
+     "系动词后接形容词",
+     "副词比较级 / 最高级"
+    ],
+    "pointHint": "空格修饰动词 close——关门要怎么关，形容词 quiet 要变成副词 quietly。",
+    "icptWhy": "轻声关门是因为宝宝在睡觉——空格说的是关门这个动作的方式。想想：修饰实义动词，该是形容词还是别的词性的词？",
+    "answer": "quietly",
+    "wrong": {
+     "quiet": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词 quietly"
+     },
+     "quieter": {
+      "type": "形式错",
+      "rule": "句中没有比较，不用比较级"
+     },
+     "quietness": {
+      "type": "形式错",
+      "rule": "-ness 构成名词，不能修饰动词"
+     }
+    },
+    "clues": [
+     "修饰动作 → 副词",
+     "quiet → quietly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Please close",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "t": "the door",
+      "c": "obj",
+      "label": "宾语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": ". The baby is sleeping in the next room.",
+      "c": "adv",
+      "label": "原因补充"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 511,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-neg1",
+    "pre": "It was ",
+    "post": " for him to get there on time because of the heavy rain.",
+    "given": "possible",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "subPoints": ["系动词后接形容词"],
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "大雨挡路、准时赶到没有可能：possible 前加否定前缀 im-。",
+    "icptWhy": "后面交代了大雨的原因——准时赶到这件事说不通。想想：不可能，possible 前面该添什么？",
+    "answer": "impossible",
+    "wrong": {
+     "possible": {
+      "type": "形式错",
+      "rule": "与后文大雨的原因矛盾，要加否定前缀"
+     },
+     "unpossible": {
+      "type": "拼写错",
+      "rule": "possible 的否定前缀是 im-：impossible"
+     },
+     "possibly": {
+      "type": "形式错",
+      "rule": "-ly 构成副词，be 动词后要用形容词"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀",
+     "possible → impossible（im-）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It was",
+      "c": "pred",
+      "label": "形式主语结构"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "for him to get there on time because of the heavy rain.",
+      "c": "obj",
+      "label": "不定式复合结构 + 原因"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "It",
+     "blank": "impossible",
+     "blankLabel": "表语位置（否定前缀 im-）",
+     "why": "It is/was + 形容词 + for sb. + to do 结构中，空格是说明“不可能”的形容词：possible 加前缀 im-。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 512,
+    "source": {
+     "kind": "专项",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考非谓语动词考点.doc · It is+形容词+for sb.+to do 例句（It was impossible for him to get there on time.）；例句改编（空格化 + 补 because of the heavy rain 原因）"
+    }
+   },
+   {
+    "id": "b5-neg2",
+    "pre": "Jim eats too much and never does sports. He is getting ",
+    "post": " these days.",
+    "given": "healthy",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "subPoints": ["系动词后接形容词"],
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "吃得多又不运动，身体会不健康：healthy 前加否定前缀 un-。",
+    "icptWhy": "前文交代了不运动的习惯——后面的变化只能是坏方向。想想：不健康，healthy 前面该添什么？",
+    "answer": "unhealthy",
+    "wrong": {
+     "healthy": {
+      "type": "形式错",
+      "rule": "与吃得多不运动的语境相反，要加否定前缀"
+     },
+     "unhealth": {
+      "type": "拼写错",
+      "rule": "否定前缀加在整个词前：unhealthy"
+     },
+     "health": {
+      "type": "形式错",
+      "rule": "health 是名词“健康”，此处要用形容词"
+     }
+    },
+    "clues": [
+     "语境反义 → 否定前缀",
+     "healthy → unhealthy"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Jim eats too much and never does sports.",
+      "c": "subj",
+      "label": "原因前句"
+     },
+     {
+      "t": "He is getting",
+      "c": "pred",
+      "label": "主系表"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "these days.",
+      "c": "adv"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 512,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-neg3",
+    "pre": "It is ",
+    "post": " to talk loudly in the library. Please keep quiet.",
+    "given": "polite",
+    "pos": "形容词",
+    "point": "un- / in- / dis-",
+    "subPoints": ["系动词后接形容词"],
+    "pointOptions": [
+     "un- / in- / dis-",
+     "派生（名词↔动词↔形容词）",
+     "系动词后接形容词",
+     "形容词变副词"
+    ],
+    "pointHint": "在图书馆大声说话不礼貌：polite 前加否定前缀 im-（p 开头的词根）。",
+    "icptWhy": "后文要求保持安静——大声说话当然没礼貌。想想：p 开头的词，否定前缀该用哪个？",
+    "answer": "impolite",
+    "wrong": {
+     "polite": {
+      "type": "形式错",
+      "rule": "与后文 keep quiet 矛盾，要加否定前缀"
+     },
+     "unpolite": {
+      "type": "拼写错",
+      "rule": "p 开头的词根用 im-：impolite"
+     },
+     "politely": {
+      "type": "形式错",
+      "rule": "-ly 构成副词，be 动词后要用形容词"
+     }
+    },
+    "clues": [
+     "语境反义 + p 开头 → im-",
+     "polite → impolite"
+    ],
+    "cheatRefs": [
+     {
+      "g": "否定前缀",
+      "rows": [
+       0,
+       1
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "It is",
+      "c": "pred",
+      "label": "形式主语结构"
+     },
+     {
+      "blank": true,
+      "label": "表语位置"
+     },
+     {
+      "t": "to talk loudly in the library. Please keep quiet.",
+      "c": "obj",
+      "label": "不定式 + 要求"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 512,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-acp1",
+    "pre": "You should get up ",
+    "post": " tomorrow morning, or you won't catch the first train.",
+    "given": "early",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "比平常更早起床才赶得上头班车：副词比较级 earlier（y 变 i 加 -er）。",
+    "icptWhy": "空格修饰 get up 这个动作，赶头班车暗含与往常比较。想想：修饰动作又要比早晚，early 该怎么变？",
+    "answer": "earlier",
+    "wrong": {
+     "early": {
+      "type": "形式错",
+      "rule": "要比往常早，用副词比较级 earlier"
+     },
+     "earliest": {
+      "type": "形式错",
+      "rule": "没有“最早”的比较范围，这里是比平常更早"
+     },
+     "earlist": {
+      "type": "拼写错",
+      "rule": "y 变 i 加 -er：earlier"
+     }
+    },
+    "clues": [
+     "修饰 get up + 隐含比较 → earlier",
+     "early → earlier（y 变 i）"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "You",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "t": "should get up",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "tomorrow morning, or you won't catch the first train.",
+      "c": "adv",
+      "label": "时间 + 结果"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 515,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-acp2",
+    "pre": "Could you please speak ",
+    "post": " ? We can't follow you.",
+    "given": "slow",
+    "pos": "形容词",
+    "point": "副词比较级 / 最高级",
+    "pointOptions": [
+     "副词比较级 / 最高级",
+     "比较级",
+     "最高级",
+     "形容词变副词"
+    ],
+    "pointHint": "说得更慢一点才能听懂：多音节副词比较级在前面加 more。",
+    "icptWhy": "空格修饰动词 speak，请求对方说得更慢——和现在相比。想想：slowly 的比较级走哪条路？",
+    "answer": "more slowly",
+    "wrong": {
+     "slow": {
+      "type": "形式错",
+      "rule": "修饰动词要用副词，且要比现在更慢"
+     },
+     "slowlier": {
+      "type": "拼写错",
+      "rule": "slowly 的比较级在前面加 more"
+     },
+     "most slowly": {
+      "type": "形式错",
+      "rule": "这里是和现在比，用比较级不用最高级"
+     }
+    },
+    "clues": [
+     "修饰 speak + 比较含义 → more slowly",
+     "slow → more slowly"
+    ],
+    "cheatRefs": [
+     {
+      "g": "副词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Could you please",
+      "c": "pred",
+      "label": "请求"
+     },
+     {
+      "t": "speak",
+      "c": "pred",
+      "label": "谓语"
+     },
+     {
+      "blank": true,
+      "label": "状语位置"
+     },
+     {
+      "t": "? We can't follow you.",
+      "c": "obj",
+      "label": "原因补充"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 515,
+    "source": {
+     "kind": "AI 生成"
+    }
+   },
+   {
+    "id": "b5-s1",
+    "pre": "This piece of music ",
+    "post": " beautiful. Who wrote it?",
+    "given": "sound",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "subPoints": ["一般现在时"],
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "主语中心词 piece 是第三人称单数，sound 加 -s。",
+    "icptWhy": "主语中心词是 piece（单数）、句子说的是这首曲子听起来的感受。想想：主语是三单时动词的尾巴该怎么变？",
+    "answer": "sounds",
+    "wrong": {
+     "sound": {
+      "type": "形式错",
+      "rule": "主语三单，动词要加 -s"
+     },
+     "sounding": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能用 -ing 形式"
+     },
+     "sounded": {
+      "type": "形式错",
+      "rule": "句子说的是现在的听感，不用过去式"
+     }
+    },
+    "clues": [
+     "主语三单 → 动词加 -s",
+     "sound → sounds"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "This piece of music",
+      "c": "subj",
+      "label": "主语"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "beautiful. Who wrote it?",
+      "c": "obj",
+      "label": "表语 + 追问"
+     }
+    ],
+    "hard": false,
+    "difficulty": "中考",
+    "variantGroup": 516,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 情态动词和系动词（2010·江苏省宿迁市，9）；单选改编"
+    }
+   },
+   {
+    "id": "b5-s2",
+    "pre": "Nearly three fourths of the earth ",
+    "post": " covered by sea.",
+    "given": "be",
+    "pos": "动词",
+    "point": "三单（主谓一致）",
+    "subPoints": ["一般现在时"],
+    "pointOptions": [
+     "三单（主谓一致）",
+     "一般现在时",
+     "一般过去时",
+     "现在进行时"
+    ],
+    "pointHint": "分数作主语时谓语与它指代的名词一致——the earth 是单数，be 用 is。",
+    "icptWhy": "分数 three fourths 作主语、真正决定单复数的是它指代的 the earth（单数）。想想：分数后面的名词是单数还是复数？be 该用哪个？",
+    "answer": "is",
+    "wrong": {
+     "are": {
+      "type": "形式错",
+      "rule": "the earth 是单数，be 用 is"
+     },
+     "been": {
+      "type": "形式错",
+      "rule": "这里缺谓语动词，不能只用过去分词"
+     },
+     "was": {
+      "type": "形式错",
+      "rule": "句子说的是地理事实，用一般现在时"
+     }
+    },
+    "clues": [
+     "分数 + 单数名词 → is",
+     "be → is"
+    ],
+    "cheatRefs": [
+     {
+      "g": "动词",
+      "rows": [
+       2
+      ]
+     }
+    ],
+    "parts": [
+     {
+      "t": "Nearly three fourths of the earth",
+      "c": "subj",
+      "label": "主语（分数短语）"
+     },
+     {
+      "blank": true,
+      "label": "谓语位置"
+     },
+     {
+      "t": "covered by sea.",
+      "c": "obj",
+      "label": "谓语余部"
+     }
+    ],
+    "hard": true,
+    "diagram": {
+     "subj": "three fourths of the earth",
+     "blank": "is",
+     "blankLabel": "谓语位置（分数作主语的主谓一致）",
+     "why": "分数作主语时，谓语的单复数跟分数指代的名词走：the earth 是单数，be 用 is。"
+    },
+    "difficulty": "中考",
+    "variantGroup": 516,
+    "source": {
+     "kind": "真题",
+     "ref": "raw/天津中考真题/赠品/初中英语资料/中考英语试题分类汇编-单选.txt · 数词（2010·江苏省无锡市，1）；单选改编（原题双空 three fourths;is——取 be 空、分数短语留句面）"
+    }
+   }
+  ],
+  "cheat": [
+   {
+    "g": "形容词",
+    "rows": [
+     [
+      "be / look / sound / feel / smell / taste / get / become 后",
+      "表语用形容词"
+     ],
+     [
+      "名词前面",
+      "形容词修饰名词"
+     ],
+     [
+      "than",
+      "比较级"
+     ],
+     [
+      "much / even / a little",
+      "加强比较级"
+     ],
+     [
+      "the +（in / of…）范围",
+      "最高级"
+     ]
+    ]
+   },
+   {
+    "g": "副词",
+    "rows": [
+     [
+      "实义动词之后（修饰动作）",
+      "用副词"
+     ],
+     [
+      "修饰整句（句首 / 句尾）",
+      "用副词"
+     ],
+     [
+      "than 前后比动作（get up earlier）",
+      "副词比较级（y → i 加 -er）"
+     ],
+     [
+      "the +（in / of…）范围比动作",
+      "副词最高级"
+     ]
+    ]
+   },
+   {
+    "g": "名词",
+    "rows": [
+     [
+      "a / an / the 后",
+      "用名词"
+     ],
+     [
+      "介词后",
+      "用名词"
+     ],
+     [
+      "one of …",
+      "复数名词"
+     ],
+     [
+      "many / few 后",
+      "复数"
+     ],
+     [
+      "数词 > 1（two / three…）后",
+      "复数名词"
+     ],
+     [
+      "much / little 后",
+      "不可数"
+     ],
+     [
+      "every / each 后",
+      "单数"
+     ],
+     [
+      "man→men、child→children",
+      "不规则复数"
+     ],
+     [
+      "\"某某的\"（人 / 有生命）",
+      "名词加 's"
+     ],
+     [
+      "of + 名词（事物 / 无生命）",
+      "of 所有格"
+     ]
+    ]
+   },
+   {
+    "g": "动词",
+    "rows": [
+     [
+      "情态动词 / to 后",
+      "原形"
+     ],
+     [
+      "enjoy / finish / practise 后",
+      "doing"
+     ],
+     [
+      "主语三单 + 一般现在时",
+      "动词加 s / es"
+     ],
+     [
+      "yesterday / last… / now / Look!",
+      "先定时态再定形式"
+     ],
+     [
+      "tomorrow / next… / will 之后",
+      "一般将来时 will / be going to do"
+     ],
+     [
+      "当时正在进行（was / were + doing）",
+      "过去进行时"
+     ],
+     [
+      "have / has / had 之后；被动 be 之后",
+      "动词用过去分词（done）"
+     ]
+    ]
+   },
+   {
+    "g": "代词",
+    "rows": [
+     [
+      "作主语",
+      "主格（I / he / they）"
+     ],
+     [
+      "动词、介词后",
+      "宾格（me / him / them）"
+     ],
+     [
+      "名词前面",
+      "形容词性物主（my / his）"
+     ],
+     [
+      "后面无名词",
+      "名词性物主（mine / his）"
+     ],
+     [
+      "主语和宾语是同一人或物",
+      "反身代词（myself / themselves）"
+     ]
+    ]
+   },
+   {
+    "g": "数词",
+    "rows": [
+     [
+      "\"第几\" / the 后",
+      "序数词"
+     ],
+     [
+      "表数量",
+      "基数词"
+     ],
+     [
+      "nine→ninth、twelve→twelfth",
+      "不规则拼写"
+     ]
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "rows": [
+     [
+      "构成反义",
+      "un- / im- / in- / dis-"
+     ],
+     [
+      "p / b / m 开头的词根",
+      "用 im-（impolite）"
+     ]
+    ]
+   },
+   {
+    "g": "非谓语",
+    "rows": [
+     [
+      "作主语、宾语",
+      "doing"
+     ],
+     [
+      "表目的",
+      "to do"
+     ],
+     [
+      "介词后",
+      "doing"
+     ],
+     [
+      "want / decide / hope 之后",
+      "to do（不定式作宾语）"
+     ]
+    ]
+   },
+   {
+    "g": "词性转换",
+    "rows": [
+     [
+      "名词 → 形容词",
+      "加 -ous / -ful（danger→dangerous、care→careful）"
+     ],
+     [
+      "动词 → 名词",
+      "加 -ment / -tion / -ing（develop→development、educate→education、train→training）"
+     ],
+     [
+      "形容词 → 名词",
+      "加 -ness（happy→happiness、kind→kindness）"
+     ]
+    ]
+   }
+  ],
+  "scope": [
+   {
+    "g": "形容词",
+    "leaves": [
+     "比较级",
+     "最高级",
+     "形容词变副词",
+     "系动词后接形容词"
+    ]
+   },
+   {
+    "g": "副词",
+    "leaves": [
+     "修饰实义动词",
+     "副词比较级 / 最高级"
+    ]
+   },
+   {
+    "g": "名词",
+    "leaves": [
+     "单复数（规则）",
+     "单复数（不规则）",
+     "所有格 · 's/of"
+    ]
+   },
+   {
+    "g": "动词",
+    "leaves": [
+     "一般现在时",
+     "三单（主谓一致）",
+     "一般过去时",
+     "现在进行时",
+     "一般将来时",
+     "过去进行时",
+     "过去分词（被动 / 完成）",
+     "情态动词后接原形"
+    ]
+   },
+   {
+    "g": "代词",
+    "leaves": [
+     "主格 / 宾格",
+     "形容词性物主",
+     "名词性物主",
+     "反身代词"
+    ]
+   },
+   {
+    "g": "数词",
+    "leaves": [
+     "基数词变序数词",
+     "the + 序数词表\"第几\""
+    ]
+   },
+   {
+    "g": "否定前缀",
+    "leaves": [
+     "un- / in- / dis-"
+    ]
+   },
+   {
+    "g": "非谓语",
+    "leaves": [
+     "动名词作宾语",
+     "表目的 to do",
+     "介词后 doing",
+     "不定式作宾语"
+    ]
+   },
+   {
+    "g": "词性转换",
+    "leaves": [
+     "派生（名词↔动词↔形容词）"
+    ]
+   }
+  ]
+ }
+}

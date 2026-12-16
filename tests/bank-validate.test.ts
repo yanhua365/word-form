@@ -1,16 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { createEngine } from '../src/engine'
-import { POS, SEED_BANK, TILE_SETS } from '../src/data'
+import type { BankContentContract } from '../src/engine'
+import { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues } from '../src/engine'
+import { assemblableByTiles } from '../src/engine/tilebuild'
+import { POS, BUILT_IN_BANK, TILE_SETS } from '../src/data'
 import type { Bank, Pos } from '../src/data'
+import { LEGACY_BANK } from './fixtures/legacy-bank'
 import { fixedClock, memoryStorage, seededRng } from './helpers/doubles'
 
-// 02 票：题库校验器。被测接缝 = 引擎命令 validateBank()（题库经构造注入，默认种子题库）。
+// 02 票：题库校验器。被测接缝 = 引擎命令 validateBank()（题库经构造注入，默认内置终库）。
 // 好数据全绿只是基线；校验器存在的意义由「人为注入坏数据 → 变红」的用例族证明
 // （标注错误是本项目最大的数据风险，见 spec Further Notes）。
 
-/** 种子题库深拷贝 + 人为破坏：模拟扩题/改题时的标注错误 */
+/** 合法夹具库（12 票前的旧内置库，结构全绿；见 tests/fixtures/legacy-questions.ts 文件头）
+ * 深拷贝 + 人为破坏：模拟扩题/改题时的标注错误 */
 function sabotagedBank(mutate: (bank: Bank) => void): Bank {
-  const bank = structuredClone(SEED_BANK)
+  const bank = structuredClone(LEGACY_BANK)
   mutate(bank)
   return bank
 }
@@ -29,11 +34,11 @@ function validateSabotaged(mutate: (bank: Bank) => void) {
 /** 报告里的问题码清单（断言「某个守门检查确实拦住了这类坏数据」） */
 const codes = (report: { issues: Array<{ code: string }> }) => report.issues.map((i) => i.code)
 
-/** 按 id 定位题目：注入目标不依赖种子排序（12 号票扩到 50 题后会重排） */
+/** 按 id 定位题目：注入目标不依赖题目排序 */
 const byId = (b: Bank, id: string) => b.questions.find((q) => q.id === id)!
 
-describe('题库校验：种子数据全绿（基线）', () => {
-  it('默认引擎用种子题库校验通过、零问题', () => {
+describe('题库校验：数据全绿（基线）', () => {
+  it('默认引擎用内置终库（600 题）校验通过、零问题', () => {
     const engine = createEngine({
       storage: memoryStorage(),
       clock: fixedClock(0),
@@ -44,7 +49,7 @@ describe('题库校验：种子数据全绿（基线）', () => {
     expect(report.issues).toEqual([])
   })
 
-  it('题库可经构造注入：种子题库的深拷贝同样全绿', () => {
+  it('题库可经构造注入：夹具库的深拷贝同样全绿', () => {
     const report = validateSabotaged(() => {})
     expect(report.ok).toBe(true)
     expect(report.issues).toEqual([])
@@ -52,7 +57,7 @@ describe('题库校验：种子数据全绿（基线）', () => {
 })
 
 describe('题库校验：范围树与速查表结构', () => {
-  it('删掉一个叶子 → scope/leaf-count 变红（28 叶规格被破坏）', () => {
+  it('删掉一个叶子 → scope/leaf-count 变红（29 叶规格被破坏）', () => {
     const report = validateSabotaged((b) => {
       b.scope.find((g) => g.g === '名词')!.leaves.pop()
     })
@@ -244,6 +249,27 @@ describe('题库校验：parts 拼回 / 图解 / 词性 / 杂项', () => {
     expect(codes(report)).toContain('question/pos-invalid')
   })
 
+  it('所给词词性（givenPos，ADR-0006）不在六词性里 → question/pos-invalid', () => {
+    const report = validateSabotaged((b) => {
+      ;(byId(b, 'p2') as { givenPos: string }).givenPos = '介词'
+    })
+    expect(report.ok).toBe(false)
+    expect(codes(report)).toContain('question/pos-invalid')
+  })
+
+  it('「可拼出」断言按 givenPos 出块（ADR-0006）：heavily 只有形容词集合拼得出，标错词性即拦截', () => {
+    // 夹具 p2（heavy → heavily，givenPos 形容词）本就全绿；把 givenPos 改成名词集合即拼不出
+    const ok = validateSabotaged((b) => {
+      byId(b, 'p2').givenPos = '形容词'
+    })
+    expect(ok.ok).toBe(true)
+    const bad = validateSabotaged((b) => {
+      ;(byId(b, 'p2') as { givenPos: Pos }).givenPos = '名词'
+    })
+    expect(bad.ok).toBe(false)
+    expect(codes(bad)).toContain('question/answer-unbuildable')
+  })
+
   it('题目 id 重复 → question/dup-id（错题本/统计都以 id 记账）', () => {
     const report = validateSabotaged((b) => {
       byId(b, 'p2').id = byId(b, 'p1').id
@@ -261,27 +287,48 @@ describe('题库校验：parts 拼回 / 图解 / 词性 / 杂项', () => {
   })
 })
 
-describe('题库校验：bank 级内容断言（12 票）', () => {
-  it('题库不是 50 题 → bank/size（spec：题库 50 题的内容承诺）', () => {
+describe('题库校验：bank 级内容断言（question-db 01 票起撤出 validateBank，契约显式化）', () => {
+  // 题数 / 叶覆盖 / 配比是**每份题库各自的承诺**，不是普适语法：validateBank 只管结构与
+  // 逐题标注；内容契约走 bankContentIssues(bank, 契约)——内置库契约 BUILT_IN_BANK_CONTRACT
+  //（ADR-0005 起即 600 题终库契约，导入路径降为警告），question-db CLI 脚本对产线题库
+  // 传自己的契约。
+  it('validateBank 不再产出 bank/* 码（删题 / 改配比都不红——那是内容契约的领域）', () => {
     const report = validateSabotaged((b) => {
       b.questions.pop()
-    })
-    expect(report.ok).toBe(false)
-    expect(codes(report)).toContain('bank/size')
-  })
-
-  it('某叶子考点没有任何题目 → bank/coverage（28 叶全覆盖）', () => {
-    const report = validateSabotaged((b) => {
-      b.questions = b.questions.filter((q) => q.point !== '不可数名词')
-    })
-    expect(codes(report)).toContain('bank/coverage')
-  })
-
-  it('基础:中考 配比超出 3:7 容差 → bank/ratio', () => {
-    const report = validateSabotaged((b) => {
       b.questions.forEach((q) => (q.difficulty = '中考'))
     })
-    expect(codes(report)).toContain('bank/ratio')
+    expect(codes(report)).not.toContain('bank/size')
+    expect(codes(report)).not.toContain('bank/ratio')
+    expect(codes(report)).not.toContain('bank/coverage')
+  })
+
+  it('bankContentIssues：题数漂移 → bank/size（内置契约 600 题）', () => {
+    const bank = sabotagedBank((b) => {
+      b.questions.pop()
+    })
+    expect(codes({ issues: bankContentIssues(bank, BUILT_IN_BANK_CONTRACT) })).toContain('bank/size')
+  })
+
+  it('bankContentIssues：覆盖名单里的叶没题 → bank/coverage（契约名单逐叶点名）', () => {
+    const bank = sabotagedBank((b) => {
+      b.questions = b.questions.filter((q) => q.point !== '介词后 doing')
+    })
+    const issues = bankContentIssues(bank, BUILT_IN_BANK_CONTRACT)
+    expect(codes({ issues })).toContain('bank/coverage')
+    // 夹具库只覆盖遗留 23 叶，契约（29 叶）会点名多叶——断言被删的那叶在其中
+    expect(issues.filter((i) => i.code === 'bank/coverage').map((i) => i.message).join('\n')).toContain(
+      '介词后 doing',
+    )
+  })
+
+  it('bankContentIssues：配比超容差 → bank/ratio；换成别的契约就按那份契约判（脚本复用口）', () => {
+    const bank = sabotagedBank((b) => {
+      b.questions.forEach((q) => (q.difficulty = '中考'))
+    })
+    expect(codes({ issues: bankContentIssues(bank, BUILT_IN_BANK_CONTRACT) })).toContain('bank/ratio')
+    const tiny: BankContentContract = { ...BUILT_IN_BANK_CONTRACT, size: 200, ratioTarget: 0.2, ratioTolerance: 0.02 }
+    expect(codes({ issues: bankContentIssues(bank, tiny) })).toContain('bank/size')
+    expect(codes({ issues: bankContentIssues(bank, tiny) })).toContain('bank/ratio')
   })
 
   it('icptWhy 说出词性结论 → question/icpt-conclusion（判定依据只说到成分位置为止）', () => {
@@ -357,28 +404,53 @@ describe('题库校验：副考点标注（ADR-0003：成员合法性，产出/�
   })
 })
 
-// 直测数据承诺、而非只依赖上面的校验器断言：若 BANK_SIZE 误写成 49、或配比容差被放宽，
-// 守门用例与基线仍会全绿——这两条是内容承诺的独立锚点（02 票族只证明了守门存在）。
-describe('题库内容承诺（12 票：50 题 / 28 叶全覆盖 / 3:7 配比）', () => {
-  it('恰 50 题，基础 15 题、中考 35 题（3:7）', () => {
-    expect(SEED_BANK.questions.length).toBe(50)
-    const basics = SEED_BANK.questions.filter((q) => q.difficulty === '基础').length
-    expect(basics).toBe(15)
+// 直测数据承诺、而非只依赖校验器断言：内容契约撤出 validateBank 后（question-db 01 票），
+// 内置终库的 600 题 / 全叶覆盖 / 3:7 / 每叶 ≥ 12 承诺由本块独立锚定——契约常量被误改时这里仍会红。
+describe('题库内容承诺（question-db 12 票 ADR-0005：600 题终库 / 29 叶全覆盖 / 3:7 / 每叶 ≥ 12）', () => {
+  it('恰 600 题，基础 185 题、中考 415 题（≈3:7，0.308 在 ±0.06 容差内）', () => {
+    expect(BUILT_IN_BANK.questions.length).toBe(600)
+    const basics = BUILT_IN_BANK.questions.filter((q) => q.difficulty === '基础').length
+    expect(basics).toBe(185)
   })
 
-  it('28 个叶子考点全部有题', () => {
-    const leaves = SEED_BANK.scope.flatMap((g) => g.leaves)
-    expect(leaves).toHaveLength(28)
-    const covered = new Set(SEED_BANK.questions.map((q) => q.point))
-    expect(leaves.filter((leaf) => !covered.has(leaf))).toEqual([])
+  it('范围树 10 组 29 叶；29 叶全部有题覆盖（量产库上位为内置库，库库归一）', () => {
+    const leaves = BUILT_IN_BANK.scope.flatMap((g) => g.leaves)
+    expect(leaves).toHaveLength(29)
+    const covered = new Set(BUILT_IN_BANK.questions.map((q) => q.point))
+    expect(BUILT_IN_BANK_CONTRACT.requiredLeaves.filter((leaf) => !covered.has(leaf))).toEqual([])
+    expect(covered.size).toBe(29)
   })
 
-  it('副考点标注共 13 题、每题恰一叶副考点（ADR-0003 双考点清单，spec 标注表）', () => {
-    const annotated = SEED_BANK.questions.filter((q) => q.subPoints !== undefined)
-    expect(annotated.map((q) => q.id).sort()).toEqual(
-      ['adv1', 'adv2', 'avb1', 'ord1', 'p2', 'poss1', 'q3', 'sen1', 'sen2', 'th1', 'th2', 'tri1', 'tri2'].sort(),
-    )
-    for (const q of annotated) expect(q.subPoints).toHaveLength(1)
+  it('内置库内容契约全绿（bankContentIssues 按 BUILT_IN_BANK_CONTRACT + 每叶 ≥ 12 零问题）', () => {
+    expect(bankContentIssues(BUILT_IN_BANK, BUILT_IN_BANK_CONTRACT)).toEqual([])
+    expect(leafMinIssues(BUILT_IN_BANK, BUILT_IN_MIN_PER_LEAF)).toEqual([])
+  })
+
+  it('副考点标注共 88 题、每题至少一叶副考点（17 票「构成依赖」判据全库落地；二期 16 题 + T/A/B/C 四族 72 题）', () => {
+    const annotated = BUILT_IN_BANK.questions.filter((q) => q.subPoints !== undefined)
+    expect(annotated).toHaveLength(88)
+    for (const q of annotated) expect(q.subPoints!.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('构成依赖判据锚（17 票 ADR-0007）：三单题全带一般现在时副考点；b2-s3 判分集 = 三单 + 一般现在时', () => {
+    const san = BUILT_IN_BANK.questions.filter((q) => q.point === '三单（主谓一致）')
+    expect(san.length).toBe(27)
+    for (const q of san) expect(q.subPoints).toContain('一般现在时')
+    const s3 = BUILT_IN_BANK.questions.find((q) => q.id === 'b2-s3')!
+    expect(s3.subPoints).toEqual(['一般现在时'])
+    const adv1 = BUILT_IN_BANK.questions.find((q) => q.id === 'b3-adv1')!
+    expect(adv1.subPoints).toEqual(['形容词变副词'])
+  })
+
+  it('pos 语义 = 空格处需要的词性（13 票 ADR-0006）：跨词性题恰 90 道、词性分布锚定', () => {
+    const cross = BUILT_IN_BANK.questions.filter((q) => q.pos !== q.givenPos)
+    expect(cross).toHaveLength(90)
+    // 旗舰样本：b5-adv1（—How ___ it rained…）given heavy → 填 heavily
+    const adv1 = BUILT_IN_BANK.questions.find((q) => q.id === 'b5-adv1')!
+    expect([adv1.pos, adv1.givenPos, adv1.answer]).toEqual(['副词', '形容词', 'heavily'])
+    const byPos = new Map<string, number>()
+    for (const q of BUILT_IN_BANK.questions) byPos.set(q.pos, (byPos.get(q.pos) ?? 0) + 1)
+    expect(Object.fromEntries(byPos)).toEqual({ 动词: 292, 形容词: 92, 名词: 85, 代词: 48, 数词: 24, 副词: 59 })
   })
 })
 
@@ -412,22 +484,50 @@ describe('点选块集合（03 票：按词性分组的静态全量）', () => {
     )
   })
 
+  it('question-db 01 票新块：将来时 / 完成时触发词 + 不规则过去分词整词块（动词集合）', () => {
+    expect(texts('动词')).toEqual(expect.arrayContaining(['will', 'going to', 'have', 'has', 'had', 'done', 'written']))
+  })
+
+  it('question-db 01 票新块：派生后缀（名→形 -ous/-ful；动→名 -ment/-tion/-ing；形→名 -ness）', () => {
+    expect(texts('形容词')).toEqual(expect.arrayContaining(['-ous', '-ful']))
+    expect(texts('名词')).toEqual(expect.arrayContaining(['-ment', '-ion', '-ness', '-ing']))
+  })
+
+  it('新派生后缀可拼出对应答案：danger→dangerous、train→training、happy→happiness 不被「可拼出」误拒', () => {
+    expect(assemblableByTiles('danger', 'dangerous', '形容词')).toBe(true)
+    expect(assemblableByTiles('train', 'training', '名词')).toBe(true)
+    expect(assemblableByTiles('happy', 'happiness', '名词')).toBe(true)
+    expect(assemblableByTiles('invent', 'invention', '名词')).toBe(true)
+    expect(assemblableByTiles('educate', 'education', '名词')).toBe(true)
+    expect(assemblableByTiles('go', 'goes', '动词')).toBe(true)
+  })
+
+  it('question-db 05 票新块：-ous/-ful 进名词集合、-ment/-ion 进动词集合（派生题按所给词词性出块，04 票纪律）', () => {
+    expect(texts('名词')).toEqual(expect.arrayContaining(['-ous', '-ful']))
+    expect(texts('动词')).toEqual(expect.arrayContaining(['-ment', '-ion']))
+    expect(assemblableByTiles('care', 'careful', '名词')).toBe(true)
+    expect(assemblableByTiles('danger', 'dangerous', '名词')).toBe(true)
+    expect(assemblableByTiles('develop', 'development', '动词')).toBe(true)
+    expect(assemblableByTiles('educate', 'education', '动词')).toBe(true)
+  })
+
   it('代词集合是人称代词全表：题库全部代词答案都是集合里的整词块', () => {
-    const answers = SEED_BANK.questions.filter((q) => q.pos === '代词').map((q) => q.answer)
+    const answers = BUILT_IN_BANK.questions.filter((q) => q.pos === '代词').map((q) => q.answer)
     expect(answers.length).toBeGreaterThan(0)
     for (const a of answers) expect(texts('代词')).toContain(a)
   })
 
   it('数词集合含序数词整词块：题库全部数词答案都在集合里', () => {
-    const answers = SEED_BANK.questions.filter((q) => q.pos === '数词').map((q) => q.answer)
+    const answers = BUILT_IN_BANK.questions.filter((q) => q.pos === '数词').map((q) => q.answer)
     expect(answers.length).toBeGreaterThan(0)
     for (const a of answers) expect(texts('数词')).toContain(a)
   })
 })
 
 // ---- 03 票：点选块「可拼出」断言（坏题注入族，沿用 02 票纪律） ----
-// 全部 50 题答案（含多词答案 are playing / to catch）可由所给词 + 所属词性集合的块拼出，
-// 这一基线由上面的「种子数据全绿」两用例承载；本族证明拼不出的坏题确实被拒。
+// 全部答案（含多词答案）可由所给词 + 所属词性集合的块拼出，这一基线由上面的「数据全绿」
+// 两用例承载（内置终库 600 题 + 夹具库 50 题，validateBank 的 answer-unbuildable 全量把关）；
+// 本族证明拼不出的坏题确实被拒。
 describe('题库校验：点选块「可拼出」断言（03 票）', () => {
   it('答案无法由所给词 + 词性块集合拼出 → question/answer-unbuildable', () => {
     const report = validateSabotaged((b) => {
@@ -458,5 +558,49 @@ describe('题库校验：点选块「可拼出」断言（03 票）', () => {
       byId(b, 'tri2').answer = 'studies'
     })
     expect(codes(report)).not.toContain('question/answer-unbuildable')
+  })
+})
+
+describe('题库校验：来源 source（question-db 03 票）', () => {
+  it('夹具库不带 source → 合法（source 可省略，外来导入库不强制）', () => {
+    expect(codes(validateSabotaged(() => {}))).toEqual([])
+  })
+
+  it('内置终库每题带 source（ADR-0005：量产终库上位，出处可回溯是其验收线）', () => {
+    const missing = BUILT_IN_BANK.questions.filter((q) => q.source === undefined)
+    expect(missing.map((q) => q.id)).toEqual([])
+  })
+
+  it('素材三档带 raw/ 出处 → 合法', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '真题', ref: 'raw/天津中考真题/2019年天津中考英语.docx · 单项填空第 37 题' }
+      byId(b, 'p2').source = { kind: '专项', ref: 'raw/天津中考真题/赠品/初中英语资料/被动语态练习题.doc · 一、用所给词的适当形式填空 第 3 题' }
+    })
+    expect(codes(report)).toEqual([])
+  })
+
+  it('kind 不在四档 → question/source-kind-invalid', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '自编' } as never
+    })
+    expect(codes(report)).toContain('question/source-kind-invalid')
+  })
+
+  it('素材档缺 raw/ 出处（ref 空串）→ question/source-ref-missing', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: '模拟' }
+    })
+    expect(codes(report)).toContain('question/source-ref-missing')
+  })
+
+  it('AI 生成不带 ref → 合法；带 ref → question/source-ref-foreign', () => {
+    const clean = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: 'AI 生成' }
+    })
+    expect(codes(clean)).toEqual([])
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').source = { kind: 'AI 生成', ref: 'raw/哪里来的' }
+    })
+    expect(codes(report)).toContain('question/source-ref-foreign')
   })
 })

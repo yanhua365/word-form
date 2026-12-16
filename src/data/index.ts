@@ -25,8 +25,9 @@ export { QUESTIONS } from './questions'
 export { TILE_SETS } from './tiles'
 export type { BuildTile, SuffixOp } from './tiles'
 
-/** 种子题库：v2 原型迁移（3 道练习 + 5 道测验，统一形状）；12 号票扩到 50 题 */
-export const SEED_BANK: Bank = {
+/** 内置题库（ADR-0005）：question-db 600 题终库（题目由 scripts/gen-bank.mjs 生成），
+ * scope / cheat 单源在本目录；名字沿用引擎导入题库的缺省底座（deps.bank 注入可覆盖）。 */
+export const BUILT_IN_BANK: Bank = {
   questions: QUESTIONS,
   cheat: CHEAT,
   scope: SCOPE,

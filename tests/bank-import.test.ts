@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine } from '../src/engine'
 import type { Engine } from '../src/engine'
-import { SEED_BANK } from '../src/data'
+import { BUILT_IN_BANK } from '../src/data'
+import { parseBankImport } from '../src/engine/bankio'
 import type { Bank } from '../src/data'
 import type { Clock, Rng } from '../src/engine/types'
 import type { MemoryStorage } from './helpers/doubles'
@@ -71,7 +72,7 @@ describe('题库导入：不过不落库（专测）', () => {
   it('题级断言不过（考点不是叶子）→ 阻断清单点名该题、确认文案不出、不落库', () => {
     const { engine, storage } = entered()
     const text = mutatedExport(engine, (b) => {
-      const q = b.questions.find((x) => x.id === 'p1')!
+      const q = b.questions.find((x) => x.id === 'b1-s1')!
       q.point = '不存在的考点'
     })
     const vm = engine.importBank(text)
@@ -85,12 +86,30 @@ describe('题库导入：不过不落库（专测）', () => {
   it('形状读不出（题目缺必填字段）→ 拒绝文案点名字段位置', () => {
     const { engine } = entered()
     const text = mutatedExport(engine, (b) => {
-      const q = b.questions.find((x) => x.id === 'p2')! as unknown as Record<string, unknown>
+      const q = b.questions.find((x) => x.id === 'b1-s2')! as unknown as Record<string, unknown>
       delete q.answer
     })
     const vm = engine.importBank(text)
     expect(vm.ok).toBe(false)
     expect(vm.bankImport!.blockers[0]).toContain('answer')
+  })
+
+  it('缺 givenPos（ADR-0006 新必填字段）→ 形状拒绝点名字段；schemaVersion 1（13 票前旧文件）→ 版本不匹配拒绝', () => {
+    const { engine } = entered()
+    const noGivenPos = mutatedExport(engine, (b) => {
+      const q = b.questions.find((x) => x.id === 'b1-s2')! as unknown as Record<string, unknown>
+      delete q.givenPos
+    })
+    const vm = engine.importBank(noGivenPos)
+    expect(vm.ok).toBe(false)
+    expect(vm.bankImport!.blockers[0]).toContain('givenPos')
+
+    const v1Text = engine
+      .exportBank()
+      .file!.content.replace('"schemaVersion": 2', '"schemaVersion": 1') // 形状齐全，只降版本
+    const vm2 = engine.importBank(v1Text)
+    expect(vm2.ok).toBe(false)
+    expect(vm2.bankImport!.blockers.join('\n')).toContain('schemaVersion')
   })
 
   it('被拦下（含坏 JSON）→ 早前暂存的待确认导入一并作废（评审修复：不过不落库不留尾巴）', () => {
@@ -104,7 +123,7 @@ describe('题库导入：不过不落库（专测）', () => {
     // 题级断言被拦同样作废早前暂存
     expect(engine.importBank(good).ok).toBe(true)
     const sabotaged = mutatedExport(engine, (b) => {
-      b.questions.find((x) => x.id === 'p1')!.point = '不存在的考点'
+      b.questions.find((x) => x.id === 'b1-s1')!.point = '不存在的考点'
     })
     expect(engine.importBank(sabotaged).ok).toBe(false)
     expect(engine.confirmBankImport().ok).toBe(false)
@@ -122,7 +141,7 @@ describe('题库导入：bank 级断言降为警告', () => {
     expect(vm.ok).toBe(true)
     expect(vm.bankImport!.blockers).toEqual([])
     expect(vm.bankImport!.warnings.length).toBeGreaterThan(0)
-    expect(vm.bankImport!.warnings.join('\n')).toContain('50')
+    expect(vm.bankImport!.warnings.join('\n')).toContain('600')
     expect(vm.bankImport!.confirm).not.toBeNull()
     expect(vm.bankImport!.confirm!.body).toContain('形态提示')
   })
@@ -151,7 +170,7 @@ describe('题库导入：确认后落库生效', () => {
     expect(vm.ok).toBe(true)
     expect(storage.get('wt.bank')).toBe(text) // 存导入文件原文（读侧重走同一套解析与校验）
     expect(vm.bank!.sourceLabel).toContain('导入的题库')
-    expect(vm.bank!.sourceLabel).toContain('49 题')
+    expect(vm.bank!.sourceLabel).toContain('599 题')
     expect(vm.bank!.warningsNote).toContain('形态提示')
     expect(vm.bank!.restoreConfirm).not.toBeNull()
     expect(vm.notice).toContain('已导入题库')
@@ -165,7 +184,7 @@ describe('题库导入：确认后落库生效', () => {
     engine.importBank(text)
     const vm = engine.confirmBankImport()
     expect(vm.settings!.pcount).toBe(20)
-    expect(vm.settings!.scopeSummary).toContain('28 / 28') // 范围照旧（同一份范围树）
+    expect(vm.settings!.scopeSummary).toContain('29 / 29') // 范围照旧（同一份范围树）
     expect(vm.practice).toBeNull()
     expect(vm.profiles).toHaveLength(1) // 档案不动
   })
@@ -188,7 +207,7 @@ describe('题库导入：确认后落库生效', () => {
 })
 
 describe('题库导入：打开应用优先加载导入题库', () => {
-  it('确认后新引擎（同 storage）优先加载导入题库；恢复内置回到种子并移除键', () => {
+  it('确认后新引擎（同 storage）优先加载导入题库；恢复内置回到种子并移除键', { timeout: 30_000 }, () => {
     const storage = memoryStorage()
     const first = makeEngine(storage)
     first.openApp()
@@ -203,12 +222,12 @@ describe('题库导入：打开应用优先加载导入题库', () => {
     const second = makeEngine(storage)
     const vm = second.selectProfile('p1')
     expect(second.exportBank().file!.content).toContain('"questions"')
-    expect(vm.bank!.sourceLabel).toContain('导入的题库 · 49 题')
+    expect(vm.bank!.sourceLabel).toContain('导入的题库 · 599 题')
 
     const restored = second.restoreBank()
     expect(restored.ok).toBe(true)
     expect(storage.get('wt.bank')).toBeNull()
-    expect(restored.bank!.sourceLabel).toContain('内置题库 · 50 题')
+    expect(restored.bank!.sourceLabel).toContain('内置题库 · 600 题')
     expect(restored.bank!.restoreConfirm).toBeNull() // 内置生效：恢复入口不再出现
     expect(second.restoreBank().ok).toBe(false) // 再恢复 → 拒绝
 
@@ -218,18 +237,18 @@ describe('题库导入：打开应用优先加载导入题库', () => {
 
   it('注入 deps.bank 的引擎：导入优先于注入题库，恢复回到注入题库（注入即该测试的「内置」）', () => {
     const storage = memoryStorage()
-    const injected: Bank = structuredClone(SEED_BANK)
-    injected.questions.pop() // 49 题：与导入的 49 题区分开靠 id 标记
+    const injected: Bank = structuredClone(BUILT_IN_BANK)
+    injected.questions.pop() // 599 题：与导入的 598 题区分开靠 id 标记
     const withInjected = createEngine({ storage, clock: { now: () => DAY0 }, rng: seededRng(7), bank: injected })
     withInjected.openApp()
     withInjected.createProfile({ name: '小林', av: 0 })
     withInjected.selectProfile('p1')
     const text = mutatedExport(withInjected, (b) => {
-      b.questions.pop() // 48 题
+      b.questions.pop() // 598 题
     })
     withInjected.importBank(text)
-    expect(withInjected.confirmBankImport().bank!.sourceLabel).toContain('导入的题库 · 48 题')
-    expect(withInjected.restoreBank().bank!.sourceLabel).toContain('内置题库 · 49 题') // 回注入题库
+    expect(withInjected.confirmBankImport().bank!.sourceLabel).toContain('导入的题库 · 598 题')
+    expect(withInjected.restoreBank().bank!.sourceLabel).toContain('内置题库 · 599 题') // 回注入题库
   })
 
   it('wt.bank 不被 openApp 当旧版单档案数据迁走（键原样、照常加载）', () => {
@@ -241,12 +260,12 @@ describe('题库导入：打开应用优先加载导入题库', () => {
     engine.openApp()
     expect(storage.get('wt.bank')).toBe(text) // 未被搬走或改写
     engine.createProfile({ name: '小林', av: 0 })
-    expect(engine.selectProfile('p1').bank!.sourceLabel).toContain('导入的题库 · 50 题') // 照常加载
+    expect(engine.selectProfile('p1').bank!.sourceLabel).toContain('导入的题库 · 600 题') // 照常加载
   })
 })
 
 describe('题库导入：round-trip 落库后练习可用导入题作答', () => {
-  it('原样导入（校验全绿）→ 练习抽到导入的题、三步作答判对', () => {
+  it('原样导入（校验全绿）→ 练习抽到导入的题、三步作答判对', { timeout: 30_000 }, () => {
     const { engine } = entered()
     const text = engine.exportBank().file!.content
     expect(engine.importBank(text).bankImport!.confirm).not.toBeNull()
@@ -255,9 +274,10 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     expect(vm.ok).toBe(true)
     // 按题面（pre + given）在种子题库里认出这道题——导入的是原样种子，答案口径一致
     const face = vm.practice!.question!
-    const q = SEED_BANK.questions.find((x) => x.pre === face.pre && x.given === face.given)!
+    const q = BUILT_IN_BANK.questions.find((x) => x.pre === face.pre && x.given === face.given)!
     engine.pickPos(q.pos)
     engine.pickPoint(q.point)
+    for (const sp of q.subPoints ?? []) engine.pickPoint(sp) // 严格必选：双考点集齐才进第 3 步
     const done = engine.submitFill(q.answer)
     expect(done.ok).toBe(true)
     expect(done.practice!.question!.resolved).toBe(true)
@@ -266,8 +286,9 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
 
   it('裁成单题的个人题库（全套 bank 级提示）仍可导入、练习必出这道题', () => {
     const { engine } = entered()
+    const q = BUILT_IN_BANK.questions.find((x) => x.id === 'b1-s2')!
     const text = mutatedExport(engine, (b) => {
-      b.questions = [b.questions.find((x) => x.id === 'poss1')!]
+      b.questions = [structuredClone(q)]
     })
     const staged = engine.importBank(text)
     expect(staged.bankImport!.warnings.length).toBeGreaterThan(0) // 题数 / 覆盖全套提示
@@ -275,11 +296,50 @@ describe('题库导入：round-trip 落库后练习可用导入题作答', () =>
     engine.confirmBankImport()
     const vm = engine.startPractice()
     expect(vm.ok).toBe(true)
-    expect(vm.practice!.question!.given).toBe('child')
-    const q = SEED_BANK.questions.find((x) => x.id === 'poss1')!
+    expect(vm.practice!.question!.given).toBe(q.given)
     engine.pickPos(q.pos)
     engine.pickPoint(q.point)
     engine.pickPoint(q.subPoints![0]!) // 严格必选：双考点集齐才进第 3 步
     expect(engine.submitFill(q.answer).practice!.question!.resolved).toBe(true)
+  })
+})
+
+describe('来源 source 的导入（question-db 03 票）', () => {
+  it('带 source 的题 roundtrip：解析保留 {kind, ref}、导入零阻断零提示', () => {
+    const { engine } = entered()
+    const ref = 'raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津中考英语.docx · 单项填空第 37 题'
+    const text = mutatedExport(engine, (b) => {
+      b.questions.find((x) => x.id === 'b1-s1')!.source = { kind: '真题', ref }
+    })
+    const parsed = parseBankImport(text)
+    expect(typeof parsed).toBe('object')
+    expect((parsed as Bank).questions.find((q) => q.id === 'b1-s1')!.source).toEqual({ kind: '真题', ref })
+    const vm = engine.importBank(text)
+    expect(vm.ok).toBe(true)
+    expect(vm.bankImport!.blockers).toEqual([])
+    expect(vm.bankImport!.warnings).toEqual([])
+  })
+
+  it('无 source 的题照常导入（source 可省略，schemaVersion 不升）；内置库本身每题带 source', () => {
+    const { engine } = entered()
+    const text = mutatedExport(engine, (b) => {
+      const q = b.questions.find((x) => x.id === 'b1-s1')! as unknown as Record<string, unknown>
+      delete q.source
+    })
+    const parsed = parseBankImport(text)
+    expect(typeof parsed).toBe('object')
+    expect((parsed as Bank).questions.find((q) => q.id === 'b1-s1')!.source).toBeUndefined()
+  })
+
+  it('source 形状坏（kind 非文本）→ 解析拒绝点名字段、不落库', () => {
+    const { engine, storage } = entered()
+    const text = mutatedExport(engine, (b) => {
+      const q = b.questions.find((x) => x.id === 'b1-p1')! as unknown as Record<string, unknown>
+      q.source = { kind: 3, ref: 'x' }
+    })
+    const vm = engine.importBank(text)
+    expect(vm.ok).toBe(false)
+    expect(vm.bankImport!.blockers[0]).toContain('source')
+    expect(storage.get('wt.bank')).toBeNull()
   })
 })

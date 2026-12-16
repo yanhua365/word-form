@@ -1,8 +1,10 @@
 import type { CheatGroup } from './types'
 
 /**
- * 速查表（按词性分组，每行 [线索, 结论]）。组名与范围树组名是同一套九组词性。
+ * 速查表（按词性分组，每行 [线索, 结论]）。组名与范围树组名是同一套（question-db 01 票
+ * 起为十组：独立「所有格」组折进名词组尾两行、新增「词性转换」组）。
  * 方法页、悬浮全表、题后相关条目三处共用这一份单一数据源（spec：数据模型）。
+ * 行号被题目 cheatRefs 引用：只在组尾追加、不删不插，已有引用索引不变。
  */
 export const CHEAT: CheatGroup[] = [
   {
@@ -20,6 +22,8 @@ export const CHEAT: CheatGroup[] = [
     rows: [
       ['实义动词之后（修饰动作）', '用副词'],
       ['修饰整句（句首 / 句尾）', '用副词'],
+      ['than 前后比动作（get up earlier）', '副词比较级（y → i 加 -er）'],
+      ['the +（in / of…）范围比动作', '副词最高级'],
     ],
   },
   {
@@ -33,6 +37,8 @@ export const CHEAT: CheatGroup[] = [
       ['much / little 后', '不可数'],
       ['every / each 后', '单数'],
       ['man→men、child→children', '不规则复数'],
+      ['"某某的"（人 / 有生命）', "名词加 's"],
+      ['of + 名词（事物 / 无生命）', 'of 所有格'],
     ],
   },
   {
@@ -42,6 +48,9 @@ export const CHEAT: CheatGroup[] = [
       ['enjoy / finish / practise 后', 'doing'],
       ['主语三单 + 一般现在时', '动词加 s / es'],
       ['yesterday / last… / now / Look!', '先定时态再定形式'],
+      ['tomorrow / next… / will 之后', '一般将来时 will / be going to do'],
+      ['当时正在进行（was / were + doing）', '过去进行时'],
+      ['have / has / had 之后；被动 be 之后', '动词用过去分词（done）'],
     ],
   },
   {
@@ -63,13 +72,6 @@ export const CHEAT: CheatGroup[] = [
     ],
   },
   {
-    g: '所有格',
-    rows: [
-      ['"某某的"', "名词加 's"],
-      ['of + 名词', '无生命所有格'],
-    ],
-  },
-  {
     g: '否定前缀',
     rows: [
       ['构成反义', 'un- / im- / in- / dis-'],
@@ -82,6 +84,15 @@ export const CHEAT: CheatGroup[] = [
       ['作主语、宾语', 'doing'],
       ['表目的', 'to do'],
       ['介词后', 'doing'],
+      ['want / decide / hope 之后', 'to do（不定式作宾语）'],
+    ],
+  },
+  {
+    g: '词性转换',
+    rows: [
+      ['名词 → 形容词', '加 -ous / -ful（danger→dangerous、care→careful）'],
+      ['动词 → 名词', '加 -ment / -tion / -ing（develop→development、educate→education、train→training）'],
+      ['形容词 → 名词', '加 -ness（happy→happiness、kind→kindness）'],
     ],
   },
 ]

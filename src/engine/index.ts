@@ -11,7 +11,7 @@ import type {
   ProfileRecord,
   ReportVm,
 } from './types'
-import { SEED_BANK } from '../data'
+import { BUILT_IN_BANK } from '../data'
 import type { Bank, QuestionRecord } from '../data/types'
 import { validateBank } from './validate'
 import {
@@ -104,7 +104,8 @@ export type {
   StepVm,
   WrongCause,
 } from './types'
-export type { BankIssue, BankValidationReport } from './validate'
+export type { BankIssue, BankValidationReport, BankContentContract } from './validate'
+export { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues } from './validate'
 export type {
   DailyCount,
   FillAttempt,
@@ -167,13 +168,13 @@ const BANK_SHAPE_NOTE = '题数 / 配比 / 叶子覆盖'
 
 /**
  * 创建领域引擎。构造只完成依赖注入、零副作用（不写 storage）；
- * 一切状态变化须经命令发生。题库默认种子题库，测试可注入（含坏题库）；
+ * 一切状态变化须经命令发生。题库默认内置题库（600 题终库，ADR-0005），测试可注入（含坏题库）；
  * 06 票起构造优先加载 storage 里已导入的题库（两级校验有阻断即回落内置——不过不落库的读侧同款纪律）。
  */
 export function createEngine(deps: EngineDeps): Engine {
-  const seedBank = deps.bank ?? SEED_BANK
+  const builtInBank = deps.bank ?? BUILT_IN_BANK
   const storage = deps.storage
-  let bank = loadStoredBank(storage) ?? seedBank
+  let bank = loadStoredBank(storage) ?? builtInBank
   const state: EngineState = {
     booted: false,
     profiles: [],
@@ -244,7 +245,7 @@ export function createEngine(deps: EngineDeps): Engine {
 
   /** 题库状态视图（06 票）：来源行 + bank 级形态提示（对导入题库降为警告的口径在导入后常驻可见） */
   function bankStatusVm(): BankVm {
-    const imported = bank !== seedBank
+    const imported = bank !== builtInBank
     const warnings = imported ? checkImportable(bank).warnings : []
     return {
       sourceLabel: `当前生效：${imported ? '导入的题库' : '内置题库'} · ${bank.questions.length} 题`,
@@ -1006,9 +1007,9 @@ export function createEngine(deps: EngineDeps): Engine {
     restoreBank() {
       ensureBoot()
       if (!state.currentProfileId) return reject('先在选择页进入你的档案，再恢复内置题库')
-      if (bank === seedBank) return reject('当前生效的已经是内置题库')
+      if (bank === builtInBank) return reject('当前生效的已经是内置题库')
       storage.remove(BANK_STORE_KEY)
-      bank = seedBank
+      bank = builtInBank
       session = null
       quiz = null
       return buildVm({

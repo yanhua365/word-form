@@ -1,0 +1,6146 @@
+{
+  "meta": {
+    "title": "义务教育英语课程标准（2022年版）附录3 词汇表（三级，1600 词口径）",
+    "source": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf",
+    "extracted": "2026-12-16 vision 转录（PDF 为扫描件，零文本层；附录3 = PDF p94-144，正文 p87-137）；2026-12-16 补录 wet/yourself/yourselves（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；2026-12-16 补录 lucky/mistake（05 票：vision 转录漏行，raw/ 本地 1600 词表均收）；2026-12-16 补录 while（05 票：vision 转录漏行，raw/ 本地两份 1600 词表均收）；补录 button（05 票：vision 转录漏行，raw/ 本地 1600 词表收）；2026-12-16 补录 without/wide/supper/whether/twice/stairs/practise（11 票终检：vision 转录漏行，raw/ 本地三份 1600 词表均收，同 wait 先例）",
+    "structure": "三级词汇表 1600 词（含二级 505，带 *；正文另单列：数词表/月份星期/地理名称/组织缩写/节日与中国文化专名/不规则动词表）",
+    "fields": "words[].w 词头; vars 变体（AmE 拼写/=同义词/口语形，均视为表内词）; pl 不规则复数; lv2=true 二级(小学)词",
+    "note": "words 区词头 1597 + 变体 ≈ 官方 1600 口径；差异±3 见 issues/02 交叉校验报告"
+  },
+  "words": [
+    {
+      "w": "a",
+      "lv2": true
+    },
+    {
+      "w": "an",
+      "lv2": true
+    },
+    {
+      "w": "about",
+      "lv2": true
+    },
+    {
+      "w": "after",
+      "lv2": true
+    },
+    {
+      "w": "afternoon",
+      "lv2": true
+    },
+    {
+      "w": "again",
+      "lv2": true
+    },
+    {
+      "w": "age",
+      "lv2": true
+    },
+    {
+      "w": "ago",
+      "lv2": true
+    },
+    {
+      "w": "air",
+      "lv2": true
+    },
+    {
+      "w": "all",
+      "lv2": true
+    },
+    {
+      "w": "also",
+      "lv2": true
+    },
+    {
+      "w": "always",
+      "lv2": true
+    },
+    {
+      "w": "and",
+      "lv2": true
+    },
+    {
+      "w": "angry",
+      "lv2": true
+    },
+    {
+      "w": "animal",
+      "lv2": true
+    },
+    {
+      "w": "answer",
+      "lv2": true
+    },
+    {
+      "w": "any",
+      "lv2": true
+    },
+    {
+      "w": "apple",
+      "lv2": true
+    },
+    {
+      "w": "arm",
+      "lv2": true
+    },
+    {
+      "w": "art",
+      "lv2": true
+    },
+    {
+      "w": "ask",
+      "lv2": true
+    },
+    {
+      "w": "astronaut",
+      "lv2": true
+    },
+    {
+      "w": "at",
+      "lv2": true
+    },
+    {
+      "w": "aunt",
+      "lv2": true
+    },
+    {
+      "w": "autumn",
+      "lv2": true
+    },
+    {
+      "w": "baby",
+      "lv2": true
+    },
+    {
+      "w": "back",
+      "lv2": true
+    },
+    {
+      "w": "bad",
+      "lv2": true
+    },
+    {
+      "w": "bag",
+      "lv2": true
+    },
+    {
+      "w": "ball",
+      "lv2": true
+    },
+    {
+      "w": "banana",
+      "lv2": true
+    },
+    {
+      "w": "basketball",
+      "lv2": true
+    },
+    {
+      "w": "be",
+      "lv2": true,
+      "vars": [
+        "am",
+        "is",
+        "are",
+        "being",
+        "was",
+        "were"
+      ]
+    },
+    {
+      "w": "beach",
+      "lv2": true
+    },
+    {
+      "w": "bear",
+      "lv2": true
+    },
+    {
+      "w": "beautiful",
+      "lv2": true
+    },
+    {
+      "w": "because",
+      "lv2": true
+    },
+    {
+      "w": "bed",
+      "lv2": true
+    },
+    {
+      "w": "bee",
+      "lv2": true
+    },
+    {
+      "w": "before",
+      "lv2": true
+    },
+    {
+      "w": "begin",
+      "lv2": true
+    },
+    {
+      "w": "behind",
+      "lv2": true
+    },
+    {
+      "w": "beside",
+      "lv2": true
+    },
+    {
+      "w": "best",
+      "lv2": true
+    },
+    {
+      "w": "between",
+      "lv2": true
+    },
+    {
+      "w": "big",
+      "lv2": true
+    },
+    {
+      "w": "bike",
+      "vars": [
+        "bicycle"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "bird",
+      "lv2": true
+    },
+    {
+      "w": "birthday",
+      "lv2": true
+    },
+    {
+      "w": "black",
+      "lv2": true
+    },
+    {
+      "w": "blackboard",
+      "lv2": true
+    },
+    {
+      "w": "blue",
+      "lv2": true
+    },
+    {
+      "w": "boat",
+      "lv2": true
+    },
+    {
+      "w": "body",
+      "lv2": true
+    },
+    {
+      "w": "book",
+      "lv2": true
+    },
+    {
+      "w": "box",
+      "lv2": true
+    },
+    {
+      "w": "boy",
+      "lv2": true
+    },
+    {
+      "w": "bread",
+      "lv2": true
+    },
+    {
+      "w": "breakfast",
+      "lv2": true
+    },
+    {
+      "w": "bring",
+      "lv2": true
+    },
+    {
+      "w": "brother",
+      "lv2": true
+    },
+    {
+      "w": "brown",
+      "lv2": true
+    },
+    {
+      "w": "bus",
+      "lv2": true
+    },
+    {
+      "w": "busy",
+      "lv2": true
+    },
+    {
+      "w": "but",
+      "lv2": true
+    },
+    {
+      "w": "button"
+    },
+    {
+      "w": "buy",
+      "lv2": true
+    },
+    {
+      "w": "by",
+      "lv2": true
+    },
+    {
+      "w": "cake",
+      "lv2": true
+    },
+    {
+      "w": "call",
+      "lv2": true
+    },
+    {
+      "w": "can",
+      "lv2": true
+    },
+    {
+      "w": "candle",
+      "lv2": true
+    },
+    {
+      "w": "candy",
+      "lv2": true
+    },
+    {
+      "w": "cap",
+      "lv2": true
+    },
+    {
+      "w": "car",
+      "lv2": true
+    },
+    {
+      "w": "card",
+      "lv2": true
+    },
+    {
+      "w": "careful",
+      "lv2": true
+    },
+    {
+      "w": "cat",
+      "lv2": true
+    },
+    {
+      "w": "catch",
+      "lv2": true
+    },
+    {
+      "w": "chair",
+      "lv2": true
+    },
+    {
+      "w": "chicken",
+      "lv2": true
+    },
+    {
+      "w": "child",
+      "pl": "children",
+      "lv2": true
+    },
+    {
+      "w": "China",
+      "lv2": true
+    },
+    {
+      "w": "Chinese",
+      "lv2": true
+    },
+    {
+      "w": "chore",
+      "lv2": true
+    },
+    {
+      "w": "cinema",
+      "lv2": true
+    },
+    {
+      "w": "city",
+      "lv2": true
+    },
+    {
+      "w": "class",
+      "lv2": true
+    },
+    {
+      "w": "classroom",
+      "lv2": true
+    },
+    {
+      "w": "clean",
+      "lv2": true
+    },
+    {
+      "w": "clever",
+      "lv2": true
+    },
+    {
+      "w": "clock",
+      "lv2": true
+    },
+    {
+      "w": "close",
+      "lv2": true
+    },
+    {
+      "w": "clothes",
+      "lv2": true
+    },
+    {
+      "w": "cloudy",
+      "lv2": true
+    },
+    {
+      "w": "coat",
+      "lv2": true
+    },
+    {
+      "w": "cold",
+      "lv2": true
+    },
+    {
+      "w": "colour",
+      "vars": [
+        "color"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "come",
+      "lv2": true
+    },
+    {
+      "w": "computer",
+      "lv2": true
+    },
+    {
+      "w": "cook",
+      "lv2": true
+    },
+    {
+      "w": "cool",
+      "lv2": true
+    },
+    {
+      "w": "cousin",
+      "lv2": true
+    },
+    {
+      "w": "cow",
+      "lv2": true
+    },
+    {
+      "w": "cry",
+      "lv2": true
+    },
+    {
+      "w": "cup",
+      "lv2": true
+    },
+    {
+      "w": "cut",
+      "lv2": true
+    },
+    {
+      "w": "cute",
+      "lv2": true
+    },
+    {
+      "w": "dance",
+      "lv2": true
+    },
+    {
+      "w": "day",
+      "lv2": true
+    },
+    {
+      "w": "dear",
+      "lv2": true
+    },
+    {
+      "w": "desk",
+      "lv2": true
+    },
+    {
+      "w": "difficult",
+      "lv2": true
+    },
+    {
+      "w": "dinner",
+      "lv2": true
+    },
+    {
+      "w": "dirty",
+      "lv2": true
+    },
+    {
+      "w": "do",
+      "lv2": true,
+      "vars": [
+        "does",
+        "doing"
+      ]
+    },
+    {
+      "w": "doctor",
+      "lv2": true
+    },
+    {
+      "w": "dog",
+      "lv2": true
+    },
+    {
+      "w": "doll",
+      "lv2": true
+    },
+    {
+      "w": "door",
+      "lv2": true
+    },
+    {
+      "w": "down",
+      "lv2": true
+    },
+    {
+      "w": "draw",
+      "lv2": true
+    },
+    {
+      "w": "dress",
+      "lv2": true
+    },
+    {
+      "w": "drink",
+      "lv2": true
+    },
+    {
+      "w": "driver",
+      "lv2": true
+    },
+    {
+      "w": "duck",
+      "lv2": true
+    },
+    {
+      "w": "ear",
+      "lv2": true
+    },
+    {
+      "w": "early",
+      "lv2": true
+    },
+    {
+      "w": "earth",
+      "lv2": true
+    },
+    {
+      "w": "easy",
+      "lv2": true
+    },
+    {
+      "w": "eat",
+      "lv2": true
+    },
+    {
+      "w": "egg",
+      "lv2": true
+    },
+    {
+      "w": "elephant",
+      "lv2": true
+    },
+    {
+      "w": "email",
+      "lv2": true
+    },
+    {
+      "w": "English",
+      "lv2": true
+    },
+    {
+      "w": "evening",
+      "lv2": true
+    },
+    {
+      "w": "every",
+      "lv2": true
+    },
+    {
+      "w": "excited",
+      "lv2": true
+    },
+    {
+      "w": "exercise",
+      "lv2": true
+    },
+    {
+      "w": "eye",
+      "lv2": true
+    },
+    {
+      "w": "face",
+      "lv2": true
+    },
+    {
+      "w": "family",
+      "lv2": true
+    },
+    {
+      "w": "famous",
+      "lv2": true
+    },
+    {
+      "w": "fan",
+      "lv2": true
+    },
+    {
+      "w": "far",
+      "lv2": true
+    },
+    {
+      "w": "farm",
+      "lv2": true
+    },
+    {
+      "w": "farmer",
+      "lv2": true
+    },
+    {
+      "w": "fast",
+      "lv2": true
+    },
+    {
+      "w": "father",
+      "vars": [
+        "dad"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "favourite",
+      "vars": [
+        "favorite"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "feel",
+      "lv2": true
+    },
+    {
+      "w": "film",
+      "lv2": true
+    },
+    {
+      "w": "find",
+      "lv2": true
+    },
+    {
+      "w": "fine",
+      "lv2": true
+    },
+    {
+      "w": "fire",
+      "lv2": true
+    },
+    {
+      "w": "fish",
+      "lv2": true
+    },
+    {
+      "w": "floor",
+      "lv2": true
+    },
+    {
+      "w": "flower",
+      "lv2": true
+    },
+    {
+      "w": "fly",
+      "lv2": true
+    },
+    {
+      "w": "food",
+      "lv2": true
+    },
+    {
+      "w": "foot",
+      "pl": "feet",
+      "lv2": true
+    },
+    {
+      "w": "football",
+      "lv2": true
+    },
+    {
+      "w": "for",
+      "lv2": true
+    },
+    {
+      "w": "free",
+      "lv2": true
+    },
+    {
+      "w": "friend",
+      "lv2": true
+    },
+    {
+      "w": "from",
+      "lv2": true
+    },
+    {
+      "w": "front",
+      "lv2": true
+    },
+    {
+      "w": "fruit",
+      "lv2": true
+    },
+    {
+      "w": "game",
+      "lv2": true
+    },
+    {
+      "w": "garden",
+      "lv2": true
+    },
+    {
+      "w": "get",
+      "lv2": true
+    },
+    {
+      "w": "gift",
+      "lv2": true
+    },
+    {
+      "w": "girl",
+      "lv2": true
+    },
+    {
+      "w": "give",
+      "lv2": true
+    },
+    {
+      "w": "glass",
+      "lv2": true
+    },
+    {
+      "w": "go",
+      "lv2": true
+    },
+    {
+      "w": "good",
+      "lv2": true
+    },
+    {
+      "w": "goodbye",
+      "vars": [
+        "bye"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "grandfather",
+      "vars": [
+        "grandpa"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "grandmother",
+      "vars": [
+        "grandma"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "grape",
+      "lv2": true
+    },
+    {
+      "w": "grass",
+      "lv2": true
+    },
+    {
+      "w": "great",
+      "lv2": true
+    },
+    {
+      "w": "green",
+      "lv2": true
+    },
+    {
+      "w": "hair",
+      "lv2": true
+    },
+    {
+      "w": "half",
+      "lv2": true
+    },
+    {
+      "w": "hand",
+      "lv2": true
+    },
+    {
+      "w": "happy",
+      "lv2": true
+    },
+    {
+      "w": "hard",
+      "lv2": true
+    },
+    {
+      "w": "have",
+      "lv2": true,
+      "vars": [
+        "has",
+        "having"
+      ]
+    },
+    {
+      "w": "he",
+      "lv2": true
+    },
+    {
+      "w": "head",
+      "lv2": true
+    },
+    {
+      "w": "healthy",
+      "lv2": true
+    },
+    {
+      "w": "hear",
+      "lv2": true
+    },
+    {
+      "w": "heavy",
+      "lv2": true
+    },
+    {
+      "w": "hello",
+      "lv2": true
+    },
+    {
+      "w": "help",
+      "lv2": true
+    },
+    {
+      "w": "helpful",
+      "lv2": true
+    },
+    {
+      "w": "her",
+      "lv2": true
+    },
+    {
+      "w": "here",
+      "lv2": true
+    },
+    {
+      "w": "hi",
+      "lv2": true
+    },
+    {
+      "w": "hill",
+      "lv2": true
+    },
+    {
+      "w": "him",
+      "lv2": true
+    },
+    {
+      "w": "his",
+      "lv2": true
+    },
+    {
+      "w": "holiday",
+      "lv2": true
+    },
+    {
+      "w": "home",
+      "lv2": true
+    },
+    {
+      "w": "hometown",
+      "lv2": true
+    },
+    {
+      "w": "horse",
+      "lv2": true
+    },
+    {
+      "w": "hospital",
+      "lv2": true
+    },
+    {
+      "w": "hot",
+      "lv2": true
+    },
+    {
+      "w": "hour",
+      "lv2": true
+    },
+    {
+      "w": "house",
+      "lv2": true
+    },
+    {
+      "w": "how",
+      "lv2": true
+    },
+    {
+      "w": "hungry",
+      "lv2": true
+    },
+    {
+      "w": "hurry",
+      "lv2": true
+    },
+    {
+      "w": "hurt",
+      "lv2": true
+    },
+    {
+      "w": "I",
+      "lv2": true
+    },
+    {
+      "w": "ice cream",
+      "lv2": true
+    },
+    {
+      "w": "ice",
+      "lv2": true
+    },
+    {
+      "w": "idea",
+      "lv2": true
+    },
+    {
+      "w": "ill",
+      "lv2": true
+    },
+    {
+      "w": "in",
+      "lv2": true
+    },
+    {
+      "w": "interesting",
+      "lv2": true
+    },
+    {
+      "w": "Internet",
+      "lv2": true
+    },
+    {
+      "w": "it",
+      "lv2": true
+    },
+    {
+      "w": "its",
+      "lv2": true
+    },
+    {
+      "w": "job",
+      "lv2": true
+    },
+    {
+      "w": "juice",
+      "lv2": true
+    },
+    {
+      "w": "jump",
+      "lv2": true
+    },
+    {
+      "w": "keep",
+      "lv2": true
+    },
+    {
+      "w": "kid",
+      "lv2": true
+    },
+    {
+      "w": "kind",
+      "lv2": true
+    },
+    {
+      "w": "kitchen",
+      "lv2": true
+    },
+    {
+      "w": "kite",
+      "lv2": true
+    },
+    {
+      "w": "know",
+      "lv2": true
+    },
+    {
+      "w": "lake",
+      "lv2": true
+    },
+    {
+      "w": "last",
+      "lv2": true
+    },
+    {
+      "w": "late",
+      "lv2": true
+    },
+    {
+      "w": "learn",
+      "lv2": true
+    },
+    {
+      "w": "left",
+      "lv2": true
+    },
+    {
+      "w": "leg",
+      "lv2": true
+    },
+    {
+      "w": "lesson",
+      "lv2": true
+    },
+    {
+      "w": "let",
+      "lv2": true
+    },
+    {
+      "w": "letter",
+      "lv2": true
+    },
+    {
+      "w": "library",
+      "lv2": true
+    },
+    {
+      "w": "light",
+      "lv2": true
+    },
+    {
+      "w": "like",
+      "lv2": true
+    },
+    {
+      "w": "lion",
+      "lv2": true
+    },
+    {
+      "w": "listen",
+      "lv2": true
+    },
+    {
+      "w": "little",
+      "lv2": true
+    },
+    {
+      "w": "live",
+      "lv2": true
+    },
+    {
+      "w": "long",
+      "lv2": true
+    },
+    {
+      "w": "look",
+      "lv2": true
+    },
+    {
+      "w": "lot",
+      "lv2": true
+    },
+    {
+      "w": "love",
+      "lv2": true
+    },
+    {
+      "w": "lovely",
+      "lv2": true
+    },
+    {
+      "w": "lunch",
+      "lv2": true
+    },
+    {
+      "w": "make",
+      "lv2": true
+    },
+    {
+      "w": "man",
+      "pl": "men",
+      "lv2": true
+    },
+    {
+      "w": "many",
+      "lv2": true
+    },
+    {
+      "w": "map",
+      "lv2": true
+    },
+    {
+      "w": "maths",
+      "vars": [
+        "mathematics",
+        "math"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "may",
+      "lv2": true
+    },
+    {
+      "w": "me",
+      "lv2": true
+    },
+    {
+      "w": "meat",
+      "lv2": true
+    },
+    {
+      "w": "meet",
+      "lv2": true
+    },
+    {
+      "w": "middle",
+      "lv2": true
+    },
+    {
+      "w": "milk",
+      "lv2": true
+    },
+    {
+      "w": "minute",
+      "lv2": true
+    },
+    {
+      "w": "Miss",
+      "lv2": true
+    },
+    {
+      "w": "money",
+      "lv2": true
+    },
+    {
+      "w": "monkey",
+      "lv2": true
+    },
+    {
+      "w": "month",
+      "lv2": true
+    },
+    {
+      "w": "moon",
+      "lv2": true
+    },
+    {
+      "w": "morning",
+      "lv2": true
+    },
+    {
+      "w": "mother",
+      "vars": [
+        "mum",
+        "mom"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "mouse",
+      "pl": "mice",
+      "lv2": true
+    },
+    {
+      "w": "mouth",
+      "lv2": true
+    },
+    {
+      "w": "move",
+      "lv2": true
+    },
+    {
+      "w": "Mr",
+      "vars": [
+        "Mr."
+      ],
+      "lv2": true
+    },
+    {
+      "w": "Mrs",
+      "vars": [
+        "Mrs."
+      ],
+      "lv2": true
+    },
+    {
+      "w": "Ms",
+      "vars": [
+        "Ms."
+      ],
+      "lv2": true
+    },
+    {
+      "w": "much",
+      "lv2": true
+    },
+    {
+      "w": "music",
+      "lv2": true
+    },
+    {
+      "w": "must",
+      "lv2": true
+    },
+    {
+      "w": "my",
+      "lv2": true
+    },
+    {
+      "w": "name",
+      "lv2": true
+    },
+    {
+      "w": "near",
+      "lv2": true
+    },
+    {
+      "w": "never",
+      "lv2": true
+    },
+    {
+      "w": "new",
+      "lv2": true
+    },
+    {
+      "w": "next",
+      "lv2": true
+    },
+    {
+      "w": "nice",
+      "lv2": true
+    },
+    {
+      "w": "night",
+      "lv2": true
+    },
+    {
+      "w": "no",
+      "lv2": true
+    },
+    {
+      "w": "noodle",
+      "lv2": true
+    },
+    {
+      "w": "nose",
+      "lv2": true
+    },
+    {
+      "w": "not",
+      "lv2": true
+    },
+    {
+      "w": "now",
+      "lv2": true
+    },
+    {
+      "w": "nurse",
+      "lv2": true
+    },
+    {
+      "w": "o'clock",
+      "lv2": true
+    },
+    {
+      "w": "of",
+      "lv2": true
+    },
+    {
+      "w": "off",
+      "lv2": true
+    },
+    {
+      "w": "often",
+      "lv2": true
+    },
+    {
+      "w": "OK",
+      "lv2": true
+    },
+    {
+      "w": "old",
+      "lv2": true
+    },
+    {
+      "w": "on",
+      "lv2": true
+    },
+    {
+      "w": "open",
+      "lv2": true
+    },
+    {
+      "w": "or",
+      "lv2": true
+    },
+    {
+      "w": "orange",
+      "lv2": true
+    },
+    {
+      "w": "our",
+      "lv2": true
+    },
+    {
+      "w": "out",
+      "lv2": true
+    },
+    {
+      "w": "over",
+      "lv2": true
+    },
+    {
+      "w": "pair",
+      "lv2": true
+    },
+    {
+      "w": "panda",
+      "lv2": true
+    },
+    {
+      "w": "paper",
+      "lv2": true
+    },
+    {
+      "w": "parent",
+      "lv2": true
+    },
+    {
+      "w": "park",
+      "lv2": true
+    },
+    {
+      "w": "party",
+      "lv2": true
+    },
+    {
+      "w": "PE",
+      "vars": [
+        "physical education"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "pen",
+      "lv2": true
+    },
+    {
+      "w": "pencil",
+      "lv2": true
+    },
+    {
+      "w": "people",
+      "lv2": true
+    },
+    {
+      "w": "pet",
+      "lv2": true
+    },
+    {
+      "w": "phone",
+      "lv2": true
+    },
+    {
+      "w": "photo",
+      "vars": [
+        "photograph"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "piano",
+      "lv2": true
+    },
+    {
+      "w": "picture",
+      "lv2": true
+    },
+    {
+      "w": "pig",
+      "lv2": true
+    },
+    {
+      "w": "ping-pong",
+      "lv2": true
+    },
+    {
+      "w": "pink",
+      "lv2": true
+    },
+    {
+      "w": "place",
+      "lv2": true
+    },
+    {
+      "w": "plane",
+      "lv2": true
+    },
+    {
+      "w": "plant",
+      "lv2": true
+    },
+    {
+      "w": "play",
+      "lv2": true
+    },
+    {
+      "w": "playground",
+      "lv2": true
+    },
+    {
+      "w": "please",
+      "lv2": true
+    },
+    {
+      "w": "police",
+      "lv2": true
+    },
+    {
+      "w": "potato",
+      "lv2": true
+    },
+    {
+      "w": "put",
+      "lv2": true
+    },
+    {
+      "w": "question",
+      "lv2": true
+    },
+    {
+      "w": "quiet",
+      "lv2": true
+    },
+    {
+      "w": "rabbit",
+      "lv2": true
+    },
+    {
+      "w": "rain",
+      "lv2": true
+    },
+    {
+      "w": "read",
+      "lv2": true
+    },
+    {
+      "w": "red",
+      "lv2": true
+    },
+    {
+      "w": "rice",
+      "lv2": true
+    },
+    {
+      "w": "right",
+      "lv2": true
+    },
+    {
+      "w": "river",
+      "lv2": true
+    },
+    {
+      "w": "robot",
+      "lv2": true
+    },
+    {
+      "w": "room",
+      "lv2": true
+    },
+    {
+      "w": "ruler",
+      "lv2": true
+    },
+    {
+      "w": "run",
+      "lv2": true
+    },
+    {
+      "w": "sad",
+      "lv2": true
+    },
+    {
+      "w": "safe",
+      "lv2": true
+    },
+    {
+      "w": "say",
+      "lv2": true
+    },
+    {
+      "w": "school",
+      "lv2": true
+    },
+    {
+      "w": "schoolbag",
+      "lv2": true
+    },
+    {
+      "w": "science",
+      "lv2": true
+    },
+    {
+      "w": "sea",
+      "lv2": true
+    },
+    {
+      "w": "season",
+      "lv2": true
+    },
+    {
+      "w": "see",
+      "lv2": true
+    },
+    {
+      "w": "sell",
+      "lv2": true
+    },
+    {
+      "w": "share",
+      "lv2": true
+    },
+    {
+      "w": "she",
+      "lv2": true
+    },
+    {
+      "w": "sheep",
+      "pl": "sheep",
+      "lv2": true
+    },
+    {
+      "w": "ship",
+      "lv2": true
+    },
+    {
+      "w": "shirt",
+      "lv2": true
+    },
+    {
+      "w": "shoe",
+      "lv2": true
+    },
+    {
+      "w": "shop",
+      "lv2": true
+    },
+    {
+      "w": "short",
+      "lv2": true
+    },
+    {
+      "w": "shorts",
+      "lv2": true
+    },
+    {
+      "w": "should",
+      "lv2": true
+    },
+    {
+      "w": "show",
+      "lv2": true
+    },
+    {
+      "w": "sing",
+      "lv2": true
+    },
+    {
+      "w": "sister",
+      "lv2": true
+    },
+    {
+      "w": "sit",
+      "lv2": true
+    },
+    {
+      "w": "skirt",
+      "lv2": true
+    },
+    {
+      "w": "sleep",
+      "lv2": true
+    },
+    {
+      "w": "slow",
+      "lv2": true
+    },
+    {
+      "w": "small",
+      "lv2": true
+    },
+    {
+      "w": "snow",
+      "lv2": true
+    },
+    {
+      "w": "so",
+      "lv2": true
+    },
+    {
+      "w": "sock",
+      "lv2": true
+    },
+    {
+      "w": "some",
+      "lv2": true
+    },
+    {
+      "w": "sometimes",
+      "lv2": true
+    },
+    {
+      "w": "song",
+      "lv2": true
+    },
+    {
+      "w": "sorry",
+      "lv2": true
+    },
+    {
+      "w": "soup",
+      "lv2": true
+    },
+    {
+      "w": "space",
+      "lv2": true
+    },
+    {
+      "w": "speak",
+      "lv2": true
+    },
+    {
+      "w": "sport",
+      "lv2": true
+    },
+    {
+      "w": "spring",
+      "lv2": true
+    },
+    {
+      "w": "stand",
+      "lv2": true
+    },
+    {
+      "w": "star",
+      "lv2": true
+    },
+    {
+      "w": "stop",
+      "lv2": true
+    },
+    {
+      "w": "story",
+      "lv2": true
+    },
+    {
+      "w": "street",
+      "lv2": true
+    },
+    {
+      "w": "strong",
+      "lv2": true
+    },
+    {
+      "w": "student",
+      "lv2": true
+    },
+    {
+      "w": "study",
+      "lv2": true
+    },
+    {
+      "w": "subject",
+      "lv2": true
+    },
+    {
+      "w": "summer",
+      "lv2": true
+    },
+    {
+      "w": "sun",
+      "lv2": true
+    },
+    {
+      "w": "sunny",
+      "lv2": true
+    },
+    {
+      "w": "supermarket",
+      "lv2": true
+    },
+    {
+      "w": "sure",
+      "lv2": true
+    },
+    {
+      "w": "sweater",
+      "lv2": true
+    },
+    {
+      "w": "sweep",
+      "lv2": true
+    },
+    {
+      "w": "swim",
+      "lv2": true
+    },
+    {
+      "w": "table",
+      "lv2": true
+    },
+    {
+      "w": "tail",
+      "lv2": true
+    },
+    {
+      "w": "take",
+      "lv2": true
+    },
+    {
+      "w": "talk",
+      "lv2": true
+    },
+    {
+      "w": "tall",
+      "lv2": true
+    },
+    {
+      "w": "taxi",
+      "lv2": true
+    },
+    {
+      "w": "tea",
+      "lv2": true
+    },
+    {
+      "w": "teacher",
+      "lv2": true
+    },
+    {
+      "w": "tell",
+      "lv2": true
+    },
+    {
+      "w": "thank",
+      "lv2": true
+    },
+    {
+      "w": "that",
+      "lv2": true
+    },
+    {
+      "w": "the",
+      "lv2": true
+    },
+    {
+      "w": "their",
+      "lv2": true
+    },
+    {
+      "w": "them",
+      "lv2": true
+    },
+    {
+      "w": "then",
+      "lv2": true
+    },
+    {
+      "w": "there",
+      "lv2": true
+    },
+    {
+      "w": "these",
+      "lv2": true
+    },
+    {
+      "w": "they",
+      "lv2": true
+    },
+    {
+      "w": "thin",
+      "lv2": true
+    },
+    {
+      "w": "think",
+      "lv2": true
+    },
+    {
+      "w": "this",
+      "lv2": true
+    },
+    {
+      "w": "those",
+      "lv2": true
+    },
+    {
+      "w": "tidy",
+      "lv2": true
+    },
+    {
+      "w": "tiger",
+      "lv2": true
+    },
+    {
+      "w": "time",
+      "lv2": true
+    },
+    {
+      "w": "tired",
+      "lv2": true
+    },
+    {
+      "w": "to",
+      "lv2": true
+    },
+    {
+      "w": "today",
+      "lv2": true
+    },
+    {
+      "w": "toilet",
+      "lv2": true
+    },
+    {
+      "w": "tomato",
+      "lv2": true
+    },
+    {
+      "w": "tomorrow",
+      "lv2": true
+    },
+    {
+      "w": "too",
+      "lv2": true
+    },
+    {
+      "w": "top",
+      "lv2": true
+    },
+    {
+      "w": "toy",
+      "lv2": true
+    },
+    {
+      "w": "train",
+      "lv2": true
+    },
+    {
+      "w": "travel",
+      "lv2": true
+    },
+    {
+      "w": "tree",
+      "lv2": true
+    },
+    {
+      "w": "trousers",
+      "lv2": true
+    },
+    {
+      "w": "try",
+      "lv2": true
+    },
+    {
+      "w": "turn",
+      "lv2": true
+    },
+    {
+      "w": "TV",
+      "vars": [
+        "television"
+      ],
+      "lv2": true
+    },
+    {
+      "w": "umbrella",
+      "lv2": true
+    },
+    {
+      "w": "uncle",
+      "lv2": true
+    },
+    {
+      "w": "under",
+      "lv2": true
+    },
+    {
+      "w": "up",
+      "lv2": true
+    },
+    {
+      "w": "us",
+      "lv2": true
+    },
+    {
+      "w": "use",
+      "lv2": true
+    },
+    {
+      "w": "vegetable",
+      "lv2": true
+    },
+    {
+      "w": "very",
+      "lv2": true
+    },
+    {
+      "w": "visit",
+      "lv2": true
+    },
+    {
+      "w": "wake",
+      "lv2": true
+    },
+    {
+      "w": "walk",
+      "lv2": true
+    },
+    {
+      "w": "wall",
+      "lv2": true
+    },
+    {
+      "w": "wait"
+    },
+    {
+      "w": "want",
+      "lv2": true
+    },
+    {
+      "w": "warm",
+      "lv2": true
+    },
+    {
+      "w": "wash",
+      "lv2": true
+    },
+    {
+      "w": "watch",
+      "lv2": true
+    },
+    {
+      "w": "water",
+      "lv2": true
+    },
+    {
+      "w": "way",
+      "lv2": true
+    },
+    {
+      "w": "we",
+      "lv2": true
+    },
+    {
+      "w": "wear",
+      "lv2": true
+    },
+    {
+      "w": "weather",
+      "lv2": true
+    },
+    {
+      "w": "week",
+      "lv2": true
+    },
+    {
+      "w": "welcome",
+      "lv2": true
+    },
+    {
+      "w": "well",
+      "lv2": true
+    },
+    {
+      "w": "wet",
+      "lv2": true
+    },
+    {
+      "w": "what",
+      "lv2": true
+    },
+    {
+      "w": "when",
+      "lv2": true
+    },
+    {
+      "w": "where",
+      "lv2": true
+    },
+    {
+      "w": "which",
+      "lv2": true
+    },
+    {
+      "w": "while"
+    },
+    {
+      "w": "white",
+      "lv2": true
+    },
+    {
+      "w": "who",
+      "lv2": true
+    },
+    {
+      "w": "whose",
+      "lv2": true
+    },
+    {
+      "w": "why",
+      "lv2": true
+    },
+    {
+      "w": "will",
+      "lv2": true
+    },
+    {
+      "w": "win",
+      "lv2": true
+    },
+    {
+      "w": "window",
+      "lv2": true
+    },
+    {
+      "w": "windy",
+      "lv2": true
+    },
+    {
+      "w": "winter",
+      "lv2": true
+    },
+    {
+      "w": "wish",
+      "lv2": true
+    },
+    {
+      "w": "with",
+      "lv2": true
+    },
+    {
+      "w": "woman",
+      "pl": "women",
+      "lv2": true
+    },
+    {
+      "w": "wonderful",
+      "lv2": true
+    },
+    {
+      "w": "word",
+      "lv2": true
+    },
+    {
+      "w": "work",
+      "lv2": true
+    },
+    {
+      "w": "worker",
+      "lv2": true
+    },
+    {
+      "w": "world",
+      "lv2": true
+    },
+    {
+      "w": "worry",
+      "lv2": true
+    },
+    {
+      "w": "write",
+      "lv2": true
+    },
+    {
+      "w": "wrong",
+      "lv2": true
+    },
+    {
+      "w": "year",
+      "lv2": true
+    },
+    {
+      "w": "yellow",
+      "lv2": true
+    },
+    {
+      "w": "yes",
+      "lv2": true
+    },
+    {
+      "w": "yesterday",
+      "lv2": true
+    },
+    {
+      "w": "you",
+      "lv2": true
+    },
+    {
+      "w": "young",
+      "lv2": true
+    },
+    {
+      "w": "your",
+      "lv2": true
+    },
+    {
+      "w": "yourself",
+      "lv2": true
+    },
+    {
+      "w": "yourselves",
+      "lv2": true
+    },
+    {
+      "w": "zoo",
+      "lv2": true
+    },
+    {
+      "w": "ability"
+    },
+    {
+      "w": "able"
+    },
+    {
+      "w": "above"
+    },
+    {
+      "w": "abroad"
+    },
+    {
+      "w": "absent"
+    },
+    {
+      "w": "accept"
+    },
+    {
+      "w": "accident"
+    },
+    {
+      "w": "according",
+      "vars": [
+        "to"
+      ]
+    },
+    {
+      "w": "account"
+    },
+    {
+      "w": "ache"
+    },
+    {
+      "w": "achieve"
+    },
+    {
+      "w": "across"
+    },
+    {
+      "w": "act"
+    },
+    {
+      "w": "action"
+    },
+    {
+      "w": "active"
+    },
+    {
+      "w": "activity"
+    },
+    {
+      "w": "actor"
+    },
+    {
+      "w": "actress"
+    },
+    {
+      "w": "actually"
+    },
+    {
+      "w": "ad",
+      "vars": [
+        "advertisement"
+      ]
+    },
+    {
+      "w": "add"
+    },
+    {
+      "w": "address"
+    },
+    {
+      "w": "admire"
+    },
+    {
+      "w": "adult"
+    },
+    {
+      "w": "advantage"
+    },
+    {
+      "w": "advice"
+    },
+    {
+      "w": "advise"
+    },
+    {
+      "w": "afford"
+    },
+    {
+      "w": "afraid"
+    },
+    {
+      "w": "against"
+    },
+    {
+      "w": "agree"
+    },
+    {
+      "w": "ahead"
+    },
+    {
+      "w": "AI",
+      "vars": [
+        "artificial intelligence"
+      ]
+    },
+    {
+      "w": "aid"
+    },
+    {
+      "w": "aim"
+    },
+    {
+      "w": "airport"
+    },
+    {
+      "w": "alarm"
+    },
+    {
+      "w": "alive"
+    },
+    {
+      "w": "allow"
+    },
+    {
+      "w": "almost"
+    },
+    {
+      "w": "alone"
+    },
+    {
+      "w": "along"
+    },
+    {
+      "w": "aloud"
+    },
+    {
+      "w": "already"
+    },
+    {
+      "w": "although"
+    },
+    {
+      "w": "a.m."
+    },
+    {
+      "w": "amazing"
+    },
+    {
+      "w": "among"
+    },
+    {
+      "w": "ancient"
+    },
+    {
+      "w": "another"
+    },
+    {
+      "w": "ant"
+    },
+    {
+      "w": "anybody"
+    },
+    {
+      "w": "anyone"
+    },
+    {
+      "w": "anything"
+    },
+    {
+      "w": "anyway"
+    },
+    {
+      "w": "anywhere"
+    },
+    {
+      "w": "apartment"
+    },
+    {
+      "w": "app",
+      "vars": [
+        "application"
+      ]
+    },
+    {
+      "w": "appear"
+    },
+    {
+      "w": "area"
+    },
+    {
+      "w": "argue"
+    },
+    {
+      "w": "army"
+    },
+    {
+      "w": "around"
+    },
+    {
+      "w": "arrive"
+    },
+    {
+      "w": "article"
+    },
+    {
+      "w": "artist"
+    },
+    {
+      "w": "as"
+    },
+    {
+      "w": "asleep"
+    },
+    {
+      "w": "athlete"
+    },
+    {
+      "w": "attack"
+    },
+    {
+      "w": "attend"
+    },
+    {
+      "w": "attention"
+    },
+    {
+      "w": "average"
+    },
+    {
+      "w": "avoid"
+    },
+    {
+      "w": "awake"
+    },
+    {
+      "w": "award"
+    },
+    {
+      "w": "aware"
+    },
+    {
+      "w": "away"
+    },
+    {
+      "w": "awful"
+    },
+    {
+      "w": "background"
+    },
+    {
+      "w": "badminton"
+    },
+    {
+      "w": "balance"
+    },
+    {
+      "w": "balloon"
+    },
+    {
+      "w": "bamboo"
+    },
+    {
+      "w": "band"
+    },
+    {
+      "w": "bank"
+    },
+    {
+      "w": "baseball"
+    },
+    {
+      "w": "basic"
+    },
+    {
+      "w": "basket"
+    },
+    {
+      "w": "bat"
+    },
+    {
+      "w": "bath"
+    },
+    {
+      "w": "bathroom"
+    },
+    {
+      "w": "bean"
+    },
+    {
+      "w": "beat"
+    },
+    {
+      "w": "become"
+    },
+    {
+      "w": "bedroom"
+    },
+    {
+      "w": "beef"
+    },
+    {
+      "w": "behave"
+    },
+    {
+      "w": "believe"
+    },
+    {
+      "w": "bell"
+    },
+    {
+      "w": "belong"
+    },
+    {
+      "w": "below"
+    },
+    {
+      "w": "belt"
+    },
+    {
+      "w": "benefit"
+    },
+    {
+      "w": "better"
+    },
+    {
+      "w": "bill"
+    },
+    {
+      "w": "bin"
+    },
+    {
+      "w": "biology"
+    },
+    {
+      "w": "birth"
+    },
+    {
+      "w": "biscuit"
+    },
+    {
+      "w": "bit"
+    },
+    {
+      "w": "bleed"
+    },
+    {
+      "w": "blind"
+    },
+    {
+      "w": "block"
+    },
+    {
+      "w": "blood"
+    },
+    {
+      "w": "blouse"
+    },
+    {
+      "w": "blow"
+    },
+    {
+      "w": "board"
+    },
+    {
+      "w": "boil"
+    },
+    {
+      "w": "boring"
+    },
+    {
+      "w": "born"
+    },
+    {
+      "w": "borrow"
+    },
+    {
+      "w": "boss"
+    },
+    {
+      "w": "both"
+    },
+    {
+      "w": "bottle"
+    },
+    {
+      "w": "bottom"
+    },
+    {
+      "w": "bowl"
+    },
+    {
+      "w": "brain"
+    },
+    {
+      "w": "brave"
+    },
+    {
+      "w": "break"
+    },
+    {
+      "w": "breath"
+    },
+    {
+      "w": "bridge"
+    },
+    {
+      "w": "bright"
+    },
+    {
+      "w": "brush"
+    },
+    {
+      "w": "budget"
+    },
+    {
+      "w": "build"
+    },
+    {
+      "w": "building"
+    },
+    {
+      "w": "bully"
+    },
+    {
+      "w": "burn"
+    },
+    {
+      "w": "business"
+    },
+    {
+      "w": "butter"
+    },
+    {
+      "w": "butterfly"
+    },
+    {
+      "w": "cabbage"
+    },
+    {
+      "w": "calendar"
+    },
+    {
+      "w": "calm"
+    },
+    {
+      "w": "camera"
+    },
+    {
+      "w": "camp"
+    },
+    {
+      "w": "cancel"
+    },
+    {
+      "w": "cancer"
+    },
+    {
+      "w": "capital"
+    },
+    {
+      "w": "care"
+    },
+    {
+      "w": "careless"
+    },
+    {
+      "w": "carrot"
+    },
+    {
+      "w": "carry"
+    },
+    {
+      "w": "cartoon"
+    },
+    {
+      "w": "case"
+    },
+    {
+      "w": "cash"
+    },
+    {
+      "w": "cause"
+    },
+    {
+      "w": "celebrate"
+    },
+    {
+      "w": "cent"
+    },
+    {
+      "w": "central"
+    },
+    {
+      "w": "centre",
+      "vars": [
+        "center"
+      ]
+    },
+    {
+      "w": "century"
+    },
+    {
+      "w": "certain"
+    },
+    {
+      "w": "chalk"
+    },
+    {
+      "w": "challenge"
+    },
+    {
+      "w": "champion"
+    },
+    {
+      "w": "chance"
+    },
+    {
+      "w": "change"
+    },
+    {
+      "w": "character"
+    },
+    {
+      "w": "characteristic"
+    },
+    {
+      "w": "charity"
+    },
+    {
+      "w": "chat"
+    },
+    {
+      "w": "cheap"
+    },
+    {
+      "w": "cheat"
+    },
+    {
+      "w": "check"
+    },
+    {
+      "w": "cheer"
+    },
+    {
+      "w": "cheese"
+    },
+    {
+      "w": "chemistry"
+    },
+    {
+      "w": "chess"
+    },
+    {
+      "w": "chip"
+    },
+    {
+      "w": "chocolate"
+    },
+    {
+      "w": "choice"
+    },
+    {
+      "w": "choose"
+    },
+    {
+      "w": "chopsticks"
+    },
+    {
+      "w": "Christmas"
+    },
+    {
+      "w": "circle"
+    },
+    {
+      "w": "citizen"
+    },
+    {
+      "w": "classic"
+    },
+    {
+      "w": "classmate"
+    },
+    {
+      "w": "clear"
+    },
+    {
+      "w": "click"
+    },
+    {
+      "w": "climate"
+    },
+    {
+      "w": "climb"
+    },
+    {
+      "w": "cloud"
+    },
+    {
+      "w": "club"
+    },
+    {
+      "w": "coach"
+    },
+    {
+      "w": "coast"
+    },
+    {
+      "w": "coffee"
+    },
+    {
+      "w": "coin"
+    },
+    {
+      "w": "collect"
+    },
+    {
+      "w": "college"
+    },
+    {
+      "w": "comfortable"
+    },
+    {
+      "w": "common"
+    },
+    {
+      "w": "communicate"
+    },
+    {
+      "w": "community"
+    },
+    {
+      "w": "company"
+    },
+    {
+      "w": "compare"
+    },
+    {
+      "w": "compete"
+    },
+    {
+      "w": "complete"
+    },
+    {
+      "w": "concert"
+    },
+    {
+      "w": "condition"
+    },
+    {
+      "w": "confidence"
+    },
+    {
+      "w": "congratulation"
+    },
+    {
+      "w": "connect"
+    },
+    {
+      "w": "consider"
+    },
+    {
+      "w": "continue"
+    },
+    {
+      "w": "control"
+    },
+    {
+      "w": "convenient"
+    },
+    {
+      "w": "conversation"
+    },
+    {
+      "w": "cookie"
+    },
+    {
+      "w": "cooperate"
+    },
+    {
+      "w": "copy"
+    },
+    {
+      "w": "corn"
+    },
+    {
+      "w": "corner"
+    },
+    {
+      "w": "correct"
+    },
+    {
+      "w": "cost"
+    },
+    {
+      "w": "cotton"
+    },
+    {
+      "w": "cough"
+    },
+    {
+      "w": "could"
+    },
+    {
+      "w": "count"
+    },
+    {
+      "w": "country"
+    },
+    {
+      "w": "countryside"
+    },
+    {
+      "w": "couple"
+    },
+    {
+      "w": "courage"
+    },
+    {
+      "w": "course"
+    },
+    {
+      "w": "cover"
+    },
+    {
+      "w": "crazy"
+    },
+    {
+      "w": "create"
+    },
+    {
+      "w": "creative"
+    },
+    {
+      "w": "cross"
+    },
+    {
+      "w": "crowded"
+    },
+    {
+      "w": "cucumber"
+    },
+    {
+      "w": "culture"
+    },
+    {
+      "w": "curious"
+    },
+    {
+      "w": "customer"
+    },
+    {
+      "w": "daily"
+    },
+    {
+      "w": "danger"
+    },
+    {
+      "w": "dangerous"
+    },
+    {
+      "w": "dark"
+    },
+    {
+      "w": "date"
+    },
+    {
+      "w": "daughter"
+    },
+    {
+      "w": "dead"
+    },
+    {
+      "w": "deaf"
+    },
+    {
+      "w": "deal"
+    },
+    {
+      "w": "death"
+    },
+    {
+      "w": "decide"
+    },
+    {
+      "w": "deep"
+    },
+    {
+      "w": "degree"
+    },
+    {
+      "w": "delicious"
+    },
+    {
+      "w": "dentist"
+    },
+    {
+      "w": "depend"
+    },
+    {
+      "w": "describe"
+    },
+    {
+      "w": "desert"
+    },
+    {
+      "w": "design"
+    },
+    {
+      "w": "develop"
+    },
+    {
+      "w": "dialogue",
+      "vars": [
+        "dialog"
+      ]
+    },
+    {
+      "w": "diary"
+    },
+    {
+      "w": "dictionary"
+    },
+    {
+      "w": "die"
+    },
+    {
+      "w": "diet"
+    },
+    {
+      "w": "difference"
+    },
+    {
+      "w": "different"
+    },
+    {
+      "w": "dig"
+    },
+    {
+      "w": "digital"
+    },
+    {
+      "w": "dining"
+    },
+    {
+      "w": "direct"
+    },
+    {
+      "w": "director"
+    },
+    {
+      "w": "disappoint"
+    },
+    {
+      "w": "disaster"
+    },
+    {
+      "w": "discover"
+    },
+    {
+      "w": "discuss"
+    },
+    {
+      "w": "disease"
+    },
+    {
+      "w": "dish"
+    },
+    {
+      "w": "divide"
+    },
+    {
+      "w": "dollar"
+    },
+    {
+      "w": "donate"
+    },
+    {
+      "w": "double"
+    },
+    {
+      "w": "doubt"
+    },
+    {
+      "w": "download"
+    },
+    {
+      "w": "dragon"
+    },
+    {
+      "w": "drama"
+    },
+    {
+      "w": "dream"
+    },
+    {
+      "w": "drive"
+    },
+    {
+      "w": "drop"
+    },
+    {
+      "w": "dry"
+    },
+    {
+      "w": "dumpling"
+    },
+    {
+      "w": "during"
+    },
+    {
+      "w": "duty"
+    },
+    {
+      "w": "each"
+    },
+    {
+      "w": "eagle"
+    },
+    {
+      "w": "earthquake"
+    },
+    {
+      "w": "east"
+    },
+    {
+      "w": "education"
+    },
+    {
+      "w": "effect"
+    },
+    {
+      "w": "effort"
+    },
+    {
+      "w": "either"
+    },
+    {
+      "w": "elder"
+    },
+    {
+      "w": "electric"
+    },
+    {
+      "w": "electronic"
+    },
+    {
+      "w": "else"
+    },
+    {
+      "w": "emergency"
+    },
+    {
+      "w": "emperor"
+    },
+    {
+      "w": "empress"
+    },
+    {
+      "w": "empty"
+    },
+    {
+      "w": "encourage"
+    },
+    {
+      "w": "end"
+    },
+    {
+      "w": "enemy"
+    },
+    {
+      "w": "energetic"
+    },
+    {
+      "w": "energy"
+    },
+    {
+      "w": "engineer"
+    },
+    {
+      "w": "enjoy"
+    },
+    {
+      "w": "enough"
+    },
+    {
+      "w": "enter"
+    },
+    {
+      "w": "environment"
+    },
+    {
+      "w": "era"
+    },
+    {
+      "w": "eraser"
+    },
+    {
+      "w": "especially"
+    },
+    {
+      "w": "even"
+    },
+    {
+      "w": "event"
+    },
+    {
+      "w": "ever"
+    },
+    {
+      "w": "everybody"
+    },
+    {
+      "w": "everyone"
+    },
+    {
+      "w": "everyday"
+    },
+    {
+      "w": "everything"
+    },
+    {
+      "w": "everywhere"
+    },
+    {
+      "w": "exactly"
+    },
+    {
+      "w": "exam",
+      "vars": [
+        "examination"
+      ]
+    },
+    {
+      "w": "example"
+    },
+    {
+      "w": "excellent"
+    },
+    {
+      "w": "except"
+    },
+    {
+      "w": "exciting"
+    },
+    {
+      "w": "excuse"
+    },
+    {
+      "w": "expect"
+    },
+    {
+      "w": "expensive"
+    },
+    {
+      "w": "experience"
+    },
+    {
+      "w": "expert"
+    },
+    {
+      "w": "explain"
+    },
+    {
+      "w": "explore"
+    },
+    {
+      "w": "express"
+    },
+    {
+      "w": "fact"
+    },
+    {
+      "w": "factory"
+    },
+    {
+      "w": "fail"
+    },
+    {
+      "w": "fair"
+    },
+    {
+      "w": "fall"
+    },
+    {
+      "w": "false"
+    },
+    {
+      "w": "familiar"
+    },
+    {
+      "w": "fantastic"
+    },
+    {
+      "w": "fashion"
+    },
+    {
+      "w": "fat"
+    },
+    {
+      "w": "fear"
+    },
+    {
+      "w": "feed"
+    },
+    {
+      "w": "feeling"
+    },
+    {
+      "w": "festival"
+    },
+    {
+      "w": "fever"
+    },
+    {
+      "w": "few"
+    },
+    {
+      "w": "field"
+    },
+    {
+      "w": "fight"
+    },
+    {
+      "w": "fill"
+    },
+    {
+      "w": "final"
+    },
+    {
+      "w": "finger"
+    },
+    {
+      "w": "finish"
+    },
+    {
+      "w": "fireman",
+      "pl": "firemen"
+    },
+    {
+      "w": "firework"
+    },
+    {
+      "w": "fit"
+    },
+    {
+      "w": "fix"
+    },
+    {
+      "w": "flag"
+    },
+    {
+      "w": "flat"
+    },
+    {
+      "w": "flood"
+    },
+    {
+      "w": "flu"
+    },
+    {
+      "w": "focus"
+    },
+    {
+      "w": "fog"
+    },
+    {
+      "w": "folk"
+    },
+    {
+      "w": "follow"
+    },
+    {
+      "w": "fool"
+    },
+    {
+      "w": "force"
+    },
+    {
+      "w": "foreign"
+    },
+    {
+      "w": "forest"
+    },
+    {
+      "w": "forever"
+    },
+    {
+      "w": "forget"
+    },
+    {
+      "w": "fork"
+    },
+    {
+      "w": "form"
+    },
+    {
+      "w": "forward"
+    },
+    {
+      "w": "found"
+    },
+    {
+      "w": "fox"
+    },
+    {
+      "w": "freeze"
+    },
+    {
+      "w": "fresh"
+    },
+    {
+      "w": "fridge",
+      "vars": [
+        "refrigerator"
+      ]
+    },
+    {
+      "w": "friendly"
+    },
+    {
+      "w": "friendship"
+    },
+    {
+      "w": "full"
+    },
+    {
+      "w": "fun"
+    },
+    {
+      "w": "funny"
+    },
+    {
+      "w": "future"
+    },
+    {
+      "w": "gas"
+    },
+    {
+      "w": "gate"
+    },
+    {
+      "w": "general"
+    },
+    {
+      "w": "gentleman",
+      "pl": "gentlemen"
+    },
+    {
+      "w": "geography"
+    },
+    {
+      "w": "giraffe"
+    },
+    {
+      "w": "glad"
+    },
+    {
+      "w": "glove"
+    },
+    {
+      "w": "glue"
+    },
+    {
+      "w": "goal"
+    },
+    {
+      "w": "god"
+    },
+    {
+      "w": "gold"
+    },
+    {
+      "w": "government"
+    },
+    {
+      "w": "grade"
+    },
+    {
+      "w": "graduate"
+    },
+    {
+      "w": "grammar"
+    },
+    {
+      "w": "grey",
+      "vars": [
+        "gray"
+      ]
+    },
+    {
+      "w": "ground"
+    },
+    {
+      "w": "group"
+    },
+    {
+      "w": "grow"
+    },
+    {
+      "w": "guard"
+    },
+    {
+      "w": "guess"
+    },
+    {
+      "w": "guest"
+    },
+    {
+      "w": "guide"
+    },
+    {
+      "w": "guitar"
+    },
+    {
+      "w": "gun"
+    },
+    {
+      "w": "gym",
+      "vars": [
+        "gymnasium"
+      ]
+    },
+    {
+      "w": "habit"
+    },
+    {
+      "w": "hall"
+    },
+    {
+      "w": "hamburger"
+    },
+    {
+      "w": "handsome"
+    },
+    {
+      "w": "hang"
+    },
+    {
+      "w": "happen"
+    },
+    {
+      "w": "hardly"
+    },
+    {
+      "w": "harm"
+    },
+    {
+      "w": "hat"
+    },
+    {
+      "w": "hate"
+    },
+    {
+      "w": "heart"
+    },
+    {
+      "w": "heat"
+    },
+    {
+      "w": "health"
+    },
+    {
+      "w": "height"
+    },
+    {
+      "w": "hen"
+    },
+    {
+      "w": "hero"
+    },
+    {
+      "w": "hers"
+    },
+    {
+      "w": "herself"
+    },
+    {
+      "w": "hide"
+    },
+    {
+      "w": "high"
+    },
+    {
+      "w": "hike"
+    },
+    {
+      "w": "himself"
+    },
+    {
+      "w": "history"
+    },
+    {
+      "w": "hit"
+    },
+    {
+      "w": "hobby"
+    },
+    {
+      "w": "hold"
+    },
+    {
+      "w": "hole"
+    },
+    {
+      "w": "homework"
+    },
+    {
+      "w": "honest"
+    },
+    {
+      "w": "honey"
+    },
+    {
+      "w": "honour",
+      "vars": [
+        "honor"
+      ]
+    },
+    {
+      "w": "hope"
+    },
+    {
+      "w": "host"
+    },
+    {
+      "w": "hostess"
+    },
+    {
+      "w": "hotel"
+    },
+    {
+      "w": "housework"
+    },
+    {
+      "w": "however"
+    },
+    {
+      "w": "hug"
+    },
+    {
+      "w": "huge"
+    },
+    {
+      "w": "human"
+    },
+    {
+      "w": "humour",
+      "vars": [
+        "humor"
+      ]
+    },
+    {
+      "w": "hunt"
+    },
+    {
+      "w": "husband"
+    },
+    {
+      "w": "if"
+    },
+    {
+      "w": "illness"
+    },
+    {
+      "w": "imagine"
+    },
+    {
+      "w": "important"
+    },
+    {
+      "w": "impossible"
+    },
+    {
+      "w": "improve"
+    },
+    {
+      "w": "include"
+    },
+    {
+      "w": "increase"
+    },
+    {
+      "w": "industry"
+    },
+    {
+      "w": "influence"
+    },
+    {
+      "w": "information"
+    },
+    {
+      "w": "insect"
+    },
+    {
+      "w": "inside"
+    },
+    {
+      "w": "instead"
+    },
+    {
+      "w": "instruction"
+    },
+    {
+      "w": "instrument"
+    },
+    {
+      "w": "interest"
+    },
+    {
+      "w": "international"
+    },
+    {
+      "w": "interview"
+    },
+    {
+      "w": "into"
+    },
+    {
+      "w": "introduce"
+    },
+    {
+      "w": "invent"
+    },
+    {
+      "w": "invite"
+    },
+    {
+      "w": "island"
+    },
+    {
+      "w": "itself"
+    },
+    {
+      "w": "jacket"
+    },
+    {
+      "w": "jeans"
+    },
+    {
+      "w": "jog"
+    },
+    {
+      "w": "join"
+    },
+    {
+      "w": "joke"
+    },
+    {
+      "w": "journey"
+    },
+    {
+      "w": "joy"
+    },
+    {
+      "w": "judge"
+    },
+    {
+      "w": "junior"
+    },
+    {
+      "w": "just"
+    },
+    {
+      "w": "key"
+    },
+    {
+      "w": "keyboard"
+    },
+    {
+      "w": "kick"
+    },
+    {
+      "w": "kill"
+    },
+    {
+      "w": "kilo",
+      "vars": [
+        "kilogram"
+      ]
+    },
+    {
+      "w": "kilometre",
+      "vars": [
+        "kilometer"
+      ]
+    },
+    {
+      "w": "king"
+    },
+    {
+      "w": "kiss"
+    },
+    {
+      "w": "knee"
+    },
+    {
+      "w": "knife",
+      "pl": "knives"
+    },
+    {
+      "w": "knock"
+    },
+    {
+      "w": "knowledge"
+    },
+    {
+      "w": "kung fu"
+    },
+    {
+      "w": "lab",
+      "vars": [
+        "laboratory"
+      ]
+    },
+    {
+      "w": "lady"
+    },
+    {
+      "w": "lamp"
+    },
+    {
+      "w": "land"
+    },
+    {
+      "w": "landscape"
+    },
+    {
+      "w": "language"
+    },
+    {
+      "w": "lantern"
+    },
+    {
+      "w": "laptop"
+    },
+    {
+      "w": "large"
+    },
+    {
+      "w": "later"
+    },
+    {
+      "w": "laugh"
+    },
+    {
+      "w": "law"
+    },
+    {
+      "w": "lawyer"
+    },
+    {
+      "w": "lay"
+    },
+    {
+      "w": "lazy"
+    },
+    {
+      "w": "lead"
+    },
+    {
+      "w": "leaf",
+      "pl": "leaves"
+    },
+    {
+      "w": "least"
+    },
+    {
+      "w": "leave"
+    },
+    {
+      "w": "lemon"
+    },
+    {
+      "w": "lend"
+    },
+    {
+      "w": "less"
+    },
+    {
+      "w": "level"
+    },
+    {
+      "w": "lie"
+    },
+    {
+      "w": "life",
+      "pl": "lives"
+    },
+    {
+      "w": "lift"
+    },
+    {
+      "w": "lightning"
+    },
+    {
+      "w": "likely"
+    },
+    {
+      "w": "line"
+    },
+    {
+      "w": "list"
+    },
+    {
+      "w": "literature"
+    },
+    {
+      "w": "litter"
+    },
+    {
+      "w": "lively"
+    },
+    {
+      "w": "local"
+    },
+    {
+      "w": "lock"
+    },
+    {
+      "w": "lonely"
+    },
+    {
+      "w": "lose"
+    },
+    {
+      "w": "loss"
+    },
+    {
+      "w": "lost"
+    },
+    {
+      "w": "loud"
+    },
+    {
+      "w": "low"
+    },
+    {
+      "w": "luck"
+    },
+    {
+      "w": "lucky"
+    },
+    {
+      "w": "machine"
+    },
+    {
+      "w": "mad"
+    },
+    {
+      "w": "madam"
+    },
+    {
+      "w": "magazine"
+    },
+    {
+      "w": "magic"
+    },
+    {
+      "w": "main"
+    },
+    {
+      "w": "mall"
+    },
+    {
+      "w": "manage"
+    },
+    {
+      "w": "manner"
+    },
+    {
+      "w": "mark"
+    },
+    {
+      "w": "market"
+    },
+    {
+      "w": "marry"
+    },
+    {
+      "w": "master"
+    },
+    {
+      "w": "match"
+    },
+    {
+      "w": "material"
+    },
+    {
+      "w": "matter"
+    },
+    {
+      "w": "maybe"
+    },
+    {
+      "w": "meal"
+    },
+    {
+      "w": "mean"
+    },
+    {
+      "w": "meaning"
+    },
+    {
+      "w": "medal"
+    },
+    {
+      "w": "medical"
+    },
+    {
+      "w": "medicine"
+    },
+    {
+      "w": "medium",
+      "pl": "media"
+    },
+    {
+      "w": "meeting"
+    },
+    {
+      "w": "member"
+    },
+    {
+      "w": "mention"
+    },
+    {
+      "w": "menu"
+    },
+    {
+      "w": "mess"
+    },
+    {
+      "w": "message"
+    },
+    {
+      "w": "method"
+    },
+    {
+      "w": "metre",
+      "vars": [
+        "meter"
+      ]
+    },
+    {
+      "w": "might"
+    },
+    {
+      "w": "mile"
+    },
+    {
+      "w": "mind"
+    },
+    {
+      "w": "mine"
+    },
+    {
+      "w": "mirror"
+    },
+    {
+      "w": "miss"
+    },
+    {
+      "w": "mistake",
+      "vars": [
+        "mistook",
+        "mistaken"
+      ],
+      "pl": "mistakes"
+    },
+    {
+      "w": "mix"
+    },
+    {
+      "w": "mobile"
+    },
+    {
+      "w": "model"
+    },
+    {
+      "w": "modern"
+    },
+    {
+      "w": "moment"
+    },
+    {
+      "w": "more"
+    },
+    {
+      "w": "most"
+    },
+    {
+      "w": "mountain"
+    },
+    {
+      "w": "movie"
+    },
+    {
+      "w": "museum"
+    },
+    {
+      "w": "mutton"
+    },
+    {
+      "w": "myself"
+    },
+    {
+      "w": "narrow"
+    },
+    {
+      "w": "nation"
+    },
+    {
+      "w": "nature"
+    },
+    {
+      "w": "nearly"
+    },
+    {
+      "w": "necessary"
+    },
+    {
+      "w": "neck"
+    },
+    {
+      "w": "need"
+    },
+    {
+      "w": "negative"
+    },
+    {
+      "w": "neighbour",
+      "vars": [
+        "neighbor"
+      ]
+    },
+    {
+      "w": "neither"
+    },
+    {
+      "w": "nervous"
+    },
+    {
+      "w": "news"
+    },
+    {
+      "w": "newspaper"
+    },
+    {
+      "w": "nobody"
+    },
+    {
+      "w": "nod"
+    },
+    {
+      "w": "noise"
+    },
+    {
+      "w": "none"
+    },
+    {
+      "w": "noon"
+    },
+    {
+      "w": "nor"
+    },
+    {
+      "w": "normal"
+    },
+    {
+      "w": "north"
+    },
+    {
+      "w": "note"
+    },
+    {
+      "w": "notebook"
+    },
+    {
+      "w": "nothing"
+    },
+    {
+      "w": "notice"
+    },
+    {
+      "w": "novel"
+    },
+    {
+      "w": "number"
+    },
+    {
+      "w": "object"
+    },
+    {
+      "w": "ocean"
+    },
+    {
+      "w": "offer"
+    },
+    {
+      "w": "office"
+    },
+    {
+      "w": "officer"
+    },
+    {
+      "w": "oil"
+    },
+    {
+      "w": "Olympic"
+    },
+    {
+      "w": "once"
+    },
+    {
+      "w": "onion"
+    },
+    {
+      "w": "online"
+    },
+    {
+      "w": "only"
+    },
+    {
+      "w": "opera"
+    },
+    {
+      "w": "operate"
+    },
+    {
+      "w": "opinion"
+    },
+    {
+      "w": "opposite"
+    },
+    {
+      "w": "order"
+    },
+    {
+      "w": "organise",
+      "vars": [
+        "organize"
+      ]
+    },
+    {
+      "w": "other"
+    },
+    {
+      "w": "ours"
+    },
+    {
+      "w": "ourselves"
+    },
+    {
+      "w": "outside"
+    },
+    {
+      "w": "oven"
+    },
+    {
+      "w": "own"
+    },
+    {
+      "w": "pack"
+    },
+    {
+      "w": "packet"
+    },
+    {
+      "w": "page"
+    },
+    {
+      "w": "pain"
+    },
+    {
+      "w": "paint"
+    },
+    {
+      "w": "palace"
+    },
+    {
+      "w": "pale"
+    },
+    {
+      "w": "pancake"
+    },
+    {
+      "w": "paragraph"
+    },
+    {
+      "w": "pardon"
+    },
+    {
+      "w": "part"
+    },
+    {
+      "w": "partner"
+    },
+    {
+      "w": "pass"
+    },
+    {
+      "w": "passage"
+    },
+    {
+      "w": "passenger"
+    },
+    {
+      "w": "passport"
+    },
+    {
+      "w": "past"
+    },
+    {
+      "w": "patient"
+    },
+    {
+      "w": "pay"
+    },
+    {
+      "w": "peace"
+    },
+    {
+      "w": "pear"
+    },
+    {
+      "w": "penguin"
+    },
+    {
+      "w": "pepper"
+    },
+    {
+      "w": "per cent",
+      "vars": [
+        "percent"
+      ]
+    },
+    {
+      "w": "perfect"
+    },
+    {
+      "w": "perform"
+    },
+    {
+      "w": "perhaps"
+    },
+    {
+      "w": "period"
+    },
+    {
+      "w": "person"
+    },
+    {
+      "w": "personal"
+    },
+    {
+      "w": "physics"
+    },
+    {
+      "w": "pick"
+    },
+    {
+      "w": "picnic"
+    },
+    {
+      "w": "pie"
+    },
+    {
+      "w": "piece"
+    },
+    {
+      "w": "pill"
+    },
+    {
+      "w": "pilot"
+    },
+    {
+      "w": "pioneer"
+    },
+    {
+      "w": "pity"
+    },
+    {
+      "w": "pizza"
+    },
+    {
+      "w": "plan"
+    },
+    {
+      "w": "planet"
+    },
+    {
+      "w": "plastic"
+    },
+    {
+      "w": "plate"
+    },
+    {
+      "w": "pleasure"
+    },
+    {
+      "w": "plenty"
+    },
+    {
+      "w": "p.m."
+    },
+    {
+      "w": "pocket"
+    },
+    {
+      "w": "poem"
+    },
+    {
+      "w": "poet"
+    },
+    {
+      "w": "point"
+    },
+    {
+      "w": "policeman",
+      "pl": "policemen / policewomen"
+    },
+    {
+      "w": "policewoman",
+      "pl": "policemen / policewomen"
+    },
+    {
+      "w": "polite"
+    },
+    {
+      "w": "pollute"
+    },
+    {
+      "w": "pool"
+    },
+    {
+      "w": "poor"
+    },
+    {
+      "w": "popular"
+    },
+    {
+      "w": "population"
+    },
+    {
+      "w": "pork"
+    },
+    {
+      "w": "porridge"
+    },
+    {
+      "w": "position"
+    },
+    {
+      "w": "positive"
+    },
+    {
+      "w": "possible"
+    },
+    {
+      "w": "post"
+    },
+    {
+      "w": "postcard"
+    },
+    {
+      "w": "postman",
+      "pl": "postmen"
+    },
+    {
+      "w": "pot"
+    },
+    {
+      "w": "pound"
+    },
+    {
+      "w": "pour"
+    },
+    {
+      "w": "power"
+    },
+    {
+      "w": "practice"
+    },
+    {
+      "w": "practise"
+    },
+    {
+      "w": "praise"
+    },
+    {
+      "w": "prefer"
+    },
+    {
+      "w": "prepare"
+    },
+    {
+      "w": "present"
+    },
+    {
+      "w": "president"
+    },
+    {
+      "w": "press"
+    },
+    {
+      "w": "pressure"
+    },
+    {
+      "w": "pretty"
+    },
+    {
+      "w": "price"
+    },
+    {
+      "w": "pride"
+    },
+    {
+      "w": "primary"
+    },
+    {
+      "w": "prince"
+    },
+    {
+      "w": "princess"
+    },
+    {
+      "w": "print"
+    },
+    {
+      "w": "private"
+    },
+    {
+      "w": "prize"
+    },
+    {
+      "w": "probably"
+    },
+    {
+      "w": "problem"
+    },
+    {
+      "w": "produce"
+    },
+    {
+      "w": "product"
+    },
+    {
+      "w": "programme",
+      "vars": [
+        "program"
+      ]
+    },
+    {
+      "w": "progress"
+    },
+    {
+      "w": "project"
+    },
+    {
+      "w": "promise"
+    },
+    {
+      "w": "pronounce"
+    },
+    {
+      "w": "proper"
+    },
+    {
+      "w": "protect"
+    },
+    {
+      "w": "proud"
+    },
+    {
+      "w": "prove"
+    },
+    {
+      "w": "provide"
+    },
+    {
+      "w": "public"
+    },
+    {
+      "w": "publish"
+    },
+    {
+      "w": "pull"
+    },
+    {
+      "w": "punish"
+    },
+    {
+      "w": "purple"
+    },
+    {
+      "w": "purpose"
+    },
+    {
+      "w": "push"
+    },
+    {
+      "w": "quality"
+    },
+    {
+      "w": "quarter"
+    },
+    {
+      "w": "queen"
+    },
+    {
+      "w": "quick"
+    },
+    {
+      "w": "quite"
+    },
+    {
+      "w": "race"
+    },
+    {
+      "w": "radio"
+    },
+    {
+      "w": "railway"
+    },
+    {
+      "w": "rainbow"
+    },
+    {
+      "w": "raise"
+    },
+    {
+      "w": "rapid"
+    },
+    {
+      "w": "rather"
+    },
+    {
+      "w": "reach"
+    },
+    {
+      "w": "ready"
+    },
+    {
+      "w": "real"
+    },
+    {
+      "w": "realise",
+      "vars": [
+        "realize"
+      ]
+    },
+    {
+      "w": "really"
+    },
+    {
+      "w": "reason"
+    },
+    {
+      "w": "receive"
+    },
+    {
+      "w": "recent"
+    },
+    {
+      "w": "recognise",
+      "vars": [
+        "recognize"
+      ]
+    },
+    {
+      "w": "recommend"
+    },
+    {
+      "w": "record"
+    },
+    {
+      "w": "recycle"
+    },
+    {
+      "w": "reduce"
+    },
+    {
+      "w": "refuse"
+    },
+    {
+      "w": "regret"
+    },
+    {
+      "w": "relationship"
+    },
+    {
+      "w": "relative"
+    },
+    {
+      "w": "relax"
+    },
+    {
+      "w": "remain"
+    },
+    {
+      "w": "remember"
+    },
+    {
+      "w": "remind"
+    },
+    {
+      "w": "repair"
+    },
+    {
+      "w": "repeat"
+    },
+    {
+      "w": "reply"
+    },
+    {
+      "w": "report"
+    },
+    {
+      "w": "require"
+    },
+    {
+      "w": "research"
+    },
+    {
+      "w": "respect"
+    },
+    {
+      "w": "responsible"
+    },
+    {
+      "w": "rest"
+    },
+    {
+      "w": "restaurant"
+    },
+    {
+      "w": "result"
+    },
+    {
+      "w": "return"
+    },
+    {
+      "w": "review"
+    },
+    {
+      "w": "rich"
+    },
+    {
+      "w": "ride"
+    },
+    {
+      "w": "ring"
+    },
+    {
+      "w": "rise"
+    },
+    {
+      "w": "risk"
+    },
+    {
+      "w": "road"
+    },
+    {
+      "w": "rock"
+    },
+    {
+      "w": "rocket"
+    },
+    {
+      "w": "role"
+    },
+    {
+      "w": "rope"
+    },
+    {
+      "w": "rose"
+    },
+    {
+      "w": "round"
+    },
+    {
+      "w": "row"
+    },
+    {
+      "w": "rubbish"
+    },
+    {
+      "w": "rule"
+    },
+    {
+      "w": "rush"
+    },
+    {
+      "w": "safety"
+    },
+    {
+      "w": "salad"
+    },
+    {
+      "w": "sale"
+    },
+    {
+      "w": "salt"
+    },
+    {
+      "w": "same"
+    },
+    {
+      "w": "sand"
+    },
+    {
+      "w": "sandwich"
+    },
+    {
+      "w": "satisfy"
+    },
+    {
+      "w": "save"
+    },
+    {
+      "w": "scare"
+    },
+    {
+      "w": "scarf"
+    },
+    {
+      "w": "scientist"
+    },
+    {
+      "w": "scissors"
+    },
+    {
+      "w": "score"
+    },
+    {
+      "w": "screen"
+    },
+    {
+      "w": "search"
+    },
+    {
+      "w": "seat"
+    },
+    {
+      "w": "secret"
+    },
+    {
+      "w": "seem"
+    },
+    {
+      "w": "seldom"
+    },
+    {
+      "w": "send"
+    },
+    {
+      "w": "sense"
+    },
+    {
+      "w": "sentence"
+    },
+    {
+      "w": "separate"
+    },
+    {
+      "w": "serious"
+    },
+    {
+      "w": "serve"
+    },
+    {
+      "w": "service"
+    },
+    {
+      "w": "set"
+    },
+    {
+      "w": "several"
+    },
+    {
+      "w": "shake"
+    },
+    {
+      "w": "shall"
+    },
+    {
+      "w": "shame"
+    },
+    {
+      "w": "shape"
+    },
+    {
+      "w": "shark"
+    },
+    {
+      "w": "shelf",
+      "pl": "shelves"
+    },
+    {
+      "w": "shine"
+    },
+    {
+      "w": "shock"
+    },
+    {
+      "w": "shoot"
+    },
+    {
+      "w": "shoulder"
+    },
+    {
+      "w": "shout"
+    },
+    {
+      "w": "shower"
+    },
+    {
+      "w": "shut"
+    },
+    {
+      "w": "shy"
+    },
+    {
+      "w": "sick"
+    },
+    {
+      "w": "side"
+    },
+    {
+      "w": "sign"
+    },
+    {
+      "w": "silent"
+    },
+    {
+      "w": "silk"
+    },
+    {
+      "w": "silly"
+    },
+    {
+      "w": "silver"
+    },
+    {
+      "w": "similar"
+    },
+    {
+      "w": "simple"
+    },
+    {
+      "w": "since"
+    },
+    {
+      "w": "single"
+    },
+    {
+      "w": "sir"
+    },
+    {
+      "w": "situation"
+    },
+    {
+      "w": "size"
+    },
+    {
+      "w": "skate"
+    },
+    {
+      "w": "ski"
+    },
+    {
+      "w": "skill"
+    },
+    {
+      "w": "sky"
+    },
+    {
+      "w": "slim"
+    },
+    {
+      "w": "smart"
+    },
+    {
+      "w": "smell"
+    },
+    {
+      "w": "smile"
+    },
+    {
+      "w": "smoke"
+    },
+    {
+      "w": "smooth"
+    },
+    {
+      "w": "snack"
+    },
+    {
+      "w": "snake"
+    },
+    {
+      "w": "social"
+    },
+    {
+      "w": "socialism"
+    },
+    {
+      "w": "society"
+    },
+    {
+      "w": "sofa"
+    },
+    {
+      "w": "soft"
+    },
+    {
+      "w": "soil"
+    },
+    {
+      "w": "soldier"
+    },
+    {
+      "w": "solve"
+    },
+    {
+      "w": "somebody"
+    },
+    {
+      "w": "someone"
+    },
+    {
+      "w": "something"
+    },
+    {
+      "w": "somewhere"
+    },
+    {
+      "w": "son"
+    },
+    {
+      "w": "soon"
+    },
+    {
+      "w": "sore"
+    },
+    {
+      "w": "sound"
+    },
+    {
+      "w": "south"
+    },
+    {
+      "w": "spare"
+    },
+    {
+      "w": "special"
+    },
+    {
+      "w": "speech"
+    },
+    {
+      "w": "speed"
+    },
+    {
+      "w": "spell"
+    },
+    {
+      "w": "spend"
+    },
+    {
+      "w": "spirit"
+    },
+    {
+      "w": "spoon"
+    },
+    {
+      "w": "spread"
+    },
+    {
+      "w": "square"
+    },
+    {
+      "w": "stage"
+    },
+    {
+      "w": "stairs"
+    },
+    {
+      "w": "stamp"
+    },
+    {
+      "w": "standard"
+    },
+    {
+      "w": "start"
+    },
+    {
+      "w": "state"
+    },
+    {
+      "w": "station"
+    },
+    {
+      "w": "stay"
+    },
+    {
+      "w": "steal"
+    },
+    {
+      "w": "step"
+    },
+    {
+      "w": "stick"
+    },
+    {
+      "w": "still"
+    },
+    {
+      "w": "stomach"
+    },
+    {
+      "w": "stone"
+    },
+    {
+      "w": "store"
+    },
+    {
+      "w": "storm"
+    },
+    {
+      "w": "straight"
+    },
+    {
+      "w": "strange"
+    },
+    {
+      "w": "strawberry"
+    },
+    {
+      "w": "stress"
+    },
+    {
+      "w": "strict"
+    },
+    {
+      "w": "style"
+    },
+    {
+      "w": "succeed"
+    },
+    {
+      "w": "success"
+    },
+    {
+      "w": "such"
+    },
+    {
+      "w": "sudden"
+    },
+    {
+      "w": "suffer"
+    },
+    {
+      "w": "sugar"
+    },
+    {
+      "w": "suggest"
+    },
+    {
+      "w": "suit"
+    },
+    {
+      "w": "supper"
+    },
+    {
+      "w": "support"
+    },
+    {
+      "w": "suppose"
+    },
+    {
+      "w": "surface"
+    },
+    {
+      "w": "surprise"
+    },
+    {
+      "w": "survey"
+    },
+    {
+      "w": "survive"
+    },
+    {
+      "w": "sweet"
+    },
+    {
+      "w": "symbol"
+    },
+    {
+      "w": "talent"
+    },
+    {
+      "w": "tap"
+    },
+    {
+      "w": "tape"
+    },
+    {
+      "w": "task"
+    },
+    {
+      "w": "taste"
+    },
+    {
+      "w": "teach"
+    },
+    {
+      "w": "team"
+    },
+    {
+      "w": "teamwork"
+    },
+    {
+      "w": "technology"
+    },
+    {
+      "w": "teenage"
+    },
+    {
+      "w": "temperature"
+    },
+    {
+      "w": "tennis"
+    },
+    {
+      "w": "tent"
+    },
+    {
+      "w": "term"
+    },
+    {
+      "w": "terrible"
+    },
+    {
+      "w": "test"
+    },
+    {
+      "w": "text"
+    },
+    {
+      "w": "than"
+    },
+    {
+      "w": "theatre",
+      "vars": [
+        "theater"
+      ]
+    },
+    {
+      "w": "theirs"
+    },
+    {
+      "w": "themselves"
+    },
+    {
+      "w": "therefore"
+    },
+    {
+      "w": "thick"
+    },
+    {
+      "w": "thing"
+    },
+    {
+      "w": "thirsty"
+    },
+    {
+      "w": "though"
+    },
+    {
+      "w": "thought"
+    },
+    {
+      "w": "throat"
+    },
+    {
+      "w": "through"
+    },
+    {
+      "w": "throw"
+    },
+    {
+      "w": "thunder"
+    },
+    {
+      "w": "ticket"
+    },
+    {
+      "w": "tie"
+    },
+    {
+      "w": "tiny"
+    },
+    {
+      "w": "tofu"
+    },
+    {
+      "w": "together"
+    },
+    {
+      "w": "ton"
+    },
+    {
+      "w": "tonight"
+    },
+    {
+      "w": "tool"
+    },
+    {
+      "w": "tooth",
+      "pl": "teeth"
+    },
+    {
+      "w": "total"
+    },
+    {
+      "w": "touch"
+    },
+    {
+      "w": "tour"
+    },
+    {
+      "w": "tourist"
+    },
+    {
+      "w": "towards",
+      "vars": [
+        "toward"
+      ]
+    },
+    {
+      "w": "tower"
+    },
+    {
+      "w": "town"
+    },
+    {
+      "w": "trade"
+    },
+    {
+      "w": "tradition"
+    },
+    {
+      "w": "traffic"
+    },
+    {
+      "w": "training"
+    },
+    {
+      "w": "translate"
+    },
+    {
+      "w": "treasure"
+    },
+    {
+      "w": "treat"
+    },
+    {
+      "w": "trip"
+    },
+    {
+      "w": "trouble"
+    },
+    {
+      "w": "truck"
+    },
+    {
+      "w": "true"
+    },
+    {
+      "w": "trust"
+    },
+    {
+      "w": "truth"
+    },
+    {
+      "w": "T-shirt"
+    },
+    {
+      "w": "twice"
+    },
+    {
+      "w": "ugly"
+    },
+    {
+      "w": "underground"
+    },
+    {
+      "w": "understand"
+    },
+    {
+      "w": "uniform"
+    },
+    {
+      "w": "unit"
+    },
+    {
+      "w": "universe"
+    },
+    {
+      "w": "university"
+    },
+    {
+      "w": "unless"
+    },
+    {
+      "w": "until",
+      "vars": [
+        "till"
+      ]
+    },
+    {
+      "w": "upon"
+    },
+    {
+      "w": "usual"
+    },
+    {
+      "w": "vacation"
+    },
+    {
+      "w": "value"
+    },
+    {
+      "w": "victory"
+    },
+    {
+      "w": "video"
+    },
+    {
+      "w": "view"
+    },
+    {
+      "w": "village"
+    },
+    {
+      "w": "violin"
+    },
+    {
+      "w": "virus"
+    },
+    {
+      "w": "voice"
+    },
+    {
+      "w": "volleyball"
+    },
+    {
+      "w": "voluntary"
+    },
+    {
+      "w": "volunteer"
+    },
+    {
+      "w": "vote"
+    },
+    {
+      "w": "wallet"
+    },
+    {
+      "w": "war"
+    },
+    {
+      "w": "warn"
+    },
+    {
+      "w": "waste"
+    },
+    {
+      "w": "watermelon"
+    },
+    {
+      "w": "wave"
+    },
+    {
+      "w": "weak"
+    },
+    {
+      "w": "wealth"
+    },
+    {
+      "w": "website"
+    },
+    {
+      "w": "weekday"
+    },
+    {
+      "w": "weekend"
+    },
+    {
+      "w": "weigh"
+    },
+    {
+      "w": "weight"
+    },
+    {
+      "w": "whether"
+    },
+    {
+      "w": "wide"
+    },
+    {
+      "w": "without"
+    }
+  ],
+  "数词表（基数词）": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+    "hundred",
+    "thousand",
+    "million"
+  ],
+  "数词表（序数词）": [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth",
+    "fourteenth",
+    "fifteenth",
+    "sixteenth",
+    "seventeenth",
+    "eighteenth",
+    "nineteenth",
+    "twentieth",
+    "thirtieth",
+    "fortieth",
+    "fiftieth",
+    "sixtieth",
+    "seventieth",
+    "eightieth",
+    "ninetieth",
+    "hundredth"
+  ],
+  "月份": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "星期": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "部分地理名称及相关信息": [
+    "Africa",
+    "African",
+    "America",
+    "American",
+    "Antarctica",
+    "Asia",
+    "Asian",
+    "Australia",
+    "Australian",
+    "Britain",
+    "British",
+    "Canada",
+    "Canadian",
+    "England",
+    "Europe",
+    "European",
+    "France",
+    "French",
+    "Germany",
+    "German",
+    "India",
+    "Indian",
+    "Italy",
+    "Italian",
+    "Japan",
+    "Japanese",
+    "London",
+    "New York",
+    "New Zealand",
+    "New Zealander",
+    "Paris",
+    "Russia",
+    "Russian",
+    "Singapore",
+    "Singaporean",
+    "South Africa",
+    "South African",
+    "The Atlantic Ocean",
+    "The Indian Ocean",
+    "The Pacific Ocean",
+    "The United Kingdom (UK)",
+    "The United States of America (USA)"
+  ],
+  "国家、组织机构缩写": [
+    "CPC (Communist Party of China)",
+    "PLA (People's Liberation Army)",
+    "PRC (People's Republic of China)",
+    "UN (United Nations)",
+    "UNESCO",
+    "WHO (World Health Organization)",
+    "WTO (World Trade Organization)"
+  ],
+  "节日": [
+    "Children's Day",
+    "Double Ninth Festival",
+    "Dragon Boat Festival",
+    "Labour Day",
+    "Lantern Festival",
+    "Mid-Autumn Festival",
+    "National Day",
+    "New Year's Day",
+    "PLA Day",
+    "Spring Festival",
+    "Teachers' Day",
+    "Tomb-sweeping Day",
+    "Women's Day"
+  ],
+  "地名景点": [
+    "Mount Huangshan",
+    "Mount Qomolangma",
+    "Mount Taishan",
+    "The Changjiang River (The Yangtze River)",
+    "The Great Wall",
+    "The Palace Museum",
+    "The Yellow River",
+    "Tian'anmen Square"
+  ],
+  "中国文化专名": [
+    "Beijing opera (Peking opera)",
+    "Beijing roast duck",
+    "hot pot",
+    "lunar calendar",
+    "mooncake",
+    "paper-cut",
+    "qipao",
+    "Spring Festival couplets",
+    "spring roll",
+    "The Silk Road",
+    "Traditional Chinese Medicine (TCM)"
+  ],
+  "irregularVerbs": [
+    {
+      "base": "awake",
+      "past": "awoke",
+      "pp": "awoken"
+    },
+    {
+      "base": "be",
+      "past": "was, were",
+      "pp": "been"
+    },
+    {
+      "base": "bear",
+      "past": "bore",
+      "pp": "born / borne"
+    },
+    {
+      "base": "beat",
+      "past": "beat",
+      "pp": "beaten"
+    },
+    {
+      "base": "become",
+      "past": "became",
+      "pp": "become"
+    },
+    {
+      "base": "begin",
+      "past": "began",
+      "pp": "begun"
+    },
+    {
+      "base": "bleed",
+      "past": "bled",
+      "pp": "bled"
+    },
+    {
+      "base": "blow",
+      "past": "blew",
+      "pp": "blown"
+    },
+    {
+      "base": "break",
+      "past": "broke",
+      "pp": "broken"
+    },
+    {
+      "base": "bring",
+      "past": "brought",
+      "pp": "brought"
+    },
+    {
+      "base": "build",
+      "past": "built",
+      "pp": "built"
+    },
+    {
+      "base": "burn",
+      "past": "burnt / burned",
+      "pp": "burnt / burned"
+    },
+    {
+      "base": "buy",
+      "past": "bought",
+      "pp": "bought"
+    },
+    {
+      "base": "can",
+      "past": "could",
+      "pp": "—"
+    },
+    {
+      "base": "catch",
+      "past": "caught",
+      "pp": "caught"
+    },
+    {
+      "base": "choose",
+      "past": "chose",
+      "pp": "chosen"
+    },
+    {
+      "base": "come",
+      "past": "came",
+      "pp": "come"
+    },
+    {
+      "base": "cost",
+      "past": "cost",
+      "pp": "cost"
+    },
+    {
+      "base": "cut",
+      "past": "cut",
+      "pp": "cut"
+    },
+    {
+      "base": "deal",
+      "past": "dealt",
+      "pp": "dealt"
+    },
+    {
+      "base": "dig",
+      "past": "dug",
+      "pp": "dug"
+    },
+    {
+      "base": "do",
+      "past": "did",
+      "pp": "done"
+    },
+    {
+      "base": "draw",
+      "past": "drew",
+      "pp": "drawn"
+    },
+    {
+      "base": "dream",
+      "past": "dreamt / dreamed",
+      "pp": "dreamt / dreamed"
+    },
+    {
+      "base": "drink",
+      "past": "drank",
+      "pp": "drunk"
+    },
+    {
+      "base": "drive",
+      "past": "drove",
+      "pp": "driven"
+    },
+    {
+      "base": "eat",
+      "past": "ate",
+      "pp": "eaten"
+    },
+    {
+      "base": "fall",
+      "past": "fell",
+      "pp": "fallen"
+    },
+    {
+      "base": "feed",
+      "past": "fed",
+      "pp": "fed"
+    },
+    {
+      "base": "feel",
+      "past": "felt",
+      "pp": "felt"
+    },
+    {
+      "base": "fight",
+      "past": "fought",
+      "pp": "fought"
+    },
+    {
+      "base": "find",
+      "past": "found",
+      "pp": "found"
+    },
+    {
+      "base": "fly",
+      "past": "flew",
+      "pp": "flown"
+    },
+    {
+      "base": "forget",
+      "past": "forgot",
+      "pp": "forgotten"
+    },
+    {
+      "base": "freeze",
+      "past": "froze",
+      "pp": "frozen"
+    },
+    {
+      "base": "get",
+      "past": "got",
+      "pp": "got / gotten"
+    },
+    {
+      "base": "give",
+      "past": "gave",
+      "pp": "given"
+    },
+    {
+      "base": "go",
+      "past": "went",
+      "pp": "gone"
+    },
+    {
+      "base": "grow",
+      "past": "grew",
+      "pp": "grown"
+    },
+    {
+      "base": "hang",
+      "past": "hung",
+      "pp": "hung"
+    },
+    {
+      "base": "have",
+      "past": "had",
+      "pp": "had"
+    },
+    {
+      "base": "hear",
+      "past": "heard",
+      "pp": "heard"
+    },
+    {
+      "base": "hide",
+      "past": "hid",
+      "pp": "hidden"
+    },
+    {
+      "base": "hit",
+      "past": "hit",
+      "pp": "hit"
+    },
+    {
+      "base": "hold",
+      "past": "held",
+      "pp": "held"
+    },
+    {
+      "base": "hurt",
+      "past": "hurt",
+      "pp": "hurt"
+    },
+    {
+      "base": "keep",
+      "past": "kept",
+      "pp": "kept"
+    },
+    {
+      "base": "know",
+      "past": "knew",
+      "pp": "known"
+    },
+    {
+      "base": "lay",
+      "past": "laid",
+      "pp": "laid"
+    },
+    {
+      "base": "lead",
+      "past": "led",
+      "pp": "led"
+    },
+    {
+      "base": "learn",
+      "past": "learnt / learned",
+      "pp": "learnt / learned"
+    },
+    {
+      "base": "leave",
+      "past": "left",
+      "pp": "left"
+    },
+    {
+      "base": "lend",
+      "past": "lent",
+      "pp": "lent"
+    },
+    {
+      "base": "let",
+      "past": "let",
+      "pp": "let"
+    },
+    {
+      "base": "lie",
+      "past": "lay",
+      "pp": "lain"
+    },
+    {
+      "base": "light",
+      "past": "lit / lighted",
+      "pp": "lit / lighted"
+    },
+    {
+      "base": "lose",
+      "past": "lost",
+      "pp": "lost"
+    },
+    {
+      "base": "make",
+      "past": "made",
+      "pp": "made"
+    },
+    {
+      "base": "may",
+      "past": "might",
+      "pp": "—"
+    },
+    {
+      "base": "mean",
+      "past": "meant",
+      "pp": "meant"
+    },
+    {
+      "base": "meet",
+      "past": "met",
+      "pp": "met"
+    },
+    {
+      "base": "mistake",
+      "past": "mistook",
+      "pp": "mistaken"
+    },
+    {
+      "base": "must",
+      "past": "must",
+      "pp": "—"
+    },
+    {
+      "base": "pay",
+      "past": "paid",
+      "pp": "paid"
+    },
+    {
+      "base": "put",
+      "past": "put",
+      "pp": "put"
+    },
+    {
+      "base": "read /ri:d",
+      "past": "read /red/",
+      "pp": "read /red/"
+    },
+    {
+      "base": "ride",
+      "past": "rode",
+      "pp": "ridden"
+    },
+    {
+      "base": "ring",
+      "past": "rang",
+      "pp": "rung"
+    },
+    {
+      "base": "rise",
+      "past": "rose",
+      "pp": "risen"
+    },
+    {
+      "base": "run",
+      "past": "ran",
+      "pp": "run"
+    },
+    {
+      "base": "say",
+      "past": "said",
+      "pp": "said"
+    },
+    {
+      "base": "see",
+      "past": "saw",
+      "pp": "seen"
+    },
+    {
+      "base": "sell",
+      "past": "sold",
+      "pp": "sold"
+    },
+    {
+      "base": "send",
+      "past": "sent",
+      "pp": "sent"
+    },
+    {
+      "base": "set",
+      "past": "set",
+      "pp": "set"
+    },
+    {
+      "base": "shake",
+      "past": "shook",
+      "pp": "shaken"
+    },
+    {
+      "base": "shall",
+      "past": "should",
+      "pp": "—"
+    },
+    {
+      "base": "shine",
+      "past": "shone",
+      "pp": "shone"
+    },
+    {
+      "base": "shoot",
+      "past": "shot",
+      "pp": "shot"
+    },
+    {
+      "base": "show",
+      "past": "showed",
+      "pp": "shown"
+    },
+    {
+      "base": "shut",
+      "past": "shut",
+      "pp": "shut"
+    },
+    {
+      "base": "sing",
+      "past": "sang",
+      "pp": "sung"
+    },
+    {
+      "base": "sit",
+      "past": "sat",
+      "pp": "sat"
+    },
+    {
+      "base": "sleep",
+      "past": "slept",
+      "pp": "slept"
+    },
+    {
+      "base": "smell",
+      "past": "smelt / smelled",
+      "pp": "smelt / smelled"
+    },
+    {
+      "base": "speak",
+      "past": "spoke",
+      "pp": "spoken"
+    },
+    {
+      "base": "speed",
+      "past": "sped / speeded",
+      "pp": "sped / speeded"
+    },
+    {
+      "base": "spell",
+      "past": "spelt / spelled",
+      "pp": "spelt / spelled"
+    },
+    {
+      "base": "spend",
+      "past": "spent",
+      "pp": "spent"
+    },
+    {
+      "base": "spread",
+      "past": "spread",
+      "pp": "spread"
+    },
+    {
+      "base": "stand",
+      "past": "stood",
+      "pp": "stood"
+    },
+    {
+      "base": "steal",
+      "past": "stole",
+      "pp": "stolen"
+    },
+    {
+      "base": "stick",
+      "past": "stuck",
+      "pp": "stuck"
+    },
+    {
+      "base": "sweep",
+      "past": "swept",
+      "pp": "swept"
+    },
+    {
+      "base": "swim",
+      "past": "swam",
+      "pp": "swum"
+    },
+    {
+      "base": "take",
+      "past": "took",
+      "pp": "taken"
+    },
+    {
+      "base": "teach",
+      "past": "taught",
+      "pp": "taught"
+    },
+    {
+      "base": "tell",
+      "past": "told",
+      "pp": "told"
+    },
+    {
+      "base": "think",
+      "past": "thought",
+      "pp": "thought"
+    },
+    {
+      "base": "throw",
+      "past": "threw",
+      "pp": "thrown"
+    },
+    {
+      "base": "understand",
+      "past": "understood",
+      "pp": "understood"
+    },
+    {
+      "base": "wake",
+      "past": "woke",
+      "pp": "woken"
+    },
+    {
+      "base": "wear",
+      "past": "wore",
+      "pp": "worn"
+    },
+    {
+      "base": "will",
+      "past": "would",
+      "pp": "—"
+    },
+    {
+      "base": "win",
+      "past": "won",
+      "pp": "won"
+    },
+    {
+      "base": "write",
+      "past": "wrote",
+      "pp": "written"
+    }
+  ]
+}

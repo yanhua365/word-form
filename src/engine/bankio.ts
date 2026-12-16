@@ -4,17 +4,17 @@
  * `//` 前缀的键是给人看的注释，消费侧（06 票导入）一律忽略、可删可留。
  * 题库结构版本与学习文档的 SCHEMA_VERSION（persistence）相互独立——两套 schema 各自演进、各自升版。
  */
-import type { Bank, CheatRef, QuestionRecord, SentencePart } from '../data/types'
+import type { Bank, CheatRef, QuestionRecord, SentencePart, SourceKind } from '../data/types'
 import type { StorageAdapter } from './types'
-import { validateBank } from './validate'
+import { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues, validateBank } from './validate'
 import { BANK_STORE_KEY } from './persistence'
 
-/** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝） */
-export const BANK_SCHEMA_VERSION = 1
+/** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝。2 = ADR-0006 givenPos 字段） */
+export const BANK_SCHEMA_VERSION = 2
 
 /**
  * 逐字段注释模板：一道编造的示例题（不进题库、不被校验、导入时忽略），
- * 每个字段后跟一句 `//字段` 说明——可省略字段（subPoints / diagram / variantGroup）也示例在位。
+ * 每个字段后跟一句 `//字段` 说明——可省略字段（subPoints / diagram / variantGroup / source）也示例在位。
  * 类型钉死 Required<QuestionRecord>：schema 加字段时 typecheck 逼着本模板跟进，注释永不落后于字段。
  */
 const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = {
@@ -27,7 +27,9 @@ const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = 
   given: 'child',
   '//given': '所给的原形词：第 3 步要在空格里写出它的正确形式。',
   pos: '名词',
-  '//pos': '所给词的词性（第 1 步「判词性」的正确答案）：名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。',
+  '//pos': '空格处需要的词性 = 答案词在空格里的词性（第 1 步「判词性」的判分对象）：名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。跨词性派生题与所给词词性不同（如 given heavy → 填 heavily，pos = 副词）。',
+  givenPos: '名词',
+  '//givenPos': '所给原形词（given）的词性（ADR-0006）：第 3 步拼装块的出块依据，名词 / 动词 / 形容词 / 副词 / 代词 / 数词 六值之一。',
   point: "所有格 · 's/of",
   '//point': '主考点 = 范围树（data.scope）的叶子名；错题本、学情报告、组卷都按主考点归因。',
   subPoints: ['单复数（不规则）'],
@@ -76,6 +78,11 @@ const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = 
   '//difficulty': '基础 / 中考 二值：只用于内部 基础:中考 ≈ 3:7 配比，任何学生可见界面不渲染。',
   variantGroup: 3,
   '//variantGroup': '同考点变式组号（可省略，整数）：组内题目互为变式——错题重做时优先出同组没做过的变式题。',
+  source: { kind: '真题', ref: 'raw/天津中考真题/天津中考历年真题/3.天津中考英语（2008-2025）/2019年天津中考英语.docx · 单项填空第 37 题' },
+  '//source':
+    '来源（可省略；question-db 量产题库每题必标）：kind = 真题 / 模拟 / 专项 / AI 生成 四者之一；' +
+    'kind 为素材三档（真题 / 模拟 / 专项）时 ref 必填——raw/ 出处：文件路径 + 原题位置（如「单项填空第 37 题」）；' +
+    'kind 为 AI 生成时不带 ref。',
 }
 
 /** 题库导出 JSON 成文：完整题库（题目 / 速查表 / 范围树）+ 逐字段注释模板（壳消费 vm.file 落地为下载） */
@@ -84,7 +91,7 @@ export function buildBankExport(bank: Bank): string {
     {
       '//': '「适当形式填空」题库导出——改题就在 data.questions 里增、删、改；带 // 前缀的键是注释，应用不读，留着删了都行。',
       schemaVersion: BANK_SCHEMA_VERSION,
-      '//schemaVersion': '题库结构版本（目前 1）。用本文件改题不用动它；版本对不上时应用会拒绝导入。',
+      '//schemaVersion': '题库结构版本（目前 2）。用本文件改题不用动它；版本对不上时应用会拒绝导入。',
       template: BANK_TEMPLATE,
       '//template':
         '上面是一道逐字段注释的示例题（编的，仅供查阅、应用不读它）——写新题或拿不准字段含义时先看它；改题请在 data.questions 里改。',
@@ -112,6 +119,7 @@ const Q_STR_FIELDS = [
   'post',
   'given',
   'pos',
+  'givenPos',
   'point',
   'pointHint',
   'icptWhy',
@@ -143,6 +151,7 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
     return at('variantGroup（应为整数）')
   }
   if (x.diagram !== undefined && !isDiagram(x.diagram)) return at('diagram（图解形状不对）')
+  if (x.source !== undefined && !isSource(x.source)) return at('source（应为 {kind, ref?} 对象：kind 文本，ref 可省文本）')
 
   const q: QuestionRecord = {
     id: str('id'),
@@ -150,6 +159,7 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
     post: str('post'),
     given: str('given'),
     pos: str('pos') as QuestionRecord['pos'],
+    givenPos: str('givenPos') as QuestionRecord['givenPos'],
     point: str('point'),
     pointOptions: x.pointOptions,
     pointHint: str('pointHint'),
@@ -165,6 +175,12 @@ function parseQuestion(x: unknown, i: number): QuestionRecord | string {
   if (x.subPoints !== undefined) q.subPoints = x.subPoints
   if (x.variantGroup !== undefined) q.variantGroup = x.variantGroup
   if (x.diagram !== undefined) q.diagram = x.diagram
+  if (x.source !== undefined) {
+    const s = x.source as { kind: string; ref?: unknown }
+    const source: QuestionRecord['source'] = { kind: s.kind as SourceKind }
+    if (s.ref !== undefined) source.ref = s.ref as string
+    q.source = source
+  }
   return q
 }
 
@@ -190,6 +206,11 @@ function isDiagram(x: unknown): x is NonNullable<QuestionRecord['diagram']> {
     (x.link === undefined || isStr(x.link)) &&
     (x.obj === undefined || isStr(x.obj))
   )
+}
+
+/** source 形状（内容口径——kind ∈ 四档、素材档带 ref——在校验器）：kind 必填文本，ref 可省文本 */
+function isSource(x: unknown): x is { kind: string; ref?: string } {
+  return isObj(x) && isStr(x.kind) && (x.ref === undefined || isStr(x.ref))
 }
 
 /**
@@ -247,7 +268,11 @@ export interface ImportCheck {
   warnings: string[]
 }
 
-/** 对一份已解析的题库跑两级校验（守门员就是题库校验器，不另立口径） */
+/** 对一份已解析的题库跑两级校验（守门员就是题库校验器，不另立口径）；
+ * bank 级内容断言以**内置库契约**跑（题数 / 全叶覆盖 / 配比 / 每叶下限）——导入的题库按
+ * 这份契约提示形态漂移、不阻断（question-db 01 票起内容契约显式化；ADR-0005 起内置库
+ * 即 600 题量产终库，导入个人题库与内置库共用同一份承诺当参照。CLI 脚本校验产线题库
+ * 时用同一纯函数传自己的契约，不改这里） */
 export function checkImportable(bank: Bank): ImportCheck {
   const blockers: string[] = []
   const warnings: string[] = []
@@ -255,6 +280,8 @@ export function checkImportable(bank: Bank): ImportCheck {
     if (issue.code.startsWith('bank/')) warnings.push(issue.message)
     else blockers.push(issue.message)
   }
+  for (const issue of bankContentIssues(bank, BUILT_IN_BANK_CONTRACT)) warnings.push(issue.message)
+  for (const issue of leafMinIssues(bank, BUILT_IN_MIN_PER_LEAF)) warnings.push(issue.message)
   return { blockers, warnings }
 }
 

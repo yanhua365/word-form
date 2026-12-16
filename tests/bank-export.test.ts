@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine } from '../src/engine'
 import type { Engine } from '../src/engine'
-import { SEED_BANK } from '../src/data'
+import { BUILT_IN_BANK } from '../src/data'
 import type { Bank, QuestionRecord } from '../src/data'
 import type { Clock, Rng } from '../src/engine/types'
 import type { MemoryStorage } from './helpers/doubles'
@@ -33,7 +33,7 @@ function entered(bank?: Bank, clock: Clock = { now: () => DAY0 }): { engine: Eng
 }
 
 describe('导出题库 JSON：结构完整', () => {
-  it('完整题库 + schemaVersion + 副考点字段在位（导出的是当前生效的种子题库）', () => {
+  it('完整题库 + schemaVersion + 副考点字段在位（导出的是当前生效的内置终库）', () => {
     const { engine } = entered()
     const vm = engine.exportBank()
     expect(vm.ok).toBe(true)
@@ -42,14 +42,15 @@ describe('导出题库 JSON：结构完整', () => {
       schemaVersion: number
       data: { questions: QuestionRecord[]; cheat: Bank['cheat']; scope: Bank['scope'] }
     }
-    expect(doc.schemaVersion).toBe(1)
+    expect(doc.schemaVersion).toBe(2) // ADR-0006（13 票）起带 givenPos 字段，结构版本升 2
     // 题库本体三段原样导出：题目 / 速查表 / 范围树（与校验器一体校验的同一份）
-    expect(doc.data).toEqual({ questions: SEED_BANK.questions, cheat: SEED_BANK.cheat, scope: SEED_BANK.scope })
-    expect(doc.data.questions).toHaveLength(SEED_BANK.questions.length)
-    // 副考点字段（01 票 schema；ADR-0003 起共 13 题标注）：原样携带
-    const poss1 = doc.data.questions.find((q) => q.id === 'poss1')!
-    expect(poss1.subPoints).toEqual(['单复数（不规则）'])
-    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(13)
+    expect(doc.data).toEqual({ questions: BUILT_IN_BANK.questions, cheat: BUILT_IN_BANK.cheat, scope: BUILT_IN_BANK.scope })
+    expect(doc.data.questions).toHaveLength(BUILT_IN_BANK.questions.length)
+    // 副考点字段（01 票 schema；ADR-0003 起标注可省略、标了必合法）：原样携带
+    const withSub = doc.data.questions.find((q) => q.id === 'b1-s2')!
+    expect(withSub.subPoints).toEqual(BUILT_IN_BANK.questions.find((q) => q.id === 'b1-s2')!.subPoints)
+    // question-db 17 票「构成依赖」判据落地的双考点题共 88 道（二期 16 + 四族 72）
+    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(88)
   })
 
   it('文件名含日期、沿备份命名习惯；题库不属档案，无档案名段', () => {
@@ -67,6 +68,7 @@ describe('导出题库 JSON：结构完整', () => {
           post: ' end.',
           given: 'xx',
           pos: '名词',
+          givenPos: '名词',
           point: '单复数（规则）',
           subPoints: ['比较级'],
           pointOptions: ['单复数（规则）', '比较级', '最高级', '不可数名词'],
@@ -97,6 +99,7 @@ const FIELDS = [
   'post',
   'given',
   'pos',
+  'givenPos',
   'point',
   'subPoints',
   'pointOptions',
@@ -111,6 +114,7 @@ const FIELDS = [
   'hard',
   'difficulty',
   'variantGroup',
+  'source',
 ] as const
 
 describe('注释模板：在文件里改题的人无需读源码', () => {

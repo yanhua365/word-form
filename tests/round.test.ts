@@ -18,6 +18,7 @@ const BASE: QuestionRecord = {
   post: ' than Lily.',
   given: 'carefully',
   pos: '副词',
+  givenPos: '副词',
   point: '比较级',
   pointOptions: ['比较级', '最高级', '形容词变副词', '单复数（规则）'],
   pointHint: 'HINT',

@@ -1,0 +1,204 @@
+# 课标附录3 三级词汇表·新增词（非 * 项）——vision 转录 PDF p134-143（正文 127-136）
+# 含 W/X/Y/Z 尾段 + 数词表 + 月份星期表 + 地理/国家/节日/文化专名
+west
+wet
+whale
+whatever
+wheel
+whenever
+whether
+while
+whom
+whole
+wide
+wife (pl. wives)
+wild
+wind
+wing
+winner
+wise
+within
+without
+wolf (pl. wolves)
+wonder
+wood
+worse
+worst
+worth
+would
+wound
+X-ray
+yard
+yet
+yogurt
+yours
+yourself (pl. yourselves)
+youth
+zero
+# --- 数词表（基数词） ---
+one
+two
+three
+four
+five
+six
+seven
+eight
+nine
+ten
+eleven
+twelve
+thirteen
+fourteen
+fifteen
+sixteen
+seventeen
+eighteen
+nineteen
+twenty
+thirty
+forty
+fifty
+sixty
+seventy
+eighty
+ninety
+hundred
+thousand
+million
+# --- 数词表（序数词） ---
+first
+second
+third
+fourth
+fifth
+sixth
+seventh
+eighth
+ninth
+tenth
+eleventh
+twelfth
+thirteenth
+fourteenth
+fifteenth
+sixteenth
+seventeenth
+eighteenth
+nineteenth
+twentieth
+thirtieth
+fortieth
+fiftieth
+sixtieth
+seventieth
+eightieth
+ninetieth
+hundredth
+# --- 月份 ---
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+# --- 星期 ---
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+# --- 部分地理名称及相关信息 ---
+Africa
+African
+America
+American
+Antarctica
+Asia
+Asian
+Australia
+Australian
+Britain
+British
+Canada
+Canadian
+England
+Europe
+European
+France
+French
+Germany
+German
+India
+Indian
+Italy
+Italian
+Japan
+Japanese
+London
+New York
+New Zealand
+New Zealander
+Paris
+Russia
+Russian
+Singapore
+Singaporean
+South Africa
+South African
+The Atlantic Ocean
+The Indian Ocean
+The Pacific Ocean
+The United Kingdom (UK)
+The United States of America (USA)
+# --- 国家、组织机构缩写 ---
+CPC (Communist Party of China)
+PLA (People's Liberation Army)
+PRC (People's Republic of China)
+UN (United Nations)
+UNESCO
+WHO (World Health Organization)
+WTO (World Trade Organization)
+# --- 节日 ---
+Children's Day
+Double Ninth Festival
+Dragon Boat Festival
+Labour Day
+Lantern Festival
+Mid-Autumn Festival
+National Day
+New Year's Day
+PLA Day
+Spring Festival
+Teachers' Day
+Tomb-sweeping Day
+Women's Day
+# --- 地名景点 ---
+Mount Huangshan
+Mount Qomolangma
+Mount Taishan
+The Changjiang River (The Yangtze River)
+The Great Wall
+The Palace Museum
+The Yellow River
+Tian'anmen Square
+# --- 中国文化专名 ---
+Beijing opera (Peking opera)
+Beijing roast duck
+hot pot
+lunar calendar
+mooncake
+paper-cut
+qipao
+Spring Festival couplets
+spring roll
+The Silk Road
+Traditional Chinese Medicine (TCM)

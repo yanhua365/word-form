@@ -1,5 +1,6 @@
-import type { Bank, QuestionRecord } from '../data/types'
+import type { Bank, QuestionRecord, SourceKind } from '../data/types'
 import { POS } from '../data/pos'
+import { SCOPE } from '../data/scope'
 import { canonicalForm } from './normalize'
 import { assemblableByTiles } from './tilebuild'
 
@@ -16,29 +17,107 @@ export interface BankValidationReport {
   issues: BankIssue[]
 }
 
-/** 范围树结构规格（spec 数据模型）：9 组 28 叶，各组叶子数锁定 */
+/** 范围树结构规格（spec 数据模型 + question-db 01 票修订）：10 组 29 叶，各组叶子数锁定 */
 const SCOPE_SHAPE: Record<string, number> = {
   形容词: 4,
   副词: 2,
-  名词: 4,
-  动词: 5,
+  名词: 3,
+  动词: 8,
   代词: 4,
   数词: 2,
-  所有格: 2,
-  否定前缀: 2,
-  非谓语: 3,
+  否定前缀: 1,
+  非谓语: 4,
+  词性转换: 1,
 }
 
-/** bank 级内容承诺（spec 数据模型 / 12 票）：50 题、基础:中考 ≈ 3:7 */
-const BANK_SIZE = 50
-const RATIO_TARGET = 0.3 // 基础:中考 = 3:7
-const RATIO_TOLERANCE = 0.06 // 按占比给、不随题量缩放（50 题时相当于 ±3 题）
+/**
+ * bank 级内容契约（question-db 01 票起撤出 validateBank，改为显式契约 + 纯函数）：
+ * validateBank 只管「结构合法 + 逐题标注合法」——叶覆盖/题数/配比是**每份题库各自的承诺**，
+ * 不是普适语法。12 票（ADR-0005）起内置库就是 question-db 600 题终库，承诺归一：
+ * BUILT_IN_BANK_CONTRACT 即当年量产库契约收编（题数 / 全 29 叶 / 配比 / 每叶下限），
+ * 叶名单从 src/data/scope.ts 单源导出、不在引擎复制。
+ */
+export interface BankContentContract {
+  /** 目标题数（恰等） */
+  size: number
+  /** 必须有题覆盖的叶子考点名（覆盖名单；缺任一即记 bank/coverage） */
+  requiredLeaves: readonly string[]
+  /** 基础题占比目标与容差（按占比给、不随题量缩放；600 题时 ±0.06 相当于 ±36 题） */
+  ratioTarget: number
+  ratioTolerance: number
+}
+
+/** 内置题库的内容承诺（question-db 二期终库）：600 题、29 叶全覆盖、基础:中考 ≈ 3:7 */
+export const BUILT_IN_BANK_CONTRACT: BankContentContract = {
+  size: 600,
+  requiredLeaves: SCOPE.flatMap((g) => g.leaves),
+  ratioTarget: 0.3,
+  ratioTolerance: 0.06,
+}
+
+/** 内置库每叶（主考点）题数下限（question-db 二期 plan §10.3：600/29 ≈ 20.7 → ≥ 12） */
+export const BUILT_IN_MIN_PER_LEAF = 12
+
+/** 每叶（主考点）≥ minPerLeaf 题（question-db plan §7 起；计数只按主考点，副考点不参与配额） */
+export function leafMinIssues(bank: Bank, minPerLeaf: number): BankIssue[] {
+  const counts = new Map<string, number>()
+  for (const q of bank.questions) counts.set(q.point, (counts.get(q.point) ?? 0) + 1)
+  const issues: BankIssue[] = []
+  for (const group of bank.scope) {
+    for (const leaf of group.leaves) {
+      const n = counts.get(leaf) ?? 0
+      if (n < minPerLeaf) {
+        issues.push({
+          code: 'qdb/leaf-min',
+          message: `叶子考点 "${leaf}"（${group.g}组）只有 ${n} 题，应 ≥ ${minPerLeaf} 题`,
+        })
+      }
+    }
+  }
+  return issues
+}
+
+/** 按契约对一份题库跑 bank 级内容断言（题数 / 覆盖 / 配比）——CLI 校验新题库时传自己的契约 */
+export function bankContentIssues(bank: Bank, contract: BankContentContract): BankIssue[] {
+  const issues: BankIssue[] = []
+  if (bank.questions.length !== contract.size) {
+    issues.push({
+      code: 'bank/size',
+      message: `题库应为 ${contract.size} 题（内容契约），实际 ${bank.questions.length} 题`,
+    })
+  }
+  const covered = new Set(bank.questions.map((q) => q.point))
+  const leafOwner = new Map<string, string>()
+  for (const group of bank.scope) for (const leaf of group.leaves) leafOwner.set(leaf, group.g)
+  for (const leaf of contract.requiredLeaves) {
+    if (!covered.has(leaf)) {
+      issues.push({
+        code: 'bank/coverage',
+        message: `叶子考点 "${leaf}"（${leafOwner.get(leaf) ?? '规格外'}组）没有任何题目覆盖`,
+      })
+    }
+  }
+  if (bank.questions.length > 0) {
+    const basics = bank.questions.filter((q) => q.difficulty === '基础').length
+    const ratio = basics / bank.questions.length
+    if (Math.abs(ratio - contract.ratioTarget) > contract.ratioTolerance) {
+      issues.push({
+        code: 'bank/ratio',
+        message: `基础:中考 配比应 ≈ ${contract.ratioTarget}:${1 - contract.ratioTarget}（容差 ±${contract.ratioTolerance}），实际 基础 ${basics} / 共 ${bank.questions.length}`,
+      })
+    }
+  }
+  return issues
+}
 
 /**
  * icptWhy 词性结论越界检测：「填/用/选 + 六词性」直接说出了该填什么词性。
  * 描述句中已有成分（系动词 / 谓语动词 / 数词 Two…）不算越界——它们说的是别的词。
  */
 const ICPT_CONCLUSION_RE = /(填|用|选)(形容词|副词|名词|动词|代词|数词)/
+
+/** 来源档全集（question-db 03 票；bankio 导入解析同用这一份，勿各自复制） */
+export const SOURCE_KINDS: readonly SourceKind[] = ['真题', '模拟', '专项', 'AI 生成']
 
 /**
  * 题库校验器（02 票）：后续扩题（12 号票）与一切抽题逻辑的守门员。
@@ -52,7 +131,7 @@ export function validateBank(bank: Bank): BankValidationReport {
   const push = (code: string, message: string, questionId?: string) =>
     issues.push({ code, message, questionId })
 
-  // ---- 范围树结构：9 组 28 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
+  // ---- 范围树结构：10 组 29 叶、叶子名全局唯一（题目 point 靠叶子名唯一定位） ----
   const expected = new Map(Object.entries(SCOPE_SHAPE))
   const leafOwner = new Map<string, string>() // 叶子名 → 组名
   for (const group of bank.scope) {
@@ -119,24 +198,10 @@ export function validateBank(bank: Bank): BankValidationReport {
     }
   }
 
-  // ---- bank 级内容承诺（12 票）：规模、28 叶全覆盖、基础:中考 ≈ 3:7 ----
-  if (bank.questions.length !== BANK_SIZE) {
-    push('bank/size', `题库应为 ${BANK_SIZE} 题（spec 内容承诺），实际 ${bank.questions.length} 题`)
-  }
-  const covered = new Set(bank.questions.map((q) => q.point))
-  for (const [leaf, group] of leafOwner) {
-    if (!covered.has(leaf)) push('bank/coverage', `叶子考点 "${leaf}"（${group}组）没有任何题目覆盖`)
-  }
-  if (bank.questions.length > 0) {
-    const basics = bank.questions.filter((q) => q.difficulty === '基础').length
-    const ratio = basics / bank.questions.length
-    if (Math.abs(ratio - RATIO_TARGET) > RATIO_TOLERANCE) {
-      push(
-        'bank/ratio',
-        `基础:中考 配比应 ≈ 3:7（容差 ±${RATIO_TOLERANCE}），实际 基础 ${basics} / 共 ${bank.questions.length}`,
-      )
-    }
-  }
+  // ---- bank 级内容承诺已撤出（question-db 01 票）：题数 / 叶覆盖 / 3:7 是每份题库各自的
+  // 契约，走 bankContentIssues(bank, 契约)——内置库契约在 BUILT_IN_BANK_CONTRACT（ADR-0005
+  // 起即量产终库契约），导入路径（bankio.checkImportable）以它降级为警告，CLI 脚本对新
+  // 题库传自己的契约。
 
   return { ok: issues.length === 0, issues }
 }
@@ -161,15 +226,16 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
     at('question/field-empty', '解析线索清单（clues）为空或含空条目')
   }
 
-  // 词性 ∈ 六词性
+  // 词性 ∈ 六词性（pos = 空格处需要的词性、givenPos = 所给原形的词性，ADR-0006）
   if (!POS.includes(q.pos)) at('question/pos-invalid', `词性 "${q.pos}" 不在六词性（${POS.join(' / ')}）里`)
+  if (!POS.includes(q.givenPos)) at('question/pos-invalid', `所给词词性 "${q.givenPos}" 不在六词性（${POS.join(' / ')}）里`)
 
-  // 点选块「可拼出」断言（03 票）：答案必须能由所给词 + 所属词性集合的块拼出——
+  // 点选块「可拼出」断言（03 票）：答案必须能由所给词 + 其词性（givenPos，ADR-0006）集合的块拼出——
   // 新词形进了题却不在集合（如将来加 -ies 题）在这里被机械拦截，不等到拼装区当场翻车
-  if (POS.includes(q.pos) && q.given.trim() && q.answer.trim() && !assemblableByTiles(q.given, q.answer, q.pos)) {
+  if (POS.includes(q.givenPos) && q.given.trim() && q.answer.trim() && !assemblableByTiles(q.given, q.answer, q.givenPos)) {
     at(
       'question/answer-unbuildable',
-      `answer "${q.answer}" 无法由所给词 "${q.given}" + ${q.pos}词性的点选块集合拼出（块集合与题库演进脱节）`,
+      `answer "${q.answer}" 无法由所给词 "${q.given}" + ${q.givenPos}词性的点选块集合拼出（块集合与题库演进脱节）`,
     )
   }
 
@@ -295,5 +361,24 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
   }
   if (q.icptWhy && !q.icptWhy.endsWith('？')) {
     at('question/icpt-form', 'icptWhy 应以问句收尾（把"该填什么词性"这一跳留给学生自己走）')
+  }
+
+  // 来源（question-db 03 票）：可省略（外来题库可不标）；填了则三态把关——
+  // kind ∈ 四档；素材三档须带 raw/ 出处；AI 生成不带出处（出处属于改编题）
+  // （ADR-0005 起内置库即量产终库，每题必标；省略合法性只为外来导入库保留）
+  const source = q.source
+  if (source !== undefined) {
+    if (!SOURCE_KINDS.includes(source.kind)) {
+      at(
+        'question/source-kind-invalid',
+        `来源档 "${source.kind}" 不在四档（${SOURCE_KINDS.join(' / ')}）里`,
+      )
+    } else if (source.kind === 'AI 生成') {
+      if (source.ref?.trim()) {
+        at('question/source-ref-foreign', 'AI 生成题不应带出处 ref（出处属于真题 / 模拟 / 专项改编题）')
+      }
+    } else if (!source.ref?.trim()) {
+      at('question/source-ref-missing', `来源档 "${source.kind}" 须附 raw/ 出处（文件 + 原题位置）`)
+    }
   }
 }
