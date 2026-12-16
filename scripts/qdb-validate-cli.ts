@@ -10,12 +10,14 @@
  */
 import { readFileSync } from 'node:fs'
 import { parseBankImport } from '../src/engine/bankio'
+import { BUILT_IN_MIN_PER_LEAF } from '../src/engine/validate'
 import { buildVocabSet, checkQdbBank } from './qdb-validate'
 
 const DEFAULT_BANK = '.scratch/question-db/questions.json'
 const DEFAULT_VOCAB = '.scratch/question-db/vocab-1600.json'
-/** 每叶（主考点）最少题数（一期 plan §7 为 4；二期 plan §10.3 抬到 12：600/29 ≈ 20.7） */
-const MIN_PER_LEAF = 12
+/** 每叶（主考点）最少题数：单源在引擎 BUILT_IN_MIN_PER_LEAF（一期 plan §7 为 4；
+ * 二期 plan §10.3 抬到 12：600/29 ≈ 20.7），CLI 不复制数值 */
+const MIN_PER_LEAF = BUILT_IN_MIN_PER_LEAF
 
 function main(argv: readonly string[]): number {
   const batch = argv.includes('--batch')

@@ -1,20 +1,29 @@
 /**
  * question-db 题库校验（03 票）：对 .scratch/question-db/ 下的独立 JSON 题库跑两级校验。
- * 程序本身零改动、不参数化（Q8）：守门员复用引擎的 parseBankImport / validateBank /
- * bankContentIssues；题库的库级承诺（题数 / 全叶覆盖 / 3:7）以**本文件的契约**传给
- * 同一纯函数断言，另加本库特有断言（每叶下限、source 齐全、超纲警告）。
+ * 守门员复用引擎的 parseBankImport / validateBank / bankContentIssues / leafMinIssues；
+ * 题库的库级承诺（题数 / 全叶覆盖 / 3:7 / 每叶下限）以**本文件的契约**传给同一纯函数断言，
+ * 另加本库特有断言（source 齐全、超纲警告）。
  * 二期（07 票）契约扩至 600 题（plan §10.3）：一期 200 题已达成留档（plan §8），
  * 本契约直接改常量——600 就是这版的目标库；每叶 ≥ 4 抬到 ≥ 12。
+ * 12 票（ADR-0005）起该终库即程序内置库：内置契约 BUILT_IN_BANK_CONTRACT 在引擎与本契约
+ * 同参（600 / 全 29 叶 / 0.3 ± 0.06 / 每叶 ≥ 12），本脚本服务产线（批级回炉、三期增产）。
  * 批级模式（04 票 options.batch）：生产批次（如单批 50 题）未满 600 题——题数契约换
  * batchBankContract（恒过 + 批内配比）、每叶下限从阻断降为提示，其余照跑。
  * 本文件只含纯逻辑（可被 tests/ 直接 import）；argv / 打印 / 退出码在 qdb-validate-cli.ts。
  */
 import type { Bank } from '../src/data/types'
-import { bankContentIssues, validateBank, type BankContentContract, type BankIssue } from '../src/engine/validate'
+import {
+  bankContentIssues,
+  leafMinIssues,
+  validateBank,
+  type BankContentContract,
+  type BankIssue,
+} from '../src/engine/validate'
 
-/** 600 题库的内容契约（二期 plan §10.3）：600 题、基础:中考 ≈ 3:7（±0.06 = ±36 题）。
- * requiredLeaves 由题库自己的 scope 导出（validateBank 已把 scope 形状锁死在 10 组 29 叶），
- * 叶名不在此复制——内置库契约的 LEGACY_LEAVES 写法只服务 50 题那份承诺。 */
+/** 600 题库的内容契约（二期 plan §10.3；ADR-0005 起即内置库契约 BUILT_IN_BANK_CONTRACT 的产线镜像）：
+ * 600 题、基础:中考 ≈ 3:7（±0.06 = ±36 题）、每叶 ≥ BUILT_IN_MIN_PER_LEAF。
+ * requiredLeaves 由题库自己的 scope 导出（validateBank 已把 scope 形状锁死在 10 组 29 叶）——
+ * CLI 要校验的是传入题库文件自身的覆盖名单，不从 src/data 引 SCOPE。 */
 export function qdbBankContract(bank: Bank): BankContentContract {
   return {
     size: 600,
@@ -35,27 +44,10 @@ export function batchBankContract(bank: Bank): BankContentContract {
   }
 }
 
-/** 每叶（主考点）≥ minPerLeaf 题（一期 plan §7 每叶 ≥ 4 已达成；二期 plan §10.3 抬到 ≥ 12：
- * 600/29 ≈ 20.7，下限按比例抬高） */
-export function leafMinIssues(bank: Bank, minPerLeaf: number): BankIssue[] {
-  const counts = new Map<string, number>()
-  for (const q of bank.questions) counts.set(q.point, (counts.get(q.point) ?? 0) + 1)
-  const issues: BankIssue[] = []
-  for (const group of bank.scope) {
-    for (const leaf of group.leaves) {
-      const n = counts.get(leaf) ?? 0
-      if (n < minPerLeaf) {
-        issues.push({
-          code: 'qdb/leaf-min',
-          message: `叶子考点 "${leaf}"（${group.g}组）只有 ${n} 题，应 ≥ ${minPerLeaf} 题`,
-        })
-      }
-    }
-  }
-  return issues
-}
+/** 每叶（主考点）≥ minPerLeaf 题：检查逻辑单源在引擎（src/engine/validate 的 leafMinIssues，
+ * 二期 plan §10.3 抬到 ≥ 12——与内置库 BUILT_IN_MIN_PER_LEAF 同源），此处仅按 CLI 口径取用 */
 
-/** 每题 source 标记齐全（plan §8 验收；省略 source 的题在此被拦——内置 50 题不走本脚本） */
+/** 每题 source 标记齐全（plan §8 验收；省略 source 的题在此被拦——外来导入库不走本脚本） */
 export function sourceMissingIssues(bank: Bank): BankIssue[] {
   return bank.questions
     .filter((q) => q.source === undefined)

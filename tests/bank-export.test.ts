@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine } from '../src/engine'
 import type { Engine } from '../src/engine'
-import { SEED_BANK } from '../src/data'
+import { BUILT_IN_BANK } from '../src/data'
 import type { Bank, QuestionRecord } from '../src/data'
 import type { Clock, Rng } from '../src/engine/types'
 import type { MemoryStorage } from './helpers/doubles'
@@ -33,7 +33,7 @@ function entered(bank?: Bank, clock: Clock = { now: () => DAY0 }): { engine: Eng
 }
 
 describe('导出题库 JSON：结构完整', () => {
-  it('完整题库 + schemaVersion + 副考点字段在位（导出的是当前生效的种子题库）', () => {
+  it('完整题库 + schemaVersion + 副考点字段在位（导出的是当前生效的内置终库）', () => {
     const { engine } = entered()
     const vm = engine.exportBank()
     expect(vm.ok).toBe(true)
@@ -44,13 +44,13 @@ describe('导出题库 JSON：结构完整', () => {
     }
     expect(doc.schemaVersion).toBe(1)
     // 题库本体三段原样导出：题目 / 速查表 / 范围树（与校验器一体校验的同一份）
-    expect(doc.data).toEqual({ questions: SEED_BANK.questions, cheat: SEED_BANK.cheat, scope: SEED_BANK.scope })
-    expect(doc.data.questions).toHaveLength(SEED_BANK.questions.length)
-    // 副考点字段（01 票 schema；ADR-0003 起共 13 题标注）：原样携带
-    const poss1 = doc.data.questions.find((q) => q.id === 'poss1')!
-    expect(poss1.subPoints).toEqual(['单复数（不规则）'])
-    // sen1/sen2 的副考点叶已并入主考点（question-db 01 票）：双考点清单 13 → 11
-    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(11)
+    expect(doc.data).toEqual({ questions: BUILT_IN_BANK.questions, cheat: BUILT_IN_BANK.cheat, scope: BUILT_IN_BANK.scope })
+    expect(doc.data.questions).toHaveLength(BUILT_IN_BANK.questions.length)
+    // 副考点字段（01 票 schema；ADR-0003 起标注可省略、标了必合法）：原样携带
+    const withSub = doc.data.questions.find((q) => q.id === 'b1-s2')!
+    expect(withSub.subPoints).toEqual(BUILT_IN_BANK.questions.find((q) => q.id === 'b1-s2')!.subPoints)
+    // question-db 二期终库的双考点题共 16 道
+    expect(doc.data.questions.filter((q) => q.subPoints !== undefined)).toHaveLength(16)
   })
 
   it('文件名含日期、沿备份命名习惯；题库不属档案，无档案名段', () => {

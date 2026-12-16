@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { fixedClock, memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine, SOFT_KEY_ROWS } from '../src/engine'
 import type { Engine } from '../src/engine'
-import { SEED_BANK, TILE_SETS } from '../src/data'
+import { TILE_SETS } from '../src/data'
+import { LEGACY_BANK } from './fixtures/legacy-bank'
 import type { Bank, Pos, QuestionRecord } from '../src/data'
 import type { MemoryStorage } from './helpers/doubles'
 
@@ -1483,16 +1484,16 @@ describe('第 3 步 · 作答行工具组命令（input-button-improve 票：三
   })
 })
 
-describe('poss1 真题纵切（种子题库副考点标注题：child → children\'s；01 票起所有格叶有四题，纵切走单题注入库锁定）', () => {
+describe('poss1 纵切（旧库夹具副考点标注题：child → children\'s；纵切走单题注入库锁定）', () => {
   it('临时范围锁定 poss1：只主过、主+副过、含未标注项拦且按项记账（真实标注驱动判分集合）', () => {
     const storage = memoryStorage()
-    const poss1 = SEED_BANK.questions.find((q) => q.id === 'poss1')!
+    const poss1 = LEGACY_BANK.questions.find((q) => q.id === 'poss1')!
     const engine = createEngine({
       storage,
       clock: fixedClock(T0),
       rng: seededRng(7),
-      // 只注 poss1 一题（cheat/范围树沿用种子库：相关条目行号与考点名都真实）
-      bank: { questions: [poss1], cheat: SEED_BANK.cheat, scope: SEED_BANK.scope },
+      // 只注 poss1 一题（cheat/范围树沿用程序单源：相关条目行号与考点名都真实）
+      bank: { questions: [poss1], cheat: LEGACY_BANK.cheat, scope: LEGACY_BANK.scope },
     })
     engine.openApp()
     engine.createProfile({ name: '小林', av: 0 })

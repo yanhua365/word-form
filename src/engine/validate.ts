@@ -1,5 +1,6 @@
 import type { Bank, QuestionRecord, SourceKind } from '../data/types'
 import { POS } from '../data/pos'
+import { SCOPE } from '../data/scope'
 import { canonicalForm } from './normalize'
 import { assemblableByTiles } from './tilebuild'
 
@@ -32,52 +33,48 @@ const SCOPE_SHAPE: Record<string, number> = {
 /**
  * bank 级内容契约（question-db 01 票起撤出 validateBank，改为显式契约 + 纯函数）：
  * validateBank 只管「结构合法 + 逐题标注合法」——叶覆盖/题数/配比是**每份题库各自的承诺**，
- * 不是普适语法。内置 50 题库的承诺在此（spec 数据模型 / 12 票）；范围树扩到 29 叶后，
- * 新 6 叶的题目由 question-db 200 题库补足、不回填内置库，故遗留覆盖名单显式列出 23 叶。
+ * 不是普适语法。12 票（ADR-0005）起内置库就是 question-db 600 题终库，承诺归一：
+ * BUILT_IN_BANK_CONTRACT 即当年量产库契约收编（题数 / 全 29 叶 / 配比 / 每叶下限），
+ * 叶名单从 src/data/scope.ts 单源导出、不在引擎复制。
  */
 export interface BankContentContract {
   /** 目标题数（恰等） */
   size: number
-  /** 必须有题覆盖的叶子考点名（遗留覆盖名单；缺任一即记 bank/coverage） */
+  /** 必须有题覆盖的叶子考点名（覆盖名单；缺任一即记 bank/coverage） */
   requiredLeaves: readonly string[]
-  /** 基础题占比目标与容差（按占比给、不随题量缩放；50 题时 ±0.06 相当于 ±3 题） */
+  /** 基础题占比目标与容差（按占比给、不随题量缩放；600 题时 ±0.06 相当于 ±36 题） */
   ratioTarget: number
   ratioTolerance: number
 }
 
-/** 遗留 23 叶（01 票改造前既有的叶子；内置库全覆盖承诺以此为限） */
-const LEGACY_LEAVES = [
-  '比较级',
-  '最高级',
-  '形容词变副词',
-  '系动词后接形容词',
-  '修饰实义动词',
-  '单复数（规则）',
-  '单复数（不规则）',
-  "所有格 · 's/of",
-  '一般现在时',
-  '三单（主谓一致）',
-  '一般过去时',
-  '现在进行时',
-  '情态动词后接原形',
-  '主格 / 宾格',
-  '形容词性物主',
-  '名词性物主',
-  '反身代词',
-  '基数词变序数词',
-  'the + 序数词表"第几"',
-  'un- / in- / dis-',
-  '动名词作宾语',
-  '表目的 to do',
-  '介词后 doing',
-] satisfies readonly string[]
-
-/** 内置种子题库的内容承诺：50 题、遗留 23 叶全覆盖、基础:中考 ≈ 3:7 */
-export const BANK_CONTENT_CONTRACT: BankContentContract = {
-  size: 50,
-  requiredLeaves: LEGACY_LEAVES,
+/** 内置题库的内容承诺（question-db 二期终库）：600 题、29 叶全覆盖、基础:中考 ≈ 3:7 */
+export const BUILT_IN_BANK_CONTRACT: BankContentContract = {
+  size: 600,
+  requiredLeaves: SCOPE.flatMap((g) => g.leaves),
   ratioTarget: 0.3,
   ratioTolerance: 0.06,
+}
+
+/** 内置库每叶（主考点）题数下限（question-db 二期 plan §10.3：600/29 ≈ 20.7 → ≥ 12） */
+export const BUILT_IN_MIN_PER_LEAF = 12
+
+/** 每叶（主考点）≥ minPerLeaf 题（question-db plan §7 起；计数只按主考点，副考点不参与配额） */
+export function leafMinIssues(bank: Bank, minPerLeaf: number): BankIssue[] {
+  const counts = new Map<string, number>()
+  for (const q of bank.questions) counts.set(q.point, (counts.get(q.point) ?? 0) + 1)
+  const issues: BankIssue[] = []
+  for (const group of bank.scope) {
+    for (const leaf of group.leaves) {
+      const n = counts.get(leaf) ?? 0
+      if (n < minPerLeaf) {
+        issues.push({
+          code: 'qdb/leaf-min',
+          message: `叶子考点 "${leaf}"（${group.g}组）只有 ${n} 题，应 ≥ ${minPerLeaf} 题`,
+        })
+      }
+    }
+  }
+  return issues
 }
 
 /** 按契约对一份题库跑 bank 级内容断言（题数 / 覆盖 / 配比）——CLI 校验新题库时传自己的契约 */
@@ -202,8 +199,9 @@ export function validateBank(bank: Bank): BankValidationReport {
   }
 
   // ---- bank 级内容承诺已撤出（question-db 01 票）：题数 / 叶覆盖 / 3:7 是每份题库各自的
-  // 契约，走 bankContentIssues(bank, 契约)——内置库契约在 BANK_CONTENT_CONTRACT，
-  // 导入路径（bankio.checkImportable）以它降级为警告，CLI 脚本对新题库传自己的契约。
+  // 契约，走 bankContentIssues(bank, 契约)——内置库契约在 BUILT_IN_BANK_CONTRACT（ADR-0005
+  // 起即量产终库契约），导入路径（bankio.checkImportable）以它降级为警告，CLI 脚本对新
+  // 题库传自己的契约。
 
   return { ok: issues.length === 0, issues }
 }
@@ -364,8 +362,9 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
     at('question/icpt-form', 'icptWhy 应以问句收尾（把"该填什么词性"这一跳留给学生自己走）')
   }
 
-  // 来源（question-db 03 票）：可省略（内置 50 题不回填）；填了则三态把关——
+  // 来源（question-db 03 票）：可省略（外来题库可不标）；填了则三态把关——
   // kind ∈ 四档；素材三档须带 raw/ 出处；AI 生成不带出处（出处属于改编题）
+  // （ADR-0005 起内置库即量产终库，每题必标；省略合法性只为外来导入库保留）
   const source = q.source
   if (source !== undefined) {
     if (!SOURCE_KINDS.includes(source.kind)) {

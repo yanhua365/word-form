@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { Bank, QuestionRecord } from '../src/data/types'
-import { bankContentIssues } from '../src/engine/validate'
+import { bankContentIssues, leafMinIssues } from '../src/engine/validate'
 import {
   batchBankContract,
   buildVocabSet,
   checkQdbBank,
   extractEnglishWords,
-  leafMinIssues,
   qdbBankContract,
   sourceMissingIssues,
   vocabIssues,
@@ -174,8 +173,8 @@ describe('checkQdbBank 组装（引擎断言与脚本断言进阻断、超纲进
     expect(warnings.map((i) => i.code)).toContain('qdb/out-of-vocab')
   })
 
-  it('内置库契约（BANK_CONTENT_CONTRACT）不参与：50 题/23 叶的承诺是 bankio 导入路径的事', () => {
-    const bank = miniBank([]) // 既非 50 也非 600：只要 bankContentIssues 没被内置契约跑就只有 600 的 size
+  it('内置库契约（BUILT_IN_BANK_CONTRACT）不参与：600 题/29 叶的承诺是 bankio 导入路径的事，脚本按自己的契约跑', () => {
+    const bank = miniBank([]) // 非 600：只要 bankContentIssues 没被内置契约跑就只有脚本契约的 600 的 size
     const { blockers } = checkQdbBank(bank, { vocab: new Set(), minPerLeaf: 4 })
     expect(blockers.filter((i) => i.code === 'bank/size')).toHaveLength(1)
     expect(blockers.find((i) => i.code === 'bank/size')!.message).toContain('600')

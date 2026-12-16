@@ -9,8 +9,8 @@
  * 建档后编辑器关闭、取消/Esc 关闭、进入档案显示欢迎语、chip 回选择页、重载仍从选择页开始；
  * 练习闭环靠「点到对为止」驱动（不预知题目——正确项的判定在引擎，壳不泄底）；
  * 设置页断言范围树组态（半选/全选/清空守卫）与档位按钮机制。
- * 全流程含拦截：第 1 步先点「数词」（题库最稀有的词性，4/50）再逐个点到推进——
- * 首点即正确的概率 8%，连败四题 < 0.005%，未拦到就答下一题再试（最多四题）。
+ * 全流程含拦截：第 1 步先点「副词」（题库最稀有的词性，7/600）再逐个点到推进——
+ * 首点即正确的概率 ~1.2%，连败四题 < 0.00002%，未拦到就答下一题再试（最多四题）。
  * 断网终验（15 票）：file:// 直开 dist 单文件产物走核心全流程，全程追踪请求——
  * 不得出现任何非 file: 请求（等价于「断网双击走通全流程」的可自动判定）。
  */
@@ -84,38 +84,44 @@ await writeFile(
   'utf8',
 )
 const goodBankPath = join(tmpdir(), 'word-form-smoke-bank-good.json')
+// 8.4 拼装通过路径用的单题题库（question-db 12 票：内置终库 600 题下三单叶不再是唯一题，
+// 确定性改由「导入已知答案的单题库」承载——题库导入路径本就是应用的正式机制）
+const singleBankPath = join(tmpdir(), 'word-form-smoke-bank-single.json')
+const smokeScope = [
+  { g: '形容词', leaves: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'] },
+  { g: '副词', leaves: ['修饰实义动词', '副词比较级 / 最高级'] },
+  { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', "所有格 · 's/of"] },
+  {
+    g: '动词',
+    leaves: [
+      '一般现在时',
+      '三单（主谓一致）',
+      '一般过去时',
+      '现在进行时',
+      '一般将来时',
+      '过去进行时',
+      '过去分词（被动 / 完成）',
+      '情态动词后接原形',
+    ],
+  },
+  { g: '代词', leaves: ['主格 / 宾格', '形容词性物主', '名词性物主', '反身代词'] },
+  { g: '数词', leaves: ['基数词变序数词', 'the + 序数词表"第几"'] },
+  { g: '否定前缀', leaves: ['un- / in- / dis-'] },
+  { g: '非谓语', leaves: ['动名词作宾语', '表目的 to do', '介词后 doing', '不定式作宾语'] },
+  { g: '词性转换', leaves: ['派生（名词↔动词↔形容词）'] },
+]
+const smokeCheat = [
+  { g: '形容词', rows: [['句中出现 than / much / even', '往往是比较级信号']] },
+  { g: '数词', rows: [['nine → ninth', '基数词变序数词（去 e 加 th）']] },
+  { g: '动词', rows: [['主语是第三人称单数、说现在的一般情况', '动词加 -s / -es']] },
+]
 await writeFile(
   goodBankPath,
   JSON.stringify({
     schemaVersion: 1,
     data: {
-      scope: [
-        { g: '形容词', leaves: ['比较级', '最高级', '形容词变副词', '系动词后接形容词'] },
-        { g: '副词', leaves: ['修饰实义动词', '副词比较级 / 最高级'] },
-        { g: '名词', leaves: ['单复数（规则）', '单复数（不规则）', "所有格 · 's/of"] },
-        {
-          g: '动词',
-          leaves: [
-            '一般现在时',
-            '三单（主谓一致）',
-            '一般过去时',
-            '现在进行时',
-            '一般将来时',
-            '过去进行时',
-            '过去分词（被动 / 完成）',
-            '情态动词后接原形',
-          ],
-        },
-        { g: '代词', leaves: ['主格 / 宾格', '形容词性物主', '名词性物主', '反身代词'] },
-        { g: '数词', leaves: ['基数词变序数词', 'the + 序数词表"第几"'] },
-        { g: '否定前缀', leaves: ['un- / in- / dis-'] },
-        { g: '非谓语', leaves: ['动名词作宾语', '表目的 to do', '介词后 doing', '不定式作宾语'] },
-        { g: '词性转换', leaves: ['派生（名词↔动词↔形容词）'] },
-      ],
-      cheat: [
-        { g: '形容词', rows: [['句中出现 than / much / even', '往往是比较级信号']] },
-        { g: '数词', rows: [['nine → ninth', '基数词变序数词（去 e 加 th）']] },
-      ],
+      scope: smokeScope,
+      cheat: smokeCheat,
       questions: [
         {
           id: 'smoke1',
@@ -165,6 +171,42 @@ await writeFile(
           ],
           hard: false,
           difficulty: '中考',
+        },
+      ],
+    },
+  }),
+  'utf8',
+)
+await writeFile(
+  singleBankPath,
+  JSON.stringify({
+    schemaVersion: 1,
+    data: {
+      scope: smokeScope,
+      cheat: smokeCheat,
+      questions: [
+        {
+          id: 'smoke3',
+          pre: 'He ',
+          post: ' to school every day.',
+          given: 'go',
+          pos: '动词',
+          point: '三单（主谓一致）',
+          pointOptions: ['三单（主谓一致）', '一般现在时', '一般过去时', '情态动词后接原形'],
+          pointHint: 'he 是第三人称单数，句子说的是现在的一般情况——动词要跟主语的"数"一致。',
+          icptWhy:
+            '空格前面是主语 <b>He</b>，空格本身是这句话的<b>谓语</b>，后面还带着 to school——想想：能作谓语的，是什么词性的词？',
+          answer: 'goes',
+          wrong: { go: { type: '形式错', rule: 'he 是第三人称单数，一般现在时的动词要加 -s / -es' } },
+          clues: ['he 是第三人称单数', '一般现在时的动词要跟主语的"数"一致'],
+          cheatRefs: [{ g: '动词', rows: [0] }],
+          parts: [
+            { t: 'He', c: 'subj' },
+            { blank: true, label: '谓语位置' },
+            { t: 'to school every day.', c: 'adv' },
+          ],
+          hard: false,
+          difficulty: '基础',
         },
       ],
     },
@@ -231,12 +273,13 @@ async function completeStep2(target) {
 }
 
 /**
- * 第 1 步驱动（不预知题目）：先点「数词」——题库最稀有的词性（4/50），首点即拦截概率 ~92%；
- * 未拦到（该题恰好考数词）就逐个点到推进。返回是否见过拦截卡。
+ * 第 1 步驱动（不预知题目）：先点「副词」——内置终库最稀有的词性（7/600，question-db
+ * 12 票普查），首点即拦截概率 ~99%；未拦到（该题恰好考副词）就逐个点到推进。
+ * 返回是否见过拦截卡。
  */
 async function completeStep1(target, seen) {
   let saw = false
-  await target.locator('#p-body .chip[data-pos]:not([disabled])').last().click()
+  await target.locator('#p-body .chip[data-pos="副词"]:not([disabled])').first().click()
   if (await noteIntercept(target, seen)) saw = true
   for (let i = 0; i < 6 && !(await target.isVisible('#p-body .optlist')); i++) {
     await target.locator('#p-body .chip[data-pos]:not([disabled])').first().click()
@@ -645,10 +688,10 @@ try {
   await page.click('[data-view="view-settings"]')
   await check('重进档案后输入方式仍保持', await page.isVisible('#set-fillmode .seg-btn.on:has-text("点选构造")'))
 
-  // 8.4 拼装通过路径（04 票；question-db 01 票换锚）：范围清空后只勾「三单（主谓一致）」——
-  //     该考点唯一题 tri2（go → goes）→ 第 3 步点原形块再点 -es 块提交即正确答案，
-  //     确定性驱动「点选拼出正确答案提交通过」（原锚 unc1 随撤叶删除）。
-  //     7.9 段的练习会话还挂着（未推进），重进档案作废后再开新组，新范围才生效
+  // 8.4 拼装通过路径（04 票；question-db 12 票改法）：内置终库 600 题下三单叶不再是唯一题，
+  //     确定性改由「导入已知答案的单题库」承载——smoke3（go → goes）→ 第 3 步点原形块再点
+  //     -es 块提交即正确答案，驱动「点选拼出正确答案提交通过」；用完恢复内置题库。
+  //     7.9 段的练习会话还挂着（未推进），重进档案作废后再开新组，导入的题库才生效
   await page.click('#scope-none')
   // 动词组默认收起（范围树只展开第 0 组）：先展开再勾叶子，否则 input 不可见。
   // 按组头精确过滤——子串会撞「人称代词 / 动名词」的叶子
@@ -658,6 +701,10 @@ try {
     .locator('.chev')
     .click()
   await page.locator('#scope-tree .leaf input[data-leaf="三单（主谓一致）"]').check()
+  await page.setInputFiles('#bank-import-file', singleBankPath)
+  await page.waitForSelector('#confirm-modal #cf-title:has-text("导入这份题库")', { state: 'visible', timeout: 3000 })
+  await page.click('#cf-ok')
+  await check('单题库导入生效（拼装路径确定性锚）', await page.isVisible('#toast:has-text("已导入题库")'))
   await page.click('#chip')
   await page.click('.profile-card')
   await page.waitForTimeout(200)
@@ -679,7 +726,10 @@ try {
   await page.click('#p-submit')
   await check('点选拼出正确答案提交通过（解析出现）', await page.isVisible('#p-body .explain .tag.kp'))
   practiceDone += 1 // 今日练动态计数：本节又答完一题（8.8 首页断言按此核对）
-  await page.click('[data-view="view-settings"]') // 恢复全范围，后续测验组卷不受影响
+  await page.click('[data-view="view-settings"]') // 恢复内置题库与全范围，后续测验组卷不受影响
+  await page.click('#bank-restore')
+  await page.waitForSelector('#confirm-modal #cf-title:has-text("恢复内置题库")', { state: 'visible', timeout: 3000 })
+  await page.click('#cf-ok')
   await page.click('#scope-all')
   await check('全选恢复 29 / 29', await page.isVisible('#scope-summary:has-text("29 / 29 个考点")'))
 
@@ -835,7 +885,7 @@ try {
   await page.waitForSelector('#bank-import-report', { state: 'visible', timeout: 3000 })
   check('坏题库：校验报告出现（不过不落库）', await page.isVisible('#bank-import-report:has-text("校验未过")'))
   check('坏题库：报告点名具体阻断问题', await page.isVisible('#bank-import-report:has-text("范围树缺少规格组")'))
-  check('坏题库：来源行仍为内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 50 题")'))
+  check('坏题库：来源行仍为内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 600 题")'))
   // 成功路径：题级全过（bank 级只提示）→ 确认框 → 落库生效
   await page.setInputFiles('#bank-import-file', goodBankPath)
   await page.waitForSelector('#confirm-modal #cf-title:has-text("导入这份题库")', { state: 'visible', timeout: 3000 })
@@ -854,7 +904,7 @@ try {
   await page.waitForSelector('#confirm-modal #cf-title:has-text("恢复内置题库")', { state: 'visible', timeout: 3000 })
   await page.click('#cf-ok')
   check('恢复内置成功提示', await page.isVisible('#toast:has-text("已恢复内置题库")'))
-  check('来源行回到内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 50 题")'))
+  check('来源行回到内置题库', await page.isVisible('#set-bank .bank-source:has-text("内置题库 · 600 题")'))
   check('恢复入口随内置生效消失', !(await page.isVisible('#bank-restore')))
 
   // 8.10 方法页（15 票）：三要素齐；速查表与浮层同源同渲染（同一数据、同一渲染函数）。

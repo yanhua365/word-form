@@ -6,7 +6,7 @@
  */
 import type { Bank, CheatRef, QuestionRecord, SentencePart, SourceKind } from '../data/types'
 import type { StorageAdapter } from './types'
-import { bankContentIssues, BANK_CONTENT_CONTRACT, validateBank } from './validate'
+import { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues, validateBank } from './validate'
 import { BANK_STORE_KEY } from './persistence'
 
 /** 题库 JSON 的结构版本（题库 schema 演进时在此升版；06 票导入时核对，不一致拒绝） */
@@ -80,7 +80,7 @@ const BANK_TEMPLATE: Required<QuestionRecord> & Record<`//${string}`, string> = 
   '//source':
     '来源（可省略；question-db 量产题库每题必标）：kind = 真题 / 模拟 / 专项 / AI 生成 四者之一；' +
     'kind 为素材三档（真题 / 模拟 / 专项）时 ref 必填——raw/ 出处：文件路径 + 原题位置（如「单项填空第 37 题」）；' +
-    'kind 为 AI 生成时不带 ref。内置题库的题不填本字段。',
+    'kind 为 AI 生成时不带 ref。',
 }
 
 /** 题库导出 JSON 成文：完整题库（题目 / 速查表 / 范围树）+ 逐字段注释模板（壳消费 vm.file 落地为下载） */
@@ -265,9 +265,10 @@ export interface ImportCheck {
 }
 
 /** 对一份已解析的题库跑两级校验（守门员就是题库校验器，不另立口径）；
- * bank 级内容断言以**内置库契约**跑（题数 / 遗留叶覆盖 / 配比）——导入的题库按这份契约
- * 提示形态漂移、不阻断（question-db 01 票起内容契约显式化：CLI 脚本校验 200 题库时
- * 用同一纯函数传自己的契约，不改这里） */
+ * bank 级内容断言以**内置库契约**跑（题数 / 全叶覆盖 / 配比 / 每叶下限）——导入的题库按
+ * 这份契约提示形态漂移、不阻断（question-db 01 票起内容契约显式化；ADR-0005 起内置库
+ * 即 600 题量产终库，导入个人题库与内置库共用同一份承诺当参照。CLI 脚本校验产线题库
+ * 时用同一纯函数传自己的契约，不改这里） */
 export function checkImportable(bank: Bank): ImportCheck {
   const blockers: string[] = []
   const warnings: string[] = []
@@ -275,7 +276,8 @@ export function checkImportable(bank: Bank): ImportCheck {
     if (issue.code.startsWith('bank/')) warnings.push(issue.message)
     else blockers.push(issue.message)
   }
-  for (const issue of bankContentIssues(bank, BANK_CONTENT_CONTRACT)) warnings.push(issue.message)
+  for (const issue of bankContentIssues(bank, BUILT_IN_BANK_CONTRACT)) warnings.push(issue.message)
+  for (const issue of leafMinIssues(bank, BUILT_IN_MIN_PER_LEAF)) warnings.push(issue.message)
   return { blockers, warnings }
 }
 

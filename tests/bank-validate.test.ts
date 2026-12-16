@@ -1,19 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { createEngine } from '../src/engine'
 import type { BankContentContract } from '../src/engine'
-import { bankContentIssues, BANK_CONTENT_CONTRACT } from '../src/engine'
+import { bankContentIssues, BUILT_IN_BANK_CONTRACT, BUILT_IN_MIN_PER_LEAF, leafMinIssues } from '../src/engine'
 import { assemblableByTiles } from '../src/engine/tilebuild'
-import { POS, SEED_BANK, TILE_SETS } from '../src/data'
+import { POS, BUILT_IN_BANK, TILE_SETS } from '../src/data'
 import type { Bank, Pos } from '../src/data'
+import { LEGACY_BANK } from './fixtures/legacy-bank'
 import { fixedClock, memoryStorage, seededRng } from './helpers/doubles'
 
-// 02 票：题库校验器。被测接缝 = 引擎命令 validateBank()（题库经构造注入，默认种子题库）。
+// 02 票：题库校验器。被测接缝 = 引擎命令 validateBank()（题库经构造注入，默认内置终库）。
 // 好数据全绿只是基线；校验器存在的意义由「人为注入坏数据 → 变红」的用例族证明
 // （标注错误是本项目最大的数据风险，见 spec Further Notes）。
 
-/** 种子题库深拷贝 + 人为破坏：模拟扩题/改题时的标注错误 */
+/** 合法夹具库（12 票前的旧内置库，结构全绿；见 tests/fixtures/legacy-questions.ts 文件头）
+ * 深拷贝 + 人为破坏：模拟扩题/改题时的标注错误 */
 function sabotagedBank(mutate: (bank: Bank) => void): Bank {
-  const bank = structuredClone(SEED_BANK)
+  const bank = structuredClone(LEGACY_BANK)
   mutate(bank)
   return bank
 }
@@ -32,11 +34,11 @@ function validateSabotaged(mutate: (bank: Bank) => void) {
 /** 报告里的问题码清单（断言「某个守门检查确实拦住了这类坏数据」） */
 const codes = (report: { issues: Array<{ code: string }> }) => report.issues.map((i) => i.code)
 
-/** 按 id 定位题目：注入目标不依赖种子排序（12 号票扩到 50 题后会重排） */
+/** 按 id 定位题目：注入目标不依赖题目排序 */
 const byId = (b: Bank, id: string) => b.questions.find((q) => q.id === id)!
 
-describe('题库校验：种子数据全绿（基线）', () => {
-  it('默认引擎用种子题库校验通过、零问题', () => {
+describe('题库校验：数据全绿（基线）', () => {
+  it('默认引擎用内置终库（600 题）校验通过、零问题', () => {
     const engine = createEngine({
       storage: memoryStorage(),
       clock: fixedClock(0),
@@ -47,7 +49,7 @@ describe('题库校验：种子数据全绿（基线）', () => {
     expect(report.issues).toEqual([])
   })
 
-  it('题库可经构造注入：种子题库的深拷贝同样全绿', () => {
+  it('题库可经构造注入：夹具库的深拷贝同样全绿', () => {
     const report = validateSabotaged(() => {})
     expect(report.ok).toBe(true)
     expect(report.issues).toEqual([])
@@ -266,8 +268,9 @@ describe('题库校验：parts 拼回 / 图解 / 词性 / 杂项', () => {
 
 describe('题库校验：bank 级内容断言（question-db 01 票起撤出 validateBank，契约显式化）', () => {
   // 题数 / 叶覆盖 / 配比是**每份题库各自的承诺**，不是普适语法：validateBank 只管结构与
-  // 逐题标注；内容契约走 bankContentIssues(bank, 契约)——内置库契约 BANK_CONTENT_CONTRACT
-  //（导入路径降为警告），question-db CLI 脚本对 200 题库传自己的契约。
+  // 逐题标注；内容契约走 bankContentIssues(bank, 契约)——内置库契约 BUILT_IN_BANK_CONTRACT
+  //（ADR-0005 起即 600 题终库契约，导入路径降为警告），question-db CLI 脚本对产线题库
+  // 传自己的契约。
   it('validateBank 不再产出 bank/* 码（删题 / 改配比都不红——那是内容契约的领域）', () => {
     const report = validateSabotaged((b) => {
       b.questions.pop()
@@ -278,28 +281,31 @@ describe('题库校验：bank 级内容断言（question-db 01 票起撤出 vali
     expect(codes(report)).not.toContain('bank/coverage')
   })
 
-  it('bankContentIssues：题数漂移 → bank/size（内置契约 50 题）', () => {
+  it('bankContentIssues：题数漂移 → bank/size（内置契约 600 题）', () => {
     const bank = sabotagedBank((b) => {
       b.questions.pop()
     })
-    expect(codes({ issues: bankContentIssues(bank, BANK_CONTENT_CONTRACT) })).toContain('bank/size')
+    expect(codes({ issues: bankContentIssues(bank, BUILT_IN_BANK_CONTRACT) })).toContain('bank/size')
   })
 
-  it('bankContentIssues：遗留叶没题 → bank/coverage（契约名单逐叶点名）', () => {
+  it('bankContentIssues：覆盖名单里的叶没题 → bank/coverage（契约名单逐叶点名）', () => {
     const bank = sabotagedBank((b) => {
       b.questions = b.questions.filter((q) => q.point !== '介词后 doing')
     })
-    const issues = bankContentIssues(bank, BANK_CONTENT_CONTRACT)
+    const issues = bankContentIssues(bank, BUILT_IN_BANK_CONTRACT)
     expect(codes({ issues })).toContain('bank/coverage')
-    expect(issues.find((i) => i.code === 'bank/coverage')!.message).toContain('介词后 doing')
+    // 夹具库只覆盖遗留 23 叶，契约（29 叶）会点名多叶——断言被删的那叶在其中
+    expect(issues.filter((i) => i.code === 'bank/coverage').map((i) => i.message).join('\n')).toContain(
+      '介词后 doing',
+    )
   })
 
   it('bankContentIssues：配比超容差 → bank/ratio；换成别的契约就按那份契约判（脚本复用口）', () => {
     const bank = sabotagedBank((b) => {
       b.questions.forEach((q) => (q.difficulty = '中考'))
     })
-    expect(codes({ issues: bankContentIssues(bank, BANK_CONTENT_CONTRACT) })).toContain('bank/ratio')
-    const tiny: BankContentContract = { ...BANK_CONTENT_CONTRACT, size: 200, ratioTarget: 0.2, ratioTolerance: 0.02 }
+    expect(codes({ issues: bankContentIssues(bank, BUILT_IN_BANK_CONTRACT) })).toContain('bank/ratio')
+    const tiny: BankContentContract = { ...BUILT_IN_BANK_CONTRACT, size: 200, ratioTarget: 0.2, ratioTolerance: 0.02 }
     expect(codes({ issues: bankContentIssues(bank, tiny) })).toContain('bank/size')
     expect(codes({ issues: bankContentIssues(bank, tiny) })).toContain('bank/ratio')
   })
@@ -378,41 +384,31 @@ describe('题库校验：副考点标注（ADR-0003：成员合法性，产出/�
 })
 
 // 直测数据承诺、而非只依赖校验器断言：内容契约撤出 validateBank 后（question-db 01 票），
-// 内置库的 50 题 / 遗留叶覆盖 / 3:7 承诺由本块独立锚定——契约常量被误改时这里仍会红。
-describe('题库内容承诺（12 票 + question-db 01 票：50 题 / 遗留 23 叶全覆盖 / 3:7 配比）', () => {
-  it('恰 50 题，基础 15 题、中考 35 题（3:7）', () => {
-    expect(SEED_BANK.questions.length).toBe(50)
-    const basics = SEED_BANK.questions.filter((q) => q.difficulty === '基础').length
-    expect(basics).toBe(15)
+// 内置终库的 600 题 / 全叶覆盖 / 3:7 / 每叶 ≥ 12 承诺由本块独立锚定——契约常量被误改时这里仍会红。
+describe('题库内容承诺（question-db 12 票 ADR-0005：600 题终库 / 29 叶全覆盖 / 3:7 / 每叶 ≥ 12）', () => {
+  it('恰 600 题，基础 185 题、中考 415 题（≈3:7，0.308 在 ±0.06 容差内）', () => {
+    expect(BUILT_IN_BANK.questions.length).toBe(600)
+    const basics = BUILT_IN_BANK.questions.filter((q) => q.difficulty === '基础').length
+    expect(basics).toBe(185)
   })
 
-  it('范围树 10 组 29 叶；遗留 23 叶全部有题，新 6 叶由 200 题库补（内置库刻意不覆盖）', () => {
-    const leaves = SEED_BANK.scope.flatMap((g) => g.leaves)
+  it('范围树 10 组 29 叶；29 叶全部有题覆盖（量产库上位为内置库，库库归一）', () => {
+    const leaves = BUILT_IN_BANK.scope.flatMap((g) => g.leaves)
     expect(leaves).toHaveLength(29)
-    const covered = new Set(SEED_BANK.questions.map((q) => q.point))
-    expect(BANK_CONTENT_CONTRACT.requiredLeaves.filter((leaf) => !covered.has(leaf))).toEqual([])
-    const NEW_LEAVES = [
-      '一般将来时',
-      '过去进行时',
-      '过去分词（被动 / 完成）',
-      '副词比较级 / 最高级',
-      '不定式作宾语',
-      '派生（名词↔动词↔形容词）',
-    ]
-    expect(covered.size).toBe(23)
-    for (const leaf of NEW_LEAVES) expect(covered.has(leaf)).toBe(false)
+    const covered = new Set(BUILT_IN_BANK.questions.map((q) => q.point))
+    expect(BUILT_IN_BANK_CONTRACT.requiredLeaves.filter((leaf) => !covered.has(leaf))).toEqual([])
+    expect(covered.size).toBe(29)
   })
 
-  it('内置库内容契约全绿（bankContentIssues 按 BANK_CONTENT_CONTRACT 零问题）', () => {
-    expect(bankContentIssues(SEED_BANK, BANK_CONTENT_CONTRACT)).toEqual([])
+  it('内置库内容契约全绿（bankContentIssues 按 BUILT_IN_BANK_CONTRACT + 每叶 ≥ 12 零问题）', () => {
+    expect(bankContentIssues(BUILT_IN_BANK, BUILT_IN_BANK_CONTRACT)).toEqual([])
+    expect(leafMinIssues(BUILT_IN_BANK, BUILT_IN_MIN_PER_LEAF)).toEqual([])
   })
 
-  it('副考点标注共 11 题、每题恰一叶副考点（ADR-0003 双考点清单；sen1/sen2 的副考点叶已并入主考点）', () => {
-    const annotated = SEED_BANK.questions.filter((q) => q.subPoints !== undefined)
-    expect(annotated.map((q) => q.id).sort()).toEqual(
-      ['adv1', 'adv2', 'avb1', 'ord1', 'p2', 'poss1', 'q3', 'th1', 'th2', 'tri1', 'tri2'].sort(),
-    )
-    for (const q of annotated) expect(q.subPoints).toHaveLength(1)
+  it('副考点标注共 16 题、每题至少一叶副考点（question-db 二期双考点题）', () => {
+    const annotated = BUILT_IN_BANK.questions.filter((q) => q.subPoints !== undefined)
+    expect(annotated).toHaveLength(16)
+    for (const q of annotated) expect(q.subPoints!.length).toBeGreaterThanOrEqual(1)
   })
 })
 
@@ -474,21 +470,22 @@ describe('点选块集合（03 票：按词性分组的静态全量）', () => {
   })
 
   it('代词集合是人称代词全表：题库全部代词答案都是集合里的整词块', () => {
-    const answers = SEED_BANK.questions.filter((q) => q.pos === '代词').map((q) => q.answer)
+    const answers = BUILT_IN_BANK.questions.filter((q) => q.pos === '代词').map((q) => q.answer)
     expect(answers.length).toBeGreaterThan(0)
     for (const a of answers) expect(texts('代词')).toContain(a)
   })
 
   it('数词集合含序数词整词块：题库全部数词答案都在集合里', () => {
-    const answers = SEED_BANK.questions.filter((q) => q.pos === '数词').map((q) => q.answer)
+    const answers = BUILT_IN_BANK.questions.filter((q) => q.pos === '数词').map((q) => q.answer)
     expect(answers.length).toBeGreaterThan(0)
     for (const a of answers) expect(texts('数词')).toContain(a)
   })
 })
 
 // ---- 03 票：点选块「可拼出」断言（坏题注入族，沿用 02 票纪律） ----
-// 全部 50 题答案（含多词答案 are playing / to catch）可由所给词 + 所属词性集合的块拼出，
-// 这一基线由上面的「种子数据全绿」两用例承载；本族证明拼不出的坏题确实被拒。
+// 全部答案（含多词答案）可由所给词 + 所属词性集合的块拼出，这一基线由上面的「数据全绿」
+// 两用例承载（内置终库 600 题 + 夹具库 50 题，validateBank 的 answer-unbuildable 全量把关）；
+// 本族证明拼不出的坏题确实被拒。
 describe('题库校验：点选块「可拼出」断言（03 票）', () => {
   it('答案无法由所给词 + 词性块集合拼出 → question/answer-unbuildable', () => {
     const report = validateSabotaged((b) => {
@@ -523,8 +520,13 @@ describe('题库校验：点选块「可拼出」断言（03 票）', () => {
 })
 
 describe('题库校验：来源 source（question-db 03 票）', () => {
-  it('种子题库不带 source → 合法（内置 50 题不回填，Q15 新旧分离）', () => {
+  it('夹具库不带 source → 合法（source 可省略，外来导入库不强制）', () => {
     expect(codes(validateSabotaged(() => {}))).toEqual([])
+  })
+
+  it('内置终库每题带 source（ADR-0005：量产终库上位，出处可回溯是其验收线）', () => {
+    const missing = BUILT_IN_BANK.questions.filter((q) => q.source === undefined)
+    expect(missing.map((q) => q.id)).toEqual([])
   })
 
   it('素材三档带 raw/ 出处 → 合法', () => {

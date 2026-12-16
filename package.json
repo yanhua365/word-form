@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:smoke": "node scripts/smoke.mjs",
+    "qdb:gen": "node scripts/gen-bank.mjs",
     "qdb:validate": "tsx scripts/qdb-validate-cli.ts",
     "typecheck": "tsc --noEmit"
   },

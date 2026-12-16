@@ -113,7 +113,7 @@ export interface QuestionRecord {
   difficulty: Difficulty
   /** 预留：同考点变式组号（变式题优先出在待重做；12 号票后启用） */
   variantGroup?: number
-  /** 来源（question-db 03 票）：可省略——内置 50 题不回填（Q15 新旧分离）；量产题库每题必标 */
+  /** 来源（question-db 03 票）：可省略——外来导入库不强制；量产终库（ADR-0005 起即内置库）每题必标 */
   source?: QuestionSource
 }
 

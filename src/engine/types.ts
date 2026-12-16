@@ -26,7 +26,7 @@ export interface EngineDeps {
   storage: StorageAdapter
   clock: Clock
   rng: Rng
-  /** 题库（默认种子题库；测试注入坏题库验证校验器守门） */
+  /** 题库（默认内置题库，600 题终库；测试注入坏题库验证校验器守门） */
   bank?: Bank
 }
 
