@@ -437,11 +437,42 @@ function questionHtml(q: PracticeQuestionVm, progressLabel: string, sessionNote:
       <ol class="steprail">${rail}</ol>
       <span class="note">${esc(sessionNote)}</span>
       <button type="button" class="btn mini" id="p-mark">${esc(q.markLabel)}</button>
+      <button type="button" class="btn mini" id="p-copy" data-qid="${esc(q.id)}" data-pre="${esc(q.pre)}" data-post="${esc(q.post)}" data-given="${esc(q.given)}">复制题目(${esc(q.id)})</button>
     </div>
     ${sentence}
     ${q.steps.map((s) => stepHtml(s, ctx, q)).join('')}
     ${q.resolved && q.explain ? explainHtml(q) : ''}
   </article>`
+}
+
+/**
+ * 题卡复制按钮：题目 ID + 题干 + 所给词（原形）写入剪贴板（题干空格以 ____ 占位——作答期
+ * vm 本就不带答案，复制不泄底）。反馈「已复制」是纯视图机械态（同清空键置灰纪律，不写引擎）。
+ * 剪贴板 API 不可用的场景（如部分 WebView）回落 execCommand。
+ */
+function copyQuestion(btn: HTMLElement): void {
+  const text = `${btn.dataset.qid} ${btn.dataset.pre}____${btn.dataset.post}（所给词 ${btn.dataset.given}（原形））`
+  const flash = () => {
+    const original = btn.textContent
+    btn.textContent = '已复制'
+    setTimeout(() => {
+      btn.textContent = original ?? ''
+    }, 1000)
+  }
+  const fallback = () => {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+    flash()
+  }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(flash, fallback)
+  else fallback()
 }
 
 /** 空态卡统一骨架（clean-ui-improve 08 票交互项 6）：标题 / 一句 / 主按钮三槽，缺槽不渲染；单一 class = .card.empty */
@@ -1038,6 +1069,10 @@ export function initShell(engine: Engine): void {
     }
     if (target.closest('#p-mark')) {
       applyVm(engine.toggleMark()) // 标成分开关：即时切换（只标成分的主动求助）
+      return
+    }
+    if (target.closest('#p-copy')) {
+      copyQuestion(target.closest('#p-copy') as HTMLElement) // 纯视图机制：ID + 题干进剪贴板，零业务规则
       return
     }
     if (target.closest('[data-cheat]')) {

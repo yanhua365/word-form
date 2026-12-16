@@ -57,6 +57,7 @@ async function launch() {
 
 const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })
+await page.context().grantPermissions(['clipboard-read', 'clipboard-write']) // 题卡复制按钮断言用（7.2 段）
 
 // 14 票导入恢复用的手工备份（范围只留「比较级」——导入后设置页摘要应变为 1 / 29；
 // 学习数据与题库是两套独立 schema——这里的 schemaVersion 是学习文档的，不随题库升 2）
@@ -405,6 +406,19 @@ try {
   await check('标成分 toast 只说结果', await page.isVisible('#toast:has-text("已标出句子成分")'))
   await page.click('#p-mark')
   await check('收起成分回到普通挖空句', !(await page.isVisible('#p-body .sentence.parts')))
+
+  // 7.2 题卡复制按钮：点击写剪贴板（ID + 题干 + 所给词原形，空格 ____ 占位不泄底）
+  const qid = await page.getAttribute('#p-copy', 'data-qid')
+  await page.click('#p-copy')
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  await check(
+    '复制按钮把 ID + 题干 + 所给词写进剪贴板',
+    typeof qid === 'string' &&
+      qid.length > 0 &&
+      copied.startsWith(qid) &&
+      copied.includes('____') &&
+      copied.includes('原形'),
+  )
 
   // 7.5 作答期打开浮层仍只有全表、无「本题相关」高亮（q6）
   await page.click('#btn-cheat-top')

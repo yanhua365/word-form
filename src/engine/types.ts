@@ -148,6 +148,8 @@ export interface PracticeQuestionVm {
   no: number
   /** 本组题数 */
   total: number
+  /** 原题 id（题卡复制按钮的显示文案与复制内容的锚点） */
+  id: string
   pre: string
   post: string
   given: string

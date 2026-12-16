@@ -508,6 +508,7 @@ export function questionVm(session: PracticeSession, fillMode: PracticeQuestionV
   return {
     no: session.idx + 1,
     total: session.queue.length,
+    id: q.id,
     pre: q.pre,
     post: q.post,
     given: q.given,

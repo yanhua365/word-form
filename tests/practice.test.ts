@@ -246,6 +246,7 @@ describe('开始练习（startPractice）', () => {
       'fillMode',
       'fillModes',
       'given',
+      'id',
       'intercepts',
       'markLabel',
       'marked',
