@@ -198,6 +198,8 @@ export interface PracticeSessionVm {
   progressLabel: string | null
   /** 临时范围横幅（仅临时会话非 null；题面与组末小结全程携带） */
   tempScope: { point: string; banner: string } | null
+  /** 指定题试做横幅（仅试做会话非 null；与临时范围横幅同位互斥——同一 banner 位轮显） */
+  probeScope: { qid: string; banner: string } | null
   /** 进度行状态短注（模式名 + 进度，如「本轮进度 3 / 10」；规则说明不给——常驻说明纪律，clean-ui-improve 02 票） */
   sessionNote: string
 }
@@ -674,6 +676,8 @@ export interface Engine {
   /* ---- 练习（04 票状态机；07 票起抽题走范围 + 一轮制，tempPoint 为临时范围） ---- */
   /** 开一组练习：范围内一轮制抽题；传 tempPoint 则以临时范围开组（不改长期范围） */
   startPractice(tempPoint?: string): AppVm
+  /** 指定题试做（题库验收用）：按题目 id 开一题的试做组——不记本轮 / 错题本 / 今日计数；未知 id 拒绝 */
+  startPracticeById(qid: string): AppVm
   /** 「标成分」开关（主动求助）：题面句按成分着色，只标成分、不含词性/考点/答案 */
   toggleMark(): AppVm
   /** 第 1 步选词性：错选记拦截（文字版判定依据），对则进第 2 步 */

@@ -993,6 +993,25 @@ try {
     await off.waitForTimeout(200)
     await check('断网：进入档案到首页', await off.isVisible('#view-home'))
 
+    // 指定题试做（图解档-rework）：首页输入题目 id 直开一题；借固定题 b5-i3（hard，答案 driving）
+    // 把「图解档解析成分分析走 parts 着色」在真机上全链路回归一遍（与题库数据耦合——换库需同步改此 id/答案）
+    await off.fill('#home-probe-id', 'b5-i3')
+    await off.click('#home-probe-go')
+    await check('断网：指定题试做题卡直开', await off.isVisible('#p-body .q-card'))
+    await check('断网：试做横幅随会话出现', await off.isVisible('#p-temp-banner:has-text("指定题试做")'))
+    await completeStep1(off, { icptChecked: false })
+    await completeStep2(off)
+    await off.fill('#p-fill', 'driving') // 答对出 clean 解析
+    await off.click('#p-submit')
+    await check(
+      '断网：图解档解析带成分图解（parts 着色句 + 判定依据）',
+      (await off.isVisible('#p-body .diagram .sentence.parts')) && (await off.isVisible('#p-body .dg-why')),
+    )
+    // 会话复位：重进档案总是全新开始——下游流程仍从空练习入口起
+    await off.click('#chip')
+    await off.click('.profile-card')
+    await off.waitForTimeout(200)
+
     // 完整答完一道练习题（点到对为止 → 判错 → 看解析；机制同第 7 段）。
     // 离线档案是全新档案：进题第 3 步应停在出厂默认软键盘（02 票「进题停在档案默认」的冒烟半边）
     await off.click('[data-view="view-practice"]')

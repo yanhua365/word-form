@@ -375,6 +375,12 @@ export function createEngine(deps: EngineDeps): Engine {
     prog.resolved = true
     prog.revealed = revealed
     const q = session!.queue[session!.idx]!
+    if (session!.probe) {
+      // 指定题试做：结算只走会话计数（组末小结用），不落档
+      if (isCleanPass(prog)) session!.clean += 1
+      else session!.flawed += 1
+      return
+    }
     const now = deps.clock.now()
     saveRound(storage, state.currentProfileId!, markDone(loadRound(storage, state.currentProfileId!), q.id))
     saveRecent(storage, state.currentProfileId!, markEver(loadRecent(storage, state.currentProfileId!), q.id))
@@ -577,6 +583,7 @@ export function createEngine(deps: EngineDeps): Engine {
         roundPrior:
           tempPoint !== undefined ? null : pool.filter((q) => draw.round.done.includes(q.id)).length,
         roundTotal: tempPoint !== undefined ? null : pool.length,
+        probe: false,
       }
       openCurrentQuestion()
       return buildVm({
@@ -584,6 +591,28 @@ export function createEngine(deps: EngineDeps): Engine {
         nav: 'practice',
         notice: draw.reset ? '本轮的题都做完了——已重新洗牌、开启新一轮' : undefined,
       })
+    },
+
+    startPracticeById(qid) {
+      ensureBoot()
+      if (!state.currentProfileId) return reject('先在选择页进入你的档案，再试做指定题')
+      const id = qid.trim()
+      const q = bank.questions.find((x) => x.id === id)
+      if (!q) return reject(`没有 id 为「${id}」的题——题卡「复制题目」按钮可拿到各题 id`)
+      session = {
+        queue: [q],
+        idx: 0,
+        prog: null,
+        clean: 0,
+        flawed: 0,
+        tempPoint: null,
+        redoTargets: null,
+        roundPrior: null, // 试做不进本轮进度
+        roundTotal: null,
+        probe: true, // 结算只走会话计数：本轮 / 错题本 / 今日计数零写入
+      }
+      openCurrentQuestion()
+      return buildVm({ ok: true, nav: 'practice' })
     },
 
     toggleMark() {
@@ -737,11 +766,14 @@ export function createEngine(deps: EngineDeps): Engine {
         session.prog = openCurrentQuestion()
       } else {
         session.prog = null // 越过末题 → 组末小结；这组自此算「已完成练习组」
-        saveRecent(
-          storage,
-          state.currentProfileId!,
-          commitGroup(loadRecent(storage, state.currentProfileId!), session.queue.map((q) => q.id)),
-        )
+        if (!session.probe) {
+          // 试做组不进「近期练习」——落档豁免与 resolveCurrent 同边界
+          saveRecent(
+            storage,
+            state.currentProfileId!,
+            commitGroup(loadRecent(storage, state.currentProfileId!), session.queue.map((q) => q.id)),
+          )
+        }
       }
       return buildVm({ ok: true })
     },
@@ -783,6 +815,7 @@ export function createEngine(deps: EngineDeps): Engine {
         redoTargets, // 重做会话：错题驱动，不受设置范围影响；题数 = 队列隔天条目数（不看题数档位）
         roundPrior: null,
         roundTotal: null,
+        probe: false,
       }
       openCurrentQuestion()
       return buildVm({

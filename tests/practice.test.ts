@@ -3,6 +3,7 @@ import { fixedClock, memoryStorage, seededRng } from './helpers/doubles'
 import { createEngine, SOFT_KEY_ROWS } from '../src/engine'
 import type { Engine } from '../src/engine'
 import { TILE_SETS } from '../src/data'
+import { dayKey } from '../src/engine/practice'
 import { LEGACY_BANK } from './fixtures/legacy-bank'
 import type { Bank, Pos, QuestionRecord } from '../src/data'
 import type { MemoryStorage } from './helpers/doubles'
@@ -1628,5 +1629,71 @@ describe('第 1 步判分口径 = 空格处需要的词性（13 票 ADR-0006）'
     engine.tapBuildTile(0) // 原形块挂词干
     const vm = engine.tapBuildTile(ly)
     expect(vm.practice!.question!.steps[2].build!.built).toBe('heavily')
+  })
+})
+
+describe('指定题试做（startPracticeById）', () => {
+  it('未进入档案拒绝；未知 id 拒绝并给指引文案', () => {
+    const storage = memoryStorage()
+    const engine = newEngine(storage)
+    engine.openApp()
+    expect(engine.startPracticeById('t1').ok).toBe(false)
+    const { engine: e2 } = entered()
+    const vm = e2.startPracticeById('no-such-id')
+    expect(vm.ok).toBe(false)
+    expect(vm.notice).toContain('no-such-id')
+  })
+
+  it('按 id 开一题试做组：题面即该题、带试做横幅与模式注（不受范围档位影响）', () => {
+    const { engine } = entered()
+    const vm = engine.startPracticeById('t2')
+    expect(vm.ok).toBe(true)
+    expect(vm.nav).toBe('practice')
+    const q = vm.practice!.question!
+    expect(q.id).toBe('t2')
+    expect(q.total).toBe(1)
+    expect(vm.practice!.probeScope?.qid).toBe('t2')
+    expect(vm.practice!.probeScope?.banner).toContain('指定题试做')
+    expect(vm.practice!.sessionNote).toBe('指定题试做')
+  })
+
+  it('试做结算不落档：中途错只进会话小结，错题本 / 今日计数 / 本轮零写入', () => {
+    const { engine, storage } = entered()
+    engine.startPracticeById('t1')
+    // 中途错：词性错选一次 + 考点错选一次 + 填错一次，最后填对（resolved flawed）
+    engine.pickPos('名词')
+    engine.pickPos('副词')
+    engine.pickPoint('最高级')
+    engine.pickPoint('比较级')
+    engine.submitFill('much carefully')
+    engine.submitFill('more carefully')
+    const vm = engine.nextQuestion()
+    expect(vm.practice!.summary!.title).toBe('指定题试做完成')
+    expect(vm.practice!.summary!.flawed).toBe(1)
+    expect(vm.practice!.probeScope).not.toBeNull() // 横幅全程随会话（小结也带）
+    // 零写入：错题本 badge 不动、records 无错题无今日计数、round / recent 无痕
+    expect(vm.wrongbook?.badge ?? 0).toBe(0)
+    const unwrap = (leaf: string): any => JSON.parse(storage.get(`wt.p1.${leaf}`) ?? 'null')?.data ?? null
+    const records = unwrap('records')
+    expect(records?.wrongbook ?? []).toEqual([])
+    expect(records?.daily ?? {}).toEqual({})
+    expect(unwrap('round')?.done ?? []).toEqual([])
+    expect(unwrap('recent')?.groups ?? []).toEqual([])
+  })
+
+  it('对照组：普通练习同样错法落档——错题本记 1、今日计数 +1、本轮记已做（试做豁免只属 probe 会话）', () => {
+    const { engine, storage } = entered()
+    engine.startPractice()
+    engine.pickPos('名词')
+    engine.pickPos('副词')
+    engine.pickPoint('最高级')
+    engine.pickPoint('比较级')
+    engine.submitFill('much carefully')
+    engine.submitFill('more carefully')
+    const vm = engine.nextQuestion()
+    expect(vm.wrongbook?.badge ?? 0).toBe(1)
+    const unwrap = (leaf: string): any => JSON.parse(storage.get(`wt.p1.${leaf}`) ?? 'null')?.data ?? null
+    expect(unwrap('records').daily[dayKey(T0)]?.done ?? 0).toBe(1)
+    expect(unwrap('round').done).toEqual(['t1'])
   })
 })

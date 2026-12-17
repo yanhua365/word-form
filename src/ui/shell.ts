@@ -488,9 +488,10 @@ function renderPractice(vm: AppVm): void {
   const body = $('p-body')
   const banner = $('p-temp-banner')
   const p = vm.practice
-  // 临时范围横幅全程随会话（题面与组末小结都显示）；文案出自引擎
-  if (p?.tempScope) {
-    banner.textContent = p.tempScope.banner
+  // 临时范围 / 指定题试做横幅全程随会话（题面与组末小结都显示）；文案出自引擎
+  const scopeBanner = p?.tempScope?.banner ?? p?.probeScope?.banner ?? null
+  if (scopeBanner) {
+    banner.textContent = scopeBanner
     banner.hidden = false
   } else {
     banner.hidden = true
@@ -955,6 +956,13 @@ export function initShell(engine: Engine): void {
   // 首页大入口（13 票）：直达 = 直接开组/开卷（空范围等守卫由引擎拒绝并 toast 说明）
   $('home-go-practice').addEventListener('click', () => applyVm(engine.startPractice()))
   $('home-go-quiz').addEventListener('click', () => applyVm(engine.startQuiz()))
+  // 指定题试做（题库验收用）：输入题目 id 开一题的试做组；id 校验与拒绝原因出自引擎
+  const probeInput = $('home-probe-id') as HTMLInputElement
+  const probeGo = () => applyVm(engine.startPracticeById(probeInput.value))
+  $('home-probe-go').addEventListener('click', probeGo)
+  probeInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') probeGo()
+  })
 
   // 选择页：点卡片进入档案（唯一入口，经引擎命令）；新建按钮开编辑器
   $('pick-grid').addEventListener('click', (e) => {

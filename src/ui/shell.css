@@ -619,6 +619,13 @@ button.rrow:hover { background: var(--bg); }
 .big-entry .be-head b { font-size: 21px; }
 .big-entry .be-head span { font-size: var(--note-size); color: var(--sub); }
 .big-entry .btn.primary { width: 100%; padding: 10px 14px; font-size: 15px; border-radius: 10px; }
+/* 指定题试做（题库验收用）：题目 id 输入 + 试做按钮，藏在练习大入口内不抢主入口视觉 */
+.probe-row { display: flex; gap: 8px; margin-top: 10px; }
+.probe-row input {
+  flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 10px; font-size: 13px; background: var(--bg); color: var(--ink);
+}
+.probe-row .btn { padding: 7px 14px; font-size: 13px; }
 .home-small { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .home-small .btn { display: flex; align-items: center; gap: 7px; }
 .home-small .badge {

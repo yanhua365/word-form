@@ -110,6 +110,8 @@ export interface PracticeSession {
   /** 本轮进度快照（开组时算好）：池内此前已做数 / 池总数——临时范围与重做组不显示，null */
   roundPrior: number | null
   roundTotal: number | null
+  /** 指定题试做（startPracticeById 发起）：结算只走会话计数，不落档（本轮 / 错题本 / 今日计数零写入） */
+  probe: boolean
 }
 
 /** Fisher-Yates 洗牌（引擎内一切随机只经注入的 rng） */
@@ -535,24 +537,36 @@ export function sessionVm(
   fillMode: PracticeQuestionVm['fillMode'],
 ): PracticeSessionVm | null {
   if (!session) return null
-  // 临时范围横幅与进度行说明：全程（题面与组末小结）都随会话携带，文案出自引擎
+  // 临时范围 / 指定题试做横幅与进度行说明：全程（题面与组末小结）都随会话携带，文案出自引擎
   const tempScope = session.tempPoint
     ? {
         point: session.tempPoint,
         banner: `临时范围 · ${session.tempPoint} —— 仅本次练习生效，设置页的长期范围保持不变`,
       }
     : null
+  const probeScope = session.probe
+    ? { qid: session.queue[0]!.id, banner: `指定题试做 · ${session.queue[0]!.id} —— 只做这一题，不记本轮 / 错题本 / 今日计数` }
+    : null
   // 本轮进度随组内作答推进（开组快照 + 本组已解决数；重置开新轮后从 0 起）。
   // 进度行只留状态（模式名 + 进度），规则说明不随题复述（常驻说明纪律，clean-ui-improve 02 票）
   const done = session.roundPrior !== null ? session.roundPrior + session.clean + session.flawed : null
-  const sessionNote = session.tempPoint
-    ? '临时范围'
-    : session.redoTargets
-      ? `重做 · 队列 ${session.queue.length} 题`
-      : `本轮进度 ${done} / ${session.roundTotal}`
+  const sessionNote = session.probe
+    ? '指定题试做'
+    : session.tempPoint
+      ? '临时范围'
+      : session.redoTargets
+        ? `重做 · 队列 ${session.queue.length} 题`
+        : `本轮进度 ${done} / ${session.roundTotal}`
   const question = questionVm(session, fillMode)
   if (question) {
-    return { question, summary: null, progressLabel: `第 ${question.no} / ${question.total} 题`, tempScope, sessionNote }
+    return {
+      question,
+      summary: null,
+      progressLabel: `第 ${question.no} / ${question.total} 题`,
+      tempScope,
+      probeScope,
+      sessionNote,
+    }
   }
   const counts = `共 ${session.queue.length} 题：一次过关 ${session.clean} 题、记错 ${session.flawed} 题`
   const summary: PracticeSummaryVm = session.redoTargets
@@ -564,13 +578,13 @@ export function sessionVm(
         line: `共 ${session.queue.length} 题：全链路对 ${session.clean} 题、再错 ${session.flawed} 题`,
       }
     : {
-        title: session.tempPoint ? '这组临时范围练习完成' : '这一组练完了',
+        title: session.probe ? '指定题试做完成' : session.tempPoint ? '这组临时范围练习完成' : '这一组练完了',
         total: session.queue.length,
         clean: session.clean,
         flawed: session.flawed,
         line: counts,
       }
-  return { question: null, summary, progressLabel: null, tempScope, sessionNote }
+  return { question: null, summary, progressLabel: null, tempScope, probeScope, sessionNote }
 }
 
 /* ---- 判分（规范化 + wrong 映射归因；练习与测验同口径） ---- */
