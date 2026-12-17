@@ -72,7 +72,7 @@ export const LEGACY_QUESTIONS: QuestionRecord[] = [
     subPoints: ['修饰实义动词'],
     pointOptions: ['形容词变副词', '修饰实义动词', '比较级', '最高级'],
     pointHint:
-      '空格修饰的是动词 rained → 要用副词；heavy → heavily（变 y 为 i 加 -ly）——考形容词变副词和修饰实义动词两个考点。',
+      '空格修饰的是动词 rained → 要用副词；heavy 变副词要先变 y 为 i 再加 -ly——考形容词变副词和修饰实义动词两个考点。',
     icptWhy:
       '空格紧挨在 <b>rained</b> 后面——rained 是句子的<b>谓语动词</b>，空格修饰这个动作，充当<b>状语</b>。想想：修饰动词的，是什么词性的词？',
     answer: 'heavily',
@@ -201,7 +201,7 @@ export const LEGACY_QUESTIONS: QuestionRecord[] = [
     subPoints: ['the + 序数词表"第几"'],
     pointOptions: ['基数词变序数词', 'the + 序数词表"第几"', '最高级', '单复数（规则）'],
     pointHint:
-      '空格前的 the 和句意"第九个月"提示要用序数词；nine → ninth 是拼写变化——考基数词变序数词和 the + 序数词表"第几"两个考点。',
+      '空格前的 the 和句意"第九个月"提示要用序数词；nine 的序数词要变拼写（去 e 加 th）——考基数词变序数词和 the + 序数词表"第几"两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>month</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'ninth',
@@ -1214,7 +1214,7 @@ export const LEGACY_QUESTIONS: QuestionRecord[] = [
     subPoints: ['the + 序数词表"第几"'],
     pointOptions: ['基数词变序数词', 'the + 序数词表"第几"', '单复数（规则）', '最高级'],
     pointHint:
-      '空格前的 the 和句意"第十二个月"提示用序数词；twelve → twelfth 是拼写变化——考基数词变序数词和 the + 序数词表"第几"两个考点。',
+      '空格前的 the 和句意"第十二个月"提示用序数词；twelve 的序数词要变拼写（ve 变 f 加 th）——考基数词变序数词和 the + 序数词表"第几"两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>month</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'twelfth',
@@ -1247,7 +1247,7 @@ export const LEGACY_QUESTIONS: QuestionRecord[] = [
     subPoints: ['基数词变序数词'],
     pointOptions: ['the + 序数词表"第几"', '基数词变序数词', '单复数（规则）', '比较级'],
     pointHint:
-      '空格前的 the 和后面的名词 floor 连着——"第几层"这个位置要用序数词；four → fourth 直接加 th——考 the + 序数词表"第几"和基数词变序数词两个考点。',
+      '空格前的 the 和后面的名词 floor 连着——"第几层"这个位置要用序数词；four 的序数词直接加 th——考 the + 序数词表"第几"和基数词变序数词两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格修饰后面的名词 <b>floor</b>，充当<b>定语</b>；它说的是教室在第几层。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'fourth',
@@ -1280,7 +1280,7 @@ export const LEGACY_QUESTIONS: QuestionRecord[] = [
     subPoints: ['基数词变序数词'],
     pointOptions: ['the + 序数词表"第几"', '基数词变序数词', '单复数（规则）', '比较级'],
     pointHint:
-      '空格和 the 连着、后面还跟着 longest——"第几 + 最……"结构要用序数词；two → second 是基变序的不规则变化——考 the + 序数词表"第几"和基数词变序数词两个考点。',
+      '空格和 the 连着、后面还跟着 longest——"第几 + 最……"结构要用序数词；two 变序数词是不规则变化——考 the + 序数词表"第几"和基数词变序数词两个考点。',
     icptWhy:
       '空格前面是 <b>the</b>，空格后面紧跟着 <b>longest</b>，一起修饰名词 <b>river</b>，充当<b>定语</b>。想想：能站在"the + ____ + 名词"这个位置上的，是什么词性的词？',
     answer: 'second',

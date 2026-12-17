@@ -125,7 +125,8 @@ describe('范围命令（叶子 / 组头 / 全选 / 清空）', () => {
 
   it('范围按档案隔离：p1 清空不影响 p2 的默认全部', () => {
     const { engine } = entered()
-    engine.createProfile({ name: '小红', av: 1 })
+    engine.createProfile({ name: '小红', av: 1 }) // 建档即进入：当前档案切到 p2
+    engine.selectProfile('p1')
     engine.clearScope()
     expect(engine.selectProfile('p2').settings!.groups.every((g) => g.state === 'on')).toBe(true)
     expect(engine.selectProfile('p1').settings!.groups.every((g) => g.state === 'off')).toBe(true)

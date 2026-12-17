@@ -345,6 +345,43 @@ describe('题库校验：bank 级内容断言（question-db 01 票起撤出 vali
     expect(codes(report)).toContain('question/icpt-form')
   })
 
+  it('pointHint 给出答案词形 → question/pointhint-leak（提示只讲规则，词形留给学生——探索性测试 01 · 17 号）', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p2').pointHint = '空格修饰动词 rained——heavy 的副词是 heavily。'
+    })
+    expect(codes(report)).toContain('question/pointhint-leak')
+  })
+
+  it('pointHint 提到所给词本身不拦（given == answer 的题豁免：词面题面可见）', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p1').pointHint = 'sweet 本身就是形容词原形，敢不敢不变？'
+    })
+    expect(codes(report)).not.toContain('question/pointhint-leak')
+  })
+
+  it('最高级题句面没有 the → question/sup-the-missing（最高级天生带限定词——探索性测试 01 · 16 号）', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'sup1').pre = 'Lucy is '
+    })
+    expect(codes(report)).toContain('question/sup-the-missing')
+  })
+
+  it('解析声称「the 已站在空格前」但句面不以 the 结尾 → question/claim-mismatch（声称与句面一致——探索性测试 01 · 16 号）', () => {
+    const report = validateSabotaged((b) => {
+      const q = byId(b, 'sup1')
+      q.pre = 'Lucy is ' // 句面撤走 the，声称即成谎言
+      q.pointHint = 'the 已站在空格前、in our class 圈出范围——用最高级。'
+    })
+    expect(codes(report)).toContain('question/claim-mismatch')
+  })
+
+  it('无声称不拦：mother 里的 the 子串不误报（词边界）', () => {
+    const report = validateSabotaged((b) => {
+      byId(b, 'p3').icptWhy = '空格前面是 My mother，one of the best 圈定范围。想想：该是什么词性的词？'
+    })
+    expect(codes(report)).not.toContain('question/claim-mismatch')
+  })
+
   it('variantGroup 非正整数 → question/variant-group-invalid（同考点变式组号）', () => {
     const report = validateSabotaged((b) => {
       byId(b, 'p3').variantGroup = 0

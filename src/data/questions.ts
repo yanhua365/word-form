@@ -2901,7 +2901,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "than 引出比较对象——\"（比家门口那家的）更好\"，good 的比较级是不规则的 better。",
+    "pointHint": "than 引出比较对象——\"（比家门口那家的）更好\"：good 的比较级是不规则变化，不加 more，怎么拼？",
     "icptWhy": "空格在 <b>are</b> 后面充当<b>表语</b>，后面跟着 than 引出的比较对象——句子里两处的蔬菜在作比较。想想：两者相比，表示\"更……\"的，是什么词性的词？",
     "answer": "better",
     "wrong": {
@@ -3386,7 +3386,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "比较级"
     ],
-    "pointHint": "迟到了，请对方\"开得再快一点\"——副词 quickly 的比较级用 more quickly。",
+    "pointHint": "迟到了，请对方\"开得再快一点\"——两者相比，副词 quickly 的比较级怎么搭？",
     "icptWhy": "空格修饰谓语动词 <b>drive</b>（开车的动作），句意是要比现在\"更快一点\"。想想：表示\"更……\"地修饰动作的，是什么词性的词？",
     "answer": "more quickly",
     "wrong": {
@@ -3664,7 +3664,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "good 的比较级是不规则的 better；than 前必须用它。",
+    "pointHint": "than 前要站比较级；good 的比较级是不规则变化，不加 more——怎么拼？",
     "icptWhy": "空格跟在 getting 后面的表语位置、被 than 引出——李雷的英语和它自己以前比。想想：good 的比较级还走加 -er 那条路吗？",
     "answer": "better",
     "wrong": {
@@ -3724,7 +3724,7 @@ export const QUESTIONS: QuestionRecord[] = [
   },
   {
     "id": "b2-sup1",
-    "pre": "Winter is ",
+    "pre": "Winter is the ",
     "post": " season of the year in the north of China.",
     "given": "cold",
     "pos": "形容词",
@@ -3766,7 +3766,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "parts": [
       {
-        "t": "Winter is",
+        "t": "Winter is the",
         "c": "subj",
         "label": "主语"
       },
@@ -3800,7 +3800,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "careful 是多音节词，最高级加 most；the + most careful 表\"三人中最仔细的\"。",
+    "pointHint": "careful 是多音节词——多音节形容词表示\"最……\"靠哪条路变出来？",
     "icptWhy": "the 已站在空格前、of the three 圈出三人——比出三人之中最仔细的一个。想想：三人之中比出\"最……\"的那个，该是什么词性的词？多音节的词，最高级靠哪条路变出来？",
     "answer": "most careful",
     "wrong": {
@@ -3866,7 +3866,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "one of the + 最高级 + 复数名词——全班里比出最好的一批，good 的最高级是 best。",
+    "pointHint": "one of the + 最高级 + 复数名词——全班里比出\"最好的一批\"：good 的最高级是不规则变化，怎么拼？",
     "icptWhy": "one of the 后面站的是定语位置、跟着复数 students——全班几十人里挑最好的。想想：good 的最高级怎么拼？",
     "answer": "best",
     "wrong": {
@@ -3935,7 +3935,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 write，形容词 careful 要变成副词 carefully。",
+    "pointHint": "空格修饰动词 write——修饰动作的词该是什么词性？careful 要怎么变？",
     "icptWhy": "空格说明 write 这件事做得怎么样——修饰的是动作。想想：修饰实义动词，该站什么词性的词？",
     "answer": "carefully",
     "wrong": {
@@ -4076,7 +4076,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词 played，bad 变副词 badly。",
+    "pointHint": "修饰动词 played——bad 走哪条路变成副词？",
     "icptWhy": "空格说明打比赛打得怎么样——修饰的是 played 这个动作。想想：修饰实义动词的词该是什么词性的词？",
     "answer": "badly",
     "wrong": {
@@ -4221,7 +4221,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 take a walk 这个动作，形容词 slow 要变成副词 slowly。",
+    "pointHint": "空格修饰 take a walk 这个动作——slow 要走哪条路变成修饰动作的词？",
     "icptWhy": "空格说明散步走得怎么样——修饰的是动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
     "answer": "slowly",
     "wrong": {
@@ -4291,7 +4291,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "空格修饰动词 jumps、又有 than，用副词比较级 higher。",
+    "pointHint": "空格修饰动词 jumps、又有 than 摆出两方——副词的比较级怎么搭？",
     "icptWhy": "空格修饰跳这个动作，than 又把他和班里其他男生比。想想：修饰动作的词要比高低时，该走原形还是比较级？",
     "answer": "higher",
     "wrong": {
@@ -4568,7 +4568,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "所有格 · 's/of"
     ],
-    "pointHint": "child 的复数是不规则的 children，后面谓语用了 are。",
+    "pointHint": "child 的复数不走\"加 s\"那条路——是不规则变化，后面谓语用了 are。怎么拼？",
     "icptWhy": "后面的谓语是 are，说明主语不止一个，空格正是这批人的名字。想想：child 的复数是加 s 吗？",
     "answer": "children",
     "wrong": {
@@ -4633,7 +4633,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "所有格 · 's/of"
     ],
-    "pointHint": "woman 修饰复数 teachers 时要同步变复数：women。",
+    "pointHint": "woman 修饰复数 teachers 时要同步变复数——woman 的复数是不规则变化，怎么拼？",
     "icptWhy": "后面的谓语是 are、teachers 又是复数，前面修饰它的名词也要用复数。想想：woman 的复数怎么变？",
     "answer": "women",
     "wrong": {
@@ -4833,7 +4833,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "一般过去时"
     ],
-    "pointHint": "说的是现在的情况，用一般现在时；milk 不可数，There be 用 is。",
+    "pointHint": "说的是现在的情况，用一般现在时；milk 不可数——There be 里的 be 该用哪个形式？",
     "icptWhy": "别担心说的是现在冰箱里有没有——时态定了，主语 milk 又不可数。想想：There be 句型里 be 跟着谁变？",
     "answer": "is",
     "wrong": {
@@ -4899,7 +4899,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "一般过去时"
     ],
-    "pointHint": "问现在的价格用一般现在时；trousers 本身是复数，be 用 are。",
+    "pointHint": "问现在的价格用一般现在时；trousers 本身是复数——be 该用哪个形式？",
     "icptWhy": "问的是眼下的价钱、答句给的也是现在，主语 trousers 是成双成对的词。想想：be 该变成什么？",
     "answer": "are",
     "wrong": {
@@ -5240,7 +5240,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "two years ago 表过去；buy 的过去式不规则：bought。",
+    "pointHint": "two years ago 把动作定在过去；buy 的过去式不规则——怎么拼？",
     "icptWhy": "two years ago 把买车钉在过去，空格是这句话的谓语。想想：buy 的过去式还按规则加 -ed 吗？",
     "answer": "bought",
     "wrong": {
@@ -5305,7 +5305,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "yesterday 表过去；lend 的过去式是不规则的 lent。",
+    "pointHint": "yesterday 把动作定在过去；lend 的过去式不规则——怎么拼？",
     "icptWhy": "yesterday 定了时间在过去、后半句还交代了结局，空格是主句的谓语。想想：lend 的过去式怎么拼？",
     "answer": "lent",
     "wrong": {
@@ -5571,7 +5571,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "情态动词后接原形"
     ],
-    "pointHint": "tomorrow afternoon 表将来：There be 的将来式是 There will be。",
+    "pointHint": "tomorrow afternoon 表将来——There be 句型搬进将来时：要加上哪个助动词？be 怎么放？",
     "icptWhy": "tomorrow afternoon 把事情放到了明天，There 句型里的 be 还站在谓语位置。想想：将来的有该怎么表达？",
     "answer": "will be",
     "wrong": {
@@ -6122,7 +6122,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "takes 是动词、后面的人是动作的对象——we 要变成宾格 us。",
+    "pointHint": "takes 是动词、后面的人是动作的对象——动词后面的人称代词该用哪一格？we 要变成什么形？",
     "icptWhy": "空格站在动词 takes 后面、是被带去公园的对象。想想：动词后面的人称代词用主格还是宾格？",
     "answer": "us",
     "wrong": {
@@ -6193,7 +6193,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 pen，她的要用形容词性物主代词 her。",
+    "pointHint": "后面跟着名词 pen——\"她的\"后面带了名词，该用哪一类物主代词？she 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 pen——它说明 pen 归谁。想想：名词前面的物主代词用哪一种？",
     "answer": "her",
     "wrong": {
@@ -6263,7 +6263,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，他们的风筝要说成名词性物主代词 theirs。",
+    "pointHint": "后面没有名词——\"他们的风筝\"这个\"他们的\"该用哪一类物主代词？they 要变成什么形？",
     "icptWhy": "空格站在 are 后面收尾、后面不再跟名词。想想：后面没名词时，他们的该用哪种物主代词？",
     "answer": "theirs",
     "wrong": {
@@ -6328,7 +6328,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "主语和宾语是同一个人——she 要变成反身代词 herself。",
+    "pointHint": "主语和宾语是同一个人——这时该用哪一类代词？she 要变成什么形？",
     "icptWhy": "照顾的人是 my sister，被照顾的还是她自己——主语和空格指的是同一个人。想想：这时候宾语用什么代词？",
     "answer": "herself",
     "wrong": {
@@ -6470,7 +6470,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "所有格 · 's/of"
     ],
-    "pointHint": "the + 序数词表第九个：nine 去e加th变 ninth。",
+    "pointHint": "the + 序数词表\"第九个\"——nine 的序数词是不规则变化（去 e 加 th），怎么拼？",
     "icptWhy": "the 已站在空格前、后面跟着单数 month——一年十二个月里排第几。想想：nine 的序数词怎么拼？",
     "answer": "ninth",
     "wrong": {
@@ -6610,7 +6610,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "enjoy 之后接 doing：watching。",
+    "pointHint": "enjoy 之后接什么形式？watch 要怎么变？",
     "icptWhy": "enjoy 已站在空格前面，后面跟着的词是它享受的对象。想想：enjoy 后面的动词要以什么形式出现？",
     "answer": "watching",
     "wrong": {
@@ -6751,7 +6751,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "介词 for 之后动词用 doing：helping。",
+    "pointHint": "介词 for 之后的动词要用什么形式？help 要怎么变？",
     "icptWhy": "for 是介词、后面跟着的动作是感谢的对象。想想：介词后面的动词要以什么形式出现？",
     "answer": "helping",
     "wrong": {
@@ -6817,7 +6817,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "hope 之后接 to do：to travel。",
+    "pointHint": "hope 之后接 to do——travel 怎么放？",
     "icptWhy": "hope 已站在空格前面——盼望的就是后面这件事。想想：hope 后面安排的这个动作，该以什么形式出现？",
     "answer": "to travel",
     "wrong": {
@@ -6887,7 +6887,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "so 后面接形容词描述猴子的样子：fun 要变成 funny（双写 n 加 y）。",
+    "pointHint": "so 后面接形容词描述猴子的样子——fun 走哪条派生路？要双写哪个字母？",
     "icptWhy": "so 圈住了空格、后面还接了 that 从句说结果——它在表语位置描述猴子。想想：fun 作有趣的讲时该变成什么形？",
     "answer": "funny",
     "wrong": {
@@ -7166,7 +7166,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词 speak，quiet 要变成副词 quietly。",
+    "pointHint": "修饰动词 speak——quiet 走哪条路变成副词？",
     "icptWhy": "空格说明说话这件事该说得怎么样——修饰的是动作。想想：修饰实义动词的词该是什么词性的词？",
     "answer": "quietly",
     "wrong": {
@@ -7234,7 +7234,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词短语 did his homework，careful 变副词 carefully。",
+    "pointHint": "修饰动词短语 did his homework——careful 变副词，怎么变？",
     "icptWhy": "空格说明做作业这件事做得怎么样——修饰的是动作 did。想想：修饰实义动词，该站什么词性的词？",
     "answer": "carefully",
     "wrong": {
@@ -7444,7 +7444,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词 dances，形容词 beautiful 要变成副词 beautifully。",
+    "pointHint": "修饰动词 dances——beautiful 要怎么变才能修饰动作？",
     "icptWhy": "空格说明跳舞跳得怎么样——修饰的是动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
     "answer": "beautifully",
     "wrong": {
@@ -7509,7 +7509,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "空格修饰动词 runs、又有 than——副词 fast 用比较级 faster。",
+    "pointHint": "空格修饰动词 runs、又有 than——副词 fast 的比较级怎么搭？",
     "icptWhy": "空格修饰跑这个动作，than 把迈克和吉姆放两边比。想想：修饰动作的词作比较时该用什么形？",
     "answer": "faster",
     "wrong": {
@@ -7706,7 +7706,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "所有格 · 's/of"
     ],
-    "pointHint": "man 的复数是不规则的 men，后面谓语用了 are。",
+    "pointHint": "man 的复数不走\"加 s\"那条路——后面谓语用了 are。怎么拼？",
     "icptWhy": "those 和谓语 are 都说明主语不止一个人。想想：man 的复数是加 s 吗？",
     "answer": "men",
     "wrong": {
@@ -7771,7 +7771,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "tooth 的复数是不规则的 teeth，谓语 hurt 用原形也说明主语是复数。",
+    "pointHint": "tooth 的复数是不规则变化，谓语 hurt 用原形也说明主语是复数。怎么拼？",
     "icptWhy": "谓语 hurt 没加 s——它跟着的是一颗还是一排牙？想想：tooth 的复数怎么变？",
     "answer": "teeth",
     "wrong": {
@@ -7836,7 +7836,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "所有格 · 's/of"
     ],
-    "pointHint": "How many 后接复数；person 的复数是不规则的 people。",
+    "pointHint": "How many 后接复数；person 的复数是特殊形式——怎么拼？",
     "icptWhy": "How many 问的是数量、答句说了四位，空格站在主语中心词位置。想想：person 的复数是加 s 吗？",
     "answer": "people",
     "wrong": {
@@ -8032,7 +8032,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "一般过去时"
     ],
-    "pointHint": "问现在的位置用一般现在时；主语 hospital 是单数，be 用 is。",
+    "pointHint": "问现在的位置用一般现在时；主语 hospital 是单数——be 该用哪个形式？",
     "icptWhy": "问的是此刻的方位，主语 hospital 是单数，空格站在谓语位置。想想：be 该变成什么？",
     "answer": "is",
     "wrong": {
@@ -8500,7 +8500,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "last Friday 表过去；hold 的过去式是不规则的 held。",
+    "pointHint": "last Friday 把动作定在过去；hold 的过去式不规则——怎么拼？",
     "icptWhy": "last Friday 定了时间在过去、后半句还交代了结果，空格是主句的谓语。想想：hold 的过去式怎么拼？",
     "answer": "held",
     "wrong": {
@@ -8701,7 +8701,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时",
       "情态动词后接原形"
     ],
-    "pointHint": "问的是此刻正发生的事：are + crying。",
+    "pointHint": "问的是此刻正发生的事——be + doing：be 该用哪个形式？cry 的 -ing 怎么拼？",
     "icptWhy": "are you 后面跟着的词正在描述此刻的样子——哭这件事正在进行。想想：进行时 be 之后，那个词该长什么样？",
     "answer": "crying",
     "wrong": {
@@ -9311,7 +9311,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "love 是动词、后面的人是动作的对象——she 要变成宾格 her。",
+    "pointHint": "love 是动词、后面的人是动作的对象——she 要变成哪一格？",
     "icptWhy": "空格站在动词 love 后面、是被喜爱的对象。想想：动词后面的人称代词用主格还是宾格？",
     "answer": "her",
     "wrong": {
@@ -9382,7 +9382,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 school bag，你的要用形容词性物主代词 your。",
+    "pointHint": "后面跟着名词 school bag——\"你的\"后面带了名词，该用哪一类物主代词？you 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 school bag——它说明书包归谁。想想：名词前面的物主代词用哪一种？",
     "answer": "your",
     "wrong": {
@@ -9448,7 +9448,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，你的钢笔要说成名词性物主代词 yours。",
+    "pointHint": "后面没有名词——\"你的钢笔\"这个\"你的\"该用哪一类物主代词？you 要变成什么形？",
     "icptWhy": "空格站在 borrow 后面收尾、后面不再跟名词。想想：后面没名词时，你的该用哪种物主代词？",
     "answer": "yours",
     "wrong": {
@@ -9513,7 +9513,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "教的和学的是同一个人——you 要变成反身代词 yourself。",
+    "pointHint": "教的和学的是同一个人——you 该变成哪一类代词的什么形？",
     "icptWhy": "回答是没人教、自己看视频学会的——教的人和学的人是同一个。想想：这时候宾语用什么代词？",
     "answer": "yourself",
     "wrong": {
@@ -9578,7 +9578,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "一般过去时"
     ],
-    "pointHint": "第几次访问用序数词；one 的序数词是不规则的 first。",
+    "pointHint": "第几次访问用序数词；one 的序数词是不规则变化——怎么拼？",
     "icptWhy": "空格后面是 time——说的是第几次来。想想：one 的序数词怎么拼？",
     "answer": "first",
     "wrong": {
@@ -9650,7 +9650,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "所有格 · 's/of"
     ],
-    "pointHint": "the + 序数词表第五个：five 变 fifth。",
+    "pointHint": "the + 序数词表\"第五个\"——five 的序数词是特殊拼法（ve 变 f 加 th）。",
     "icptWhy": "the 已站在空格前、后面跟着单数 girl——从左往右数排第几。想想：five 的序数词怎么拼？",
     "answer": "fifth",
     "wrong": {
@@ -9782,7 +9782,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "mind 之后接 doing：closing。",
+    "pointHint": "mind 之后接什么形式？close 要怎么变？",
     "icptWhy": "mind 已站在空格前面——介意的就是关窗这件事。想想：mind 后面的动词要以什么形式出现？",
     "answer": "closing",
     "wrong": {
@@ -9918,7 +9918,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "介词 for 之后动词用 doing：showing。",
+    "pointHint": "介词 for 之后的动词要用什么形式？show 要怎么变？",
     "icptWhy": "for 是介词、后面跟着的动作是感谢的对象。想想：介词后面的动词要以什么形式出现？",
     "answer": "showing",
     "wrong": {
@@ -9984,7 +9984,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "decide 之后接 to do：to drive。",
+    "pointHint": "decide 之后接 to do——drive 怎么放？",
     "icptWhy": "decide 已站在空格前面——决定的就是后面这件事。想想：decide 后面安排的这个动作，该以什么形式出现？",
     "answer": "to drive",
     "wrong": {
@@ -10054,7 +10054,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "Be 后面的表语用形容词：care 加 -ful 变 careful。",
+    "pointHint": "Be 后面的表语用形容词——care 加什么后缀变成形容词？",
     "icptWhy": "Be 开头的祈使句把空格放在表语位置、叮嘱对方的样子。想想：care 要变成描述人\"样子\"的词，该加什么？",
     "answer": "careful",
     "wrong": {
@@ -10119,7 +10119,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "un- / in- / dis-"
     ],
-    "pointHint": "the 后面接名词：develop 加 -ment 变 development。",
+    "pointHint": "the 后面接名词——develop 加什么后缀变成名词？",
     "icptWhy": "the 已圈定了空格、后面又接了 of 短语——它站的是名词的位置。想想：develop 要变成名词，该加什么？",
     "answer": "development",
     "wrong": {
@@ -10185,7 +10185,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "buy 后面接名词：happy 变 y 为 i 加 -ness 变 happiness。",
+    "pointHint": "buy 后面接名词——happy 变名词时词尾 y 要怎么处理？加什么后缀？",
     "icptWhy": "buy 已站在空格前面——买得来的该是名词位置上的东西。想想：happy 要变成名词，该加什么？",
     "answer": "happiness",
     "wrong": {
@@ -10250,7 +10250,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "It's 后面的表语用形容词：danger 加 -ous 变 dangerous。",
+    "pointHint": "It's 后面的表语用形容词——danger 加什么后缀？",
     "icptWhy": "It's 后面站着表语、后面还接了 to swim 说明所指的事。想想：danger 要变成描述事物\"性质\"的词，该加什么？",
     "answer": "dangerous",
     "wrong": {
@@ -10587,7 +10587,7 @@ export const QUESTIONS: QuestionRecord[] = [
   },
   {
     "id": "b4-sup4",
-    "pre": "—Which is ",
+    "pre": "—Which is the ",
     "post": " , the sun, the moon or the earth?—The sun, of course.",
     "given": "big",
     "pos": "形容词",
@@ -10629,7 +10629,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "parts": [
       {
-        "t": "—Which is",
+        "t": "—Which is the",
         "c": "pred",
         "label": "主系表"
       },
@@ -10673,7 +10673,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词 finished，quick 变副词 quickly。",
+    "pointHint": "修饰动词 finished——quick 走哪条路变成副词？",
     "icptWhy": "空格说明完成工作这件事完成得怎么样——修饰的是动作。想想：修饰实义动词的词该是什么词性的词？",
     "answer": "quickly",
     "wrong": {
@@ -10746,7 +10746,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "修饰动词 treat，polite 变副词 politely。",
+    "pointHint": "修饰动词 treat——polite 变副词，怎么变？",
     "icptWhy": "空格说明服务员招待客人招待得怎么样——修饰的是动作。想想：修饰实义动词，该站什么词性的词？",
     "answer": "politely",
     "wrong": {
@@ -10960,7 +10960,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "修饰动词 draws、又有 than——good 要换成比较级 better。",
+    "pointHint": "修饰动词 draws、又有 than——good 在这里该换成什么级的词形？",
     "icptWhy": "空格修饰画画这个动作，than 把汤姆和吉姆放两边比。想想：修饰动作的词作比较时，good 还拼成 gooder 吗？",
     "answer": "better",
     "wrong": {
@@ -11026,7 +11026,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "修饰实义动词"
     ],
-    "pointHint": "修饰 did his homework、又有 than：more carefully。",
+    "pointHint": "修饰 did his homework、又有 than——多音节副词的比较级怎么搭？",
     "icptWhy": "空格说明做作业做得怎么样、than 又拿他和以前比。想想：修饰动作表示\"更……\"的，是什么词性的词？多音节的词，比较级靠哪条路变出来？",
     "answer": "more carefully",
     "wrong": {
@@ -11227,7 +11227,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "所有格 · 's/of"
     ],
-    "pointHint": "mouse 的复数是不规则的 mice，数词 two 和谓语 are 都说明复数。",
+    "pointHint": "mouse 的复数是不规则变化，数词 two 和谓语 are 都说明复数。怎么拼？",
     "icptWhy": "two 和谓语 are 都说明不止一只，空格站在主语中心词位置。想想：mouse 的复数是加 s 吗？",
     "answer": "mice",
     "wrong": {
@@ -11293,7 +11293,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "foot 的复数是不规则的 feet，数词 four 说明复数。",
+    "pointHint": "foot 的复数是不规则变化，数词 four 说明复数。怎么拼？",
     "icptWhy": "four 圈出数量、说的是狗的四只脚。想想：foot 的复数是加 s 吗？",
     "answer": "feet",
     "wrong": {
@@ -11364,7 +11364,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "复数名词的所有格在 s 后面只加撇号：students'。",
+    "pointHint": "复数名词的所有格：撇号加在词尾 s 的前面还是后面？",
     "icptWhy": "空格后面跟着名词 homework——它说明作业属于谁，students 本身已是复数。想想：复数名词的某某的，撇号该加在哪儿？",
     "answer": "students'",
     "wrong": {
@@ -11499,7 +11499,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "情态动词后接原形"
     ],
-    "pointHint": "主语 your cousin 是三单，特殊疑问句用 does + 动词原形。",
+    "pointHint": "主语 your cousin 是三单——特殊疑问句里 do 该用哪个形式？",
     "icptWhy": "主语是第三人称单数、问的是平日上学的地方，where 后面的助动词站在空格上。想想：协助提问的这个词该用哪张脸？",
     "answer": "does",
     "wrong": {
@@ -11766,7 +11766,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "last summer 表过去；have 的过去式是不规则的 had。",
+    "pointHint": "last summer 把动作定在过去；have 的过去式不规则——怎么拼？",
     "icptWhy": "last summer 定了时间在过去、说的是那次玩得开心，空格是主句的谓语。想想：have 的过去式怎么拼？",
     "answer": "had",
     "wrong": {
@@ -12642,7 +12642,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "feed 是动词、后面的猴子是动作的对象——they 要变成宾格 them。",
+    "pointHint": "feed 是动词、后面的猴子是动作的对象——they 要变成哪一格？",
     "icptWhy": "空格站在动词 feed 后面、是被喂的对象。想想：动词后面的人称代词用主格还是宾格？",
     "answer": "them",
     "wrong": {
@@ -12708,7 +12708,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 hospital，她的要用形容词性物主代词 her。",
+    "pointHint": "后面跟着名词 hospital——\"她的\"后面带了名词，该用哪一类物主代词？she 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 hospital——它说明医院归谁工作。想想：名词前面的物主代词用哪一种？",
     "answer": "her",
     "wrong": {
@@ -12774,7 +12774,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，她的裙子要说成名词性物主代词 hers。",
+    "pointHint": "后面没有名词——\"她的裙子\"这个\"她的\"该用哪一类物主代词？she 要变成什么形？",
     "icptWhy": "空格站在 is 后面收尾、后面不再跟名词。想想：后面没名词时，她的该用哪种物主代词？",
     "answer": "hers",
     "wrong": {
@@ -12839,7 +12839,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "拿刀的和可能被划伤的是同一个人——you 要变成 yourself。",
+    "pointHint": "拿刀的和可能被划伤的是同一个人——you 该变成哪一类代词的什么形？",
     "icptWhy": "拿着刀的是你、可能被划到的也是你——主语和空格指的是同一个人。想想：这时候宾语用什么代词？",
     "answer": "yourself",
     "wrong": {
@@ -12975,7 +12975,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "单复数（规则）"
     ],
-    "pointHint": "the + 序数词表第十二层：twelve 变 twelfth。",
+    "pointHint": "the + 序数词表\"第十二层\"——twelve 的序数词是特殊拼法（ve 变 f 加 th）。",
     "icptWhy": "the 已站在空格前、后面跟着单数 floor——楼层数排第几。想想：twelve 的序数词怎么拼？",
     "answer": "twelfth",
     "wrong": {
@@ -13110,7 +13110,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "enjoy 之后接 doing：reading。",
+    "pointHint": "enjoy 之后接什么形式？read 要怎么变？",
     "icptWhy": "enjoy 已站在空格前面——享受的就是后面这件事。想想：enjoy 后面的动词要以什么形式出现？",
     "answer": "reading",
     "wrong": {
@@ -13246,7 +13246,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "介词 by 之后动词用 doing：watching。",
+    "pointHint": "介词 by 之后的动词要用什么形式？watch 要怎么变？",
     "icptWhy": "by 是介词、后面跟着的方式是英语学得好的诀窍。想想：介词后面的动词要以什么形式出现？",
     "answer": "watching",
     "wrong": {
@@ -13312,7 +13312,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "want 之后接 to do：to study。",
+    "pointHint": "want 之后接 to do——study 怎么放？",
     "icptWhy": "want 已站在空格前面——想的就是后面这件事。想想：want 后面安排的这个动作，该以什么形式出现？",
     "answer": "to study",
     "wrong": {
@@ -13382,7 +13382,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "情态动词后接原形"
     ],
-    "pointHint": "agree 之后接 to do：to do。",
+    "pointHint": "agree 之后接不定式——do 怎么放？",
     "icptWhy": "agree 已站在空格前面——商量的结果就是一起做这件事。想想：agree 后面商量的这件事，该以什么形式出现？",
     "answer": "to do",
     "wrong": {
@@ -13452,7 +13452,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "a 后面修饰 day 要形容词：rain 加 -y 变 rainy。",
+    "pointHint": "a 后面修饰 day 要形容词——rain 加什么后缀？",
     "icptWhy": "a 圈住了空格、后面还跟着名词 day——它在定语位置描述这天的样子。想想：rain 要变成描述天气\"样子\"的词，该加什么？",
     "answer": "rainy",
     "wrong": {
@@ -13518,7 +13518,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "un- / in- / dis-"
     ],
-    "pointHint": "the 后面接名词：invent 去 e 加 -ion 变 invention。",
+    "pointHint": "the 后面接名词——invent 要加什么后缀？词尾的 e 要不要留？",
     "icptWhy": "the 已圈定了空格、后面又接了 of 短语——它站的是名词的位置。想想：invent 要变成名词，该加什么？",
     "answer": "invention",
     "wrong": {
@@ -13584,7 +13584,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "the 后面接名词：sad 加 -ness 变 sadness。",
+    "pointHint": "the 后面接名词——sad 加什么后缀？",
     "icptWhy": "the 已圈定了空格、后面又跟着 in his eyes——它站的是名词的位置。想想：sad 要变成名词，该加什么？",
     "answer": "sadness",
     "wrong": {
@@ -13655,7 +13655,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "is 后面的表语用形容词：help 加 -ful 变 helpful。",
+    "pointHint": "is 后面的表语用形容词——help 加什么后缀？",
     "icptWhy": "is 圈住了空格、后面还接了 to 短语——它在表语位置描述词典的用处。想想：help 要变成描述事物\"用处\"的词，该加什么？",
     "answer": "helpful",
     "wrong": {
@@ -13725,7 +13725,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "say hello to 中的 to 是介词、后面的人是打招呼的对象——he 要变成宾格 him。",
+    "pointHint": "say hello to 中的 to 是介词、后面的人是打招呼的对象——he 要变成哪一格？",
     "icptWhy": "空格站在介词 to 后面、是被打招呼的人。想想：介词后面的人称代词用主格还是宾格？",
     "answer": "him",
     "wrong": {
@@ -13792,7 +13792,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "introduce 是动词、后面的人是被介绍的对象——I 要变成宾格 me。",
+    "pointHint": "introduce 是动词、后面的人是被介绍的对象——I 要变成哪一格？",
     "icptWhy": "空格站在动词 introduce 后面、是被引见给爱丽丝的人。想想：动词后面的人称代词用主格还是宾格？",
     "answer": "me",
     "wrong": {
@@ -13860,7 +13860,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "some of 里的 of 是介词、后面的人代词用宾格：them。",
+    "pointHint": "some of 里的 of 是介词——介词后面的人称代词用哪一格？",
     "icptWhy": "of 是介词、空格跟在它后面，说的是认识的那群人。想想：介词后面的人称代词该用哪种形式？",
     "answer": "them",
     "wrong": {
@@ -13995,7 +13995,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "see 是动词、后面的人是看的对象——he 要变成宾格 him。",
+    "pointHint": "see 是动词、后面的人是看的对象——he 要变成哪一格？",
     "icptWhy": "距离太远看不清，空格是动词 see 后面被看的人。想想：动词后面的人称代词用主格还是宾格？",
     "answer": "him",
     "wrong": {
@@ -14062,7 +14062,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 name，我的要用形容词性物主代词 my。",
+    "pointHint": "后面跟着名词 name——\"我的\"后面带了名词，该用哪一类物主代词？I 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 name——它说明 name 归谁。想想：名词前面的物主代词用哪一种？",
     "answer": "my",
     "wrong": {
@@ -14129,7 +14129,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 schoolbag，你的要用形容词性物主代词 your。",
+    "pointHint": "后面跟着名词 schoolbag——\"你的\"后面带了名词，该用哪一类物主代词？you 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 schoolbag——它说明书包归谁。想想：名词前面的物主代词用哪一种？",
     "answer": "your",
     "wrong": {
@@ -14196,7 +14196,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 students，他们的要用形容词性物主代词 their。",
+    "pointHint": "后面跟着名词 students——\"他们的\"后面带了名词，该用哪一类物主代词？they 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 students——它说明学生是谁的学生。想想：名词前面的物主代词用哪一种？",
     "answer": "their",
     "wrong": {
@@ -14268,7 +14268,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面跟着名词 teacher，我们的（老师）要用形容词性物主代词 our。",
+    "pointHint": "后面跟着名词 teacher——\"我们的\"后面带了名词，该用哪一类物主代词？we 要变成什么形？",
     "icptWhy": "空格后面紧跟着名词 teacher——它说明这位老师教的是我们。想想：名词前面的物主代词用哪一种？",
     "answer": "our",
     "wrong": {
@@ -14335,7 +14335,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，她的（包）要说成名词性物主代词 hers。",
+    "pointHint": "后面没有名词——\"她的（包）\"这个\"她的\"该用哪一类物主代词？she 要变成什么形？",
     "icptWhy": "空格站在 it's 后面收尾、后面不再跟名词——说的就是这只包属于谁。想想：后面没名词时，她的该用哪种物主代词？",
     "answer": "hers",
     "wrong": {
@@ -14401,7 +14401,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词、独自作主语——他的（衬衫）要说成名词性物主代词 His。",
+    "pointHint": "后面没有名词、独自作主语——\"他的（衬衫）\"该用哪一类物主代词？he 要变成什么形？句首要大写。",
     "icptWhy": "空格是后一句的主语、后面不再跟名词——白衬衫是他的。想想：后面没名词时，他的该用哪种物主代词？",
     "answer": "his",
     "wrong": {
@@ -14468,7 +14468,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，你的（裙子）要说成名词性物主代词 yours。",
+    "pointHint": "后面没有名词——\"你的（裙子）\"这个\"你的\"该用哪一类物主代词？you 要变成什么形？",
     "icptWhy": "空格接在 What about 后面、后面不再跟名词——问的是你的裙子。想想：后面没名词时，你的该用哪种物主代词？",
     "answer": "yours",
     "wrong": {
@@ -14534,7 +14534,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词，我的（MP5）要说成名词性物主代词 mine。",
+    "pointHint": "后面没有名词——\"我的（MP5）\"这个\"我的\"该用哪一类物主代词？I 要变成什么形？",
     "icptWhy": "空格站在 it's 后面收尾、后面不再跟名词——后文还交代了爸爸买给我的。想想：后面没名词时，我的该用哪种物主代词？",
     "answer": "mine",
     "wrong": {
@@ -14600,7 +14600,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "后面没有名词——我和哥哥共有的，要说成名词性物主代词 ours。",
+    "pointHint": "后面没有名词——我和哥哥共有的，该用哪一类物主代词？we 要变成什么形？",
     "icptWhy": "空格站在 It's 后面收尾、后面不再跟名词，说的正是这台 MP4 属于谁。想想：后面没名词时，我们的该用哪种物主代词？",
     "answer": "ours",
     "wrong": {
@@ -14666,7 +14666,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "飞机模型是我亲手做的——主语和空格同指一人，用反身代词 myself。",
+    "pointHint": "飞机模型是我亲手做的——主语和空格同指一人，该用哪一类代词？I 要变成什么形？",
     "icptWhy": "模型是 Susan 自己做的——by 后面指的还是做它的本人。想想：主语和空格同指一人时，宾语该用什么代词？",
     "answer": "myself",
     "wrong": {
@@ -14732,7 +14732,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "提高嗓门是为了让老师她自己讲的话被全班听见——make 后面的宾语和主语同指一人，用反身代词 herself。",
+    "pointHint": "提高嗓门是为了让老师她自己讲的话被全班听见——make 后面的宾语和主语同指一人，该用哪一类代词？she 要变成什么形？",
     "icptWhy": "提高嗓门的目的是让自己说的话被听见——make 后面被\"听见\"的还是老师本人。想想：主语和宾语同指一人时，宾语该用什么代词？",
     "answer": "herself",
     "wrong": {
@@ -14804,7 +14804,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "妈妈出远门、叮嘱 Kate 照顾好她自己——主语和空格同指，you 要变成 yourself。",
+    "pointHint": "妈妈出远门、叮嘱 Kate 照顾好她自己——主语和空格同指，you 要变成什么形？",
     "icptWhy": "要照顾好的对象就是 Kate 本人——妈妈走后家里只剩她。想想：主语和空格同指一人时，宾语该用什么代词？",
     "answer": "yourself",
     "wrong": {
@@ -14870,7 +14870,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "Help yourself to... 是招待客人的固定说法——主语和空格同指一个人。",
+    "pointHint": "Help ___ to... 是招待客人的固定说法——主语和空格同指一个人，you 该变成什么形？",
     "icptWhy": "主人让 Jim 随便吃蛋糕，吃的人就是 Jim 自己。想想：主语和空格同指一人时，宾语该用什么代词？",
     "answer": "yourself",
     "wrong": {
@@ -14937,7 +14937,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "一般过去时"
     ],
-    "pointHint": "前两把尺子都坏了，要再买一把——a + 序数词表“再一”，three 变 third。",
+    "pointHint": "前两把尺子都坏了，要再买一把——a + 序数词表\"再一\"：three 的序数词是特殊拼法，怎么拼？",
     "icptWhy": "a 后面的空格说明“再来一把”，a third one 表“再一个”。想想：three 的序数词怎么拼？",
     "answer": "third",
     "wrong": {
@@ -15087,7 +15087,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "所有格 · 's/of"
     ],
-    "pointHint": "the + 序数词表“第几个月”：two 的序数词是 second。",
+    "pointHint": "the + 序数词表\"第几个月\"——two 的序数词是特殊拼法，怎么拼？",
     "icptWhy": "the 已站在空格前、后面跟着单数 month——一年十二个月里排第几。想想：two 的序数词怎么拼？",
     "answer": "second",
     "wrong": {
@@ -15155,7 +15155,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "所有格 · 's/of"
     ],
-    "pointHint": "the + 序数词表“第十二个月”：twelve 的序数词是 twelfth（ve 变 f 加 th）。",
+    "pointHint": "the + 序数词表\"第十二个月\"——twelve 的序数词是特殊拼法（ve 变 f 加 th）。",
     "icptWhy": "the 已站在空格前、后面跟着单数 month——一年十二个月里排第几。想想：twelve 的序数词怎么拼？",
     "answer": "twelfth",
     "wrong": {
@@ -15223,7 +15223,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "比较级",
       "所有格 · 's/of"
     ],
-    "pointHint": "the + 序数词表“第十天”：ten 的序数词是 tenth。",
+    "pointHint": "the + 序数词表\"第十天\"——ten 的序数词是规则拼法：加什么后缀？",
     "icptWhy": "the 已站在空格前、后面跟着单数 day——九月的第十天正是教师节。想想：ten 的序数词怎么拼？",
     "answer": "tenth",
     "wrong": {
@@ -15291,7 +15291,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "enjoy 之后接 doing：singing。",
+    "pointHint": "enjoy 之后接什么形式？sing 要怎么变？",
     "icptWhy": "enjoy 已站在空格前面，后面跟着的动作是它享受的对象。想想：enjoy 后面的动词要以什么形式出现？",
     "answer": "singing",
     "wrong": {
@@ -15363,7 +15363,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "enjoy 之后接 doing：playing。",
+    "pointHint": "enjoy 之后接什么形式？play 要怎么变？",
     "icptWhy": "enjoyed 已站在空格前面，后面跟着的动作是孩子们玩得开心的对象。想想：enjoy 后面的动词要以什么形式出现？",
     "answer": "playing",
     "wrong": {
@@ -15513,7 +15513,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "consider 之后接 doing：changing。",
+    "pointHint": "consider 之后接什么形式？change 要怎么变（词尾 e 呢）？",
     "icptWhy": "consider 已站在空格前面，考虑的就是后面这件事。想想：consider 后面的动词要以什么形式出现？",
     "answer": "changing",
     "wrong": {
@@ -15819,7 +15819,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "介词 at 之后动词用 doing：swimming。",
+    "pointHint": "介词 at 之后的动词要用什么形式？swim 的 -ing 怎么拼？",
     "icptWhy": "at 是介词、后面跟着的动作是她擅长的内容。想想：介词后面的动词要以什么形式出现？",
     "answer": "swimming",
     "wrong": {
@@ -15968,7 +15968,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "不定式作宾语",
       "表目的 to do"
     ],
-    "pointHint": "stick to 中的 to 是介词，后面接 doing：driving。",
+    "pointHint": "stick to 中的 to 是介词——介词后的动词用什么形式？drive 的 -ing 怎么拼？",
     "icptWhy": "sticks 后面的 to 是介词、坚持的就是开车上班这件事。想想：介词 to 后面的动词要以什么形式出现？",
     "answer": "driving",
     "wrong": {
@@ -16112,7 +16112,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "want 之后接 to do：to get。",
+    "pointHint": "want 之后接 to do——get 怎么放？",
     "icptWhy": "wanted 已站在空格前面——想的就是早点到家这件事。想想：want 后面安排的这个动作，该以什么形式出现？",
     "answer": "to get",
     "wrong": {
@@ -16537,7 +16537,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 rained——雨下得怎么样，形容词 heavy 要变成副词 heavily。",
+    "pointHint": "空格修饰动词 rained——雨下得怎么样？heavy 变副词，词尾 y 要怎么处理？",
     "icptWhy": "空格说明雨下得大不大——修饰的是下雨这个动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
     "answer": "heavily",
     "wrong": {
@@ -16613,7 +16613,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 are playing——玩得怎么样，形容词 happy 要变成副词 happily（y 变 i 加 -ly）。",
+    "pointHint": "空格修饰动词 are playing——玩得怎么样？happy 变副词，词尾 y 要怎么处理？",
     "icptWhy": "空格说明孩子们玩得开不开心——修饰的是玩耍这个动作。想想：修饰实义动词，该是形容词还是别的词性的词？",
     "answer": "happily",
     "wrong": {
@@ -16686,7 +16686,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 close——关门要怎么关，形容词 quiet 要变成副词 quietly。",
+    "pointHint": "空格修饰动词 close——关门要怎么关？quiet 变副词，怎么变？",
     "icptWhy": "轻声关门是因为宝宝在睡觉——空格说的是关门这个动作的方式。想想：修饰实义动词，该是形容词还是别的词性的词？",
     "answer": "quietly",
     "wrong": {
@@ -16976,7 +16976,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "比平常更早起床才赶得上头班车：副词比较级 earlier（y 变 i 加 -er）。",
+    "pointHint": "比平常更早起床才赶得上头班车——副词 early 的比较级怎么拼？词尾 y 要怎么处理？",
     "icptWhy": "空格修饰 get up 这个动作，赶头班车暗含与往常比较。想想：修饰动作又要比早晚，early 该怎么变？",
     "answer": "earlier",
     "wrong": {
@@ -17191,7 +17191,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "分数作主语时谓语与它指代的名词一致——the earth 是单数，be 用 is。",
+    "pointHint": "分数作主语时谓语与它指代的名词一致——the earth 是单数，be 该用哪个形式？",
     "icptWhy": "分数 three fourths 作主语、真正决定单复数的是它指代的 the earth（单数）。想想：分数后面的名词是单数还是复数？be 该用哪个？",
     "answer": "is",
     "wrong": {
@@ -17339,7 +17339,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "taste 是系动词，表语用形容词；加了牛奶比现在更好——good 的比较级是 better（不规则，不加 more）。",
+    "pointHint": "taste 是系动词，表语用形容词；加了牛奶跟现在比表示\"更好\"——good 的比较级不规则，不加 more，怎么拼？",
     "icptWhy": "空格站在 <b>taste</b> 后面的表语位置，前半句已承认咖啡现在不错。想想：加了牛奶以后跟现在比，味道表示\"更好\"的，是什么词性的词？good 的比较级怎么拼？",
     "answer": "better",
     "wrong": {
@@ -17633,7 +17633,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 work it out 这个动作，要用副词；hard 加 -ly 变 hardly——但它意为\"几乎不\"，词义大变。",
+    "pointHint": "空格修饰 work it out 这个动作，要用副词；hard 变副词走加 -ly 那条路——但变出来的词意为\"几乎不\"，词义大变，确认是它吗？",
     "icptWhy": "空格跟在 <b>could</b> 后、说明\"做出来\"这件事做得怎么样——修饰的是动作。想想：上句说题目难，这句话想表达\"做得出\"还是\"几乎做不出\"？",
     "answer": "hardly",
     "wrong": {
@@ -17777,7 +17777,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 climbed 这个动作，形容词 quick 要变成副词 quickly。",
+    "pointHint": "空格修饰 climbed 这个动作——quick 要怎么变才能修饰动作？",
     "icptWhy": "空格跟在 <b>climbed up the tree</b> 后面，说的是爬得怎么样。想想：修饰爬这个动作，该用什么词性的词？",
     "answer": "quickly",
     "wrong": {
@@ -17851,7 +17851,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 walks 这个动作，形容词 quiet 要变成副词 quietly。",
+    "pointHint": "空格修饰 walks 这个动作——quiet 要怎么变才能修饰动作？",
     "icptWhy": "空格跟在 <b>walks</b> 后面，说的是走路的样子——奶奶在睡觉，所以动作要轻。想想：修饰动作用什么词性的词？",
     "answer": "quietly",
     "wrong": {
@@ -18267,7 +18267,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "太贵了想换便宜点的——这支和那支比，形容词 cheap 用比较级 cheaper。",
+    "pointHint": "太贵了想换便宜点的——这支和那支比，cheap 该用什么级？怎么拼？",
     "icptWhy": "前句说蛋糕太贵，后句想看另一支——空格在名词 one 前面作定语，两支蛋糕在暗暗相比。想想：这比的是两支还是三支以上？cheap 怎么变？",
     "answer": "cheaper",
     "wrong": {
@@ -18333,7 +18333,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "有绿树围着会比现在更好——good 的比较级是 better（不规则，不加 more）。",
+    "pointHint": "有绿树围着会比现在更好——good 的比较级是不规则变化，不加 more，怎么拼？",
     "icptWhy": "空格站在 <b>would be</b> 后面的表语位置，with 短语给出的新情况和现状在比。想想：和现在比会更好，good 该变什么形？",
     "answer": "better",
     "wrong": {
@@ -18399,7 +18399,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "鞋小了要换大一号的——large 以 e 结尾，比较级直接加 -r：larger。",
+    "pointHint": "鞋小了要换大一号的——large 以 e 结尾，比较级怎么拼？",
     "icptWhy": "前句说鞋小，后句要换一双——空格在名词 size 前面作定语，这双和那双在比。想想：比的是两双还是三双以上？large 怎么拼比较级？",
     "answer": "larger",
     "wrong": {
@@ -18465,7 +18465,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "than her 把班上其他人跟 Julia 放在两边比——high 用比较级 higher。",
+    "pointHint": "than her 把班上其他人跟 Julia 放在两边比——high 该用什么级？怎么拼？",
     "icptWhy": "空格在名词 IQ 前面作定语，<b>than her</b> 引出了比较的另一方。想想：than 一出现，表示\"更……\"的，是什么词性的词？high 的比较级怎么拼？",
     "answer": "higher",
     "wrong": {
@@ -18538,7 +18538,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "than 表比较，cheap 用比较级 cheaper；much 放在比较级前面加强语气，不能加在原级前。",
+    "pointHint": "than 表比较——cheap 该用什么级？much 能加在原级前吗？",
     "icptWhy": "空格被 <b>much</b> 加强、又被 <b>than</b> 引出比较——坐公交和打车在比。想想：much 能加在原级前吗？cheap 的比较级怎么拼？",
     "answer": "cheaper",
     "wrong": {
@@ -18606,7 +18606,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "than 表比较，fast 用比较级 faster；even 放在比较级前面加强语气。",
+    "pointHint": "than 表比较——fast 该用什么级？even 能加在原级前吗？",
     "icptWhy": "空格被 <b>even</b> 加强、又被 <b>than</b> 引出比较——走路和开车在比。想想：even 后面该跟原级还是比较级？",
     "answer": "faster",
     "wrong": {
@@ -18824,7 +18824,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 find，形容词 easy 要变成副词 easily：变 y 为 i 加 -ly。",
+    "pointHint": "空格修饰动词 find——easy 变副词，词尾 y 要怎么处理？",
     "icptWhy": "空格夹在 <b>can</b> 和 <b>find</b> 之间，说明\"找到信息\"这件事做得怎么样。想想：修饰 find 这个动作，该用什么词性的词？",
     "answer": "easily",
     "wrong": {
@@ -18893,7 +18893,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词短语 look after，形容词 careful 要变成副词 carefully。",
+    "pointHint": "空格修饰动词短语 look after——careful 变副词，怎么变？",
     "icptWhy": "空格跟在 <b>look after your baby</b> 后面，说的是照看得怎么样。想想：修饰照看这个动作，该用什么词性的词？",
     "answer": "carefully",
     "wrong": {
@@ -18962,7 +18962,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰动词 runs，形容词 slow 要变成副词 slowly。",
+    "pointHint": "空格修饰动词 runs——slow 要怎么变才能修饰动作？",
     "icptWhy": "空格跟在 <b>runs very</b> 后面，说的是跑得怎么样。想想：修饰实义动词，该站形容词还是副词？",
     "answer": "slowly",
     "wrong": {
@@ -19174,7 +19174,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the 后面、在全国诸多城市里比出最暖和的——warm 用最高级 warmest。",
+    "pointHint": "the 后面、在全国诸多城市里比出最暖和的——warm 的最高级怎么拼？",
     "icptWhy": "the 已站在空格前，问句把多个城市放进冬天里比。想想：三者以上相比，表示\"最……\"的，是什么词性的词？warm 的最高级怎么拼？",
     "answer": "warmest",
     "wrong": {
@@ -19307,7 +19307,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the 后面、三个人里比出最高的——good 的最高级是 best（不规则，不加 most）。",
+    "pointHint": "the 后面、三个人里比出\"最高的\"——good 的最高级是不规则变化，怎么拼？",
     "icptWhy": "the 已站在空格前，问句把三个人放进比较里。想想：三者以上相比，good 的最高级怎么拼？",
     "answer": "best",
     "wrong": {
@@ -19373,7 +19373,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the 后面、in our class 圈出范围——busy 以\"辅音字母 + y\"结尾，变 y 为 i 加 -est：busiest。",
+    "pointHint": "the 后面、in our class 圈出范围——busy 以\"辅音字母 + y\"结尾，变最高级时词尾 y 要怎么处理？",
     "icptWhy": "the 已站在空格前、<b>in our class</b> 圈出了范围——全班男生里比出最忙的。想想：busy 的最高级怎么拼？",
     "answer": "busiest",
     "wrong": {
@@ -19439,7 +19439,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "空格修饰实义动词 looks、又有 than——good / well 的副词比较级是 better。",
+    "pointHint": "空格修饰实义动词 looks、又有 than——good / well 的副词比较级是不规则变化，怎么拼？",
     "icptWhy": "空格说明 <b>looks</b>（穿起来好看）这个动作的样子，than 又把蓝衬衫和红衬衫放两边比。想想：修饰动作的词作比较时该用什么形？",
     "answer": "better",
     "wrong": {
@@ -19511,7 +19511,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "空格修饰动词 enjoyed、of all 圈出范围——much 的最高级是 most（不规则）。",
+    "pointHint": "空格修饰动词 enjoyed、of all 圈出范围——much 的最高级是不规则变化，不搭 -est，怎么拼？",
     "icptWhy": "空格说明 <b>enjoyed</b> 这个动作的程度，<b>of all</b> 圈出了所有节目。想想：三者以上比动作，much 该变什么形？",
     "answer": "most",
     "wrong": {
@@ -19656,7 +19656,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "空格修饰实义动词 like、blue or green 是两方比——good / well 的副词比较级是 better。",
+    "pointHint": "空格修饰实义动词 like、blue or green 是两方比——good / well 的副词比较级是不规则变化，怎么拼？",
     "icptWhy": "空格说明 <b>like</b> 这个动作，问句把蓝色和绿色放两边比。想想：修饰动作的词作两方比较时该用什么形？",
     "answer": "better",
     "wrong": {
@@ -19723,7 +19723,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "空格作主语、谓语是 makes——需要名词：形容词 kind 加 -ness 变名词 kindness。",
+    "pointHint": "空格作主语、谓语是 makes——需要名词：kind 加什么后缀变成名词？",
     "icptWhy": "空格站在 <b>Your</b> 后面充当主语，谓语 makes 说明它是个名词性的词。想想：kind 是形容词，要变成名词该加什么后缀？",
     "answer": "kindness",
     "wrong": {
@@ -19794,7 +19794,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "Be 后面的表语用形容词：名词 care 加 -ful 变形容词 careful。",
+    "pointHint": "Be 后面的表语用形容词——care 加什么后缀变成形容词？",
     "icptWhy": "空格站在 <b>Be</b> 后面的表语位置，修饰的是过桥时的状态。想想：care 是名词，要变成\"小心的\"该加什么后缀？",
     "answer": "careful",
     "wrong": {
@@ -19861,7 +19861,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "It's 后面的表语用形容词：名词 danger 加 -ous 变形容词 dangerous。",
+    "pointHint": "It's 后面的表语用形容词——danger 加什么后缀变成形容词？",
     "icptWhy": "空格站在 <b>It's</b> 后面的表语位置，to swim 短语交代了内容。想想：danger 是名词，\"危险的\"该是什么词？",
     "answer": "dangerous",
     "wrong": {
@@ -19927,7 +19927,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "keep 后面的宾语补足语用形容词：名词 health 加 -y 变形容词 healthy。",
+    "pointHint": "keep 后面的宾语补足语用形容词——health 加什么后缀变成形容词？",
     "icptWhy": "空格跟在 <b>keep you</b> 后面，说明\"让你保持\"的状态。想想：health 是名词，\"健康的\"该是什么词？",
     "answer": "healthy",
     "wrong": {
@@ -20002,7 +20002,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "very 后面的表语用形容词：use 加 -ful 变形容词 useful。",
+    "pointHint": "very 后面的表语用形容词——use 加什么后缀变成形容词？",
     "icptWhy": "空格站在 <b>is very</b> 后面的表语位置、说明这本书的性质。想想：use 是名词/动词，\"有用的\"该是什么词？",
     "answer": "useful",
     "wrong": {
@@ -20072,7 +20072,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "un- / in- / dis-"
     ],
-    "pointHint": "What a 后面修饰名词 day 要用形容词：名词 sun 加 -y 变形容词 sunny（双写 n）。",
+    "pointHint": "What a 后面修饰名词 day 要用形容词——sun 变形容词要加什么、双写哪个字母？",
     "icptWhy": "空格站在 <b>What a</b> 后面修饰 day，后文的野餐计划点明了好天气。想想：sun 是名词，\"晴朗的\"该是什么词？怎么拼？",
     "answer": "sunny",
     "wrong": {
@@ -20474,7 +20474,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "主语 Liu Tao 是第三人称单数，一般现在时里 have 的三单形式是 has（不规则，不加 -s）。",
+    "pointHint": "主语 Liu Tao 是第三人称单数——一般现在时里 have 的三单形式是不规则变化，不加 -s，怎么拼？",
     "icptWhy": "主语 <b>Liu Tao</b> 是三单，every day 说的是天天如此的习惯，空格站在谓语位置。想想：have 的三单形式是什么？",
     "answer": "has",
     "wrong": {
@@ -20609,7 +20609,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "begin 之后接 to do：to cry。",
+    "pointHint": "begin 之后接 to do——cry 怎么放？",
     "icptWhy": "begin 已站在空格前面——\"开始\"的就是后面这件事。想想：begin 后面开始的这个动作，该以什么形式出现？",
     "answer": "to cry",
     "wrong": {
@@ -20681,7 +20681,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "介词后 doing"
     ],
-    "pointHint": "learn 之后接 to do：to eat。",
+    "pointHint": "learn 之后接 to do——eat 怎么放？",
     "icptWhy": "learn 已站在空格前面——正在学的就是后面这件事。想想：learn 后面要学的这个动作，该以什么形式出现？",
     "answer": "to eat",
     "wrong": {
@@ -21364,7 +21364,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "when she was in Shanghai 圈定过去的时段——buy 的过去式是不规则的 bought。",
+    "pointHint": "when she was in Shanghai 圈定过去的时段——buy 的过去式不规则，怎么拼？",
     "icptWhy": "was in Shanghai 把这件事放在过去的时段里，空格是主句的谓语。想想：buy 的过去式怎么拼？",
     "answer": "bought",
     "wrong": {
@@ -21430,7 +21430,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "\"她说过她会来\"——话是之前说的：tell 的过去式 told。",
+    "pointHint": "\"她说过她会来\"——话是之前说的：tell 的过去式怎么拼？",
     "icptWhy": "\"说过她会来\"发生在过去，空格是谓语。想想：tell 的过去式怎么拼？",
     "answer": "told",
     "wrong": {
@@ -21581,7 +21581,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去分词（被动 / 完成）",
       "过去进行时"
     ],
-    "pointHint": "was happy 与 because 从句都在说过去的事——make 的过去式 made。",
+    "pointHint": "was happy 与 because 从句都在说过去的事——make 的过去式怎么拼？",
     "icptWhy": "考试早已考完（was happy 是当时的感受），because 从句说的是当时的原因。想想：make 的过去式怎么拼？",
     "answer": "made",
     "wrong": {
@@ -21654,7 +21654,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般现在时",
       "现在进行时"
     ],
-    "pointHint": "just now 定了过去；all（除一人外）指多人，be 用 were。",
+    "pointHint": "just now 定了过去；all（除一人外）指多人——be 该用哪个形式？",
     "icptWhy": "just now 把\"在这儿\"放在过去，主语 all but one 说的是除一人外的多数人。想想：过去时的 be，复数主语用哪个？",
     "answer": "were",
     "wrong": {
@@ -21797,7 +21797,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "两周后才是暑假——本学期\"将\"结束：will be。",
+    "pointHint": "两周后才是暑假——本学期\"将\"结束：There be 句型搬进将来时怎么搭？",
     "icptWhy": "后面半句说暑假两周后才来，空格说的是将来的事。想想：\"将要结束\"该怎么表达？",
     "answer": "will be",
     "wrong": {
@@ -21988,7 +21988,7 @@ export const QUESTIONS: QuestionRecord[] = [
   },
   {
     "id": "b7-fut5",
-    "pre": "Jack is busy packing. He ",
+    "pre": "Look! Jack is busy packing. He ",
     "post": " for America on vacation.",
     "given": "leave",
     "pos": "动词",
@@ -22002,8 +22002,8 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "一般现在时"
     ],
-    "pointHint": "按计划即将动身——位置转移动词的现在进行时可表将来：is leaving。",
-    "icptWhy": "前半句说他正忙着收拾行李，\"动身\"已是安排好的事，空格在谓语位置。想想：眼下的安排用什么形式表达？",
+    "pointHint": "Look! 圈出此刻的画面：他正忙着收拾行李，\"动身\"已是安排好的事——位置转移动词的现在进行时可表将来：be 该用哪个形式？leave 怎么变？",
+    "icptWhy": "Look! 把画面拉到此刻：他正忙着收拾行李，\"动身\"已是安排好的事，空格在谓语位置。想想：眼下的安排用什么形式表达？",
     "answer": "is leaving",
     "wrong": {
       "leaves": {
@@ -22017,10 +22017,14 @@ export const QUESTIONS: QuestionRecord[] = [
       "will leaving": {
         "type": "形式错",
         "rule": "will 之后接动词原形"
+      },
+      "will leave": {
+        "type": "形式错",
+        "rule": "Look! 圈出眼下的安排——位置转移动词用进行表将来，不走 will"
       }
     },
     "clues": [
-      "正忙 packing → 即将动身",
+      "Look! + 正忙 packing → 眼下的安排",
       "leave → is leaving（进行表将来）"
     ],
     "cheatRefs": [
@@ -22034,7 +22038,7 @@ export const QUESTIONS: QuestionRecord[] = [
     ],
     "parts": [
       {
-        "t": "Jack is busy packing.",
+        "t": "Look! Jack is busy packing.",
         "c": "adv"
       },
       {
@@ -22056,7 +22060,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "subj": "he",
       "blank": "is leaving",
       "blankLabel": "谓语位置（进行表将来）",
-      "why": "正忙着收拾行李说明动身是安排好的事；位置转移动词 leave 用现在进行 is leaving 表按计划的将来。"
+      "why": "Look! 定了此刻的画面：正忙着收拾行李说明动身是安排好的事；位置转移动词 leave 用现在进行 is leaving 表按计划的将来。"
     },
     "difficulty": "中考",
     "variantGroup": 707,
@@ -22082,7 +22086,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "if 从句用一般现在时 come，主句说将来的事：will have——主将从现。",
+    "pointHint": "if 从句用一般现在时 come，主句说将来的事——\"主将从现\"：have 该怎么放？",
     "icptWhy": "if 从句里的 come 没跟 will，主句的事却发生在将来，空格是主句的谓语。想想：主句将来的事用什么形式？",
     "answer": "will have",
     "wrong": {
@@ -22296,7 +22300,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时",
       "一般过去时"
     ],
-    "pointHint": "正写信所以出不去——正在进行的动作：am writing。",
+    "pointHint": "正写信所以出不去——正在进行的动作：be 该用哪个形式？write 的 -ing 怎么拼（去不去 e）？",
     "icptWhy": "后半句\"所以出不去\"说明写信正进行到一半，空格是谓语。想想：正在做的动作用什么形式？主语是 I，be 用哪个？",
     "answer": "am writing",
     "wrong": {
@@ -22362,7 +22366,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时",
       "一般过去时"
     ],
-    "pointHint": "叫别人别吵，因为正在听音乐：are listening。",
+    "pointHint": "叫别人别吵，因为听的动作正在发生——be 该用哪个形式？listen 的 -ing 怎么拼？",
     "icptWhy": "此刻正听音乐所以怕吵，空格是谓语。想想：正在发生的动作用什么形式？主语 we，be 用哪个？",
     "answer": "are listening",
     "wrong": {
@@ -22435,7 +22439,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "every morning 说天天如此的习惯，主语 she 是三单：gets。",
+    "pointHint": "every morning 说天天如此的习惯，主语 she 是三单——get 的三单形式怎么拼？",
     "icptWhy": "every morning 说的是每天的习惯，主语 she 是第三人称单数，空格在谓语位置。想想：这时谓语位置的词，尾巴该怎么变？",
     "answer": "gets",
     "wrong": {
@@ -22508,7 +22512,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "often / on Sundays 说的是惯常的事，Bob 是三单：helps。",
+    "pointHint": "often / on Sundays 说的是惯常的事，Bob 是三单——help 的三单形式怎么拼？",
     "icptWhy": "often 说的是平日习惯，主语 Bob 是第三人称单数。想想：这时谓语位置的词，尾巴该怎么变？",
     "answer": "helps",
     "wrong": {
@@ -22735,7 +22739,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "Never! 说明她一直讨厌开车——主语 she 是三单：hates。",
+    "pointHint": "Never! 说明她一直讨厌开车——主语 she 是三单，hate 的三单形式怎么拼（词尾 e 呢）？",
     "icptWhy": "Cindy 的态度是一贯的（Never!），主语 she 是第三人称单数。想想：一般现在时里三单主语的动词怎么变？",
     "answer": "hates",
     "wrong": {
@@ -22942,7 +22946,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "一般过去时"
     ],
-    "pointHint": "宾语从句说的是永远成立的事实——尽管主句是过去时，从句仍用一般现在时 is。",
+    "pointHint": "宾语从句说的是永远成立的事实——尽管主句是过去时，从句仍用一般现在时；be 该用哪个形式？",
     "icptWhy": "主句 told us 是过去，但从句说的是眼下仍然成立的事实。想想：这种从句的时态要不要跟着主句变？",
     "answer": "is",
     "wrong": {
@@ -23152,7 +23156,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "two 后面的 pair 要用复数：pairs of shoes。",
+    "pointHint": "two 后面的名词要用复数——pair 变复数怎么拼？",
     "icptWhy": "two 说的是\"两双\"，空格是被 two 修饰的量词。想想：数词大于 1 时量词该是什么形式？",
     "answer": "pairs",
     "wrong": {
@@ -23217,7 +23221,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "child 的复数是不规则的 children。",
+    "pointHint": "child 的复数不走\"加 s\"那条路——是不规则变化，怎么拼？",
     "icptWhy": "three 修饰可数名词，空格是 has 的宾语中心词。想想：three 后面该是什么形式？child 的复数怎么拼？",
     "answer": "children",
     "wrong": {
@@ -23282,7 +23286,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "many 后面接复数；woman 的复数是不规则的 women。",
+    "pointHint": "many 后面接复数；woman 的复数是不规则变化——怎么拼？",
     "icptWhy": "many 修饰可数名词复数，空格是 are singing 的主语中心词。想想：woman 的复数怎么拼？",
     "answer": "women",
     "wrong": {
@@ -23348,7 +23352,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "tooth 的复数是不规则的 teeth。",
+    "pointHint": "tooth 的复数是不规则变化——怎么拼？",
     "icptWhy": "刷牙刷的是满口牙，空格是 brush 的宾语中心词。想想：tooth 的复数怎么拼？",
     "answer": "teeth",
     "wrong": {
@@ -23607,7 +23611,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "单复数（不规则）"
     ],
-    "pointHint": "\"我父亲的一位朋友\"——of 后面用双重所有格 father's。",
+    "pointHint": "\"我父亲的一位朋友\"——of 后面用双重所有格：father 该怎么变？",
     "icptWhy": "of 后面的空格说明朋友属于谁——\"我父亲的一位朋友\"（父亲的朋友不止一位）。想想：of + 名词所有格怎么拼？",
     "answer": "father's",
     "wrong": {
@@ -23672,7 +23676,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "单复数（规则）"
     ],
-    "pointHint": "名词前作定语要用形容词——care 加 -ful 变形容词 careful。",
+    "pointHint": "名词前作定语要用形容词——care 加什么后缀变成形容词？",
     "icptWhy": "空格在名词 driver 前面作定语，说的是格林先生这个人的特点。想想：care 是名词，变成\"小心的\"该加什么后缀？",
     "answer": "careful",
     "wrong": {
@@ -23872,7 +23876,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "than 前后两件衣服在比——good 的比较级是不规则的 better。",
+    "pointHint": "than 前后两件衣服在比——good 的比较级是不规则变化，不加 more，怎么拼？",
     "icptWhy": "than 把 new clothes 和 old ones 放在两边比，空格站在表语位置。想想：good 的比较级怎么拼？",
     "answer": "better",
     "wrong": {
@@ -23944,7 +23948,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词"
     ],
     "pointHint": "the + of all the books（范围）——所有书里比出最薄的：thin 双写 n 加 -est。",
-    "icptWhy": "the 已站在空格前、of all the books 圈出比较范围——所有书里比。想想：三者以上相比，表示\"最……\"的，是什么词性的词？thin 的最高级怎么拼？",
+    "icptWhy": "the lightest and ___ 是并列的两个最高级，共享 the lightest 里的那个 the；of all the books 圈出比较范围——所有书里比。想想：三者以上相比，表示\"最……\"的，是什么词性的词？thin 的最高级怎么拼？",
     "answer": "thinnest",
     "wrong": {
       "thin": {
@@ -24014,7 +24018,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "I have ever seen 把范围圈到\"看过的所有电影\"——good 用最高级 best。",
+    "pointHint": "I have ever seen 把范围圈到\"看过的所有电影\"——good 的最高级是不规则变化，怎么拼？",
     "icptWhy": "the 已站在空格前，后面 ever seen 圈出\"看过的所有电影\"这一范围。想想：三者以上相比，good 该变什么形？",
     "answer": "best",
     "wrong": {
@@ -24082,7 +24086,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 look after 这个动作——careful 变成副词 carefully。",
+    "pointHint": "空格修饰 look after 这个动作——careful 要怎么变才能修饰动作？",
     "icptWhy": "空格说明 look after 这件事做得怎么样——修饰的是动作。想想：修饰实义动词，该站什么词性的词？",
     "answer": "carefully",
     "wrong": {
@@ -24150,7 +24154,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "副词比较级 / 最高级"
     ],
-    "pointHint": "空格修饰 spoken to 这个动作——polite 变成副词 politely。",
+    "pointHint": "空格修饰 spoken to 这个动作——polite 要怎么变才能修饰动作？",
     "icptWhy": "空格说明对待老人这件事做得怎么样——修饰的是动作。想想：修饰动作该站什么词性的词？polite 加 -ly 时尾巴怎么变？",
     "answer": "politely",
     "wrong": {
@@ -24227,7 +24231,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "三单（主谓一致）",
       "现在进行时"
     ],
-    "pointHint": "运动队是被人们叫做竞技体育的——are + 过去分词 called 构成被动。",
+    "pointHint": "运动队是被人们叫做竞技体育的——\"被叫做\"是被动：call 在 be 后面要变成什么形式？",
     "icptWhy": "体育项目自己不会叫自己——它是被叫做 competitive sports 的对象，空格在谓语位置。想想：主语是动作的承受者时，谓语位置的词该站成什么形？",
     "answer": "called",
     "wrong": {
@@ -24293,7 +24297,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "三单（主谓一致）",
       "现在进行时"
     ],
-    "pointHint": "食物是被准备好的——is + 过去分词 prepared 构成被动。",
+    "pointHint": "食物是被准备好的——被动语态：prepare 在 be 后面要变成什么形式？",
     "icptWhy": "食物自己不会准备自己——它是被做好端上桌的对象，空格站在 is 后面。想想：be 后面该接动词的什么形？",
     "answer": "prepared",
     "wrong": {
@@ -24360,7 +24364,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "三单（主谓一致）",
       "现在进行时"
     ],
-    "pointHint": "机器人是被设计和制造的——were + made（make 的过去分词）构成被动，与 designed 并列。",
+    "pointHint": "机器人是被设计和制造的——与 designed 并列，make 在 be 后面要变成什么形式？它的过去分词不规则，怎么拼？",
     "icptWhy": "机器人自己不会设计、制造自己——它们被人做出来，were 已经把被动骨架搭好，空格与 designed 并列。想想：be 后面该站 make 的哪一形？",
     "answer": "made",
     "wrong": {
@@ -24432,7 +24436,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "三单（主谓一致）",
       "现在进行时"
     ],
-    "pointHint": "have + 过去分词构成完成时——take 的过去分词是 taken，take place 是固定短语。",
+    "pointHint": "have + 过去分词构成完成时——take 的过去分词不规则，怎么拼？take place 是固定短语。",
     "icptWhy": "have 已经站出完成时的骨架，空格站在 have 后面、与后面的 place 搭成固定短语。想想：have 后面该接动词的哪一形？",
     "answer": "taken",
     "wrong": {
@@ -24571,7 +24575,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "比较级"
     ],
-    "pointHint": "more 修饰的是名词——train 加 -ing 变成名词 training（安全培训）。",
+    "pointHint": "more 修饰的是名词——train 要变成名词，加什么？",
     "icptWhy": "空格站在 more 后面被它修饰，说的是学校里该再多一些的那种东西。想想：train 变成什么样才能作名词站在这里？",
     "answer": "training",
     "wrong": {
@@ -24638,7 +24642,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "比较级"
     ],
-    "pointHint": "餐馆里\"需要帮手的那个人\"就是拥有它的人——own 加 -er 变名词 owner（店主）。",
+    "pointHint": "餐馆里\"需要帮手的那个人\"就是拥有它的人——own 加什么后缀变成\"……的人\"？",
     "icptWhy": "空格站在 the 后面、needed 前面，是从句里\"需要帮手\"的那个人。想想：own 变成什么样才能指\"拥有餐馆的人\"？",
     "answer": "owner",
     "wrong": {
@@ -24711,7 +24715,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "caught 把叙述定在过去——eat 的过去式是 ate。",
+    "pointHint": "caught 把叙述定在过去——eat 的过去式不规则，怎么拼？",
     "icptWhy": "空格与 caught 并列作谓语，说的是那五十天里天天发生的事。想想：与过去式并列的那个词该站成什么形？",
     "answer": "ate",
     "wrong": {
@@ -24909,7 +24913,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "collected 定了过去——grow 的过去式是 grew。",
+    "pointHint": "collected 定了过去——grow 的过去式不规则，怎么拼？",
     "icptWhy": "空格站在 that 引出的从句里作谓语，说的是野生植物当时的样子。想想：主句已站过去式，从句的动词该跟着站什么形？",
     "answer": "grew",
     "wrong": {
@@ -24976,7 +24980,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "Last winter 定了过去——bring 的过去式是 brought。",
+    "pointHint": "Last winter 定了过去——bring 的过去式不规则，怎么拼？",
     "icptWhy": "空格是句子的谓语，Last winter 站在句首报了时间。想想：过去发生的\"带来\"该站什么形？",
     "answer": "brought",
     "wrong": {
@@ -25175,7 +25179,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "asked 定了过去——wake 的过去式是 woke，wake up 是固定短语。",
+    "pointHint": "asked 定了过去——wake 的过去式怎么拼？wake up 是固定短语。",
     "icptWhy": "空格与 asked 并列作谓语，两件事都发生在过去，up 已站在空格后面。想想：wake 的过去式怎么站？",
     "answer": "woke",
     "wrong": {
@@ -25308,7 +25312,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "yesterday 定了过去——go 的过去式是 went。",
+    "pointHint": "yesterday 定了过去——go 的过去式不规则，怎么拼？",
     "icptWhy": "空格是句子的谓语，yesterday 把时间定在昨天，home 已站在空格后面。想想：go 的过去式怎么站？",
     "answer": "went",
     "wrong": {
@@ -25375,7 +25379,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "Last week 定了过去——come 的过去式是 came，come round 是固定短语。",
+    "pointHint": "Last week 定了过去——come 的过去式不规则，怎么拼？come round 是固定短语。",
     "icptWhy": "空格是句子的谓语，Last week 报了时间，round 已站在空格后面。想想：come 的过去式怎么站？",
     "answer": "came",
     "wrong": {
@@ -25507,7 +25511,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般将来时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "last year 定了过去——make 的过去式是 made，make friends 是固定短语。",
+    "pointHint": "last year 定了过去——make 的过去式怎么拼？make friends 是固定短语。",
     "icptWhy": "空格是句子的谓语，last year 报了时间，friends 已站在空格后面。想想：make 的过去式怎么站？",
     "answer": "made",
     "wrong": {
@@ -25705,7 +25709,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "twenty 是大于一的数词——day 变复数 days。",
+    "pointHint": "twenty 是大于一的数词——day 变复数怎么变？",
     "icptWhy": "空格站在 twenty 后面，数的是可数的\"天\"。想想：数词大于一时名词该怎么站？",
     "answer": "days",
     "wrong": {
@@ -25771,7 +25775,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "20 是大于一的数词——hour 加 s 变 hours。",
+    "pointHint": "20 是大于一的数词——hour 变复数怎么变？",
     "icptWhy": "空格站在 20 后面，数的是飞行用过的小时数。想想：数词大于一时名词怎么站？",
     "answer": "hours",
     "wrong": {
@@ -25838,7 +25842,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "these 点明不止一个——idea 变复数 ideas；none of these ideas has 是原卷搭配。",
+    "pointHint": "these 点明不止一个——idea 变复数怎么变？none of these ___ has 是原卷搭配。",
     "icptWhy": "空格站在 these 后面，这些想法至今一个都没被证明。想想：these 后面的名词该站什么形？",
     "answer": "ideas",
     "wrong": {
@@ -25905,7 +25909,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "many different 点明不止一种——kind 变复数 kinds。",
+    "pointHint": "many different 点明不止一种——kind 变复数怎么变？",
     "icptWhy": "空格站在 many different 后面，说的是乐队演奏的好多种音乐。想想：many 后面的名词怎么站？",
     "answer": "kinds",
     "wrong": {
@@ -25971,7 +25975,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "a number of 点明\"好些件\"——instrument 变复数 instruments。",
+    "pointHint": "a number of 点明\"好些件\"——instrument 变复数怎么变？",
     "icptWhy": "空格站在 a number of 后面，大象乐队演奏的是好几件东西。想想：a number of 后面的名词怎么站？",
     "answer": "instruments",
     "wrong": {
@@ -26038,7 +26042,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "different 点明不止一种——way 变复数 ways。",
+    "pointHint": "different 点明不止一种——way 变复数怎么变？",
     "icptWhy": "空格站在 different 后面，说的是人们发展出的好些种计时办法。想想：different 后面的名词怎么站？",
     "answer": "ways",
     "wrong": {
@@ -26171,7 +26175,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "all the books——帐篷里带来的是一批书，book 用复数。",
+    "pointHint": "all the ___——帐篷里带来的是一批书：book 该用单数还是复数？",
     "icptWhy": "空格站在 all the 后面，被 shows 摆给孩子们看的是带来的那一批书。想想：一批书不止一本，book 怎么站？",
     "answer": "books",
     "wrong": {
@@ -26237,7 +26241,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "many 点明不止一个——reason 变复数 reasons。",
+    "pointHint": "many 点明不止一个——reason 变复数怎么变？",
     "icptWhy": "空格站在 many good 后面，there are 也把句子架成了\"存在多个\"。想想：many 后面的名词怎么站？",
     "answer": "reasons",
     "wrong": {
@@ -26371,7 +26375,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "不再迁移、定居一地的人们成了农人——farmer 用复数 farmers。",
+    "pointHint": "不再迁移、定居一地的人们成了农人——farmer 该用单数还是复数？",
     "icptWhy": "空格站在 became 后面说明 Early people 变成的身份，说的是一群人。想想：一群人集体变成的身份，farmer 用单数还是复数？",
     "answer": "farmers",
     "wrong": {
@@ -26438,7 +26442,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "派生（名词↔动词↔形容词）",
       "所有格 · 's/of"
     ],
-    "pointHint": "take photos 是习惯搭配——拍照总是一拍好几张，photo 变复数 photos。",
+    "pointHint": "take ___ 是习惯搭配——拍照总是一拍好几张，photo 变复数怎么变？",
     "icptWhy": "空格站在 take 后面，说的是拿出相机要拍的那些照片。想想：take photos 这个搭配里 photo 该站什么形？",
     "answer": "photos",
     "wrong": {
@@ -26705,7 +26709,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "过去分词（被动 / 完成）"
     ],
-    "pointHint": "was + waiting——飞机快到时，船当时正在海上等着，过去进行时。",
+    "pointHint": "飞机快到时，船当时正在海上等着——过去进行时：be + doing，wait 的 -ing 怎么拼？",
     "icptWhy": "空格站在 was 后面，说的是那架飞机抵达前船正做着的事，for 已站在空格后面。想想：was 后面的动词站成什么样？",
     "answer": "waiting",
     "wrong": {
@@ -26775,7 +26779,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "修饰实义动词",
       "系动词后接形容词"
     ],
-    "pointHint": "修饰\"跳\"这个动作——quick 变副词 quickly。",
+    "pointHint": "修饰\"跳\"这个动作——quick 要怎么变才能修饰动作？",
     "icptWhy": "空格站在 jumped 前面，说明两人跳进小船这一动作的样子。想想：说明动作做得怎么样，该用 quick 的哪一形？",
     "answer": "quickly",
     "wrong": {
@@ -26845,7 +26849,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "修饰实义动词",
       "系动词后接形容词"
     ],
-    "pointHint": "修饰\"赶到\"这个动作——quick 变副词 quickly。",
+    "pointHint": "修饰\"赶到\"这个动作——quick 要怎么变才能修饰动作？",
     "icptWhy": "空格站在 arrived 前面，说明军医赶到灾区这一动作的样子。想想：修饰动作该用 quick 的哪一形？",
     "answer": "quickly",
     "wrong": {
@@ -27398,7 +27402,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "系动词后接形容词"
     ],
-    "pointHint": "than 把微笑和不开心放两边比——easy 变比较级 easier。",
+    "pointHint": "than 把微笑和不开心放两边比——easy 的比较级怎么拼（词尾 y 呢）？",
     "icptWhy": "空格站在 is 后面说明微笑这件事，than 又把两个动作放了左右两边。想想：两边相比时 easy 该站哪一形？",
     "answer": "easier",
     "wrong": {
@@ -27465,7 +27469,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "系动词后接形容词"
     ],
-    "pointHint": "than before 把现在和过去比——large 去 e 加 r 变比较级 larger。",
+    "pointHint": "than before 把现在和过去比——large 的比较级怎么拼（词尾 e 呢）？",
     "icptWhy": "空格站在 became 后面说明城镇的变化，than before 又把今昔放在两边。想想：今昔相比时 large 该站哪一形？",
     "answer": "larger",
     "wrong": {
@@ -27531,7 +27535,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "动名词作宾语",
       "情态动词后接原形"
     ],
-    "pointHint": "about 是介词，后面接 doing——与并列的 getting 同构，do 变 -ing。",
+    "pointHint": "about 是介词——介词后面的动词要用什么形式？与并列的 getting 同构，do 要怎么变？",
     "icptWhy": "空格站在介词 about 后面，说的是懒人不在乎做好的那些事，后面还并列着一个 getting。想想：介词后面的动作，该站成什么样？",
     "answer": "doing",
     "wrong": {
@@ -27867,7 +27871,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "情态动词后接原形"
     ],
-    "pointHint": "tonight 是还没发生的时间——There be 句型搬进将来时：will be。",
+    "pointHint": "tonight 是还没发生的时间——There be 句型搬进将来时：加上哪个助动词？be 怎么放？",
     "icptWhy": "空格是 <b>There be</b> 句型的谓语位置，tonight 把这件事放在了还没发生的时间里。想想：will 后面的 be 该保持什么样子？",
     "answer": "will be",
     "wrong": {
@@ -28390,7 +28394,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "woman 修饰复数 doctors 时也要用复数形——woman 的复数是不规则的 women。",
+    "pointHint": "woman 修饰复数 doctors 时也要用复数形——woman 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格在 <b>How many</b> 后面——many 修饰可数名词复数；空格修饰 doctors，跟着一起变复数。想想：woman 的复数怎么拼？",
     "answer": "women",
     "wrong": {
@@ -28456,7 +28460,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "句末的 them 指的是刷牙的对象——不止一颗，tooth 的复数是不规则的 teeth。",
+    "pointHint": "句末的 them 指的是刷牙的对象——不止一颗，tooth 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格是 <b>Brush</b> 这个动作的承受对象，句末 <b>them</b> 指代它——不止一颗牙。想想：tooth 的复数怎么拼？",
     "answer": "teeth",
     "wrong": {
@@ -28522,7 +28526,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "How many 后面接复数——person 的复数是特殊形式 people。",
+    "pointHint": "How many 后面接复数——person 的复数是特殊形式，怎么拼？",
     "icptWhy": "空格跟在 <b>How many</b> 后面——many 修饰可数名词复数，空格是 there be 句型的真正主语。想想：person 的复数是什么？",
     "answer": "people",
     "wrong": {
@@ -28844,7 +28848,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "问的是眼前这些东西是什么——一般现在时；those 是复数 → are。",
+    "pointHint": "问的是眼前这些东西是什么——一般现在时；those 是复数——be 该用哪个形式？",
     "icptWhy": "空格是问句的<b>谓语</b>，主语 <b>those</b> 指着桌上的东西、是复数。想想：those 后面的 be 该用哪一个？",
     "answer": "are",
     "wrong": {
@@ -29706,7 +29710,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、in China 是比较范围（全国所有河）——用最高级 longest。",
+    "pointHint": "the + 空格、in China 是比较范围（全国所有河）——long 的最高级怎么拼？",
     "icptWhy": "空格前面是 <b>the</b>、后面 in China 圈出了比较范围（全国所有的河）。想想：\"the + …\"加范围，长 short 的形容词该用什么形式？",
     "answer": "longest",
     "wrong": {
@@ -29771,7 +29775,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、of the year 圈出十二个月的范围——用最高级 coldest。",
+    "pointHint": "the + 空格、of the year 圈出十二个月的范围——cold 的最高级怎么拼？",
     "icptWhy": "空格前面是 <b>the</b>、后面 of the year 圈出了十二个月的比较范围。想想：\"the + …\"加范围，cold 该用什么形式？",
     "answer": "coldest",
     "wrong": {
@@ -29902,7 +29906,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "修饰动作 did、又有 than——well 的比较级是不规则的 better。",
+    "pointHint": "修饰动作 did、又有 than——well 的比较级是不规则变化，怎么拼？",
     "icptWhy": "空格说明 <b>did</b>（跳高跳得）怎么样——修饰动作，than 又点出比较对象。想想：well 比较时变成什么词？",
     "answer": "better",
     "wrong": {
@@ -30035,7 +30039,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "\"得了一等奖/第一名\"——one 变序数词是不规则的 first。",
+    "pointHint": "\"得了一等奖/第一名\"——one 的序数词是不规则变化，怎么拼？",
     "icptWhy": "空格紧贴在名词 <b>prize</b> 前面，说明\"第几名\"的奖，充当<b>定语</b>。想想：表示\"第一名\"这种顺序，one 怎么变？",
     "answer": "first",
     "wrong": {
@@ -30102,7 +30106,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "所有格 · 's/of"
     ],
-    "pointHint": "the 后面表\"第九个月\"——nine 变序数词是不规则的 ninth（去 e 加 th）。",
+    "pointHint": "the 后面表\"第九个月\"——nine 的序数词是特殊拼法（去 e 加 th）。",
     "icptWhy": "空格前面是 <b>the</b>——\"the + 序数词\"表示\"第几\"，空格紧贴在名词 month 前面作<b>定语</b>。想想：the 后面表顺序的词形，nine 怎么变？",
     "answer": "ninth",
     "wrong": {
@@ -30302,7 +30306,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "「我姐姐的一位朋友」——a friend of my sister's，sister 加 's。",
+    "pointHint": "「我姐姐的一位朋友」——a friend of my ___，双重所有格：sister 该怎么变？",
     "icptWhy": "空格跟在 <b>of my</b> 后面——\"a friend of + 某人的\"结构里，\"某人\"要带上所有格的尾巴。想想：\"某某的\"这种所属关系，名词该怎么变？",
     "answer": "sister's",
     "wrong": {
@@ -30368,7 +30372,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "helps 是动词——动词后面的人称代词要用宾格：we → us。",
+    "pointHint": "helps 是动词——动词后面的人称代词要用哪一格？we 要变成什么形？",
     "icptWhy": "空格跟在谓语动词 <b>helps</b> 后面，是\"帮助\"的对象，充当<b>宾语</b>。想想：动词后面的人称代词用什么格？",
     "answer": "us",
     "wrong": {
@@ -30434,7 +30438,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格在名词 classroom 前面——\"他们的\"教室，they → their。",
+    "pointHint": "空格在名词 classroom 前面——名词前面的物主代词是哪一类？they 要变成什么形？",
     "icptWhy": "空格紧贴在名词 <b>classroom</b> 前面，说明这间教室属于谁。想想：名词前面表示\"他们的\"，they 该变成哪个词？",
     "answer": "their",
     "wrong": {
@@ -30500,7 +30504,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格后面没有名词、自己站主语位置——\"我的（书包）\"，I → mine。",
+    "pointHint": "空格后面没有名词、自己站主语位置——这种场合用哪一类物主代词？I 要变成什么形？",
     "icptWhy": "空格自己站在<b>主语</b>位置、后面不再接名词——它要独自表示\"我的书包\"。想想：后面不带名词的\"我的\"，用哪个词？",
     "answer": "mine",
     "wrong": {
@@ -30565,7 +30569,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "\"自己穿衣服\"——主语 he 和动作对象是同一个人，用反身代词 himself。",
+    "pointHint": "\"自己穿衣服\"——主语 he 和动作对象是同一个人，该用哪一类代词？he 要变成什么形？",
     "icptWhy": "空格跟在动词 <b>dress</b> 后面作<b>宾语</b>——穿衣服的主语 he 和被穿的对象是同一个人。想想：主语和宾语是同一人时，代词用什么形式？",
     "answer": "himself",
     "wrong": {
@@ -30695,7 +30699,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing",
       "表目的 to do"
     ],
-    "pointHint": "enjoy 后面固定接 doing——enjoy playing chess。",
+    "pointHint": "enjoy 后面固定接什么形式？play 要怎么变？",
     "icptWhy": "空格跟在 <b>enjoys</b> 后面——enjoys 已是谓语，空格是它享受的对象，作<b>宾语</b>。想想：enjoy 后面安排动作时，用什么形式？",
     "answer": "playing",
     "wrong": {
@@ -30959,7 +30963,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "情态动词后接原形"
     ],
-    "pointHint": "have 后面站过去分词——see 的过去分词是不规则的 seen。",
+    "pointHint": "have 后面站过去分词——see 的过去分词是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>have</b> 后面——have 已经站在谓语位置，空格里的动作跟它一起构成完成时。想想：see 的过去分词怎么拼？",
     "answer": "seen",
     "wrong": {
@@ -31155,7 +31159,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "现在进行时",
       "情态动词后接原形"
     ],
-    "pointHint": "English 是\"被说\"的——is + spoken（speak 的过去分词）。",
+    "pointHint": "English 是\"被说\"的——被动语态：speak 在 be 后面要变成什么形式？它不规则。",
     "icptWhy": "空格在主语 <b>English</b> 后面充当<b>谓语</b>的一部分，by more and more people 点出动作执行者。想想：主语是动作承受者时，谓语该是什么结构？",
     "answer": "spoken",
     "wrong": {
@@ -31813,7 +31817,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "泛指抓老鼠——mouse 的复数是不规则的 mice。",
+    "pointHint": "泛指抓老鼠——mouse 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格是 <b>catching</b> 的对象，泛指这一类动物，要用复数。想想：mouse 的复数怎么拼？",
     "answer": "mice",
     "wrong": {
@@ -31878,7 +31882,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "一双鞋挤的是两只脚——foot 的复数是不规则的 feet。",
+    "pointHint": "一双鞋挤的是两只脚——foot 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>my</b> 后面作介词 for 的<b>宾语</b>中心词——鞋小挤的是两只脚。想想：foot 的复数怎么拼？",
     "answer": "feet",
     "wrong": {
@@ -32010,7 +32014,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "后面 walk 用原形、说的是这群孩子——child 的复数是不规则的 children。",
+    "pointHint": "后面 walk 用原形、说的是这群孩子——child 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格自己站在<b>主语</b>位置，后面谓语 walk 是复数动词的形式，说明主语不止一个。想想：child 的复数怎么拼？",
     "answer": "children",
     "wrong": {
@@ -32336,7 +32340,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "问职业是现在的常规——一般现在时；your mother 是三单，助动词用 does。",
+    "pointHint": "问职业是现在的常规——一般现在时；your mother 是三单，助动词 do 该用哪个形式？",
     "icptWhy": "空格在主语 <b>your mother</b> 前面充当疑问句的<b>助动词</b>——问的是职业这个常规情况。想想：三单主语的一般现在时疑问句，助动词用哪个？",
     "answer": "does",
     "wrong": {
@@ -32468,7 +32472,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "on weekends 说的是每逢周末的常态；people 是集合复数 → are。",
+    "pointHint": "on weekends 说的是每逢周末的常态；people 是集合复数——be 该用哪个形式？",
     "icptWhy": "空格是 <b>There be</b> 句型的谓语位置，真正的主语是后面的 <b>a lot of people</b>——人不止一个。想想：There be 里的 be 跟着谁变？",
     "answer": "are",
     "wrong": {
@@ -33265,7 +33269,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、of the three 圈出三个箱子的范围——用最高级 heaviest。",
+    "pointHint": "the + 空格、of the three 圈出三个箱子的范围——heavy 的最高级怎么拼（词尾 y 呢）？",
     "icptWhy": "空格前面是 <b>the</b>、后面 of the three 圈出了三个的比较范围。想想：\"the + …\"加范围，heavy 该用什么形式？",
     "answer": "heaviest",
     "wrong": {
@@ -33331,7 +33335,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the 后面挑\"最好的\"季节——good 的最高级是不规则的 best。",
+    "pointHint": "the 后面挑\"最好的\"季节——good 的最高级是不规则变化，怎么拼？",
     "icptWhy": "空格前面是 <b>the</b>——在四季里挑\"最合适\"的一个，空格站最高级表语。想想：good 的最高级是什么？",
     "answer": "best",
     "wrong": {
@@ -33396,7 +33400,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "\"第五个生日\"——five 变序数词是不规则的 fifth（ve 变 f 加 th）。",
+    "pointHint": "\"第五个生日\"——five 的序数词是特殊拼法（ve 变 f 加 th）。",
     "icptWhy": "空格紧贴在名词 <b>birthday</b> 前面，说明\"第几个生日\"，充当<b>定语</b>。想想：表示\"第五\"这种顺序，five 怎么变？",
     "answer": "fifth",
     "wrong": {
@@ -33599,7 +33603,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "过去进行时",
       "一般将来时"
     ],
-    "pointHint": "last Sunday 是过去的 时间——buy 的过去式是不规则的 bought。",
+    "pointHint": "last Sunday 是过去的时间——buy 的过去式是不规则变化，怎么拼？",
     "icptWhy": "空格在主语 <b>My father</b> 后面充当<b>谓语</b>，last Sunday 把动作放在了过去。想想：buy 的过去式怎么拼？",
     "answer": "bought",
     "wrong": {
@@ -33730,7 +33734,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格在名词 mother 前面——\"她的\"妈妈，she → her。",
+    "pointHint": "空格在名词 mother 前面——名词前面的物主代词是哪一类？she 要变成什么形？",
     "icptWhy": "空格紧贴在名词 <b>mother</b> 前面，说明这位妈妈属于谁。想想：名词前面表示\"她的\"，she 该变成哪个词？",
     "answer": "her",
     "wrong": {
@@ -33791,7 +33795,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "照顾的对象就是主语 we 自己——用反身代词 ourselves。",
+    "pointHint": "照顾的对象就是主语 we 自己——该用哪一类代词？we 要变成什么形？",
     "icptWhy": "空格跟在短语动词 <b>look after</b> 后面作<b>宾语</b>——照顾的对象和主语 we 是同一批人。想想：主语和宾语是同一人（批人）时，代词用什么形式？",
     "answer": "ourselves",
     "wrong": {
@@ -33857,7 +33861,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "show 是动词——动词后面的人称代词要用宾格：they → them。",
+    "pointHint": "show 是动词——动词后面的人称代词要用哪一格？they 要变成什么形？",
     "icptWhy": "空格跟在动词 <b>show</b> 后面，是\"给看\"的对象，充当<b>宾语</b>。想想：动词后面的人称代词用什么格？",
     "answer": "them",
     "wrong": {
@@ -34512,7 +34516,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "情态动词后接原形"
     ],
-    "pointHint": "next Monday 还没到来——There be 句型搬进将来时：will be。",
+    "pointHint": "next Monday 还没到来——There be 句型搬进将来时：加上哪个助动词？be 怎么放？",
     "icptWhy": "空格是 <b>There be</b> 句型的谓语位置，next Monday 把班会放在了还没发生的时间里。想想：will 后面的 be 该保持什么样子？",
     "answer": "will be",
     "wrong": {
@@ -34969,7 +34973,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（不规则）",
       "系动词后接形容词"
     ],
-    "pointHint": "指\"教书的人\"——teach 加 -er 变名词 teacher。",
+    "pointHint": "指\"教书的人\"——teach 加什么后缀变成\"……的人\"？",
     "icptWhy": "空格跟在 <b>a good</b> 后面，后面还说他教书——空格指\"教书的人\"。想想：teach 要变成指\"教书的人\"的那个词，该怎么变？",
     "answer": "teacher",
     "wrong": {
@@ -35035,7 +35039,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "后面谓语是 are、浇花的不止一位——woman 的复数是不规则的 women。",
+    "pointHint": "后面谓语是 are、浇花的不止一位——woman 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格自己站在<b>主语</b>位置，后面谓语 are 说明主语是复数。想想：woman 的复数怎么拼？",
     "answer": "women",
     "wrong": {
@@ -35101,7 +35105,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "张嘴给医生看的是满口牙——tooth 的复数是不规则的 teeth。",
+    "pointHint": "张嘴给医生看的是满口牙——tooth 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>your</b> 后面作 show 的<b>宾语</b>中心词——张嘴露出的是一整口牙。想想：tooth 的复数怎么拼？",
     "answer": "teeth",
     "wrong": {
@@ -35166,7 +35170,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "a few 后面接复数——mouse 的复数是不规则的 mice。",
+    "pointHint": "a few 后面接复数——mouse 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>a few</b> 后面——few 修饰可数名词复数；后面的 them 也在指代它。想想：mouse 的复数怎么拼？",
     "answer": "mice",
     "wrong": {
@@ -35233,7 +35237,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "后面谓语 play 用原形、说的是这群工人——man 的复数是不规则的 men。",
+    "pointHint": "后面谓语 play 用原形、说的是这群工人——man 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格自己站在<b>主语</b>位置，后面谓语 play 说明主语是复数。想想：man 的复数怎么拼？",
     "answer": "men",
     "wrong": {
@@ -35559,7 +35563,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "后面 a big one 把家庭当作\"一个整体\"——family 用单数 is。",
+    "pointHint": "后面 a big one 把家庭当作\"一个整体\"——family 该按单数还是复数？be 该用哪个形式？",
     "icptWhy": "空格是<b>谓语</b>，主语 <b>His family</b> 后面的 a big one 把它当作一个整体来说。想想：家庭当作整体时，be 跟着单数还是复数走？",
     "answer": "is",
     "wrong": {
@@ -35690,7 +35694,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "说的是学校现在的情况；two libraries 是复数 → are。",
+    "pointHint": "说的是学校现在的情况；two libraries 是复数——be 该用哪个形式？",
     "icptWhy": "空格是 <b>There be</b> 句型的谓语位置，真正的主语 <b>two libraries</b> 不止一个。想想：There be 里的 be 跟着谁变？",
     "answer": "are",
     "wrong": {
@@ -36352,7 +36356,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、of all 圈出所有科目的范围——用最高级 easiest。",
+    "pointHint": "the + 空格、of all 圈出所有科目的范围——easy 的最高级怎么拼（词尾 y 呢）？",
     "icptWhy": "空格前面是 <b>the</b>、后面 of all 圈出了所有科目的比较范围。想想：\"the + …\"加范围，easy 该用什么形式？",
     "answer": "easiest",
     "wrong": {
@@ -36417,7 +36421,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、在十二个月里挑——用最高级 hottest（双写 t）。",
+    "pointHint": "the + 空格、在十二个月里挑——hot 的最高级怎么拼（要不要双写）？",
     "icptWhy": "空格前面是 <b>the</b>——在一年十二个月里挑\"最热\"的月份，空格站最高级定语。想想：hot 的最高级怎么拼？",
     "answer": "hottest",
     "wrong": {
@@ -36482,7 +36486,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "修饰动作 do、又有 than——carefully 的比较级用 more 构成：more carefully。",
+    "pointHint": "修饰动作 do、又有 than——多音节副词的比较级靠哪条路构成？",
     "icptWhy": "空格说明 <b>do</b> 做得怎么样——修饰动作，than 又点出比较对象。想想：修饰动作表示\"更……\"的，是什么词性的词？多音节的词，比较级怎么搭？",
     "answer": "more carefully",
     "wrong": {
@@ -36615,7 +36619,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "\"第九届运动会\"——nine 变序数词是不规则的 ninth（去 e 加 th）。",
+    "pointHint": "\"第九届运动会\"——nine 的序数词是特殊拼法（去 e 加 th）。",
     "icptWhy": "空格紧贴在名词 <b>sports meeting</b> 前面，说明\"第几届\"，充当<b>定语</b>。想想：表示\"第九届\"这种顺序，nine 怎么变？",
     "answer": "ninth",
     "wrong": {
@@ -36682,7 +36686,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "\"得到第二名\"——two 变序数词是不规则的 second。",
+    "pointHint": "\"得到第二名\"——two 的序数词是特殊拼法，怎么拼？",
     "icptWhy": "空格紧贴在名词 <b>place</b> 前面，说明\"第几名\"，充当<b>定语</b>。想想：表示\"第二名\"这种顺序，two 怎么变？",
     "answer": "second",
     "wrong": {
@@ -36749,7 +36753,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "所有格 · 's/of"
     ],
-    "pointHint": "the 后面表\"第五单元\"——five 变序数词是不规则的 fifth。",
+    "pointHint": "the 后面表\"第五单元\"——five 的序数词是特殊拼法（ve 变 f 加 th）。",
     "icptWhy": "空格前面是 <b>The</b>——\"the + 序数词\"表示\"第几\"，空格紧贴在名词 unit 前面作<b>定语</b>。想想：the 后面表顺序的词形，five 怎么变？",
     "answer": "fifth",
     "wrong": {
@@ -36816,7 +36820,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "所有格 · 's/of"
     ],
-    "pointHint": "the 后面表\"第二个星期日\"——two 变序数词是不规则的 second。",
+    "pointHint": "the 后面表\"第二个星期日\"——two 的序数词是特殊拼法，怎么拼？",
     "icptWhy": "空格前面是 <b>The</b>——\"the + 序数词\"表示\"第几\"，空格紧贴在名词 Sunday 前面作<b>定语</b>。想想：the 后面表顺序的词形，two 怎么变？",
     "answer": "second",
     "wrong": {
@@ -36949,7 +36953,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格在名词 mouth 前面——\"它的\"嘴，it → its。",
+    "pointHint": "空格在名词 mouth 前面——名词前面的物主代词是哪一类？it 要变成什么形？",
     "icptWhy": "空格紧贴在名词 <b>mouth</b> 前面，说明这张嘴属于谁。想想：名词前面表示\"它的\"，it 该变成哪个词？",
     "answer": "its",
     "wrong": {
@@ -37015,7 +37019,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格后面没有名词、自己站主语位置——\"她的（外套）\"，she → hers。",
+    "pointHint": "空格后面没有名词、自己站主语位置——这种场合用哪一类物主代词？she 要变成什么形？",
     "icptWhy": "空格自己站在<b>主语</b>位置、后面不再接名词——它要独自表示\"她的外套\"。想想：后面不带名词的\"她的\"，用哪个词？",
     "answer": "hers",
     "wrong": {
@@ -37080,7 +37084,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "教的对象就是主语 I 自己——用反身代词 myself。",
+    "pointHint": "教的对象就是主语 I 自己——该用哪一类代词？I 要变成什么形？",
     "icptWhy": "空格跟在动词 <b>taught</b> 后面作<b>宾语</b>——教的主语 I 和被教的对象是同一个人。想想：主语和宾语是同一人时，代词用什么形式？",
     "answer": "myself",
     "wrong": {
@@ -37145,7 +37149,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "名词性物主",
       "反身代词"
     ],
-    "pointHint": "call 是动词——动词后面的人称代词要用宾格：I → me。",
+    "pointHint": "call 是动词——动词后面的人称代词要用哪一格？I 要变成什么形？",
     "icptWhy": "空格跟在动词 <b>call</b> 后面，是\"打电话\"的对象，充当<b>宾语</b>。想想：动词后面的人称代词用什么格？",
     "answer": "me",
     "wrong": {
@@ -37276,7 +37280,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "介词后 doing",
       "表目的 to do"
     ],
-    "pointHint": "finish 后面固定接 doing——finish reading the book。",
+    "pointHint": "finish 后面固定接什么形式？read 要怎么变？",
     "icptWhy": "空格跟在 <b>finished</b> 后面——finished 已是谓语，空格是它完成的动作，作<b>宾语</b>。想想：finish 后面安排动作时，用什么形式？",
     "answer": "reading",
     "wrong": {
@@ -37932,7 +37936,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "情态动词后接原形"
     ],
-    "pointHint": "in ten minutes 是\"十分钟后\"——will be ready。",
+    "pointHint": "in ten minutes 是\"十分钟后\"——will 后面的 be 怎么放？",
     "icptWhy": "空格是本句的<b>谓语</b>位置，in ten minutes 把\"饭好\"放在了将来。想想：表示\"到时候会好\"，be 前常加什么？",
     "answer": "will be",
     "wrong": {
@@ -38063,7 +38067,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（不规则）",
       "系动词后接形容词"
     ],
-    "pointHint": "指\"教书的人\"——teach 加 -er 变名词 teacher。",
+    "pointHint": "指\"教书的人\"——teach 加什么后缀变成\"……的人\"？",
     "icptWhy": "空格跟在 <b>a great</b> 后面，后面还说她帮助学生上学——空格指\"教书的人\"。想想：teach 要变成指\"教书的人\"的那个词，该怎么变？",
     "answer": "teacher",
     "wrong": {
@@ -38194,7 +38198,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（不规则）",
       "系动词后接形容词"
     ],
-    "pointHint": "指\"开车的人\"——drive 去 e 加 -er 变名词 driver。",
+    "pointHint": "指\"开车的人\"——drive 加什么后缀变成\"……的人\"？词尾 e 呢？",
     "icptWhy": "空格跟在 <b>a taxi</b> 后面，后面还说他一天开十小时车——空格指\"开车的人\"。想想：drive 要变成指\"开车的人\"的那个词，该怎么变？",
     "answer": "driver",
     "wrong": {
@@ -38260,7 +38264,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "Those 后面接复数——man 的复数是不规则的 men。",
+    "pointHint": "Those 后面接复数——man 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>Those</b> 后面——those 修饰复数名词，后面的 are 也说明不止一位。想想：man 的复数怎么拼？",
     "answer": "men",
     "wrong": {
@@ -38327,7 +38331,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "每天要刷的是一整口牙——tooth 的复数是不规则的 teeth。",
+    "pointHint": "每天要刷的是一整口牙——tooth 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>my</b> 后面作 brush 的<b>宾语</b>中心词——每天要刷的是一整口牙。想想：tooth 的复数怎么拼？",
     "answer": "teeth",
     "wrong": {
@@ -38393,7 +38397,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "all the 后面接复数——mouse 的复数是不规则的 mice。",
+    "pointHint": "all the 后面接复数——mouse 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>all the</b> 后面——all 修饰复数名词，\"把老鼠都赶跑\"不止一只。想想：mouse 的复数怎么拼？",
     "answer": "mice",
     "wrong": {
@@ -38459,7 +38463,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "所有格 · 's/of",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "thousands of 后面接复数——woman 的复数是不规则的 women。",
+    "pointHint": "thousands of 后面接复数——woman 的复数是不规则变化，怎么拼？",
     "icptWhy": "空格跟在 <b>thousands of</b> 后面——of 后面要站复数名词，来津打工的不止一位。想想：woman 的复数怎么拼？",
     "answer": "women",
     "wrong": {
@@ -38720,7 +38724,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "一般过去时",
       "现在进行时"
     ],
-    "pointHint": "问的是现在的工作地点——一般现在时；your uncle 是三单，助动词用 does。",
+    "pointHint": "问的是现在的工作地点——一般现在时；your uncle 是三单，助动词 do 该用哪个形式？",
     "icptWhy": "空格在主语 <b>your uncle</b> 前面充当疑问句的<b>助动词</b>——问的是工作地点这个常规情况。想想：三单主语的一般现在时疑问句，助动词用哪个？",
     "answer": "does",
     "wrong": {
@@ -39454,7 +39458,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "系动词后接形容词"
     ],
-    "pointHint": "\"越来越漂亮\"——good 的比较级是不规则的 better。",
+    "pointHint": "\"越来越漂亮\"——good 的比较级是不规则变化，不加 more，怎么拼？",
     "icptWhy": "空格站在 <b>getting</b> 后面作表语，后面的 and more beautiful 点出\"越来越\"的变化。想想：good 比较时变成什么词？",
     "answer": "better",
     "wrong": {
@@ -39587,7 +39591,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词变副词",
       "系动词后接形容词"
     ],
-    "pointHint": "than 点出比较对象——many 的比较级是不规则的 more。",
+    "pointHint": "than 点出比较对象——many 的比较级是不规则变化，怎么拼？",
     "icptWhy": "空格修饰名词 <b>students</b>、说明数量的多少，后面 than 点出比较对象。想想：many 比较时变成什么词？",
     "answer": "more",
     "wrong": {
@@ -39653,7 +39657,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "系动词后接形容词",
       "形容词变副词"
     ],
-    "pointHint": "the + 空格、of the three 圈出范围——用最高级 youngest。",
+    "pointHint": "the + 空格、of the three 圈出范围——young 的最高级怎么拼？",
     "icptWhy": "空格前面是 <b>the</b>、后面 of the three 圈出了三个孩子的比较范围。想想：\"the + …\"加范围，young 该用什么形式？",
     "answer": "youngest",
     "wrong": {
@@ -39785,7 +39789,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "最高级",
       "形容词变副词"
     ],
-    "pointHint": "of all 圈出全部科目的范围——well 的最高级是不规则的 best。",
+    "pointHint": "of all 圈出全部科目的范围——well 的最高级是不规则变化，怎么拼？",
     "icptWhy": "空格说明 <b>like</b> 喜欢的程度，of all 圈出了全部科目的比较范围。想想：修饰动作、又在 of all 范围里表\"最\"，well 该变成什么词？",
     "answer": "best",
     "wrong": {
@@ -39918,7 +39922,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "单复数（规则）",
       "派生（名词↔动词↔形容词）"
     ],
-    "pointHint": "\"得了第一名\"——one 变序数词是不规则的 first。",
+    "pointHint": "\"得了第一名\"——one 的序数词是不规则变化，怎么拼？",
     "icptWhy": "空格紧贴在名词 <b>place</b> 前面，说明\"第几名\"，充当<b>定语</b>。想想：表示\"第一名\"这种顺序，one 怎么变？",
     "answer": "first",
     "wrong": {
@@ -40252,7 +40256,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格在名词 face 前面——「它的」脸，it → its。",
+    "pointHint": "空格在名词 face 前面——名词前面的物主代词是哪一类？it 要变成什么形？",
     "icptWhy": "空格紧贴在名词 <b>face</b> 前面，说明这张脸属于谁。想想：名词前面表示「它的」，it 该变成哪个词？",
     "answer": "its",
     "wrong": {
@@ -40318,7 +40322,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "主格 / 宾格",
       "反身代词"
     ],
-    "pointHint": "空格后面没有名词、自己站主语位置——「我们的（足球）」，we → ours。",
+    "pointHint": "空格后面没有名词、自己站主语位置——这种场合用哪一类物主代词？we 要变成什么形？",
     "icptWhy": "空格自己站在<b>主语</b>位置、后面不再接名词——它要独自表示「我们的足球」。想想：后面不带名词的「我们的」，用哪个词？",
     "answer": "ours",
     "wrong": {
@@ -40383,7 +40387,7 @@ export const QUESTIONS: QuestionRecord[] = [
       "形容词性物主",
       "名词性物主"
     ],
-    "pointHint": "主语 you 和被切的对象是同一个人——用反身代词 yourself。",
+    "pointHint": "主语 you 和被切的对象是同一个人——该用哪一类代词？you 要变成什么形？",
     "icptWhy": "空格跟在动词 <b>cut</b> 后面作<b>宾语</b>——切的主语 you 和被切的对象是同一个人。想想：主语和宾语是同一人时，代词用什么形式？",
     "answer": "yourself",
     "wrong": {

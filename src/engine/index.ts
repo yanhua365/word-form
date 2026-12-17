@@ -480,8 +480,15 @@ export function createEngine(deps: EngineDeps): Engine {
       const index = loadIndex(storage) ?? fallbackIndex(storage)
       const { id, index: next } = allocateProfileId(index)
       commitProfile(next, { id, name: valid.name, sub: '', av: valid.av })
+      // 建档即进入（探索性测试 01 · 19 号）：新建的档案直接成为当前档案、落到首页——
+      // 否则首访引导两个出口之后仍是「无档案」态，去首页点开始练习会被拒（新用户会懵）。
+      // 引导弹窗照旧盖在首页上，看方法页 / 跳过之后都已在自己的档案里。
+      state.currentProfileId = id
+      session = null
+      quiz = null
       return buildVm({
         ok: true,
+        nav: 'home',
         notice: `已创建档案【${valid.name}】`,
         onboarding: firstEver ? ONBOARDING_PROMPT : undefined,
       })

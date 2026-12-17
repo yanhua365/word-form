@@ -123,11 +123,10 @@ describe('startQuiz：范围内组卷开考', () => {
 })
 
 describe('startQuiz 守卫', () => {
-  it('未进入档案拒绝开卷', () => {
+  it('未进入档案拒绝开卷（建档即进入后，「未进入」= 全新浏览器尚无当前档案）', () => {
     const bank = pointBank({ 比较级: 2 })
     const { engine } = makeEngine(memoryStorage(), bank, 1)
     engine.openApp()
-    engine.createProfile({ name: '小林', av: 0 })
     const vm = engine.startQuiz()
     expect(vm.ok).toBe(false)
     expect(vm.notice).toContain('档案')

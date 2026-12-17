@@ -116,6 +116,36 @@ export function bankContentIssues(bank: Bank, contract: BankContentContract): Ba
  */
 const ICPT_CONCLUSION_RE = /(填|用|选)(形容词|副词|名词|动词|代词|数词)/
 
+/**
+ * pointHint 泄底检测（探索性测试 01 · 17 号）：答案词面（规范形、词边界、忽略大小写）
+ * 出现在考点线索里即泄底——照抄提示就能过第 3 步等于代答（spec 18/19/21、GLOSSARY 防泄底）。
+ * given 即答案的题豁免：所给词本身在题面可见，提示提到它不构成泄底。
+ */
+function hintLeaksAnswer(answer: string, given: string, hint: string): boolean {
+  const ans = canonicalForm(answer)
+  if (!ans || ans === canonicalForm(given)) return false
+  const escaped = ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?<![a-z])${escaped}(?![a-z])`, 'i').test(hint)
+}
+
+/**
+ * 「the 已站在空格前」类声称（探索性测试 01 · 16 号）：pointHint / icptWhy 里声称
+ * the 站在空格前，句面就必须真的如此——只查成分拼回、不查语法槽的校验盲区补上了。
+ * 四种声称句式：空格前是 the ／ 空格前有（站/摆）the ／ the 已（站）在空格前 ／ 前面有 the。
+ * 词边界匹配（My mother 的 the 子串、以及「空格前面是主语 The boys」这类描述主语的句子
+ * 都不误报——the 后面还跟着别的英文词的不算声称）；HTML 先剥（同 icptWhy 检查）。
+ */
+const THE_BEFORE_BLANK_CLAIM_RE = new RegExp(
+  '空格前面?是\\s*(?<![a-z])the(?![a-z])(?!\\s*[a-z])' +
+    '|空格前(已)?(站|有|摆)[^。；？]{0,3}(?<![a-z])the(?![a-z])(?!\\s*[a-z])' +
+    '|(?<![a-z])the(?![a-z])(?!\\s*[a-z])[^。；？]{0,6}已(经)?(站(在)?|在)空格前' +
+    '|前面有\\s*(?<![a-z])the(?![a-z])(?!\\s*[a-z])',
+  'i',
+)
+
+/** 最高级题（主考点或副考点）句面必须有 the：最高级天生带限定词，句面缺 the 即病句（16 号） */
+const SUPERLATIVE_LEAF = '最高级'
+
 /** 来源档全集（question-db 03 票；bankio 导入解析同用这一份，勿各自复制） */
 export const SOURCE_KINDS: readonly SourceKind[] = ['真题', '模拟', '专项', 'AI 生成']
 
@@ -361,6 +391,24 @@ function validateQuestion(q: QuestionRecord, ctx: QuestionCtx): void {
   }
   if (q.icptWhy && !q.icptWhy.endsWith('？')) {
     at('question/icpt-form', 'icptWhy 应以问句收尾（把"该填什么词性"这一跳留给学生自己走）')
+  }
+
+  // pointHint 纪律（探索性测试 01 · 17 号）：只讲规则与线索，不给答案词形
+  if (hintLeaksAnswer(q.answer, q.given, q.pointHint)) {
+    at('question/pointhint-leak', `pointHint 出现答案词形 "${q.answer}"——提示只讲规则与线索，把词形这一跳留给学生`)
+  }
+
+  // 题面与解析声称一致（探索性测试 01 · 16 号）
+  if (q.point === SUPERLATIVE_LEAF || (q.subPoints ?? []).includes(SUPERLATIVE_LEAF)) {
+    const theInPre = /(?<![a-z])the(?![a-z])/i.test(q.pre)
+    const theInAnswer = /(?<![a-z])the(?![a-z])/i.test(q.answer)
+    if (!theInPre && !theInAnswer) {
+      at('question/sup-the-missing', '最高级题句面（pre）没有 the、答案里也没有——最高级天生带限定词，句面缺 the 即病句')
+    }
+  }
+  const claimTexts = [q.pointHint, q.icptWhy.replace(/<[^>]+>/g, '')]
+  if (claimTexts.some((t) => THE_BEFORE_BLANK_CLAIM_RE.test(t)) && !/(?<![a-z])the\s*$/i.test(q.pre.trim())) {
+    at('question/claim-mismatch', 'pointHint / icptWhy 声称「the 已站在空格前」，但句面（pre）不以 the 结尾')
   }
 
   // 来源（question-db 03 票）：可省略（外来题库可不标）；填了则三态把关——

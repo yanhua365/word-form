@@ -341,14 +341,22 @@ try {
   await page.click('#pm-ok')
   await page.waitForTimeout(200)
   await check('创建后编辑器关闭', !(await page.isVisible('#profile-modal')))
-  await check('档案卡片出现', await page.isVisible('.profile-card:has-text("小林")'))
   await check('创建成功 toast', await page.isVisible('#toast:has-text("已创建档案")'))
 
   // 3.5 首访引导（15 票）：创建第一个档案后出现一次；跳过后关闭
   await check('首访创建第一个档案后出现方法页引导', await page.isVisible('#onboard-modal'))
   await check('引导弹窗带方法页说明文案', await page.isVisible('#ob-body:has-text("步骤链")'))
+  // 建档即进入（探索性测试 01 · 19 号）：引导盖在首页上——两个出口之后都已在自己的档案里，
+  // 不会再出现「刚建完档点开始练习却被拒」的懵点
+  await check('建档即进入：引导出口落在首页（而非无档案的选择页）', await page.isVisible('#view-home'))
   await page.click('#ob-skip')
   await check('跳过后引导弹窗关闭', !(await page.isVisible('#onboard-modal')))
+  await check('跳过后仍停在首页（档案已进入）', await page.isVisible('#view-home'))
+
+  // 回选择页（顶栏档案 chip）再继续下面两段选择页机制验证
+  await page.click('#chip')
+  await page.waitForTimeout(200)
+  await check('档案卡片出现', await page.isVisible('.profile-card:has-text("小林")'))
 
   // 4. 重开编辑器 → 取消 / Esc 都能关闭
   await page.click('#pick-new')
@@ -952,12 +960,16 @@ try {
   await check('重载仍从选择页开始', await page.isVisible('#view-pick'))
   await check('重载后档案仍在', await page.isVisible('.profile-card:has-text("小林")'))
 
-  // 9.5 第二个档案不再出现首访引导（重载后新建 = 老档案语义；之前那次提示已落档）
+  // 9.5 第二个档案不再出现首访引导（重载后新建 = 老档案语义；之前那次提示已落档）；
+  // 建档即进入：新档案直接落首页（chip 显示新名字），回选择页卡片仍在
   await page.click('#pick-new')
   await page.fill('#pm-name', '小红')
   await page.click('#pm-ok')
   await page.waitForTimeout(200)
   await check('第二个档案创建后不再出现方法页引导', !(await page.isVisible('#onboard-modal')))
+  await check('第二个档案建档即进入：落在首页且 chip 显示新档案', await page.isVisible('#view-home') && (await page.textContent('#chip')).includes('小红'))
+  await page.click('#chip')
+  await page.waitForTimeout(200)
   await check('第二个档案卡片出现', await page.isVisible('.profile-card:has-text("小红")'))
 
   await check('HTTP 段无 console/page 错误', consoleErrors.length === 0)

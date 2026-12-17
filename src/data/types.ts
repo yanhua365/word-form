@@ -98,7 +98,12 @@ export interface QuestionRecord {
   subPoints?: string[]
   /** 考点选项：主考点 + 副考点（如有）+ 互异干扰项，共 4 项（均为真实叶子名） */
   pointOptions: string[]
-  /** 考点选错的文字线索 */
+  /**
+   * 考点选错的文字线索（spec 21：定位是「有抓手地重选考点」）。
+   * 防泄底纪律（GLOSSARY；探索性测试 01 · 17 号起校验器把关）：只讲规则与线索，
+   * 不给答案词形——answer 词面（词边界）出现在文中即 question/pointhint-leak；
+   * given 即答案的题豁免（所给词在题面可见）。
+   */
   pointHint: string
   /** 词性拦截判定依据（HTML，只说到成分位置为止，绝不说出该填什么词性） */
   icptWhy: string

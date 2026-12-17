@@ -64,6 +64,27 @@ describe('新建档案（createProfile）', () => {
     expect(storage.get('wt.p2.profile')).toContain('小芳')
   })
 
+  it('建档即进入（探索性测试 01 · 19 号）：新档案直接成为当前档案、导航到首页', () => {
+    const storage = memoryStorage()
+    const engine = newEngine(storage)
+    const vm = engine.createProfile({ name: '小林', av: 0 })
+
+    expect(vm.nav).toBe('home')
+    expect(vm.current).toEqual({ id: 'p1', name: '小林', sub: '学生', av: 0 })
+    // 直接开始练习不再被「先进入档案」拒绝
+    expect(engine.state.currentProfileId).toBe('p1')
+  })
+
+  it('再次建档切换到新档案（进行中的会话随之作废）', () => {
+    const storage = memoryStorage()
+    const engine = newEngine(storage)
+    engine.createProfile({ name: '小林', av: 0 })
+    const vm = engine.createProfile({ name: '小芳', av: 1 })
+
+    expect(vm.current?.id).toBe('p2')
+    expect(engine.state.currentProfileId).toBe('p2')
+  })
+
   it('非法输入被拒绝且不写 storage：空名、超长名、越界头像色', () => {
     const storage = memoryStorage()
     const engine = newEngine(storage)
