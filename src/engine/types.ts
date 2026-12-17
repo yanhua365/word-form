@@ -2,7 +2,7 @@
  * 领域引擎的唯一接缝（spec：架构与技术栈）。
  * 引擎零 DOM 依赖；一切外部能力在构造时注入，测试传内存 storage / 固定 clock / 种子 rng。
  */
-import type { Bank, CheatRef, Diagram, Pos, SentencePart, WrongType } from '../data/types'
+import type { Bank, CheatRef, Pos, SentencePart, WrongType } from '../data/types'
 import type { BankValidationReport } from './validate'
 
 /** storage 适配器：按键读写（生产 = localStorage，测试 = 内存 map）；keys() 供旧键迁移与档案删除枚举命名空间 */
@@ -134,8 +134,8 @@ export interface ExplainVm {
   /** 档位标签文案（'图解档 · 成分分析' / '线索档 · 关键词线索'）——不出现「难度」字样 */
   modeTag: string
   clues: string[]
-  /** 图解档难题的成分图解（hard 题非 null，讲解形态：空格处是正确形式）；简单题为 null */
-  diagram: Diagram | null
+  /** 图解档难题的判定依据（hard 题非 null；着色成分分析由壳按同一题的 parts 渲染，非本字段职责） */
+  diagramWhy: string | null
   /** 相关速查条目引用（答完即解锁的数据源；壳按数据模块 CHEAT 渲染 mini） */
   cheatRefs: CheatRef[]
   /** 本题错因记录行文案（四类计数） */
@@ -236,8 +236,8 @@ export type QuizReviewDetailVm =
       clues: string[]
       /** 错因点名（归因与交卷判分同键：wrong 映射 → 测验语境默认 形式错） */
       wrong: QuizReviewWrongVm
-      /** 图解档难题的成分图解（hard 题非 null，讲解形态） */
-      diagram: Diagram | null
+      /** 图解档难题的判定依据（hard 题非 null；着色成分分析由壳按行上 parts 渲染） */
+      diagramWhy: string | null
       /** 相关速查条目引用（交卷后按卷解锁的数据源；壳按数据模块 CHEAT 渲染 mini） */
       cheatRefs: CheatRef[]
     }
@@ -259,6 +259,8 @@ export interface QuizReviewRowVm {
   raw: string
   /** 正确形式（只属交卷后的信息） */
   answer: string
+  /** 成分数组（图解档错题讲解的着色句数据源；与题卡标成分同一份） */
+  parts: SentencePart[]
   correct: boolean
   /** 对/错标记文案（引擎成文） */
   verdict: string

@@ -486,10 +486,11 @@ function explainVm(q: QuestionRecord, prog: QuestionProgress): ExplainVm {
       ? '最终填对 · 中途错因已记入错题本'
       : '本题记错 · 已进错题本与待重做队列'
   const causeLine = `词性判错 ×${prog.posWrongPicks.length} · 考点判错 ×${prog.pointWrongPicks.length} · 形式/拼写错 ×${prog.fills.length}`
-  // 图解档 / 线索档单点决定：档位标签与图解数据同源，避免同判别式散开两处
-  const tier: Pick<ExplainVm, 'modeTag' | 'diagram'> = q.hard
-    ? { modeTag: '图解档 · 成分分析', diagram: q.diagram ?? null }
-    : { modeTag: '线索档 · 关键词线索', diagram: null }
+  // 图解档 / 线索档单点决定：档位标签与判定依据同源，避免同判别式散开两处
+  //（着色成分分析由壳按同一题的 parts 渲染——校验器兜底，不再吃 diagram 骨架字段）
+  const tier: Pick<ExplainVm, 'modeTag' | 'diagramWhy'> = q.hard
+    ? { modeTag: '图解档 · 成分分析', diagramWhy: q.diagram?.why ?? null }
+    : { modeTag: '线索档 · 关键词线索', diagramWhy: null }
   return {
     outcome,
     banner,

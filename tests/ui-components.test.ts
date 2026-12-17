@@ -4,7 +4,7 @@ import {
   cheatFullHtml,
   cheatMiniHtml,
   cluesListHtml,
-  diagramHtml,
+  explainDiagramHtml,
   fillIconHtml,
   givenHtml,
   methodExampleHtml,
@@ -12,7 +12,7 @@ import {
   partsSentenceHtml,
   reviewDetailHtml,
 } from '../src/ui/components'
-import type { CheatGroup, Diagram, SentencePart } from '../src/data'
+import type { CheatGroup, SentencePart } from '../src/data'
 import type { QuizReviewRowVm } from '../src/engine'
 
 /**
@@ -189,57 +189,32 @@ describe('成分图例（partsLegendHtml）', () => {
   })
 })
 
-/** 主系表图解夹具（p1） */
-const FIX_DIAGRAM_SVC: Diagram = {
-  subj: 'The flowers',
-  link: 'smell',
-  blank: 'sweet',
-  blankLabel: '表语（形容词）',
-  why: 'smell 是系动词，主系表结构的表语必须用形容词。',
-}
+/** 图解档夹具的判定依据（作者手写 HTML，沿 icptWhy 先例不转义） */
+const FIX_WHY = 'smell 是<b>系动词</b>，主系表结构的表语必须用<b>形容词</b>。'
 
-/** 主谓宾图解夹具（q5 形状：无 link、有 obj） */
-const FIX_DIAGRAM_SVO: Diagram = {
-  subj: 'The children',
-  blank: 'are playing',
-  blankLabel: '谓语 · 进行时',
-  obj: 'football',
-  why: 'Look! 说明动作正在发生 → 谓语用现在进行时。',
-}
-
-describe('难题图解（diagramHtml）', () => {
-  it('主系表：主语 / 系动词 / 空格各自着色 + 成分下标 + 图例 + 一句判定依据', () => {
-    const html = diagramHtml(FIX_DIAGRAM_SVC)
-    expect(html).toContain('<span class="dg-sub">The flowers<i>主语</i></span>')
-    expect(html).toContain('<span class="dg-link">smell<i>系动词</i></span>')
-    expect(html).toContain('<span class="dg-blank">sweet<i>表语（形容词）</i></span>')
-    expect(html).toContain('dg-legend')
-    expect(html).toContain('主语')
-    expect(html).toContain('系动词')
-    expect(html).toContain('表语（形容词）（空格）')
+describe('图解档解析成分分析（explainDiagramHtml——parts 单源）', () => {
+  it('与题卡标成分同源：完整成分着色（讲解形态——空格填正确形式）+ 所给词 + 图例 + 一句判定依据', () => {
+    const html = explainDiagramHtml(FIX_PARTS, { answer: 'sweet', given: 'sweetly', why: FIX_WHY })
+    expect(html).toContain('dg-title')
+    expect(html).toContain('<span class="pc pc-subj">The flowers<i>主语</i></span>')
+    expect(html).toContain('<b>sweet</b>') // 讲解形态：空格填正确形式
+    expect(html).toContain('所给词') // given 胶囊随图解给出
+    expect(html).toContain('pc-legend')
     expect(html).toContain('判定依据')
-    expect(html).toContain(FIX_DIAGRAM_SVC.why)
+    expect(html).toContain(FIX_WHY) // why 不转义（作者手写 HTML）
   })
 
-  it('主谓宾（无 link）：不出系动词段与图例项；宾语着色出现', () => {
-    const html = diagramHtml(FIX_DIAGRAM_SVO)
-    expect(html).not.toContain('dg-link')
-    expect(html).not.toContain('系动词')
-    expect(html).toContain('<span class="dg-obj">football<i>宾语</i></span>')
-    expect(html).toContain('宾语')
-    expect(html).toContain('谓语 · 进行时（空格）')
-  })
-
-  it('标题可换（06 解析 / 15 方法页各自措辞），默认「成分图解」（行为括注退场——常驻说明纪律，clean-ui-improve 02 票）', () => {
-    expect(diagramHtml(FIX_DIAGRAM_SVC)).toContain('成分图解')
-    expect(diagramHtml(FIX_DIAGRAM_SVC)).not.toContain('难题讲解默认展开')
-    expect(diagramHtml(FIX_DIAGRAM_SVC, { title: '成分图解 · 空格位置高亮' })).toContain('成分图解 · 空格位置高亮')
+  it('不再吃 diagram 骨架字段：着色句严格按 parts（谓语/状语段照排，不丢成分）', () => {
+    const html = explainDiagramHtml(FIX_PARTS, { answer: 'sweet', given: 'sweetly', why: 'W' })
+    expect(html).toContain('smell') // 谓语段——旧骨架图解丢失的成分
+    expect(html).toContain('in the garden.') // 状语段
+    expect(html).not.toContain('dg-sentence') // 骨架标记退场
   })
 })
 
 /* ---- 测验复盘行讲解（10 票；CODING_STANDARDS：纯渲染函数直测） ---- */
 
-/** 复盘行夹具（讲解渲染只吃行上字段；形式对比的作答/正确取自行） */
+/** 复盘行夹具（讲解渲染只吃行上字段；形式对比的作答/正确取自行，着色句取行上 parts） */
 function reviewRow(detail: QuizReviewRowVm['detail']): QuizReviewRowVm {
   return {
     no: 3,
@@ -248,6 +223,7 @@ function reviewRow(detail: QuizReviewRowVm['detail']): QuizReviewRowVm {
     given: 'tall',
     raw: 'more tall',
     answer: 'taller',
+    parts: FIX_PARTS,
     correct: false,
     verdict: '✗ 错',
     errTag: null,
@@ -265,7 +241,7 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         point: '比较级',
         clues: ['than 是比较级的信号词', 'tall 是单音节词 → 直接加 -er'],
         wrong: { type: '形式错', text: '形式错 · tall 是单音节词，比较级直接加 -er' },
-        diagram: FIX_DIAGRAM_SVC,
+        diagramWhy: 'WHY-D',
         cheatRefs: [{ g: '形容词', rows: [1] }],
       }),
       FIX_CHEAT,
@@ -275,7 +251,8 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
     expect(html).not.toContain('做题时藏、讲解时留') // 泄底纪律自述退场（clean-ui-improve 02 票）
     expect(html).toContain('<span class="no">more tall</span> → <span class="yes">taller</span>')
     expect(html).toContain('形式错 · tall 是单音节词，比较级直接加 -er')
-    expect(html).toContain('dg-sentence') // hard 题图解
+    expect(html).toContain('diagram') // hard 题成分图解（parts 着色 + 判定依据）
+    expect(html).toContain('WHY-D')
     expect(html).toContain('相关速查') // mini 头部固定文案
     expect(html).toContain('<tr class="hl"><td>than</td>') // 引用行高亮
   })
@@ -287,7 +264,7 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         point: '比较级',
         clues: ['唯一线索'],
         wrong: { type: '拼写错', text: '拼写错 · 变 y 为 i' },
-        diagram: null,
+        diagramWhy: null,
         cheatRefs: [],
       }),
       FIX_CHEAT,
@@ -321,7 +298,7 @@ describe('复盘行讲解（reviewDetailHtml）', () => {
         point: '比较级',
         clues: ['a < b'],
         wrong: { type: '形式错', text: '形式错 · x & y' },
-        diagram: null,
+        diagramWhy: null,
         cheatRefs: [],
       }),
       FIX_CHEAT,

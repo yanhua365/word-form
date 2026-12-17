@@ -583,8 +583,8 @@ describe('完整讲解要素（错题 full：线索 → 考点 → 形式与错�
       expect(d.wrong.text).not.toContain('第 2 步') // 测验无步骤无解析：不带练习语境（评审修复）
       expect(d.wrong.text).not.toContain('解析')
       expect(row.errTag).toBe(d.wrong.type) // 行头短标签与形式块同源
-      expect(d.diagram ? rec.hard : !rec.hard).toBe(true) // 图解只在 hard 题
-      if (rec.hard) expect(d.diagram).toMatchObject({ blank: 'more carefully', why: 'WHY-D' })
+      expect(d.diagramWhy ? rec.hard : !rec.hard).toBe(true) // 判定依据只在 hard 题（着色句由壳按行上 parts 渲染）
+      if (rec.hard) expect(d.diagramWhy).toBe('WHY-D')
     }
   })
 

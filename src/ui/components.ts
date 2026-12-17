@@ -4,7 +4,7 @@
  * 速查表渲染只吃数据模块（CHEAT），不吃任何题目上下文——「答题期间只有全表」由类型形状保证。
  * 10 票起吃引擎视图模型形状（QuizReviewRowVm）：仍零业务规则，只做形状 → HTML 映射。
  */
-import type { CheatGroup, CheatRef, Diagram, PartRole, SentencePart } from '../data'
+import type { CheatGroup, CheatRef, PartRole, SentencePart } from '../data'
 import type { QuizReviewRowVm } from '../engine'
 
 /** 文本转义（壳层唯一转义源；题库作者手写 HTML 字段除外，沿 icptWhy 先例） */
@@ -98,26 +98,20 @@ export function partsLegendHtml(parts: readonly SentencePart[]): string {
 }
 
 /**
- * 难题图解（仅 hard 题）：主系表 / 主谓宾着色示范 + 一句判定依据。
- * 图例按结构条件出项（无系动词不列系动词、无宾语不列宾语）；why 为题库作者手写 HTML（沿 icptWhy 先例不转义）。
+ * 图解档难题的解析成分分析（hard 题）：与题卡「标成分」同一数据（parts）同一渲染函数的
+ * 完整成分着色（讲解形态——空格填正确形式），另附一句判定依据。
+ * why 为题库作者手写 HTML（沿 icptWhy 先例不转义）；着色与图例由校验器兜底（parts 须拼回 pre/post），
+ * 不再吃 diagram 的 subj/blank 骨架字段（图解档-rework：骨架 schema 装不下谓语/状语/介词宾语结构，全库失真）。
  */
-export function diagramHtml(d: Diagram, opts?: { title?: string }): string {
-  const legend = `<div class="dg-legend"><span><i class="sw s1"></i>主语</span>${
-    d.link ? '<span><i class="sw s2"></i>系动词</span>' : ''
-  }<span><i class="sw s3"></i>${esc(d.blankLabel || '表语')}（空格）</span>${
-    d.obj ? '<span><i class="sw s4"></i>宾语</span>' : ''
-  }</div>`
+export function explainDiagramHtml(
+  parts: readonly SentencePart[],
+  opts: { answer: string | null; given: string; why: string },
+): string {
   return `<div class="diagram">
-  <div class="dg-title">${esc(opts?.title ?? '成分图解')}</div>
-  <div class="dg-sentence">
-    <span class="dg-sub">${esc(d.subj)}<i>主语</i></span>
-    ${d.link ? `<span class="dg-link">${esc(d.link)}<i>系动词</i></span>` : ''}
-    <span class="dg-blank">${esc(d.blank)}<i>${esc(d.blankLabel || '表语')}</i></span>
-    ${d.obj ? `<span class="dg-obj">${esc(d.obj)}<i>宾语</i></span>` : ''}
-    <span>.</span>
-  </div>
-  ${legend}
-  <div class="dg-why"><b>判定依据：</b>${d.why}</div>
+  <div class="dg-title">成分图解</div>
+  ${partsSentenceHtml(parts, { answer: opts.answer, given: opts.given })}
+  ${partsLegendHtml(parts)}
+  <div class="dg-why"><b>判定依据：</b>${opts.why}</div>
 </div>`
 }
 
@@ -150,7 +144,7 @@ export function reviewDetailHtml(row: QuizReviewRowVm, cheat: readonly CheatGrou
   <div class="rv-block"><span class="rv-k">形式</span><span class="rv-form">
     <span class="wform"><span class="no">${esc(row.raw)}</span> → <span class="yes">${esc(row.answer)}</span></span>
     <span class="err-tag">${esc(d.wrong.text)}</span></span></div>
-  ${d.diagram ? diagramHtml(d.diagram) : ''}
+  ${d.diagramWhy ? explainDiagramHtml(row.parts, { answer: row.answer, given: row.given, why: d.diagramWhy }) : ''}
   ${mini}`
 }
 

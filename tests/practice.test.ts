@@ -656,7 +656,7 @@ describe('第 3 步 · 填形式与判分（与考试同口径）', () => {
       point: rec.point,
       modeTag: '线索档 · 关键词线索',
       clues: rec.clues,
-      diagram: null,
+      diagramWhy: null,
       cheatRefs: rec.cheatRefs,
       causeLine: '词性判错 ×0 · 考点判错 ×0 · 形式/拼写错 ×0',
     })
@@ -948,14 +948,14 @@ describe('解析组装（06 票：考点讲解时才点名 + 图解/线索分档
     const rec = toStage3(engine)
     const vm = engine.submitFill(rec.answer)
     const e = vm.practice!.question!.explain!
-    expect(e.diagram).toBeNull()
+    expect(e.diagramWhy).toBeNull()
     expect(e.modeTag).toBe('线索档 · 关键词线索')
     expect(e.clues).toEqual(rec.clues)
     expect(e.cheatRefs).toEqual(rec.cheatRefs) // 相关条目引用随解析给出（答完即解锁）
     expect(e.causeLine).toBe('词性判错 ×0 · 考点判错 ×0 · 形式/拼写错 ×0')
   })
 
-  it('图解档（难题）：解析默认带成分图解（与题库一致）与「图解档 · 成分分析」标签', () => {
+  it('图解档（难题）：解析带判定依据（diagram.why）与「图解档 · 成分分析」标签（着色句由壳按 parts 渲染）', () => {
     const { engine } = entered(SOLO_HARD_BANK)
     const rec = currentRecord(engine.startPractice(), SOLO_HARD_BANK)
     engine.pickPos(rec.pos)
@@ -963,7 +963,7 @@ describe('解析组装（06 票：考点讲解时才点名 + 图解/线索分档
     const vm = engine.submitFill(rec.answer)
     const e = vm.practice!.question!.explain!
     expect(e.modeTag).toBe('图解档 · 成分分析')
-    expect(e.diagram).toEqual(T2.diagram)
+    expect(e.diagramWhy).toBe(T2.diagram!.why)
     expect(e.point).toBe(T2.point) // 讲解时才点名考点
   })
 })

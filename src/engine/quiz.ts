@@ -257,6 +257,7 @@ function quizResultVm(quiz: QuizSession): QuizResultVm {
         given: it.q.given,
         raw,
         answer: it.q.answer,
+        parts: it.q.parts,
         correct: ok,
         verdict: ok ? '✓ 对' : '✗ 错',
         errTag: detail.kind === 'full' ? detail.wrong.type : null,
@@ -286,8 +287,8 @@ function reviewDetailVm(q: QuestionRecord, correct: boolean, raw: string): QuizR
     point: q.point,
     clues: q.clues,
     wrong: { type, text: `${type} · ${mapped?.rule ?? quizDefaultRule(q.point)}` },
-    // 图解档 / 线索档与练习解析同判别式：仅 hard 题带图解
-    diagram: q.hard ? q.diagram ?? null : null,
+    // 图解档 / 线索档与练习解析同判别式：仅 hard 题带判定依据（着色句由壳按行上 parts 渲染）
+    diagramWhy: q.hard ? q.diagram?.why ?? null : null,
     cheatRefs: q.cheatRefs,
   }
 }

@@ -43,8 +43,8 @@ import {
   cheatFullHtml,
   cheatMiniHtml,
   cluesListHtml,
-  diagramHtml,
   esc,
+  explainDiagramHtml,
   fillIconHtml,
   givenHtml,
   methodExampleHtml,
@@ -404,8 +404,8 @@ function explainHtml(q: PracticeQuestionVm): string {
   return `<div class="banner ${bannerCls}">${esc(e.banner)}</div>
   <div class="explain">
     <div class="explain-head"><b>解析</b><span class="tag kp">${esc(e.point)}</span>
-      <span class="tag ${e.diagram ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span></div>
-    ${e.diagram ? diagramHtml(e.diagram) : ''}
+      <span class="tag ${e.diagramWhy ? 'hard' : 'neutral'}">${esc(e.modeTag)}</span></div>
+    ${e.diagramWhy ? explainDiagramHtml(q.parts, { answer: q.answer, given: q.given, why: e.diagramWhy }) : ''}
     ${cluesListHtml(e.clues)}
     ${cheatMiniHtml(e.cheatRefs, CHEAT)}
     <div class="err-log">本次错因记录：<b>${esc(e.causeLine)}</b></div>
